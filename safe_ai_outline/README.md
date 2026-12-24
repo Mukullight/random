@@ -1,0 +1,1255 @@
+# Building Safe Superintelligence: every topic, subtopic and unwritten section
+
+Taken from https://factity.github.io/safe-ai/ and its public repo on 2026-12-24.
+
+Key: `[x]` written, `[~]` started or needs fixing, `[ ]` not written.
+
+## Chapter 1: AI as a Threat (published, second half still a draft)
+
+- [x] Scope & Methodology
+- [x] 1.1 Introduction
+- [~] 1.2 The Anthropomorphic Argument
+  - [x] The four evolutionary drives: self-preservation, resource acquisition, survival of the fittest, descent with modification
+  - [~] Evolutionary modeling: introduction and traits (contains the unfilled "you tube channel name" gap, and a link to appendix A10.3, which does not exist)
+  - [x] The four adaptive traits: aggression, intelligence/stealth, coordination/cooperation, self-preservation/herding
+  - [x] Ecological equilibria: three-species ODE system, deriving R*, N* and P*
+  - [x] The fitness payoff function and total cost function
+  - [x] Selection gradients, ESS condition, ESS vs. branching point
+  - [x] The canonical equation of adaptive dynamics and the mutation matrix
+  - [x] Full coupled eco-evolutionary system of ODEs
+  - [x] The four Darwinian principles in mathematical form
+  - [x] The four evolutionary phenomena: ESS convergence, branching, eco-evolutionary cycles, trait runaway and extinction
+  - [x] Manim scene index and parameter reference
+  - [x] Alternative argument (Pinker, LeCun)
+- [~] 1.3 Power Seeking
+  - [x] Three modes of power acquisition: instrumental, terminal, passive
+  - [x] 1. Power as a means to an end
+  - [ ] 2. Missing: the numbering jumps from 1 to 3
+  - [x] 3. State visit distribution functions
+  - [x] 4. Some actions have a greater probability of being optimal
+  - [x] 5. Some states give the agent more control over the future (POWER)
+  - [x] 6. Environmental symmetries produce power-seeking tendencies
+  - [x] 7. Broader implications and philosophical considerations
+  - [~] 8. Alternative argument (word-for-word repeat of the one in 1.2)
+- [~] Core Threat Mechanisms (the page labels everything from here down as an initial draft)
+  - [~] 4.1 Instrumental convergence (not listed in the index)
+  - [~] 4.2 Goal misspecification: self-awareness, planning, consequentialism, scale, coherence, flexibility (not listed in the index)
+  - [~] 4.3 Proxy gaming (index section 1.4)
+  - [~] 4.3 Goal drift (index section 1.5; only one paragraph, sharing a heading with proxy gaming)
+  - [~] 4.4 Deception and targeted persuasion (index section 1.6)
+  - [~] 4.5 Emergent behaviors and catastrophic generalization failure (not listed in the index)
+- [~] 1.7 Agency: the terminal multiplier
+- [~] References & Notes (five entries; Butler, Turing, Pinker and the POWER theorems have no citation)
+
+## Chapter 2: Human Misery (In Draft on the index, no page published)
+
+- [ ] 2.1 Introduction
+- [ ] 2.2 Lessons from the Past
+- [ ] 2.3 Nuclear, Cyber and Biological Threat
+- [ ] 2.4 Institutional Destabilization
+- [ ] 2.5 Concentration of Power
+
+## Chapter 3: Scaling Laws and Singularity (In Draft on the index, no page published)
+
+- [ ] 3.1 Introduction to AGI
+- [ ] 3.2 Development of AGI
+- [ ] 3.3 Sentience
+- [ ] 3.4 Pre and Post Singularity
+- [ ] 3.5 Scaling Laws and Ultra Futuristic Take
+- [ ] 3.6 A Utopia or Dystopia
+
+## Chapter 4: Agentic AI Systems (Forthcoming on the index, no page published)
+
+- [ ] 4.1 Introduction to Agentic AI Systems
+- [ ] 4.2 Collective Action Problem
+- [ ] 4.3 Cooperation, Coordination, Communication and Collusion
+- [ ] 4.4 Evaluation and Monitoring
+- [ ] 4.5 Red Teaming and Destabilising Dynamics
+- [ ] 4.6 Governance and Ethics
+
+## Chapter 5: Safe AI and Evaluation (Forthcoming on the index, no page published)
+
+- [ ] 5.1 Alignment
+- [ ] 5.2 Evaluation
+- [ ] 5.3 Red Teaming
+- [~] 5.4 Interpretability and Explainability (started on pages the index does not link)
+  - `interp.html`
+    - [x] Introduction: why interpretability and explainability matter
+    - [x] Saliency maps, and beyond vanilla gradients
+    - [x] J-space: the Jacobian as geometry
+    - [x] Attention in vision transformers and head specialization
+    - [x] Activation maximization, from neurons to concepts
+    - [ ] Different types of interpretability
+    - [ ] Interpreting linear regression
+    - [ ] Interpreting logistic regression
+    - [ ] Interpreting decision trees
+    - [ ] Interpreting support vector machines
+    - [ ] Parameter tuning and interpretability
+    - [ ] SHAP, LIME, counterfactual, causal and ICE methods
+    - [ ] Model-agnostic methods
+    - [ ] Interpreting deep learning
+    - [ ] Evaluation of interpretability methods
+    - [ ] Circuits for vision models
+    - [ ] Interpretability of transformer models
+  - `interp_test.html` (transformer internals)
+    - [x] Tokenization and byte-pair encoding
+    - [x] Embeddings, vector arithmetic, positional embeddings
+    - [x] Vector normalization
+    - [x] Self-attention
+    - [x] Residual stream
+    - [x] Feed-forward network
+    - [x] Decoder block pipeline
+    - [x] Unembedding tokens
+    - [x] GPT-3 specifications
+  - `temp.html` (transformer circuits)
+    - [x] The residual stream
+    - [x] Zero layers: bigrams
+    - [x] One layer: QK and OV
+    - [x] Two layers: composition and induction heads
+    - [x] Expanding the full equation
+    - [x] Explore head types
+  - `safety_tech/interp.html` (survey; body text is lorem ipsum)
+    - [ ] Introduction
+    - [ ] Formal foundations (equations are in, prose is not)
+    - [ ] Core methods: linear probing, activation patching, sparse autoencoders, attention analysis, logit lens, causal tracing
+    - [ ] Superposition and features
+    - [ ] Quantitative benchmarks (check the figures shown; no source is given)
+    - [ ] A brief history
+    - [ ] Discussion
+    - [ ] Conclusion
+  - `safety_tech/interp.md` (rough notes to write up): features, circuits, universality, feature study, circuit study, probing classifiers, top-down and bottom-up approaches
+- [ ] 5.5 Monitoring and Oversight
+- [ ] 5.6 Robustness and Reliability
+- [ ] 5.7 Control and Interventions
+
+## Chapter 6: AI Governance (Forthcoming on the index, no page published)
+
+- [ ] 6.1 Introduction to AI Governance
+- [ ] 6.2 Frameworks for AI Governance
+- [ ] 6.3 Corporate Governance
+- [ ] 6.4 Cross-Border and National Governance
+- [ ] 6.5 Compute Governance
+
+## Chapter 7: AI Economics, Law and Ethics (Forthcoming on the index, no page published)
+
+- [ ] 7.1 AI Ethics
+- [ ] 7.2 Laws for Robots
+- [ ] 7.3 Human-AI Augmentation
+- [ ] 7.4 Labour Displacement and Future Economy
+- [ ] 7.5 Morality and Life
+- [ ] 7.6 Distribution of Wealth
+- [ ] 7.7 Trade in the AI Era
+
+## Chapter 8: AI Diplomacy and Democracy (Forthcoming on the index, no page published)
+
+- [ ] 8.1 Introduction
+- [ ] 8.2 Democratic Values in the Age of AI
+- [ ] 8.3 Power and Persuasion
+- [ ] 8.4 AI Supply Chains
+- [ ] 8.5 Space Exploration and Scientific Method
+
+# Appendix: AI Fundamentals
+
+The index marks the whole appendix Forthcoming, but six of its thirteen parts are already live.
+
+## A1: Linear Algebra (130 subtopics, page live)
+
+- [x] A1.1 Power Set
+- [x] A1.2 Set of Functions
+- [x] A1.3 Real‑Valued Function Space
+- [x] A1.4 Cardinality of a Finite Set
+- [x] A1.5 Indicator Function
+- [x] A1.6 Euclidean Space and Coordinate Notation
+- [x] A1.7 Points, Vectors, and the Affine Viewpoint
+- [x] A1.8 Zero Vector, Ones Vector, and Identity Matrix
+- [x] A1.9 Canonical Basis
+- [x] A1.10 Euclidean Norm (ℓ2 Norm)
+- [x] A1.11 ℓp Norm for p ≥ 1
+- [x] A1.12 ℓp for 0 and the ℓ0 "Norm"
+- [x] A1.13 Norm Notation Conventions
+- [x] A1.14 Matrix Spaces
+- [x] A1.15 Matrix Construction from Column Vectors
+- [x] A1.16 Matrix Entries, Rows, and Columns Notation
+- [x] A1.17 Operator Norm of a Matrix
+- [x] A1.18 Symmetric, PSD, and PD Matrices
+- [x] A1.19 Orthogonal and Rotation Matrices
+- [x] A1.20 Vector Space (Definition)
+- [x] A1.21 Subspace
+- [x] A1.22 Sum of Subspaces
+- [x] A1.23 Theorem — Intersection of Subspaces is a Subspace
+- [x] A1.24 Direct Sum
+- [x] A1.25 Linear Combination
+- [x] A1.26 Span
+- [x] A1.27 Theorem — Span is the Smallest Containing Subspace
+- [x] A1.28 Linear Independence
+- [x] A1.29 Lemma — Linear Dependence Characterization
+- [x] A1.30 Steinitz Exchange Lemma
+- [x] A1.31 Basis
+- [x] A1.32 Theorem — Every Finitely Spanned Vector Space Has a Basis
+- [x] A1.33 Theorem — All Bases of V Have the Same Cardinality
+- [x] A1.34 Dimension
+- [x] A1.35 Theorem — Dimension Formula
+- [x] A1.36 Coordinate Vector
+- [x] A1.37 Change‑of‑Basis Matrix
+- [x] A1.38 Theorem — Dimension Bounds for Subspaces
+- [x] A1.39 Linear Transformation (Linear Map)
+- [x] A1.40 Lemma — Linear Maps Preserve the Zero Vector
+- [x] A1.41 Theorem — A Linear Map is Determined by its Action on a Basis
+- [x] A1.42 Kernel (Null Space)
+- [x] A1.43 Image (Range)
+- [x] A1.44 Theorem — Injectivity ⟺ Trivial Kernel
+- [x] A1.45 Rank–Nullity Theorem
+- [x] A1.46 Isomorphism
+- [x] A1.47 Theorem — Classification of Finite‑Dimensional Vector Spaces
+- [x] A1.48 Matrix Representation of a Linear Map
+- [x] A1.49 Matrix–Vector Product
+- [x] A1.50 Matrix Addition and Scalar Multiplication
+- [x] A1.51 Matrix Multiplication
+- [x] A1.52 Theorem — Composition of Linear Maps ⟺ Matrix Multiplication
+- [x] A1.53 Properties of Matrix Multiplication
+- [x] A1.54 Transpose
+- [x] A1.55 Trace
+- [x] A1.56 Trace Identity for Quadratic Forms
+- [x] A1.57 Invertible Matrix
+- [x] A1.58 Theorem — Equivalent Characterizations of Invertibility
+- [x] A1.59 Determinant (Axiomatic Definition)
+- [x] A1.60 Cofactor (Laplace) Expansion
+- [x] A1.61 Theorem — Multiplicativity of the Determinant
+- [x] A1.62 Determinant of the Transpose
+- [x] A1.63 Determinant of a Triangular Matrix
+- [x] A1.64 Geometric Interpretation — Signed Volume
+- [x] A1.65 Theorem — det(A) ≠ 0 ⟺ A Invertible
+- [x] A1.66 Determinant of Block‑Triangular Matrices
+- [x] A1.67 Determinant of an Orthogonal Matrix
+- [x] A1.68 Inner Product
+- [x] A1.69 Cauchy–Schwarz Inequality
+- [x] A1.70 Angle Between Two Vectors / Cosine Similarity
+- [x] A1.71 Orthogonality
+- [x] A1.72 Pythagorean Theorem (Vector Form)
+- [x] A1.73 Theorem — Orthogonal Non‑zero Vectors are Linearly Independent
+- [x] A1.74 Orthonormal Basis
+- [x] A1.75 Theorem — Gram–Schmidt Orthogonalization
+- [x] A1.76 Orthogonal Complement
+- [x] A1.77 Orthogonal Projection Theorem
+- [x] A1.78 Projection Matrix
+- [x] A1.79 Bessel's Inequality
+- [x] A1.80 Parseval's Identity
+- [x] A1.81 Eigenvalue and Eigenvector
+- [x] A1.82 Eigenspace
+- [x] A1.83 Characteristic Polynomial
+- [x] A1.84 Theorem — Existence of Eigenvalues (Fundamental Theorem of Algebra)
+- [x] A1.85 Eigenvalues of a Triangular Matrix
+- [x] A1.86 Theorem — Trace and Determinant via Eigenvalues
+- [x] A1.87 Theorem — Eigenvectors of Distinct Eigenvalues are Linearly Independent
+- [x] A1.88 Diagonalizable Matrix
+- [x] A1.89 Theorem — Criterion for Diagonalizability
+- [x] A1.90 Matrix Powers via Diagonalization
+- [x] A1.91 Spectral Theorem for Symmetric Matrices
+- [x] A1.92 Proof Sketch — Spectral Theorem
+- [x] A1.93 Theorem — Eigenvalue Test for PSD / PD Matrices
+- [x] A1.94 Rayleigh Quotient and the Variational Characterization of Eigenvalues
+- [x] A1.95 Theorem — Operator Norm of a Symmetric Matrix
+- [x] A1.96 Singular Value Decomposition (SVD)
+- [x] A1.97 Theorem — Existence of the SVD and Its Connection to Eigendecomposition
+- [x] A1.98 SVD and the Four Fundamental Subspaces
+- [x] A1.99 Eckart–Young Theorem — Optimal Low‑Rank Approximation
+- [x] A1.100 Frobenius Norm
+- [x] A1.101 Moore–Penrose Pseudoinverse
+- [x] A1.102 Quadratic Form (Recap and Diagonal Form)
+- [x] A1.103 Condition Number
+- [x] A1.104 Gradient of a Scalar Function
+- [x] A1.105 Standard Gradient Identities
+- [x] A1.106 Jacobian Matrix
+- [x] A1.107 Chain Rule (Jacobian Form)
+- [x] A1.108 Hessian Matrix
+- [x] A1.109 Second‑Order Taylor Expansion
+- [x] A1.110 Theorem — Second‑Order Optimality Conditions
+- [x] A1.111 Convexity via the Hessian
+- [x] A1.112 Covariance Matrix
+- [x] A1.113 Principal Component Analysis — Variational Formulation
+- [x] A1.114 Theorem — PCA Solves an Eigenvalue Problem
+- [x] A1.115 PCA via the SVD of the Data Matrix
+- [x] A1.116 Theorem — Reconstruction Error of PCA
+- [x] A1.117 Whitening Transformation
+- [x] A1.118 Mahalanobis Distance
+- [x] A1.119 The A‑Norm Induced by a PD Matrix
+- [x] A1.120 Linear Least Squares — Problem Statement
+- [x] A1.121 Theorem — The Normal Equations
+- [x] A1.122 Theorem — Uniqueness and the Closed‑Form Solution
+- [x] A1.123 Ridge Regression (ℓ² Regularization)
+- [x] A1.124 Shrinkage in the Eigenbasis
+- [x] A1.125 Gradient Descent on a Quadratic Objective
+- [x] A1.126 Theorem — Convergence Rate of Gradient Descent on Quadratics
+- [x] A1.127 Fisher's Linear Discriminant Direction
+- [x] A1.128 Generalized Eigenvalue Problem
+- [x] A1.129 Submultiplicativity of the Operator Norm
+- [x] A1.130 Closing Note — How These Pieces Fit Together
+
+## A2: Calculus (97 subtopics, page live)
+
+- [x] A2.1 Limit of a Function (ε–δ Definition)
+- [x] A2.2 One-Sided Limits
+- [x] A2.3 Continuity
+- [x] A2.4 Intermediate Value Theorem
+- [x] A2.5 Extreme Value Theorem
+- [x] A2.6 The Derivative
+- [x] A2.7 Differentiability Implies Continuity
+- [x] A2.8 Basic Differentiation Rules
+- [x] A2.9 The Chain Rule
+- [x] A2.10 Mean Value Theorem
+- [x] A2.11 L'Hôpital's Rule
+- [x] A2.12 Higher-Order Derivatives
+- [x] A2.13 Taylor Polynomials
+- [x] A2.14 The Riemann Integral
+- [x] A2.15 Fundamental Theorem of Calculus (Part I)
+- [~] A2.16 Fundamental Theorem of Calculus (Part II) (little more than a formula; needs explanation)
+- [~] A2.17 Integration by Substitution (little more than a formula; needs explanation)
+- [~] A2.18 Integration by Parts (little more than a formula; needs explanation)
+- [~] A2.19 Improper Integrals (little more than a formula; needs explanation)
+- [x] A2.20 Sequences and Convergence
+- [~] A2.21 Infinite Series (little more than a formula; needs explanation)
+- [x] A2.22 Convergence Tests for Series
+- [~] A2.23 Power Series (little more than a formula; needs explanation)
+- [x] A2.24 Taylor and Maclaurin Series
+- [x] A2.25 Functions of Several Variables
+- [~] A2.26 Partial Derivatives (little more than a formula; needs explanation)
+- [x] A2.27 Gradient and Directional Derivatives
+- [~] A2.28 Multiple Integrals and Fubini's Theorem (little more than a formula; needs explanation)
+- [~] A2.29 Segment Notation (little more than a formula; needs explanation)
+- [x] A2.30 Differential of a Vector‑Valued Function (Jacobian)
+- [~] A2.31 Product Rule for Differentials (little more than a formula; needs explanation)
+- [~] A2.32 Chain Rule for Multivariable Functions (little more than a formula; needs explanation)
+- [~] A2.33 Divergence (little more than a formula; needs explanation)
+- [~] A2.34 Gradient with Respect to a Matrix Field (little more than a formula; needs explanation)
+- [~] A2.35 Differential of the Determinant (little more than a formula; needs explanation)
+- [~] A2.36 Differential of Matrix Inversion (little more than a formula; needs explanation)
+- [x] A2.37 Higher‑Order Partial Derivatives
+- [~] A2.38 k‑th Differential (Multilinear Map) (little more than a formula; needs explanation)
+- [x] A2.39 Hessian Matrix
+- [~] A2.40 Laplacian (little more than a formula; needs explanation)
+- [x] A2.41 Taylor's Theorem (Multivariable, Integral Form)
+- [x] A2.42 Summary of Differential and Integral Formulas
+- [x] A2.43 Convex Functions
+- [x] A2.44 First-Order Optimality Conditions
+- [x] A2.45 Second-Order Conditions and Saddle Points
+- [x] A2.46 Gradient Descent
+- [x] A2.47 Stochastic Gradient Descent
+- [x] A2.48 Lagrange Multipliers and Constrained Optimization
+- [x] A2.49 Backpropagation and the Computational Graph
+- [x] A2.50 Jacobian–Vector and Vector–Jacobian Products
+- [x] A2.51 Lipschitz Continuity and Gradient Smoothness
+- [x] A2.52 Strong Convexity
+- [x] A2.53 Change of Variables for Probability Densities
+- [x] A2.54 Convex Conjugate (Legendre–Fenchel Transform)
+- [x] A2.55 Subgradients and Subgradient Methods
+- [x] A2.56 Automatic Differentiation
+- [x] A2.57 Multivariate Gaussian and Calculus of Quadratic Forms
+- [x] A2.58 Differentiation Under the Integral Sign (Leibniz Rule)
+- [x] A2.59 Integral Transforms: Fourier and Laplace
+- [x] A2.60 Proximal Operators and Proximal Gradient Method
+- [x] A2.61 Global Minimizers and Maximizers
+- [x] A2.62 Local Minimizers and Maximizers
+- [x] A2.63 Existence of Minimizers and Lower Semicontinuity
+- [x] A2.64 Classification of Optimization Problems
+- [x] A2.65 Optimality Conditions for Unconstrained Problems
+- [x] A2.66 Convex Sets and Functions
+- [x] A2.67 Relative Interior
+- [x] A2.68 Derivatives of Convex Functions and Optimality
+- [x] A2.69 Direction of Descent and Steepest Descent
+- [x] A2.70 Convergence of Descent Algorithms
+- [x] A2.71 Line Search: Armijo Rule and Wolfe Conditions
+- [x] A2.72 Stochastic Gradient Descent (SGD)
+- [x] A2.73 Deterministic Approximation and Convergence
+- [x] A2.74 ODE Method for Stochastic Approximation
+- [x] A2.75 ADAM Algorithm
+- [~] A2.76 Stochastic Gradient Descent (SGD) (repeats A2.72)
+- [~] A2.77 Deterministic Approximation and Convergence (repeats A2.73)
+- [~] A2.78 ODE Method for Stochastic Approximation (repeats A2.74)
+- [~] A2.79 ADAM Algorithm (repeats A2.75)
+- [x] A2.80 Lagrange Multipliers and KKT Conditions
+- [x] A2.81 Convex Constraints and the Normal Cone
+- [x] A2.82 Minimization over Positive Semidefinite Matrices
+- [x] A2.83 Projection onto a Closed Convex Set
+- [x] A2.84 Projected Gradient Descent
+- [x] A2.85 Epigraphs and Closed Convex Functions
+- [x] A2.86 Subgradients and the Subdifferential
+- [x] A2.87 Directional Derivatives
+- [x] A2.88 Subgradient Descent
+- [x] A2.89 Proximal Operator
+- [x] A2.90 Proximal Gradient Descent
+- [x] A2.91 Convergence of Proximal Gradient Descent
+- [x] A2.92 Proximal Point Algorithm
+- [x] A2.93 Generalized KKT Conditions (Non‑smooth Convex Case)
+- [x] A2.94 Dual Problem and Saddle Points
+- [x] A2.95 Example: Quadratic Programming (SVM Dual)
+- [x] A2.96 Proximal Iterations and Augmented Lagrangian
+- [x] A2.97 Alternative Direction Method of Multipliers (ADMM)
+
+## A3: Probability and Statistics (136 subtopics, page live)
+
+
+**Sets, counting & elementary probability**
+
+- [x] A3.1 Sets and Set Operations
+- [x] A3.2 Functions, Countability, and Cardinality
+- [x] A3.3 Counting: Permutations and Combinations
+- [x] A3.4 Sample Spaces and Events
+- [x] A3.5 The Axioms of Probability
+- [x] A3.6 Consequences of the Axioms
+- [x] A3.7 Equally Likely Outcomes and Classical Probability
+- [x] A3.8 Conditional Probability: First Definition
+- [x] A3.9 The Law of Total Probability
+- [x] A3.10 Bayes' Rule (Elementary Form)
+- [x] A3.11 Independence of Events
+- [x] A3.12 Conditional Independence of Events
+
+**Discrete random variables & expectation**
+
+- [x] A3.13 Random Variables: First Definition
+- [x] A3.14 Probability Mass Functions
+- [x] A3.15 Expectation of a Discrete Random Variable
+- [x] A3.16 The Bernoulli and Binomial Distributions
+- [x] A3.17 The Categorical, Geometric, and Poisson Distributions
+- [x] A3.18 Joint and Marginal p.m.f.s
+- [x] A3.19 Conditional Probability and Densities (Discrete Case)
+- [x] A3.20 Independence and Conditional Expectation (Discrete)
+- [x] A3.21 Properties of Conditional Expectation (Discrete)
+- [x] A3.22 Sums of Random Variables and Convolution
+- [x] A3.23 Indicator Random Variables and Linearity of Expectation
+- [x] A3.24 Conditional Independence of Random Variables
+- [x] A3.25 Random Vectors and Notational Conventions
+- [x] A3.26 Moments of a Random Variable
+- [x] A3.27 Variance and Standard Deviation
+- [x] A3.28 Covariance and Correlation
+- [x] A3.29 Covariance Matrices for Random Vectors
+- [x] A3.30 The Tower Property and Total Variance
+
+**Continuous random variables & joint distributions**
+
+- [x] A3.31 Probability Density Functions
+- [x] A3.32 The Cumulative Distribution Function (General)
+- [x] A3.33 Expectation and Moments (Continuous Case)
+- [x] A3.34 The Uniform Distribution
+- [x] A3.35 The Exponential Distribution
+- [x] A3.36 The Univariate Gaussian Distribution
+- [x] A3.37 Quantiles and the Inverse c.d.f.
+- [x] A3.38 Joint Densities for Continuous Random Vectors
+- [x] A3.39 Marginal Densities and Independence (Continuous)
+- [x] A3.40 Mixed Discrete–Continuous Variables
+- [x] A3.41 The Exponential Family of Distributions
+- [x] A3.42 Functions of a Random Variable
+- [x] A3.43 The Probability Integral Transform
+- [x] A3.44 Inverse-Transform Sampling
+- [x] A3.45 Conditional Densities (Continuous Case)
+- [x] A3.46 Conditional Expectation (Continuous Case)
+- [x] A3.47 Characterizing Properties of Conditional Expectation
+- [x] A3.48 Bayes' Rule for Densities
+- [x] A3.49 Sums of Independent Continuous Random Variables
+- [x] A3.50 Order Statistics
+- [x] A3.51 Conditional Independence and Densities
+- [x] A3.52 Moment Generating Functions and Characteristic Functions
+- [x] A3.53 The Beta and Gamma Distributions
+- [x] A3.54 Mixture Distributions
+
+**Measure-theoretic foundations**
+
+- [x] A3.55 i.i.d. Sequences and Tensor Notation
+- [x] A3.56 Why Measure Theory: A Motivating Difficulty
+- [x] A3.57 Measurable Spaces and σ-Algebras
+- [x] A3.58 Generated σ-Algebras and the Borel σ-Algebra
+- [x] A3.59 Measurable Functions
+- [x] A3.60 (Positive) Measures
+- [x] A3.61 Probability Spaces (Measure-Theoretic Definition)
+- [x] A3.62 Random Variables as Measurable Maps
+- [x] A3.63 Negligible Sets and the Construction of the Integral
+- [x] A3.64 Lebesgue Measure and the Counting Measure
+- [x] A3.65 Convergence Theorems for Integrals
+- [x] A3.66 Product Measures and Fubini's Theorem
+- [x] A3.67 Absolute Continuity of Measures
+- [x] A3.68 The Radon–Nikodym Theorem
+- [x] A3.69 Densities of Random Variables, Formally
+- [x] A3.70 Modes of Convergence for Random Variables
+- [x] A3.71 Continuous Mapping and Slutsky's Theorems
+
+**Limit theorems & general conditional expectation**
+
+- [x] A3.72 Law of Large Numbers
+- [x] A3.73 Delta Method
+- [x] A3.74 Central Limit Theorem
+- [x] A3.75 Berry–Esseen Theorem
+- [x] A3.76 The Empirical Distribution
+- [x] A3.77 The Glivenko–Cantelli Theorem
+- [x] A3.78 Empirical Risk Minimization
+- [x] A3.79 Estimators, Bias, and Variance
+- [x] A3.80 The Method of Moments
+- [x] A3.81 Conditional Expectation (General Definition)
+- [x] A3.82 Conditioning on a σ-Algebra
+- [x] A3.83 Jensen's Inequality (Conditional Form)
+- [x] A3.84 L²-Optimality of Conditional Expectation
+- [x] A3.85 Regular Conditional Distributions
+
+**Likelihood & estimation theory**
+
+- [x] A3.86 The Likelihood Function
+- [x] A3.87 The Likelihood Ratio and the Likelihood Principle
+- [x] A3.88 Identifiability of Parametric Models
+- [x] A3.89 Sufficient Statistics
+- [x] A3.90 The Fisher–Neyman Factorization Theorem
+- [x] A3.91 Minimal Sufficiency and the Rao–Blackwell Theorem
+- [x] A3.92 Markov and Chebyshev Inequalities
+- [x] A3.93 Hoeffding's Inequality
+- [x] A3.94 Sub-Gaussian Variables and Bernstein's Inequality
+- [x] A3.95 Differentiating Under the Expectation
+- [x] A3.96 Maximum Likelihood Estimation
+- [x] A3.97 Fisher Information and the Cramér–Rao Bound
+
+**Divergences, information theory & classical inference**
+
+- [x] A3.98 Entropy
+- [x] A3.99 Cross-Entropy
+- [x] A3.100 Kullback–Leibler Divergence
+- [x] A3.101 KL Divergence and Maximum Likelihood
+- [x] A3.102 Mutual Information
+- [x] A3.103 f-Divergences
+- [x] A3.104 Total Variation and Hellinger Distance
+- [x] A3.105 Hypothesis Testing and p-Values
+
+**Confidence intervals & Bayesian inference**
+
+- [x] A3.106 Confidence Intervals
+- [x] A3.107 Maximum a Posteriori Estimation
+- [x] A3.108 Conjugate Priors and Bayesian Updating
+- [x] A3.109 Conjugate Priors for the Gaussian
+- [x] A3.110 Credible Intervals
+- [x] A3.111 Posterior Predictive Distribution
+
+**Advanced estimation, sampling & learning theory**
+
+- [x] A3.112 Gradient Estimators: Score Function and Reparameterization
+- [x] A3.113 Change of Variables for Densities
+- [x] A3.114 Gaussian Vectors and the Multivariate Normal
+- [x] A3.115 Markov Chains
+- [x] A3.116 Markov Chain Monte Carlo
+- [x] A3.117 Importance Sampling
+- [x] A3.118 Monte Carlo Estimation
+- [x] A3.119 Exchangeability and de Finetti's Theorem
+- [x] A3.120 Generalization Gap and PAC Learning
+
+**Further distributions**
+
+- [x] A3.121 Chi-squared Distribution
+- [x] A3.122 Log-normal Distribution
+- [x] A3.123 Inverse Gaussian Distribution
+- [x] A3.124 Asymmetric Laplace Distribution (ALAAM)
+- [x] A3.125 Pareto Distribution (Fixed Minimum)
+- [x] A3.126 Weibull Distribution (Fixed Shape)
+- [x] A3.127 Laplace Distribution (Known Mean)
+- [x] A3.128 Continuous Bernoulli Distribution
+- [x] A3.129 Inverse Gamma Distribution
+- [x] A3.130 Generalised Inverse Gaussian Distribution
+- [x] A3.131 Scaled Inverse Chi-squared Distribution
+- [x] A3.132 Multivariate Normal Distribution
+- [x] A3.133 Categorical Distribution (All Variants)
+- [x] A3.134 Multinomial Distribution (All Variants)
+- [x] A3.135 Dirichlet Distribution (All Variants)
+- [x] A3.136 Wishart Distribution
+
+## A4: Machine Learning (270 subtopics, page live)
+
+- [x] A4.1 The Binary Classification Problem
+- [x] A4.2 The Supervised Learning Protocol
+- [x] A4.3 Input Space, Label Space, and the Data Generating Distribution
+- [x] A4.4 The Regression Function $\eta$
+- [x] A4.5 Classification Error (True Risk)
+- [x] A4.6 Conditional Risk and Pointwise Error
+- [x] A4.7 The Bayes Classifier $h^*$
+- [x] A4.8 Bayes Risk $R^*$
+- [x] A4.9 Excess Risk $E(h)$
+- [x] A4.10 Theorem: Excess Risk Identity and Optimality of $h^*$
+- [x] A4.11 Interpretation of the Excess Risk Identity
+- [x] A4.12 The Comparison Variable
+- [x] A4.13 Empirical Risk $\widehat{R}_n(h)$
+- [x] A4.14 Claim: Unbiasedness of Empirical Risk
+- [x] A4.15 Empirical Risk Minimizer (ERM) $\widehat{h}_{\text{erm}}$
+- [x] A4.16 Overfitting: The Memorization Trap
+- [x] A4.17 Learning Paradigms
+- [x] A4.17 Inductive Bias and the Hypothesis Class
+- [x] A4.18 Oracle and Approximation Error
+- [x] A4.19 Oracle Inequality (General Form)
+- [x] A4.20 Realizability Assumption
+- [x] A4.21 No‑Free‑Lunch Theorem (I): Worst‑Case Error
+- [x] A4.22 No‑Free‑Lunch Theorem (II): Arbitrarily Slow Rates
+- [x] A4.23 PAC Learning Framework — Realizable Case
+- [x] A4.24 PAC Learning Framework — Agnostic Case
+- [x] A4.25 Bias–Complexity Tradeoff
+- [x] A4.26 The Need for Assumptions: Generative vs. Discriminative
+- [x] A4.27 Why Concentration Inequalities?
+- [x] A4.28 The Chernoff Bounding Technique
+- [x] A4.29 Hoeffding's Lemma
+- [x] A4.30 Theorem: Hoeffding's Inequality (Sample Mean)
+- [x] A4.31 Hoeffding's Theorem (General Form)
+- [x] A4.32 Corollary: Confidence Interval for a Single Classifier
+- [x] A4.33 Corollary: Uniform Bound for Finite $\mathcal{H}$ via Union Bound
+- [x] A4.34 The Log‑Sum‑Exp Trick and Expectation Bound
+- [x] A4.35 McDiarmid's Inequality (Bounded Differences)
+- [x] A4.36 Martingales and Martingale Differences
+- [x] A4.37 Theorem: Azuma–Hoeffding Inequality
+- [x] A4.38 Corollary: Bounded Differences for Uniform Deviations
+- [x] A4.39 Note: Slow Rate is Unavoidable from Bounded Differences
+- [x] A4.40 Variance of the Zero‑One Loss
+- [x] A4.41 Variance Bound for the Comparison Variable
+- [x] A4.42 Markov's Inequality
+- [x] A4.43 Jensen's Inequality
+- [x] A4.44 Theorem: Bernstein's Inequality
+- [x] A4.45 Bernstein vs. Hoeffding: When to Use Which
+- [x] A4.46 Corollary: Two‑Level Bernstein Bound (Self‑Bounding)
+- [x] A4.47 Tower Property (Law of Total Expectation)
+- [x] A4.48 The Self‑Bounding Inequality Technique
+- [x] A4.49 The Sub‑Gaussian Property
+- [x] A4.50 Chebyshev's Inequality (Comparison)
+- [x] A4.51 Cramér's Theorem and Large Deviations
+- [x] A4.53 Setup: Finite Dictionary $\mathcal{H}=\{h_1,\dots,h_M\}$
+- [x] A4.54 Theorem: Oracle Inequality for Finite $\mathcal{H}$ (High Probability)
+- [x] A4.55 Theorem: Oracle Inequality for Finite $\mathcal{H}$ (In Expectation)
+- [x] A4.56 Realizable PAC Bound for Finite $\mathcal{H}$
+- [x] A4.57 Agnostic PAC Bound for Finite $\mathcal{H}$
+- [x] A4.58 Why $\log M$ and Not $M$?
+- [x] A4.59 The Role of Uniform Convergence
+- [x] A4.60 Example: Axis‑Aligned Rectangles (Discretized)
+- [x] A4.61 Approximate ERM
+- [x] A4.62 Plug‑In Estimator and Semi‑Parametric Approach
+- [x] A4.63 Generative vs. Discriminative Models (Revisited)
+- [x] A4.64 The Slow Rate $O(1/\sqrt{n})$
+- [x] A4.65 Comparison Variable Reduction
+- [x] A4.66 The Empirical Process $\sup_{h\in\mathcal{H}} |\widehat{R}_n(h) - R(h)|$
+- [x] A4.67 The General Loss Function Setting
+- [x] A4.68 Uniform Deviation for General Loss: Bounded Differences Reduction
+- [x] A4.69 The Empirical Measure Perspective
+- [x] A4.70 Claim: ERM Is Consistent for Finite $\mathcal{H}$
+- [x] A4.71 Finite‑Sample vs. Asymptotic Guarantees
+- [x] A4.72 Improper Learning and Larger Classes
+- [x] A4.73 Covering Numbers for Finite Hypothesis Spaces
+- [x] A4.74 Metric Entropy and Complexity
+- [x] A4.75 ERM Corollary
+- [x] A4.76 The Union Bound: A Simple but Powerful Tool
+- [x] A4.77 The Role of Noise in Learning Rates
+- [x] A4.78 The Noiseless Case: $\eta(X)\in\{0,1\}$
+- [x] A4.79 Theorem: Fast Rate $O(\log M / n)$ in the Noiseless Case
+- [x] A4.80 Interpretation: $1/n$ vs. $1/\sqrt{n}$ Rates
+- [x] A4.81 Why Realizability is Necessary for Fast Rates (Without Noise Conditions)
+- [x] A4.82 Definition: Massart's Noise Condition
+- [x] A4.83 Key Relation: Excess Risk $\ge 2\gamma \cdot$ Disagreement
+- [x] A4.84 Theorem: Fast Rate under Massart's Condition
+- [x] A4.85 Definition: Tsybakov (Mammen–Tsybakov) Noise Condition
+- [x] A4.86 Lemma: Disagreement Bounded by $E(h)^{\frac{\alpha}{\alpha+1}}$ under Tsybakov
+- [x] A4.87 Theorem: Interpolated Rate under Tsybakov Noise
+- [x] A4.88 Interpolation of Rates: Summary
+- [x] A4.89 Example: Tsybakov Noise with Satellite Imagery
+- [x] A4.90 Adaptivity of ERM to Noise Level
+- [x] A4.91 Connection: Fast Rates and Talagrand's Inequality
+- [x] A4.92 Margin Conditions in Classification
+- [x] A4.93 Bernstein's Inequality with Variance for Fast Rates
+- [x] A4.94 Self‑Bounding for Non‑Negative Losses
+- [x] A4.95 The Disagreement Lemma
+- [x] A4.96 Fast Rate under Massart (Explicit Corollary)
+- [x] A4.97 Motivation: Infinite Hypothesis Classes
+- [x] A4.98 Restriction of $\mathcal{H}$ to a Finite Set
+- [x] A4.99 Shattering
+- [x] A4.100 VC Dimension: Definition
+- [x] A4.101 Examples of VC Dimension: Axis‑Aligned Rectangles
+- [x] A4.102 Examples of VC Dimension: Intervals on the Real Line
+- [x] A4.103 VC Dimension of Halfspaces: Proof that $\operatorname{VCdim}=d+1$
+- [x] A4.104 VC Dimension of Rectangles in $\mathbb{R}^d$: $\operatorname{VCdim}=2d$
+- [x] A4.105 Convex Sets in $\mathbb{R}^2$: Infinite VC Dimension
+- [x] A4.106 Sine Functions: Parametric Class with Infinite VC Dimension
+- [x] A4.107 The Growth Function (Shatter Coefficient) $\Pi_{\mathcal{H}}(n)$
+- [x] A4.108 Lemma: Sauer–Shelah
+- [x] A4.109 VC Classes and the Empirical Measure
+- [x] A4.110 Lemma: VC Dimension of $\mathcal{A}$ Equals That of $\mathcal{H}$
+- [x] A4.111 Symmetrization
+- [x] A4.112 Rademacher Variables
+- [x] A4.113 Theorem: VC Inequality (Expected Version)
+- [x] A4.114 Theorem: VC Inequality (High Probability)
+- [x] A4.115 Corollary: Agnostic ERM Oracle Inequality for VC Classes
+- [x] A4.116 Structural Risk Minimization (SRM)
+- [x] A4.117 Theorem: Fundamental Theorem of Statistical Learning
+- [x] A4.118 VC Dimension and Occam's Razor
+- [x] A4.119 Sample Complexity for VC Classes: Realizable Case
+- [x] A4.120 Lower Bound on Sample Complexity for VC Classes
+- [x] A4.121 The VC Inequality and Finite Classes: Connection
+- [x] A4.122 Dudley's Entropy Integral
+- [x] A4.123 Chaining and Metric Entropy
+- [x] A4.124 VCdim Halfspaces – Practical Implications
+- [x] A4.125 Motivation: Beyond VC Theory
+- [x] A4.126 Symmetrization for General Losses
+- [x] A4.127 Definition: Empirical Rademacher Complexity
+- [x] A4.128 Theorem: Generalization Bound via Rademacher Complexity
+- [x] A4.129 Massart's Lemma (Finite Class Rademacher Bound)
+- [x] A4.130 Rademacher Complexity of Finite Class
+- [x] A4.131 Rademacher Complexity of Linear Classes
+- [x] A4.132 Contraction Principle (Ledoux–Talagrand)
+- [x] A4.133 Local Rademacher Complexity
+- [x] A4.134 Critical Radius and Fast Rates
+- [x] A4.135 Rademacher Complexity and Kernel Classes
+- [x] A4.136 Rademacher Complexity as a Data‑Dependent Measure
+- [x] A4.137 Symmetrization: The Bridge to Rademacher Complexity
+- [x] A4.138 Gaussian Complexity
+- [x] A4.139 Khintchine's Inequality
+- [x] A4.140 Comparison of Rademacher and Gaussian Complexities
+- [x] A4.141 The Contraction Principle and Lipschitz Losses
+- [x] A4.142 Uniform Bound via Rademacher Complexity – Summary
+- [x] A4.143 The Empirical Process Viewpoint
+- [x] A4.144 Uniform Law of Large Numbers (ULLN)
+- [x] A4.145 Glivenko–Cantelli Classes
+- [x] A4.146 Donsker Classes and the Functional CLT
+- [x] A4.147 Weak Convergence of Empirical Processes
+- [x] A4.148 Concentration of Measure Phenomenon
+- [x] A4.149 Isoperimetric Inequalities
+- [x] A4.150 Talagrand's Inequality
+- [x] A4.151 Bousquet's Inequality
+- [x] A4.152 Klein's Inequality
+- [x] A4.153 Local Empirical Processes
+- [x] A4.154 Strongly Mixing Processes
+- [x] A4.155 The Empirical Process $\sup$ – Recap
+- [x] A4.156 Symmetrization Revisited
+- [x] A4.157 Rademacher Process
+- [x] A4.158 Talagrand's Contraction Principle – Detailed
+- [x] A4.159 Penalized ERM
+- [x] A4.160 Model Selection via SRM (Detailed)
+- [x] A4.161 AIC and BIC from an SLT Perspective
+- [x] A4.162 Minimum Description Length (MDL) Principle
+- [x] A4.163 Occam's Razor in Statistical Learning
+- [x] A4.164 Regularization as a Means of Controlling Complexity
+- [x] A4.165 Algorithmic Stability and Generalization
+- [x] A4.166 Leave‑One‑Out Cross‑Validation
+- [x] A4.167 PAC‑Bayes Framework
+- [x] A4.168 PAC‑Bayes with Data‑Dependent Priors
+- [x] A4.169 Information‑Theoretic Generalization Bounds
+- [x] A4.170 Mutual Information and Generalization
+- [x] A4.171 The Bias–Variance Decomposition in ML
+- [x] A4.172 The Bias–Complexity–Noise Trichotomy
+- [x] A4.173 The Oracle: A Benchmark for Learning
+- [x] A4.174 Why ERM is Natural
+- [x] A4.175 Beyond Binary Classification: Multi‑class and Structured Prediction
+- [x] A4.176 The Squared Loss in Regression (and its non‑Lipschitz property)
+- [x] A4.177 The Hinge Loss and SVM
+- [x] A4.178 The Logistic Loss and Maximum Likelihood
+- [x] A4.179 Convexity and Its Role in Optimization
+- [x] A4.180 Kernel Methods and RKHS
+- [x] A4.181 Representer Theorem
+- [x] A4.182 Neural Networks and VC Dimension (Bounds)
+- [x] A4.183 Deep Learning and Generalization Puzzles
+- [x] A4.184 Double Descent Phenomenon
+- [x] A4.185 Interpolation and Overparameterization
+- [x] A4.186 Benign Overfitting
+- [x] A4.187 Parametric vs. Non‑parametric Learning
+- [x] A4.188 Universal Consistency and Stone's Theorem
+- [x] A4.189 Statistical Learning Theory vs. Classical Statistics
+- [x] A4.190 Generalization: The Core Goal of Learning
+- [x] A4.191 Closing Remarks: The Road Ahead in Modern Learning Theory
+- [x] A4.192 Motivation: Nonconvexity of the 0‑1 Loss and NP‑hardness of ERM
+- [x] A4.193 Definition: Convex Set and Convex Function (Formal Definitions)
+- [x] A4.194 The Spin Transform: Mapping Labels to $\{-1,+1\}$ via $Y\mapsto 2Y-1$
+- [x] A4.195 Hard Classifiers ($h:\mathcal{X}\to\{-1,+1\}$) vs. Soft Classifiers ($f:\mathcal{X}\to[-1,1]$)
+- [x] A4.196 Definition: Convex Surrogate Loss Function $\phi:\mathbb{R}\to\mathbb{R}^+$ (Non‑decreasing, Upper Bounds $\mathbf{1}(z>0)$, $\phi(0)=1$)
+- [x] A4.197 The Hinge Loss: $\phi(z)=\max(1+z,0)$
+- [x] A4.198 The Exponential Loss: $\phi(z)=\exp(z)$
+- [x] A4.199 The Logistic Loss: $\phi(z)=\log_2(1+e^{z})$
+- [x] A4.200 Empirical $\phi$-Risk and Population $\phi$-Risk
+- [x] A4.201 Minimizing the $\phi$-Risk: Definition of $f_\phi^* = \arg\min_f R_\phi(f)$
+- [x] A4.202 Conditional $\phi$-Risk and the Function $H_\eta(\alpha) = \eta\,\phi(-\alpha) + (1-\eta)\,\phi(\alpha)$
+- [x] A4.203 Bayes Consistency of Convex Surrogates: Derivative Condition
+- [x] A4.204 Zhang’s Lemma: Bridging Excess $\phi$-Risk to Excess Classification Risk
+- [x] A4.205 Zhang’s Lemma (Proof): Jensen’s Inequality and the Key Inequality
+- [x] A4.206 Calibration Constants for Hinge, Exponential, and Logistic Losses
+- [x] A4.207 Convex Relaxation Summary: From NP‑hard ERM to Efficient Convex Optimization
+- [x] A4.208 The Epigraph Formulation: Rewriting $\min f(x)$ as $\min t$ subject to $(x,t)\in\operatorname{epi}(f)$
+- [x] A4.209 Convex Hull Relaxation: $\min_{x\in D} c^\top x = \min_{x\in\operatorname{conv}(D)} c^\top x$
+- [x] A4.210 Definition: Subgradient and Subdifferential $\partial f(x)$ (Global Linear Underestimators)
+- [x] A4.211 Theorem: Existence of Subgradients for All Convex Functions (Separating Hyperplanes)
+- [x] A4.212 Theorem: Local Minima are Global Minima for Convex Functions & Optimality Condition $0\in\partial f(x)$
+- [x] A4.213 First‑Order Taylor Expansion and the Negative Gradient Direction as the Steepest Descent
+- [x] A4.214 Algorithm: Gradient Descent (GD) for Unconstrained Convex Minimization
+- [x] A4.215 Theorem: $O(LR/\sqrt{k})$ Convergence Rate for $L$-Lipschitz Convex Functions
+- [x] A4.216 Step Size Schedules: Fixed $\eta = R/(L\sqrt{k})$ vs. Decreasing $\eta_s = G/\sqrt{s}$ (the $\log k$ Penalty)
+- [x] A4.217 Removing the $\log k$ Factor via Averaging over the Second Half of Iterates (from $k/2$ to $k$)
+- [x] A4.218 Definition: Projection onto a Closed Convex Set $\pi(x)$ and its Variational Inequality Characterization
+- [x] A4.219 Uniqueness of the Projection (Proof by Contradiction)
+- [x] A4.220 Algorithm: Projected Gradient Descent (PGD) for Constrained Convex Minimization
+- [x] A4.221 Theorem: $O(LR/\sqrt{k})$ Convergence Rate for Projected Gradient Descent
+- [x] A4.222 Application: SVM – Computing the Lipschitz Constant $L$ via Kernel Matrix Column Norms
+- [x] A4.223 Application: SVM – Computing the Diameter $R$ via Kernel Eigenvalues $\lambda_{\min}(K)$
+- [x] A4.224 Application: SVM – Random Matrix Theory (Wishart) and Iteration Complexity
+- [x] A4.225 Application: Boosting – $\ell_1$ Constraint, Lipschitz Constant $\sqrt{N}$, and Poor Iteration Complexity
+- [x] A4.226 Motivation for Mirror Descent: Non‑Euclidean Geometry and the Need for $\ell_1/\ell_\infty$ Dual Spaces
+- [x] A4.227 Definition: Dual Norm $\|\cdot\|_*$ and $\alpha$-Strong Convexity with Respect to a Norm
+- [x] A4.228 Definition: Bregman Divergence $D_\Phi(y,x) = \Phi(y) - \Phi(x) - \nabla\Phi(x)^\top (y-x)$
+- [x] A4.229 The Three‑Point Identity for Bregman Divergences
+- [x] A4.230 Definition: Bregman Projection $\pi_\Phi(x) = \arg\min_{z\in\mathcal{C}} D_\Phi(z,x)$ and Its Role in Mirror Descent
+- [x] A4.231 Limitation of Projected Gradient Descent: The Euclidean Ball Example and the Benefit of Mirror Descent
+- [x] A4.232 Geometric Intuition of Mirror Descent: Primal Space $D$ vs. Dual Space $D^*$ and the Mapping via $\nabla\Phi(x)$
+- [x] A4.233 Algorithm: Mirror Descent (Explicit Steps with $\nabla\Phi(y_{s+1}) = \nabla\Phi(x_s) - \eta g_s$ and Bregman Projection)
+- [x] A4.234 Proof Step: Bounding $D_\Phi(x_s, y_{s+1})$ using Strong Convexity, Hölder’s Inequality, and the Maximum of a Quadratic
+- [x] A4.235 Reformulation of Mirror Descent Update: $x_{s+1} = \arg\min_{x\in\mathcal{C}} \{\eta g_s^\top x + D_\Phi(x, x_s)\}$ (Proximal View)
+- [x] A4.236 Example: Euclidean Setup ($\Phi(x) = \frac{1}{2}\|x\|_2^2$) Recovers Projected Gradient Descent
+- [x] A4.237 Example: Negative Entropy Potential $\Phi(x) = \sum_i x_i \log x_i$ and the Multiplicative Weights Update
+- [x] A4.238 Bregman Divergence for Negative Entropy: $D_\Phi(y,x) = \mathrm{KL}(y,x) + \sum_i (y_i - x_i)$
+- [x] A4.239 Bregman Projection onto the Simplex $\Delta_n$ for Negative Entropy: Simple Renormalization
+- [x] A4.240 Strong Convexity of Negative Entropy w.r.t. $\ell_1$ Norm via Pinsker’s Inequality ($D_\Phi(y,x) \ge \frac{1}{2}\|x-y\|_1^2$)
+- [x] A4.241 Diameter $R^2$ for Negative Entropy on the Simplex: $R^2 = \max\Phi(x) - \min\Phi(x) = 0 - (-\log d) = \log d$
+- [x] A4.242 Corollary: $O(L^2 \log d / k)$ Convergence Rate for Mirror Descent under $\ell_1$ Constraints and $\ell_\infty$ Gradient Bounds
+- [x] A4.243 Application: Boosting with Mirror Descent – Exploiting $\ell_\infty$ Bounds to Achieve $O(L^2 \log N / k)$, Leading to $k \approx n^2 \log N$ Iterations for $1/n$ Accuracy
+- [x] A4.244 Other Potential Functions: $\Phi(x) = \frac{1}{p}\|x\|_p^p$ with Strong Convexity w.r.t. $\ell_1$ Norm (e.g., $p = 1 + \frac{1}{\log d}$)
+- [x] A4.245 Stochastic Convex Optimization Setup: Random Functions $x \mapsto \ell(x, Z)$ and the Goal of Minimizing $f(x) = \mathbb{E}[\ell(x, Z)]$
+- [x] A4.246 Examples: Boosting (Convex Surrogate), Linear Regression (Squared Loss), and Maximum Likelihood (KL Divergence Minimization)
+- [x] A4.247 External Randomization: Expressing Empirical Risk Minimization as $\mathbb{E}_I[f_I(x)]$ with Artificial Uniform Index $I$
+- [x] A4.248 Critical Distinction: One Pass over True Data (Statistical Limit) vs. Multiple Passes over Artificial Data (Computational Iteration)
+- [x] A4.249 Algorithm: Stochastic Gradient Descent (SGD) with Unbiased Subgradient Estimates and Projection onto $\mathcal{C}$
+- [x] A4.250 Theorem: $O(LR/\sqrt{k})$ Convergence Rate for SGD with Fixed Step Size $\eta = R/(L\sqrt{k})$
+- [x] A4.251 Proof of SGD Convergence: Telescoping Sum, Conditional Expectation, and the Variance Bound $\mathbb{E}\|\tilde g\|^2 \le L^2$
+- [x] A4.252 Algorithm: Stochastic Mirror Descent (SMD) Using $\nabla\Phi(y_{s+1}) = \nabla\Phi(x_s) - \eta \tilde g_s$
+- [x] A4.253 Theorem: $O(L^2 R^2 / (\alpha k))$ Convergence Rate for Stochastic Mirror Descent
+- [x] A4.254 Proof of SMD: Derivation of the Key Inequality $D_\Phi(x_s, y_{s+1}) \le \eta^2 \|\tilde g_s\|_*^2 / (2\alpha)$
+- [x] A4.255 Algorithm: Stochastic Coordinate Descent (SCD) – Unbiased Gradient Estimate $d \nabla_{I} f(x) e_I$ for Differentiable $f$
+- [x] A4.256 Rate for SCD: $O(L R^2 d / k)$ and the Trade‑off between Update Cost and Iteration Complexity (Dimension Dependence)
+- [x] A4.257 Output Strategy: Averaging Iterates $\bar x_k$ vs. Best Iterate $x_k^\circ$ in Stochastic Settings
+- [x] A4.258 Online Learning Framework: Sequential Decision Making vs. Batch Learning
+- [x] A4.259 Examples in Detail: Online Shortest Path (Edge Weights), Dynamic Pricing (Customer Valuations), Sequential Investment (Portfolios)
+- [x] A4.260 Statistical vs. Adversarial Models in Online Prediction (i.i.d. vs. Worst‑Case Sequences)
+- [x] A4.261 Prediction with Expert Advice: Action Set $A$, Convex Hull, Loss Function $\ell(a_t, z_t)$, and the Definition of Cumulative Regret $R_n$
+- [x] A4.262 Convex Combination of Experts: Playing $p_t \in \Delta_K$ and the Linear Loss Form $p_t^\top z_t$
+- [x] A4.263 Follow the Leader (FTL): The Greedy Strategy $p_t = \arg\min_{p\in\Delta_K} \sum_{s=1}^{t-1} p^\top z_s$ and its Linear Regret Counterexample
+- [x] A4.264 Algorithm: Exponential Weights (EW) / Hedge – Update Rule $p_{t+1,j} \propto p_{t,j} \exp(-\eta \ell(e_j, z_t))$ with Weights $w_{t,j} = \exp(-\eta \sum_{s=1}^{t-1} \ell(e_j, z_s))$
+- [x] A4.265 Theorem: EW Regret Bound $R_n \le \frac{\log K}{\eta} + \frac{\eta n}{2}$ (Optimized to $R_n \le \sqrt{2 n \log K}$)
+- [x] A4.266 Alternative Proof of EW Regret: Telescoping Sum $\log(W_{t+1}/W_t)$, Hoeffding's Lemma, and Jensen's Inequality
+- [x] A4.267 Algorithm: Follow the Perturbed Leader (FPL) – Regularizing FTL with Uniform Perturbation $\xi \sim \mathrm{Unif}([0,1/\eta]^K)$
+- [x] A4.268 Oblivious Adversaries: The FPL Analysis Framework (Pre‑determined Adversarial Sequence $z_t$)
+- [x] A4.269 Lemma: Be‑the‑Leader – The Inequality $\sum_{t=1}^n \ell(p_t^*, z_t) \le \sum_{t=1}^n \ell(p_n^*, z_t)$ (Proof by Induction)
+- [x] A4.270 Theorem: FPL Expected Regret Bound $\mathbb{E}[R_n] \le 2\sqrt{2 n K}$ (Proof via Box Geometry, Coupling, and the Shift $\xi + z_t$)
+
+## A5: Deep Learning
+
+- [ ] Not written: no page and no subtopics listed
+
+## A6: Programming
+
+- [ ] Not written: no page and no subtopics listed
+
+## A7: Data Science
+
+- [ ] Not written: no page and no subtopics listed
+
+## A8: Project Management Principles
+
+- [ ] Not written: no page and no subtopics listed
+
+## A9: SDLC
+
+- [ ] Not written: no page and no subtopics listed
+
+## A10: ML with Python
+
+- [ ] Not written: no page and no subtopics listed
+
+## A11: Supervised Learning (130 subtopics, page live)
+
+The page numbers these B1.x; they should be A11.x to match the index.
+
+- [x] B1.1 Supervised Learning (Definition)
+- [x] B1.2 Features and Labels
+- [x] B1.3 Training, Validation, and Test Sets
+- [x] B1.4 Hypothesis Space
+- [x] B1.5 Loss Function
+- [x] B1.6 Risk (Expected Loss / Generalization Error)
+- [x] B1.7 Empirical Risk
+- [x] B1.8 Regression vs Classification
+- [x] B1.9 Binary and Multi‑class Classification
+- [x] B1.10 Training Error vs Test Error
+- [x] B1.11 Generalization
+- [x] B1.12 Overfitting and Underfitting
+- [x] B1.13 Bias–Variance Decomposition
+- [x] B1.14 No Free Lunch Theorem
+- [x] B1.15 Inductive Bias
+- [x] B1.16 Model Complexity
+- [x] B1.17 Parametric vs Non‑parametric Models
+- [x] B1.18 Notation Conventions
+- [x] B1.19 Design Matrix and Label Vector
+- [x] B1.20 Linear Regression
+- [x] B1.21 Ordinary Least Squares (OLS)
+- [x] B1.22 Normal Equations
+- [x] B1.23 Geometric Interpretation of OLS
+- [x] B1.24 Gauss–Markov Theorem
+- [x] B1.25 Ridge Regression (L2 Regularization)
+- [x] B1.26 Lasso Regression (L1 Regularization)
+- [x] B1.27 Elastic Net
+- [x] B1.28 Logistic Regression
+- [x] B1.29 Sigmoid (Logistic) Function
+- [x] B1.30 Binary Cross‑Entropy Loss
+- [x] B1.31 Softmax (Multinomial Logistic) Regression
+- [x] B1.32 Maximum Likelihood Estimation (MLE)
+- [x] B1.33 Gradient Descent
+- [x] B1.34 Stochastic Gradient Descent (SGD)
+- [x] B1.35 Mini‑batch Gradient Descent
+- [x] B1.36 Learning Rate and Scheduling
+- [x] B1.37 Convergence of Gradient Descent for Convex Functions
+- [x] B1.38 Perceptron
+- [x] B1.39 Perceptron Convergence Theorem
+- [x] B1.40 Multi‑layer Perceptron (MLP)
+- [x] B1.41 Activation Functions
+- [x] B1.42 Backpropagation
+- [x] B1.43 Universal Approximation Theorem
+- [x] B1.44 Regularization in Neural Networks
+- [x] B1.45 Dropout
+- [x] B1.46 Decision Trees
+- [x] B1.47 Splitting Criteria
+- [x] B1.48 Information Gain
+- [x] B1.49 Gini Impurity
+- [x] B1.50 Entropy
+- [x] B1.51 CART Algorithm
+- [x] B1.52 Pruning
+- [x] B1.53 Random Forest
+- [x] B1.54 Bagging (Bootstrap Aggregating)
+- [x] B1.55 Out‑of‑Bag (OOB) Error
+- [x] B1.56 Feature Importance
+- [x] B1.57 Gradient Boosting
+- [x] B1.58 AdaBoost
+- [x] B1.59 XGBoost
+- [x] B1.60 LightGBM
+- [x] B1.61 CatBoost
+- [x] B1.62 Stacking (Stacked Generalization)
+- [x] B1.63 Voting Classifiers
+- [x] B1.64 Support Vector Machines (SVM)
+- [x] B1.65 Maximum Margin Classifier
+- [x] B1.66 Hard Margin SVM
+- [x] B1.67 Soft Margin SVM
+- [x] B1.68 Hinge Loss
+- [x] B1.69 Kernel Trick
+- [x] B1.70 Common Kernel Functions
+- [x] B1.71 RBF (Gaussian) Kernel
+- [x] B1.72 Polynomial Kernel
+- [x] B1.73 Mercer's Theorem
+- [x] B1.74 Support Vector Regression (SVR)
+- [x] B1.75 One‑Class SVM
+- [x] B1.76 Dual Formulation of SVM
+- [x] B1.77 k‑Nearest Neighbors (k‑NN)
+- [x] B1.78 Distance Metrics
+- [x] B1.79 Curse of Dimensionality
+- [x] B1.80 Locally Weighted Regression (LOESS / LOWESS)
+- [x] B1.81 Radial Basis Function (RBF) Networks
+- [x] B1.82 Naive Bayes Classifier
+- [x] B1.83 Bayes Theorem (Recap)
+- [x] B1.84 Gaussian Naive Bayes
+- [x] B1.85 Multinomial Naive Bayes
+- [x] B1.86 Bayesian Linear Regression
+- [x] B1.87 Gaussian Processes (GP) for Regression
+- [x] B1.88 Confusion Matrix
+- [x] B1.89 Accuracy, Precision, and Recall
+- [x] B1.90 F1 Score
+- [x] B1.91 ROC Curve
+- [x] B1.92 AUC (Area Under the ROC Curve)
+- [x] B1.93 Cross‑Validation
+- [x] B1.94 k‑Fold Cross‑Validation
+- [x] B1.95 Leave‑One‑Out Cross‑Validation (LOOCV)
+- [x] B1.96 Stratified k‑Fold Cross‑Validation
+- [x] B1.97 Hyperparameter Tuning
+- [x] B1.98 Grid Search
+- [x] B1.99 Random Search
+- [x] B1.100 Bayesian Optimization for Hyperparameter Tuning
+- [x] B1.101 Learning Curves
+- [x] B1.102 Early Stopping
+- [x] B1.103 Data Augmentation
+- [x] B1.104 Class Imbalance
+- [x] B1.105 SMOTE (Synthetic Minority Over‑sampling Technique)
+- [x] B1.106 Feature Scaling
+- [x] B1.107 Min–Max Normalization
+- [x] B1.108 Standardization (Z‑score Normalization)
+- [x] B1.109 One‑Hot Encoding
+- [x] B1.110 Feature Selection
+- [x] B1.111 Dimensionality Reduction
+- [x] B1.112 PCA as Preprocessing for Supervised Learning
+- [x] B1.113 Machine Learning Pipeline
+- [x] B1.114 Probability Calibration
+- [x] B1.115 Reliability Diagrams (Calibration Plots)
+- [x] B1.116 Multi‑label Classification
+- [x] B1.117 Multi‑task Learning
+- [x] B1.118 Transfer Learning
+- [x] B1.119 Semi‑supervised Learning
+- [x] B1.120 Active Learning
+- [x] B1.121 Online Learning
+- [x] B1.122 Curriculum Learning
+- [x] B1.123 Imbalanced Learning (Extended)
+- [x] B1.124 Cost‑sensitive Learning
+- [x] B1.125 Explainability in Supervised Models
+- [x] B1.126 SHAP (SHapley Additive exPlanations)
+- [x] B1.127 LIME (Local Interpretable Model‑agnostic Explanations)
+- [x] B1.128 Partial Dependence Plots (PDP)
+- [x] B1.129 Ethical Considerations in Supervised Learning
+- [x] B1.130 Summary of Supervised Learning
+
+## A12: Unsupervised Learning
+
+- [ ] Not written: no page and no subtopics listed
+
+## A13: Reinforcement Learning (260 subtopics, page live)
+
+- [x] A13.1 Critique of Supervised Learning
+- [x] A13.2 Origin of Reinforcement
+- [x] A13.3 Agent
+- [x] A13.4 Environment
+- [x] A13.5 State
+- [x] A13.6 Action
+- [x] A13.7 Reward
+- [x] A13.8 Return
+- [x] A13.9 Goal
+- [x] A13.10 Policy
+- [x] A13.11 State‑value function
+- [x] A13.12 Action‑value function
+- [x] A13.13 Markov Decision Process (MDP)
+- [x] A13.14 Laplacian Determinism
+- [x] A13.15 Time‑homogeneous (Stationary) Markov Chain
+- [x] A13.16 Stationary MDP
+- [x] A13.17 Environment (Controlled Markov Chain)
+- [x] A13.18 Fully Observable Environment
+- [x] A13.19 Action Spaces
+- [x] A13.20 Trajectory
+- [x] A13.21 Trajectory Distribution & Expectation
+- [x] A13.22 Policy
+- [x] A13.23 Theorem — Equivalent MDP Formulations
+- [x] A13.24 Finite (Tabular) MDP
+- [x] A13.25 Episodicity
+- [x] A13.26 Episodic Environment
+- [x] A13.27 Theorem — Tree Structure of Episodic Environments
+- [x] A13.28 Discounting
+- [x] A13.29 Score (Performance) of a Policy
+- [x] A13.30 Claim 1 — Score Is Bounded
+- [x] A13.31 Note
+- [x] A13.32 Transition
+- [x] A13.33 Claim — Supervised Learning is a Special Case of RL
+- [x] A13.34 Simulator (Access to Transition Function)
+- [x] A13.35 Model‑Free Algorithm
+- [x] A13.36 Off‑Policy & On‑Policy Algorithms
+- [x] A13.37 Metaheuristics
+- [x] A13.38 Value‑based Algorithms
+- [x] A13.39 Policy Gradient Algorithms
+- [x] A13.40 Monte‑Carlo Performance Estimate
+- [x] A13.41 Wall‑Clock Time
+- [x] A13.42 Sample Efficiency
+- [x] A13.43 Note
+- [x] A13.44 Local Optima Problem
+- [x] A13.45 Sample Inefficiency Problem
+- [x] A13.46 Exploration–Exploitation Trade‑off
+- [x] A13.47 Credit Assignment Problem
+- [x] A13.48 Reward Hypothesis
+- [x] A13.49 Reward Shaping
+- [x] A13.50 Individual (Particle) and Fitness
+- [x] A13.51 Search Strategy
+- [x] A13.52 Random Search
+- [x] A13.53 Population
+- [x] A13.54 Evaluation of the Population
+- [x] A13.55 Selection Procedure
+- [x] A13.56 Greedy Selection
+- [x] A13.57 Note
+- [x] A13.58 Mutation
+- [x] A13.59 Simulated Annealing
+- [x] A13.60 Metropolis–Hastings Algorithm
+- [x] A13.61 Claim — Stationary Distribution of Simulated Annealing
+- [x] A13.62 Evolutionary Algorithm
+- [x] A13.63 Evolution Strategy (ES)
+- [x] A13.64 Genetic Algorithm (GA)
+- [x] A13.65 Evolutionary Strategy (Distribution)
+- [x] A13.66 Estimation of a Rare Probability Event
+- [x] A13.67 Algorithm: Cross‑Entropy Method for Rare‑Event Probability
+- [x] A13.68 Cross‑Entropy Method for Stochastic Optimization
+- [x] A13.69 Algorithm Cross‑Entropy Method for Optimization with a Zeroth‑Order Oracle
+- [x] A13.70 Cross‑Entropy Method for Reinforcement Learning
+- [x] A13.71 Natural Evolution Strategies
+- [x] A13.72 Theorem — Gradient of Expected Fitness
+- [x] A13.73 Lemma — Zero-Mean Gaussian Perturbation
+- [x] A13.74 Remark — Generality–Efficiency Tradeoff
+- [x] A13.75 Remark — Glutton's Paradox
+- [x] A13.76 Lemma — Markov Independence (Conditional Independence)
+- [x] A13.77 Definition — Reward-to-Go
+- [x] A13.78 Future Determinism by Current State
+- [x] A13.79 V‑Function (State Value Function)
+- [x] A13.80 Claims on the V‑Function
+- [x] A13.81 Bellman Expectation Equation for Vπ
+- [x] A13.82 Optimal Policy
+- [x] A13.83 Non‑Equivalence of Optimality Definitions
+- [x] A13.84 Optimal V‑Function
+- [x] A13.85 Q‑Function (State‑Action Value Function)
+- [x] A13.86 Relationship Between Value Functions
+- [x] A13.87 Bellman Expectation Equation for Qπ
+- [x] A13.88 Bellman’s Principle of Optimality
+- [x] A13.89 Optimal Q‑Function
+- [x] A13.90 Claim — Optimal Q‑Function Inequality
+- [x] A13.91 Claim — Optimal V‑Function Inequality
+- [x] A13.92 Greedy Policy with Respect to a Q‑Function
+- [x] A13.93 Abandoning Stationarity
+- [x] A13.95 Bellman Equations for Non‑Stationary Value Functions
+- [x] A13.96 Optimal Non‑Stationary Value Functions
+- [x] A13.97 Claim — Time Independence of Optimal Non‑Stationary Value Functions
+- [x] A13.99 Bellman Optimality Criterion
+- [x] A13.100 Claims on the Existence of Optimal Policies
+- [x] A13.101 Advantage Function
+- [x] A13.102 Claims on the Advantage Function
+- [x] A13.103 Relative Performance Identity
+- [x] A13.104 Policy Comparison Relations
+- [x] A13.105 Policy Improvement
+- [x] A13.106 Contraction Operator
+- [x] A13.107 Fixed Point
+- [x] A13.108 Method of Simple Iteration (Point Iteration)
+- [x] A13.109 Banach Fixed‑Point Theorem
+- [x] A13.110 Policy Evaluation
+- [x] A13.111 Bellman Operator and Supremum Metric
+- [x] A13.112 Bellman Operator is a Contraction
+- [x] A13.113 Episodic Convergence of Simple Iteration
+- [x] A13.114 Algorithm 6: Policy Evaluation
+- [x] A13.115 Value Iteration
+- [x] A13.116 Policy Iteration
+- [x] A13.117 Theorem — N‑step Bellman Equation
+- [x] A13.118 Tabular Algorithms
+- [x] A13.119 Monte Carlo Algorithm
+- [x] A13.120 Exponential Smoothing
+- [x] A13.121 Robbins–Monro Conditions
+- [x] A13.122 Stochastic Approximation
+- [x] A13.123 Temporal Difference Learning
+- [x] A13.124 Q‑Learning
+- [x] A13.125 Theorem – Convergence of Q‑learning
+- [x] A13.126 Risk of Pure Greedy Policy
+- [x] A13.127 ε‑greedy and Boltzmann Strategies
+- [x] A13.128 Replay Buffer (Experience Replay)
+- [x] A13.129 Algorithm: Q‑learning with Experience Replay
+- [x] A13.130 Q‑learning (Online)
+- [x] A13.131 SARSA
+- [x] A13.132 ε‑soft Policy
+- [x] A13.133 Optimal ε‑soft Value Functions
+- [x] A13.134 Algorithm : Expected‑SARSA
+- [x] A13.135 Bias–Variance Dilemma
+- [x] A13.136 Rollout and N‑Step Estimation Target
+- [x] A13.137 N‑Step Temporal Difference Error
+- [x] A13.138 Theorem — N‑Step TD Error Telescoping Identity
+- [x] A13.139 Eligibility Trace
+- [x] A13.140 Equivalent Forms of the TD(λ) Error
+- [x] A13.141 Algorithm : TD(λ)
+- [x] A13.142 Retrace(λ)
+- [x] A13.143 Retrace(λ) – Formal Update Rule
+- [x] A13.144 Deep Q‑Learning
+- [x] A13.146 Theorem – Fitted Q‑Iteration under Ideal Conditions
+- [x] A13.147 Sample Decorrelation
+- [x] A13.148 Target Network
+- [x] A13.149 Overestimation Bias
+- [x] A13.150 Twin DQN
+- [x] A13.151 Double DQN
+- [x] A13.152 Dueling DQN
+- [x] A13.153 Noisy Nets
+- [x] A13.154 Prioritized Replay
+- [x] A13.155 Multi‑step DQN
+- [x] A13.156 Distributional RL
+- [x] A13.157 Z‑function (Distributional State‑Action Value)
+- [x] A13.158 Distributional Bellman Equation
+- [x] A13.159 Distributional Value Iteration
+- [x] A13.160 Algorithm Categorical DQN (C51)
+- [x] A13.161 Algorithm : Quantile Regression DQN (QR‑DQN)
+- [x] A13.162 Implicit Quantile Networks
+- [x] A13.163 Rainbow DQN
+- [x] A13.164 Policy Gradient Theorem
+- [x] A13.165 Principle of Causality
+- [x] A13.166 REINFORCE
+- [x] A13.167 State Visitation Frequency
+- [x] A13.168 Decoupling External and Internal Stochasticity
+- [x] A13.169 Connection with Policy Improvement
+- [x] A13.170 Baseline
+- [x] A13.171 Actor‑Critic Schemes
+- [x] A13.172 Generalized Advantage Estimation (GAE)
+- [x] A13.173 Training the Critic
+- [x] A13.174 Advantage Actor‑Critic (A2C)
+- [x] A13.175 Surrogate Function
+- [x] A13.176 Trust Region Policy Optimization (TRPO)
+- [x] A13.177 Proximal Policy Loss
+- [x] A13.178 Clipped Value Loss
+- [x] A13.179 Proximal Policy Optimization (PPO)
+- [x] A13.180 Derivation from Deep Q‑learning
+- [x] A13.181 Derivation from Policy Gradient
+- [x] A13.182 Equivalence between Q‑learning and Policy Gradient Derivations
+- [x] A13.183 Ornstein–Uhlenbeck Noise
+- [x] A13.184 Deep Deterministic Policy Gradient (DDPG)
+- [x] A13.185 Twin Delayed DDPG (TD3)
+- [x] A13.186 Training Stochastic Policies
+- [x] A13.187 Entropy of a Distribution
+- [x] A13.188 Maximum Entropy RL
+- [x] A13.189 Soft Relationship Equations
+- [x] A13.190 Soft Bellman Equations
+- [x] A13.191 Soft Policy Evaluation
+- [x] A13.192 Soft Policy Improvement
+- [x] A13.193 Soft Actor‑Critic (SAC)
+- [x] A13.194 The Multi‑Armed Bandit Problem
+- [x] A13.195 Regret
+- [x] A13.196 Naïve Bandit
+- [x] A13.197 The Lai–Robbins Theorem
+- [x] A13.198 Upper Confidence Bound (UCB)
+- [x] A13.199 Hoeffding's Inequality
+- [x] A13.200 Thompson Sampling
+- [x] A13.201 Beta‑Bernoulli Bandit with Thompson Sampling
+- [x] A13.202 Generalization to Tabular MDPs
+- [x] A13.203 Learnable Environment Models
+- [x] A13.204 Plan
+- [x] A13.205 Planning
+- [x] A13.206 Suboptimality of Planning
+- [x] A13.207 World Model
+- [x] A13.208 General Scheme of the Model‑based Approach
+- [x] A13.209 Forward Dynamics Model
+- [x] A13.210 Dreaming
+- [x] A13.211 Monte‑Carlo Tree Search (MCTS)
+- [x] A13.212 Expansion Step in MCTS
+- [x] A13.213 Simulation (Evaluation) Step in MCTS
+- [x] A13.214 Update (Backpropagation) Step in MCTS
+- [x] A13.215 MCTS Strategy (Variation)
+- [x] A13.216 Distillation of MCTS
+- [x] A13.217 AlphaZero Algorithm
+- [x] A13.218 MuZero
+- [x] A13.219 Planning for Continuous Control – Direct Differentiation
+- [x] A13.220 Linear Quadratic Regulator (LQR)
+- [x] A13.221 LQR – Quadratic Value Functions and Linear Policies
+- [x] A13.222 Backward Pass in LQR
+- [x] A13.223 Forward Pass in LQR
+- [x] A13.224 Noisy Transition in LQR
+- [x] A13.225 Iterative LQR (iLQR)
+- [x] A13.226 Imitation Learning
+- [x] A13.227 Behavioral Cloning
+- [x] A13.228 Inverse Reinforcement Learning (IRL)
+- [x] A13.229 Guided Cost Learning
+- [x] A13.230 Guided Cost Learning – Gradient
+- [x] A13.231 Generative Adversarial Imitation Learning (GAIL)
+- [x] A13.232 Derivation of GAIL Objective from Regularized IRL
+- [x] A13.233 Generative Adversarial Imitation from Observation (GAIfO)
+- [x] A13.234 Intrinsic Motivation
+- [x] A13.236 Search Problem and Auxiliary Task
+- [x] A13.237 Procrastination Problem
+- [x] A13.238 Exploration Bonuses
+- [x] A13.239 Hash‑Based and Novelty Bonuses
+- [x] A13.240 Random Network Distillation (RND)
+- [x] A13.241 Curiosity
+- [x] A13.242 Inverse Dynamics Model
+- [x] A13.243 Intrinsic Curiosity Module (ICM)
+- [x] A13.244 Controllable Noisy TV
+- [x] A13.245 Multi‑tasking
+- [x] A13.246 Universal Value Function and Universal Policy
+- [x] A13.247 Meta‑controllers
+- [x] A13.248 Trajectory Relabeling
+- [x] A13.249 Hindsight Experience Replay (HER)
+- [x] A13.250 Hindsight Relabeling
+- [x] A13.251 Feudal RL
+- [x] A13.252 Feudal Networks (FuN)
+- [x] A13.253 HIRO (Hierarchical RL with Off‑Policy Correction)
+- [x] A13.254 Partially Observable MDP (POMDP)
+- [x] A13.255 Belief MDP
+- [x] A13.256 Recurrent Networks in Policy Gradient
+- [x] A13.257 R2D2 (Recurrent Replay Distributed DQN)
+- [x] A13.258 Neural Episodic Control (NEC)
+- [x] A13.259 Multi‑Agent Reinforcement Learning
+- [x] A13.260 Connection with Game Theory
+- [x] A13.261 Centralization of Training
+- [x] A13.262 Self‑play in Antagonistic Games
+- [x] A13.263 Multi‑Agent DDPG (MADDPG) in Mixed Games
+- [x] A13.264 Communication Systems (DIAL)
+
