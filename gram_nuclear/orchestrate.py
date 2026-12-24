@@ -74,10 +74,11 @@ def remote_status(stage):
 def push(stage, st):
     rc, out = kaggle("kernels", "push", "-p", os.path.join(KDIR, stage))
     s = st["stages"][stage]
+    others = any(st["stages"][g]["status"] == "running" for g in GPU_STAGES if g != stage)
     if "successfully pushed" in out.lower():
         s.update(status="running", pushed_at=now(), attempts=s.get("attempts", 0) + 1)
         log(f"{stage}: pushed (attempt {s['attempts']})")
-    elif WAIT_PATTERNS.search(out):
+    elif WAIT_PATTERNS.search(out) or (stage in GPU_STAGES and others):
         s.update(status="waiting_quota", note=out[-300:])
         log(f"{stage}: Kaggle refused for now, will retry: {out[-200:]}")
     else:

@@ -1,0 +1,22 @@
+{
+ "stages": {
+  "data": {
+   "status": "running",
+   "pushed_at": "2026-12-24 22:38:49",
+   "attempts": 1
+  },
+  "gram": {
+   "status": "pending"
+  },
+  "baseline": {
+   "status": "pending"
+  },
+  "filter": {
+   "status": "pending"
+  },
+  "retrofit": {
+   "status": "pending"
+  }
+ },
+ "updated": "2026-12-24 22:38:49"
+}

@@ -1,1 +1,6 @@
 .work/
+__pycache__/
+gram_nuclear/results/*/
+gram_nuclear/results/.lock
+*.pt
+gram_nuclear/kaggle/code/nuclear_curated*

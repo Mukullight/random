@@ -1,5 +1,5 @@
 {"run_name": "gram-nuclear-prepare-corpus",
  "tasks": [{"task_key": "prepare",
-            "spark_python_task": {"python_file": "/Workspace/Users/mukul.namagiri.pm@gmail.com/gram_nuclear/prepare_nuclear_corpus.py"},
+            "spark_python_task": {"python_file": "/Workspace/Users/<your-databricks-user>/gram_nuclear/prepare_nuclear_corpus.py"},
             "environment_key": "Default"}],
  "environments": [{"environment_key": "Default", "spec": {"environment_version": "5"}}]}
