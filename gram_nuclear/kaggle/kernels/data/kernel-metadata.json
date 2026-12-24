@@ -1,0 +1,17 @@
+{
+ "id": "mukulnamagiripm/gram-nuclear-data",
+ "title": "gram-nuclear-data",
+ "code_file": "prepare_tokens.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "mukulnamagiripm/nuclear-papers-text"
+ ],
+ "kernel_sources": [],
+ "competition_sources": [],
+ "model_sources": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "mukulnamagiripm/gram-nuclear-filter",
+ "title": "gram-nuclear-filter",
+ "code_file": "run.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "mukulnamagiripm/gram-nuclear-code"
+ ],
+ "kernel_sources": [
+  "mukulnamagiripm/gram-nuclear-data"
+ ],
+ "competition_sources": [],
+ "model_sources": [],
+ "machine_shape": "NvidiaTeslaT4"
+}
