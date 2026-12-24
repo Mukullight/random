@@ -1,0 +1,18 @@
+{
+ "id": "mukulnamagiripm/gram-nuclear-probe",
+ "title": "gram-nuclear-probe",
+ "code_file": "probe.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "mukulnamagiripm/gram-nuclear-code"
+ ],
+ "kernel_sources": [],
+ "competition_sources": [],
+ "model_sources": [],
+ "machine_shape": "NvidiaTeslaT4"
+}

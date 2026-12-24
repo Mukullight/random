@@ -531,6 +531,7 @@ def main():
     ap.add_argument("--data", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--probe", action="store_true", help="real sizes, ~30 steps: checks memory and speed")
     args = ap.parse_args()
 
     rank, local, world = ddp_setup()
@@ -544,10 +545,14 @@ def main():
         c.update(SMOKE)
         if args.method == "retrofit":
             c.update(aux=16, lr_core=1e-3, lr_aux=1e-3)
+    limit = 8 if args.smoke else None
+    if args.probe:
+        c.update(total_tokens=c["batch_seqs"] * c["seq"] * 30, evals=2, eval_seqs=c["micro"] * 4,
+                 final_eval_seqs=c["micro"] * 4, elicit_seqs=c["micro"] * 2, elicit_rounds=2, elicit_patience=1)
+        limit = 4
     data = load_data(args.data, "smoke" if args.smoke else c["tok"])
     tok = get_tokenizer(c, args.smoke)
     eos = c["eos"] if (args.smoke or args.method != "retrofit") else tok.eos_token_id
-    limit = 8 if args.smoke else None
 
     res = {"method": args.method, "config": c, "world": world,
            "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
@@ -576,6 +581,9 @@ def main():
         model = GPT(c, with_aux=args.method == "gram").to(device)
 
     res["train"] = train(args.method, model, data, c, device, args.out, rank, world)
+    if torch.cuda.is_available():
+        res["train"]["peak_mem_gb"] = torch.cuda.max_memory_allocated() / 1e9
+        print(f"rank {rank} peak GPU memory {res['train']['peak_mem_gb']:.2f} GB", flush=True)
 
     if dist.is_initialized():
         dist.barrier()
