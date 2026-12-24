@@ -1,0 +1,56 @@
+/* Where each moving part sits on its figure, as a share of the figure. */
+.p-adam{aspect-ratio:1209/900}
+.p-adam .jaw{left:26.22%;top:16.33%;width:4.47%}
+.p-alien{aspect-ratio:727/900}
+.p-alien .jaw{left:56.67%;top:34.56%;width:17.47%}
+.p-alien2{aspect-ratio:900/700}
+.p-alien2 .wingl{left:0.44%;top:0.57%;width:46.67%}
+.p-alien2 .wingr{left:62.22%;top:23.29%;width:37.44%}
+.p-aristotle{aspect-ratio:411/1000}
+.p-aristotle .jaw{left:29.44%;top:9.90%;width:17.52%}
+.p-chess{aspect-ratio:858/932}
+.p-diogenes{aspect-ratio:513/360}
+.p-duchess{aspect-ratio:848/1050}
+.p-duchess .jaw{left:53.54%;top:42.57%;width:17.22%}
+.p-fire{aspect-ratio:794/1050}
+.p-fire .jaw{left:22.17%;top:48.29%;width:24.06%}
+.p-fire .flame{left:0.00%;top:0.00%;width:100.00%}
+.p-god{aspect-ratio:1383/950}
+.p-god .jaw{left:29.93%;top:25.16%;width:6.36%}
+.p-hare{aspect-ratio:658/850}
+.p-heraclitus{aspect-ratio:409/541}
+.p-heraclitus .jaw{left:59.41%;top:18.30%;width:13.20%}
+.p-hume{aspect-ratio:981/1000}
+.p-hume .jaw{left:45.36%;top:29.50%;width:12.44%}
+.p-k_bend{aspect-ratio:187/232}
+.p-k_bones{aspect-ratio:333/298}
+.p-k_drum{aspect-ratio:210/370}
+.p-k_kneel{aspect-ratio:255/249}
+.p-k_red{aspect-ratio:146/365}
+.p-k_two{aspect-ratio:254/286}
+.p-k_warL{aspect-ratio:448/345}
+.p-k_warR{aspect-ratio:345/309}
+.p-kratzer{aspect-ratio:798/1000}
+.p-kratzer .jaw{left:51.38%;top:24.80%;width:12.03%}
+.p-librarian{aspect-ratio:700/1050}
+.p-librarian .jaw{left:40.57%;top:32.00%;width:23.86%}
+.p-lucasflag{aspect-ratio:293/900}
+.p-lucasman{aspect-ratio:511/1150}
+.p-lucasman .jaw{left:35.03%;top:20.78%;width:7.63%}
+.p-man{aspect-ratio:802/800}
+.p-man .jaw{left:57.73%;top:37.00%;width:8.23%}
+.p-melencolia{aspect-ratio:763/957}
+.p-mirror{aspect-ratio:1100/1098}
+.p-mirror .jaw{left:49.09%;top:45.17%;width:6.09%}
+.p-plato{aspect-ratio:422/1000}
+.p-plato .arm{left:0.95%;top:8.20%;width:14.93%}
+.p-plato .jaw{left:49.05%;top:11.00%;width:17.06%}
+.p-shop{aspect-ratio:980/1000}
+.p-shop .jaw{left:52.96%;top:45.40%;width:9.39%}
+.p-socrates{aspect-ratio:236/464}
+.p-socrates .jaw{left:42.37%;top:10.56%;width:10.17%}
+.p-vesalius{aspect-ratio:598/1250}
+.p-vesalius .jaw{left:32.44%;top:12.24%;width:10.37%}
+.p-woman{aspect-ratio:660/925}
+.p-woman .jaw{left:27.73%;top:34.49%;width:11.67%}
+.p-sibyl-unfinished{aspect-ratio:684/1000}
