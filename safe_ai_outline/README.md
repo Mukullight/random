@@ -4,6 +4,8 @@ Taken from https://factity.github.io/safe-ai/ and its public repo on 2026-12-24.
 
 Key: `[x]` written, `[~]` started or needs fixing, `[ ]` not written.
 
+Proposed subsections for Chapters 1 to 8 are in [chapters.md](chapters.md).
+
 ## Chapter 1: AI as a Threat (published, second half still a draft)
 
 - [x] Scope & Methodology
