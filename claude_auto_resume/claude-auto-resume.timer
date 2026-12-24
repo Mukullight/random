@@ -1,0 +1,9 @@
+[Unit]
+Description=Check every 5 minutes for Claude Code sessions to restart after a usage limit
+
+[Timer]
+OnCalendar=*:2/5
+AccuracySec=20s
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,8 @@
+[Unit]
+Description=Restart Claude Code sessions stopped by a usage limit, once it resets
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/.claude/auto-resume/auto_resume.py
+Nice=10
+TimeoutStartSec=240
