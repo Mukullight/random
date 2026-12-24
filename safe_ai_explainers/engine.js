@@ -15,9 +15,17 @@ function rng(seed) { let s = seed >>> 0 || 1; return () => { s = (s + 0x6D2B79F5
 function wrap(s, m) { const out = []; let cur = ''; for (const w of String(s).split(' ')) { if ((cur + ' ' + w).trim().length > m && cur) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); } if (cur) out.push(cur); return out; }
 function T(p, x, y, s, size = 14, max = 18, at = {}) {
   const e = S('text', Object.assign({ x, y, 'text-anchor': 'middle', 'font-size': size, fill: INK, 'dominant-baseline': 'middle' }, at), p);
-  const w = wrap(s, max), lines = w.length ? w : [''], lh = size * 1.18, y0 = y - (lines.length - 1) * lh / 2;
-  lines.forEach((l, i) => { S('tspan', { x, y: y0 + i * lh }, e).textContent = l; });
+  e._z = size; e._m = max; e._x = x; e._y = y; e._s = null;
+  put(e, s);
   return e;
+}
+function put(e, s, x = e._x, y = e._y) {
+  s = String(s ?? '');
+  if (e._s === s && e._x === x && e._y === y) return;
+  e._s = s; e._x = x; e._y = y; e.setAttribute('x', x);
+  const w = wrap(s, e._m), lines = w.length ? w : [''], lh = e._z * 1.18, y0 = y - (lines.length - 1) * lh / 2;
+  while (e.firstChild) e.firstChild.remove();
+  lines.forEach((l, i) => { S('tspan', { x, y: y0 + i * lh }, e).textContent = l; });
 }
 const box = (p, x, y, w, h, s, size = 13, at = {}) => {
   const r = S('rect', Object.assign({ x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 9, fill: CARD, stroke: A, 'stroke-width': 2 }, at), p);
@@ -96,9 +104,9 @@ K.bars = (g, o) => {
   const fmt = v => (Math.abs(v) >= 10 ? Math.round(v) : Math.round(v * 10) / 10) + (o.u || '');
   return { P: 6, still: o.from ? 4 : 3, f(t) {
     const grow = ease(ph(t, 0, 1.4)), sw = o.from ? ease(ph(t, 2.2, 3.6)) - ease(ph(t, 5, 5.9)) : 0, out = o.from ? 1 : 1 - ease(ph(t, 5, 5.9));
-    if (head) head.firstChild.textContent = sw > .5 ? o.to : o.from;
+    if (head) put(head, sw > .5 ? o.to : o.from);
     rows.forEach(({ b, v, r }) => { const val = (r[2] != null ? lerp(r[1], r[2], sw) : r[1]) * grow * out, w = Math.max(0, val / mx * bw);
-      set(b, { width: w }); v.setAttribute('x', lw + w + 6); v.firstChild.textContent = fmt(val); });
+      set(b, { width: w }); put(v, fmt(val), lw + w + 6); });
   } };
 };
 
@@ -230,7 +238,7 @@ K.venn = (g, o) => {
   const mid = T(g, W / 2, cy + (n === 3 ? 4 : 0), o.mid || '', 13, 11, { 'font-weight': 700, fill: INK });
   return { P: 6, still: 3, f(t) { const k = ease(ph(t, 0, 2)) * (1 - ease(ph(t, 5, 6)));
     cs.forEach((c, i) => { const [hx, hy] = home[i], x = W / 2 + hx * (1 + (1 - k) * 1.1), y = cy + hy * (1 + (1 - k) * .4); set(c, { cx: x, cy: y });
-      const lx = x + hx * .55, ly = y + hy * .55 + (n === 2 ? 0 : 0); ls[i].setAttribute('x', lx); [...ls[i].children].forEach(sp => sp.setAttribute('x', lx)); ls[i].setAttribute('transform', `translate(0 ${ly})`); });
+      put(ls[i], o.sets[i], x + hx * .55, y + hy * .55); });
     mid.setAttribute('opacity', ph(k, .7, 1)); } };
 };
 
@@ -260,7 +268,7 @@ K.sieve = (g, o) => {
   return { P, still: 6, f(t) { let through = 0;
     ps.forEach(p => { const u = clamp((t - p.d) / 2.4), yEnd = p.stop < n ? top + (p.stop + 1) * gap - 6 : bot, y = lerp(top - 10, yEnd, u);
       set(p.c, { cx: p.x, cy: y, opacity: t < p.d ? 0 : 1, fill: p.stop < n ? (u >= 1 ? MU : C) : BAD }); if (u >= 1 && p.stop === n) through++; });
-    cnt.firstChild.textContent = (o.bottom || 'got through') + ': ' + through; } };
+    put(cnt, (o.bottom || 'got through') + ': ' + through); } };
 };
 
 K.gauge = (g, o) => {
@@ -323,14 +331,14 @@ K.grid = (g, o) => {
   const big = T(g, W / 2, H - 42, '', 24, 30, { 'font-weight': 800, fill: A }), lab = T(g, W / 2, H - 15, o.label || '', 12.5, 60, { fill: MU });
   return { P: 6, still: 3.5, f(t) { const k = ease(ph(t, .2, 3)) * (1 - ph(t, 5.4, 6)), m = Math.round(k * on);
     ds.forEach((d, i) => d.setAttribute('fill', rank[i] < m ? (o.bad ? BAD : A) : TINT));
-    big.firstChild.textContent = o.fmt ? o.fmt(m, tot) : `${Math.round(m / tot * 100)}%`; } };
+    put(big, o.fmt ? o.fmt(m, tot) : `${Math.round(m / tot * 100)}%`); } };
 };
 
 K.orbit = (g, o) => {
   const cx = W / 2, cy = H / 2, sats = o.sats, n = sats.length;
   [1, 2].forEach(k => S('ellipse', { cx, cy, rx: 90 * k * .9 + 10, ry: 50 * k * .9 + 6, fill: 'none', stroke: MU, 'stroke-dasharray': '3 5' }, g));
   const ls = sats.map(() => S('line', { x1: cx, y1: cy, stroke: A, 'stroke-width': 1.2, opacity: .5 }, g));
-  S('circle', { cx, cy, r: 44, fill: C }, g); T(g, cx, cy, o.center, 12.5, 11, { 'font-weight': 700, fill: 'var(--onc)' });
+  S('circle', { cx, cy, r: 46, fill: TINT, stroke: C, 'stroke-width': 3 }, g); T(g, cx, cy, o.center, 12.5, 11, { 'font-weight': 700 });
   const ss = sats.map((s, i) => { const gg = S('g', {}, g); S('rect', { x: -48, y: -15, width: 96, height: 30, rx: 15, fill: CARD, stroke: i % 2 ? B : A, 'stroke-width': 2 }, gg); T(gg, 0, 0, s, 11.5, 15); return { gg, rr: i % 2 ? 2 : 1, a0: i / n * TAU, sp: i % 2 ? .35 : .5 }; });
   return { P: 12, still: 0, f(t) { ss.forEach((s, i) => { const a = s.a0 + t * s.sp * (TAU / 12) * 1.2, x = cx + Math.cos(a) * (90 * s.rr * .9 + 10), y = cy + Math.sin(a) * (50 * s.rr * .9 + 6);
     s.gg.setAttribute('transform', `translate(${x} ${y})`); set(ls[i], { x2: x, y2: y, opacity: .25 + .5 * (Math.sin(t * 2 + i) * .5 + .5) }); }); } };
@@ -362,7 +370,7 @@ K.signal = (g, o) => {
   return { P: N / 22, still: 2, f(t) { const off = t * 22;
     let d = ''; for (let j = 0; j <= win; j++) { const v = base[Math.floor(off + j) % N]; d += (j ? 'L' : 'M') + (10 + j * dx).toFixed(1) + ' ' + (y0 - clamp(v, 0, 1.1) * h).toFixed(1); }
     path.setAttribute('d', d);
-    spikes.forEach(([i], k) => { let j = ((i - off) % N + N) % N, vis = j <= win, x = 10 + j * dx, y = y0 - clamp(base[i], 0, 1.1) * h; set(marks[k].c, { cx: x, cy: y, opacity: vis && base[i] > th ? 1 : 0 }); set(marks[k].t, { x, y: y - 22, opacity: vis && base[i] > th ? 1 : 0 }); [...marks[k].t.children].forEach(s => s.setAttribute('x', x)); }); } };
+    spikes.forEach(([i], k) => { let j = ((i - off) % N + N) % N, vis = j <= win, x = 10 + j * dx, y = y0 - clamp(base[i], 0, 1.1) * h; set(marks[k].c, { cx: x, cy: y, opacity: vis && base[i] > th ? 1 : 0 }); put(marks[k].t, marks[k].t._s, x, Math.max(14, y - 22)); marks[k].t.setAttribute('opacity', vis && base[i] > th ? 1 : 0); }); } };
 };
 
 K.radar = (g, o) => {
@@ -374,7 +382,7 @@ K.radar = (g, o) => {
   const tt = T(g, 14, 16, '', 14, 30, { 'text-anchor': 'start', 'font-weight': 700, fill: A });
   const P = pr.length * 2.4;
   return { P, still: .9, f(t) { const i = Math.floor(t / 2.4) % pr.length, j = (i + 1) % pr.length, k = ease(ph(t % 2.4, 1.5, 2.4));
-    poly.setAttribute('points', ax.map((_, a) => pt(a, lerp(pr[i].v[a], pr[j].v[a], k)).join(',')).join(' ')); tt.firstChild.textContent = k > .5 ? pr[j].t : pr[i].t; } };
+    poly.setAttribute('points', ax.map((_, a) => pt(a, lerp(pr[i].v[a], pr[j].v[a], k)).join(',')).join(' ')); put(tt, k > .5 ? pr[j].t : pr[i].t); } };
 };
 
 K.clock = (g, o) => {
@@ -386,7 +394,7 @@ K.clock = (g, o) => {
   const [f0, f1] = o.frac || [.9, .1], [l0, l1] = o.labels || ['', ''];
   return { P: 6, still: 3.8, f(t) { const k = ease(ph(t, .5, 3.5)) * (1 - ease(ph(t, 5.2, 6))), fr = lerp(f0, f1, k), a = -Math.PI / 2 + fr * TAU;
     wedge.setAttribute('d', `M${cx} ${cy}L${cx} ${cy - R + 12}A${R - 12} ${R - 12} 0 ${fr > .5 ? 1 : 0} 1 ${cx + Math.cos(a) * (R - 12)} ${cy + Math.sin(a) * (R - 12)}z`);
-    big.firstChild.textContent = k > .5 ? l1 : l0; } };
+    put(big, k > .5 ? l1 : l0); } };
 };
 
 K.counter = (g, o) => {
@@ -398,8 +406,8 @@ K.counter = (g, o) => {
   if (o.top) T(g, W / 2, 22, o.top, 13, 56, { fill: MU });
   const n = seq.length, step = 2.2, mx = o.max ?? Math.max(...seq.map(s => Math.abs(s[0])));
   return { P: n * step + 1, still: n * step - .2, f(t) { const i = Math.min(Math.floor(t / step), n - 1), j = Math.max(i - 1, 0), k = ease(ph(t - i * step, 0, 1.2)), v = i === 0 ? seq[0][0] : lerp(seq[j][0], seq[i][0], k);
-    big.firstChild.textContent = (o.pre || '') + (o.d != null ? v.toFixed(o.d) : Math.round(v).toLocaleString()) + (o.suf || '');
-    sub.firstChild ? sub.firstChild.textContent = seq[i][1] : 0; bar.setAttribute('width', (W - 120) * clamp(Math.abs(v) / mx)); } };
+    put(big, (o.pre || '') + (o.d != null ? v.toFixed(o.d) : Math.round(v).toLocaleString()) + (o.suf || ''));
+    put(sub, seq[i][1]); bar.setAttribute('width', (W - 120) * clamp(Math.abs(v) / mx)); } };
 };
 
 /* ------------------------------------------------------------------ runtime */
