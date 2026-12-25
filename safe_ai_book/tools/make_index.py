@@ -31,6 +31,7 @@ def anchors(p): return set(re.findall(r'\bid="([^"]+)"', open(os.path.join(ROOT,
 def main(src):
     t = open(src, encoding='utf-8').read()
     t = t.replace('/* ── PART LABEL ── */', CSS.strip('\n') + '\n\n/* ── PART LABEL ── */', 1)
+    t = t.replace('</title>', '</title>\n<meta name="claude:search" content="Index of an online textbook on AI safety, Building Safe Intelligence. It lists eight chapters and thirteen reference appendices, and every entry and section links to its page. Chapters are long illustrated essays with interactive animated figures. Appendices are collections of definitions, theorems and short proofs.">', 1)
     live = []
 
     def entry(m):
