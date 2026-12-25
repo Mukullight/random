@@ -1,9 +1,17 @@
 {
  "stages": {
+  "env": {
+   "status": "waiting_env",
+   "pushed_at": "2026-12-25 06:16:53",
+   "attempts": 1,
+   "remote": "complete",
+   "next_try": "2026-12-25 06:49:04"
+  },
   "data": {
-   "status": "running",
-   "pushed_at": "2026-12-24 22:38:49",
-   "attempts": 1
+   "status": "pending"
+  },
+  "probe": {
+   "status": "pending"
   },
   "gram": {
    "status": "pending"
@@ -18,5 +26,6 @@
    "status": "pending"
   }
  },
- "updated": "2026-12-24 22:38:49"
+ "updated": "2026-12-25 06:19:04",
+ "note": "first data/probe attempts failed only because the Kaggle account had no GPU or internet"
 }

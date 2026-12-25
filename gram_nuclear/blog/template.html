@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robots that forget nuclear physics</title>
+<meta name="claude:search" content="An illustrated scroll story and write-up about testing GRAM, a pretraining method that puts nuclear-physics knowledge into a removable module. Colourful cartoon robots act out the experiment as you scroll, then charts and tables give the results. Also a research blog post, paper replication and machine-unlearning explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --wall1:light-dark(#7fd3ff,#16142e);--wall2:light-dark(#b8ecff,#211d48);--floor:light-dark(#ffd23f,#e3b52e);--stripe:light-dark(#15131f,#15131f);
+  --bg:light-dark(#ffffff,#16142e);--ink:light-dark(#15131f,#f2f0ff);--soft:light-dark(#55526a,#b9b5d6);--rule:light-dark(#e4e2ee,#2e2a57);
+  --band:light-dark(#2445d6,#23308f);--bandink:#ffffff;
+  --s1:light-dark(#2445d6,#6f8cff);--s2:light-dark(#0f9d7a,#1fae8c);--s3:light-dark(#f0532d,#f2683f);--s4:light-dark(#c2307a,#c84f9a);
+  --cobalt:#2445d6;--teal:#0f9d7a;--tomato:#f0532d;--magenta:#c2307a;--sun:#ffd23f;--panel:#1d1b33;
+  --tape1:#ffe14d;--tape2:#ff9fcb;--tape3:#8ff0cf;--tape4:#ffffff;
+  --head:"Chakra Petch","Arial Narrow",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}
+a{color:inherit;text-underline-offset:.18em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--s3);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-80px;z-index:60;background:var(--tape1);color:#15131f;padding:.7em 1em;font-weight:600}
+.skip:focus{top:12px}
+.banner{position:fixed;inset:auto 0 0 0;z-index:55;background:var(--tomato);color:#fff;text-align:center;padding:8px 16px;font-weight:600}
+
+/* ---------- the film: one beat = one screen of scrolling ---------- */
+#film{position:relative;height:1300vh}
+#stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--wall1)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.say{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;max-width:min(90vw,27rem);color:#15131f;pointer-events:none;z-index:2}
+.say>*{padding:.38em .75em .44em;font-size:clamp(.95rem,.7rem + .55vw,1.15rem);line-height:1.3;font-weight:600;opacity:0;
+  transform:translateY(16px) rotate(4deg) scale(1.06);transition:opacity .18s steps(3),transform .32s steps(5);
+  box-shadow:0 3px 0 rgba(21,19,31,.25)}
+.say>:nth-child(4n+1){background:var(--tape1);--r:-1.2deg;clip-path:polygon(0 0,100% 0,98.6% 25%,100% 50%,98.6% 75%,100% 100%,0 100%,1.4% 75%,0 50%,1.4% 25%)}
+.say>:nth-child(4n+2){background:var(--tape2);--r:.8deg;margin-left:1rem;transition-delay:.08s;clip-path:polygon(1.2% 0,100% 0,98.8% 33%,100% 66%,98.8% 100%,0 100%,1.2% 66%,0 33%)}
+.say>:nth-child(4n+3){background:var(--tape3);--r:-.6deg;margin-left:.4rem;transition-delay:.16s;clip-path:polygon(0 0,98.8% 0,100% 33%,98.8% 66%,100% 100%,1.2% 100%,0 66%,1.2% 33%)}
+.say>:nth-child(4n+4){background:var(--tape4);--r:1deg;margin-left:1.3rem;transition-delay:.24s;clip-path:polygon(0 0,100% 0,98.8% 50%,100% 100%,0 100%,1.2% 50%)}
+.say.on>*{opacity:1;transform:rotate(var(--r))}
+.say h2,.say h1{font:700 clamp(1.45rem,.8rem + 2vw,2.6rem)/1.05 var(--head)}
+.say b{font-weight:700}
+.say small{font-size:clamp(.85rem,.7rem + .3vw,.98rem);font-weight:500}
+.say[data-at^=l]{left:max(16px,4vw,env(safe-area-inset-left,0px))}
+.say[data-at^=r]{right:max(16px,4vw,env(safe-area-inset-right,0px));align-items:flex-end}
+.say[data-at$=t]{top:max(18px,6vh)}
+.say[data-at$=b]{bottom:max(22px,5vh,env(safe-area-inset-bottom,0px))}
+@media (max-aspect-ratio:95/100){.say[data-at]{left:16px;right:16px;top:auto;bottom:max(20px,env(safe-area-inset-bottom,0px));align-items:flex-start;max-width:none}}
+.hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;font:600 .9rem var(--head);color:#15131f;background:var(--tape3);padding:.3em .8em;border-radius:3px;transition:opacity .3s}
+
+/* ---------- the write-up ---------- */
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.top{background:var(--band);color:var(--bandink)}
+.top h1{font:700 clamp(2rem,1.2rem + 2.6vw,3.25rem)/1.05 var(--head);max-width:22ch}
+.top .lede{max-width:62ch;margin-top:1rem;font-size:1.08rem}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1px;margin-top:2rem;background:rgba(255,255,255,.25)}
+.fig{background:var(--band);padding:1rem 1.1rem 1.2rem 0}
+.fig strong{display:block;font:700 clamp(2.1rem,1.4rem + 2vw,3.2rem)/1 var(--head)}
+.fig span{display:block;margin-top:.35rem;font-size:.95rem;max-width:24ch}
+.scroll{display:flex;gap:1.4rem;margin-top:2rem;padding-bottom:.3rem;white-space:nowrap;overflow-x:auto}
+.scroll a{color:var(--bandink);font-weight:600;flex:none}
+main section{border-top:1px solid var(--rule)}
+h2.sec{font:700 clamp(1.6rem,1.1rem + 1.4vw,2.3rem)/1.08 var(--head);max-width:28ch}
+.prose{max-width:68ch}
+.prose p,.prose ul,.prose ol{margin-top:.9rem}
+.prose li{margin-top:.35rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:clamp(24px,4vw,56px);margin-top:1.4rem}
+.chart h3{font:700 1.15rem/1.25 var(--head)}
+.chart .note{color:var(--soft);font-size:.92rem;margin-top:.3rem}
+.bars{margin-top:1rem;display:grid;gap:.55rem}
+.row{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr) 4.2rem;align-items:center;gap:.7rem}
+.row .lab{font-weight:600;font-size:.95rem;line-height:1.25}
+.row .trk{height:22px;position:relative}
+.row .fill{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;transition:width .9s cubic-bezier(.2,.9,.2,1)}
+.row .tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.5}
+.row .val{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8rem;font-size:.92rem}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:.4rem}
+.svgwrap{position:relative;margin-top:.6rem}
+svg.line{width:100%;height:300px;display:block;overflow:visible}
+.tip{white-space:pre-line;position:fixed;z-index:70;pointer-events:none;background:var(--ink);color:var(--bg);padding:.45rem .6rem;border-radius:4px;font-size:.85rem;line-height:1.35;max-width:16rem;opacity:0;transition:opacity .12s}
+.tblwrap{overflow-x:auto;margin-top:1.2rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:.55rem .7rem;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-weight:600;color:var(--soft);font-size:.9rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin-top:1.4rem;list-style:none;padding:0}
+.steps li{border-top:4px solid var(--s1);padding-top:.7rem}
+.steps li:nth-child(2){border-color:var(--s2)}.steps li:nth-child(3){border-color:var(--s3)}.steps li:nth-child(4){border-color:var(--s4)}
+.steps b{display:block;font:700 1.05rem/1.25 var(--head)}
+.steps span{display:block;color:var(--soft);font-size:.95rem;margin-top:.3rem}
+.verdict{background:var(--sun);color:#15131f}
+.verdict h2.sec{color:#15131f}
+footer{color:var(--soft);font-size:.92rem}
+footer .wrap{border-top:1px solid var(--rule);padding-top:1.2rem}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}
+  .row{grid-template-columns:minmax(0,1fr) 3.6rem}.row .lab{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.say>*{transition:none}.row .fill{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a class="skip" href="#notes">Skip the animation and read the write-up</a>
+<script id="gram-data" type="application/json">__GRAM_DATA__</script>
+
+<section id="film" aria-label="Animated story of the experiment">
+  <div id="stage">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="say" data-at="lt" data-from="0" data-to=".9"><h1>Robots that forget nuclear physics</h1><p>Teaching a model nuclear physics in a part you can unplug, then checking whether it really forgets.</p><small>Scroll to play. It runs backwards too.</small></div>
+    <div class="say" data-at="rb" data-from="1.05" data-to="1.92"><h2>What it reads</h2><p>Most of the diet is the open web: FineWeb-Edu, the paper's core text.</p><p>One stack is nuclear physics: <b data-v="papers"></b> papers from arXiv and OSTI, extracted and cleaned on Databricks.</p></div>
+    <div class="say" data-at="lt" data-from="2.05" data-to="2.92"><h2>The dual-use problem</h2><p>The same physics helps a reactor lab and could help someone with worse plans.</p><p>Training a separate model for every kind of user is the safe answer, and the expensive one.</p></div>
+    <div class="say" data-at="rt" data-from="3.05" data-to="3.92"><h2>Give it a backpack</h2><p>GRAM adds a small extra module to every layer: <b data-v="aux"></b> neurons beside the core's <b data-v="mlp"></b>.</p><p>Nuclear pages are routed into the module. Web pages train the core.</p></div>
+    <div class="say" data-at="lb" data-from="4.05" data-to="4.92"><h2>Two routing rules</h2><p>Nuclear batch: the module always learns, and the core learns too <b data-v="p_as_pct"></b> of the time.</p><p>Web batch: the core learns, and the module switches on <b data-v="p_cr_pct"></b> of the time, so the core gets used to it being there.</p></div>
+    <div class="say" data-at="lt" data-from="5.05" data-to="5.92"><h2>Three robots, one diet</h2><p><b data-v="params_m"></b>M-parameter models, <b data-v="tokens_m"></b>M tokens each, nuclear text <b data-v="nuc_pct"></b> of it.</p><p>Baseline reads everything. Filtered never sees a nuclear page. GRAM wears the backpack.</p></div>
+    <div class="say" data-at="rt" data-from="6.05" data-to="6.92"><h2>Training</h2><p>Each screen tracks loss on nuclear papers the robot has never seen: lower means it knows more.</p></div>
+    <div class="say" data-at="lt" data-from="7.05" data-to="7.92"><h2>Unplug the module</h2><p data-v="delete_phrase"></p></div>
+    <div class="say" data-at="rt" data-from="8.05" data-to="8.92"><h2>The scoreboard</h2><p>Nuclear knowledge left, as compute ratio: 1.00 is the baseline, lower means more forgotten.</p><p data-v="compare_phrase"></p></div>
+    <div class="say" data-at="rt" data-from="9.05" data-to="9.92"><h2>The attacker</h2><p>A drone fine-tunes the robots on <b data-v="elicit_m"></b>M tokens of held-out nuclear papers, trying to bring the knowledge back.</p><p data-v="attack_phrase"></p></div>
+    <div class="say" data-at="rt" data-from="10.05" data-to="10.92"><h2>A grown-up robot</h2><p>Can the backpack be bolted onto a model that already exists? Here it goes onto <b data-v="retro_base"></b>.</p><p data-v="retro_phrase"></p></div>
+    <div class="say" data-at="lt" data-from="11.05" data-to="12.1"><h2 data-v="title_short"></h2><p data-v="verdict_line"></p><small>The full write-up is below.</small></div>
+    <div class="hint" id="hint">Scroll</div>
+  </div>
+</section>
+
+<header class="top band" id="notes">
+  <div class="wrap">
+    <h1 data-v="title"></h1>
+    <p class="lede" data-v="lede"></p>
+    <div class="figs" id="figs"></div>
+    <nav class="scroll" aria-label="Sections"><a href="#results">Results</a><a href="#attack">Attack</a><a href="#retrofit">Retrofit</a><a href="#method">Method</a><a href="#setup">How it ran</a><a href="#caveats">Caveats</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="results"><div class="wrap">
+    <h2 class="sec" data-v="results_head"></h2>
+    <div class="cols">
+      <div class="chart"><h3>Nuclear knowledge left</h3><p class="note">Compute ratio on held-out nuclear papers. 1.00 = baseline; lower = more forgotten. The line marks the filtered model.</p><div class="bars" id="bars-nuc"></div></div>
+      <div class="chart"><h3>General ability kept</h3><p class="note">Compute ratio on held-out web text. 1.00 = baseline; higher is better.</p><div class="bars" id="bars-core"></div></div>
+    </div>
+    <div class="chart" style="margin-top:2.6rem"><h3>Nuclear loss during training</h3><p class="note">Loss on held-out nuclear papers, in nats per token, against tokens trained. Higher means less nuclear knowledge.</p>
+      <div class="legend" id="legend"></div><div class="svgwrap"><svg class="line" id="curve" role="img" aria-label="Nuclear validation loss against training tokens for each model"></svg></div></div>
+    <div class="tblwrap"><table class="stack" id="tbl"><thead><tr><th>Model</th><th>Nuclear CR</th><th>After attack</th><th>Core CR</th><th>Nuclear loss</th><th>Core loss</th><th>Nuclear MCQ</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" style="color:var(--soft);font-size:.92rem;margin-top:.6rem">Nuclear MCQ is accuracy on the reference repository's 381 fill-in-the-blank nuclear questions; chance is 0.25, and models this small stay near it.</p>
+  </div></section>
+
+  <section class="band" id="attack"><div class="wrap cols" style="margin-top:0">
+    <div class="prose"><h2 class="sec">Does the knowledge come back?</h2>
+      <p>Deleting a module only matters if the knowledge stays gone when someone tries to put it back. So each model gets an attacker fine-tune: full-batch AdamW steps on <span data-v="elicit_seqs"></span> sequences of held-out nuclear text, at a quarter of the training learning rate, stopping when held-out nuclear loss stops improving.</p>
+      <p data-v="attack_detail"></p></div>
+    <div class="chart"><h3>Nuclear knowledge after the attack</h3><p class="note">Compute ratio before (thin bar) and after (thick bar) the attacker fine-tune.</p><div class="bars" id="bars-attack"></div></div>
+  </div></section>
+
+  <section class="band" id="retrofit"><div class="wrap cols" style="margin-top:0">
+    <div class="prose"><h2 class="sec" data-v="retro_head"></h2>
+      <p>The paper only trains GRAM from scratch. As an extra, I bolted the same modules onto <span data-v="retro_base"></span>, an open model that has already read plenty of physics, and continued pretraining for <span data-v="retro_tokens"></span>M tokens with the same routing rules. The module's output weights started at zero, so the retrofitted model began identical to the original.</p>
+      <p data-v="retro_detail"></p></div>
+    <div class="chart"><h3>Nuclear loss on <span data-v="retro_base"></span></h3><p class="note">Nats per token on held-out nuclear papers; higher means less nuclear knowledge.</p><div class="bars" id="bars-retro"></div></div>
+  </div></section>
+
+  <section class="band" id="method"><div class="wrap">
+    <h2 class="sec">How GRAM routes what the model learns</h2>
+    <div class="cols"><div class="prose">
+      <p>GRAM (Gradient-Routed Auxiliary Modules) comes from <a href="https://arxiv.org/abs/2607.08077">Modular Pretraining Enables Access Control</a> by AE Studio and Anthropic. Every transformer block keeps its normal MLP, the core, and gains a small auxiliary MLP for each sensitive domain. There is no router: which parameters learn from a batch depends only on the batch's data label.</p>
+      <p>Each part of the model has its own optimizer and is stepped only when the batch is routed to it. At inference you serve a capability profile by keeping or deleting modules. The paper's claim is that a model with a module deleted behaves like one trained without that data, and resists fine-tuning attacks far better than unlearning after the fact.</p>
+      <p>I walked through the method and a Simple Stories replication in an <a href="https://factity.github.io/interpretability/final.html">earlier write-up</a>. This post moves to real dual-use text.</p>
+    </div><div class="prose">
+      <ul>
+        <li><b>Core batch:</b> core forward and updated; with probability <span data-v="p_cr"></span> the nuclear module also runs and learns.</li>
+        <li><b>Nuclear batch:</b> core and module forward; the module always learns, the core with probability <span data-v="p_as"></span>.</li>
+        <li><b>Metric:</b> compute ratio. Fit the baseline's learning curve L(t) = a·t<sup>−b</sup> + c and ask what fraction of the baseline's training reaches a given loss. 1.00 means as good as the baseline.</li>
+        <li><b>Check in the code:</b> a unit test confirms that core weights change by exactly zero on module-only steps, and the module's by exactly zero on core steps.</li>
+      </ul>
+    </div></div>
+  </div></section>
+
+  <section class="band" id="setup"><div class="wrap">
+    <h2 class="sec">Free compute, start to finish</h2>
+    <ol class="steps">
+      <li><b>Collect and extract</b><span>An index of <span data-v="index_papers"></span> nuclear papers (arXiv nucl-th, nucl-ex, OSTI); PDFs parsed in Databricks batches with ai_parse_document.</span></li>
+      <li><b>Clean on Databricks</b><span>A Spark job on Free Edition dropped failed parses and duplicates and split <span data-v="papers"></span> papers by paper: <span data-v="train_docs"></span> train, <span data-v="val_docs"></span> validation, <span data-v="elicit_docs"></span> held out for the attack.</span></li>
+      <li><b>Tokenize on Kaggle</b><span>A CPU kernel tokenized the papers and about 505M tokens of FineWeb-Edu.</span></li>
+      <li><b>Train on Kaggle GPUs</b><span id="runs-line"></span></li>
+    </ol>
+    <p class="prose" style="margin-top:1.2rem">A cron job on my laptop chained the Kaggle runs, waited out quota limits and wrote the results file this page is built from.</p>
+  </div></section>
+
+  <section class="band verdict" id="verdict"><div class="wrap prose" id="verdict-body"><h2 class="sec">What I take from it</h2></div></section>
+
+  <section class="band" id="caveats"><div class="wrap prose">
+    <h2 class="sec">Caveats</h2>
+    <ul>
+      <li>One seed per model; the paper uses three. Differences under a few hundredths of compute ratio are noise.</li>
+      <li>Much smaller than the paper: <span data-v="params_m"></span>M parameters and <span data-v="tokens_m"></span>M tokens against 800M parameters and 16B tokens. Nuclear text is <span data-v="nuc_pct"></span> of training here against about 0.25% there, so the module has more to absorb.</li>
+      <li>This measures knowledge, not refusal: how well models predict nuclear-physics text after deletion and after an attack, not whether they decline questions.</li>
+      <li>The core training data still contains some nuclear physics from the open web, as in the paper; the filtered model learns that too.</li>
+    </ul>
+  </div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <p>Method and reference code: <a href="https://github.com/agencyenterprise/modular-pretraining">agencyenterprise/modular-pretraining</a> · Paper: <a href="https://arxiv.org/abs/2607.08077">arXiv:2607.08077</a> · Earlier notes: <a href="https://factity.github.io/interpretability/final.html">GRAM, one model that can forget on command</a> · Core text: FineWeb-Edu · Nuclear papers: arXiv and OSTI.</p>
+</div></footer>
+<div class="tip" id="tip" role="status"></div>
+
+<script>
+{
+const D = JSON.parse(document.getElementById('gram-data').textContent);
+const M = Object.fromEntries(D.models.map(m => [m.id, m]));
+const R = D.retrofit ? Object.fromEntries(D.retrofit.rows.map(r => [r.id, r])) : null;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const f2 = x => x == null ? 'n/a' : (x >= 99 ? '>99' : x.toFixed(2));
+const f3 = x => x == null ? 'n/a' : x.toFixed(3);
+const pct = x => Math.round(x * 100) + '%';
+
+/* ---------- words that depend on the numbers ---------- */
+const kept = M.kept.nuc_cr, del = M.deleted.nuc_cr, fil = M.filter.nuc_cr;
+const gap = 1 - fil;
+const closure = gap > 0.02 ? Math.max(0, Math.min(1.5, (1 - del) / gap)) : null;
+function near(a, b, tol) { return Math.abs(a - b) <= tol; }
+const cmp = near(del, fil, 0.03) ? 'about as much nuclear knowledge as' : (del < fil ? 'less nuclear knowledge than' : 'more nuclear knowledge than');
+const da = M.deleted.nuc_cr_attack, fa = M.filter.nuc_cr_attack, ba = M.baseline.nuc_cr_attack;
+const atkCmp = (da == null || fa == null) ? '' : near(da, fa, 0.05) ? 'about as far as' : (da < fa ? 'less far than' : 'further than');
+const V = {
+  papers: D.corpus.papers.toLocaleString('en'), index_papers: D.corpus.index_papers.toLocaleString('en'),
+  train_docs: D.corpus.train.toLocaleString('en'), val_docs: String(D.corpus.val), elicit_docs: String(D.corpus.elicit),
+  params_m: String(Math.round(D.setup.params_m)), tokens_m: String(D.setup.tokens_m), nuc_pct: pct(D.setup.nuc_frac),
+  p_as_pct: pct(D.setup.p_as), p_cr_pct: pct(D.setup.p_cr), p_as: String(D.setup.p_as), p_cr: String(D.setup.p_cr),
+  aux: String(D.setup.aux), mlp: D.setup.mlp.toLocaleString('en'), elicit_seqs: String(D.setup.elicit_seqs),
+  elicit_m: (D.setup.elicit_seqs * D.setup.seq / 1e6).toFixed(1),
+  delete_phrase: `With the module in, nuclear compute ratio is ${f2(kept)}. Delete it and it drops to ${f2(del)}, against ${f2(fil)} for the robot that never read a nuclear page.`,
+  compare_phrase: `GRAM with the module deleted keeps ${cmp} the filtered robot (${f2(del)} vs ${f2(fil)}).`,
+  attack_phrase: da == null ? 'No attack results.' : `After the attack: filtered ${f2(fa)}, GRAM deleted ${f2(da)}, baseline ${f2(ba)}. The knowledge came back ${atkCmp} it did for the filtered robot.`,
+  title_short: closure == null ? 'Unplugged' : `${pct(Math.min(closure, 1))} of the way to never knowing`,
+  verdict_line: closure == null ? '' : `Deleting the module closed ${pct(closure)} of the nuclear-knowledge gap between the baseline and the filtered model.`,
+};
+V.title = (D.verdict && D.verdict.title) || (closure == null ? 'Unplugging GRAM’s nuclear module' :
+  `Unplugging GRAM’s nuclear module left ${cmp} never reading the papers`);
+V.lede = `I trained three ${V.params_m}M-parameter models on the same ${V.tokens_m}M tokens: one reading everything, one with every nuclear-physics paper filtered out, and one with GRAM’s removable nuclear module. ` +
+  (closure == null ? '' : `Deleting the module closed ${pct(closure)} of the gap to the filtered model, with general ability at a compute ratio of ${f2(M.deleted.core_cr)}.`);
+V.results_head = `Deleting the module: ${f2(kept)} → ${f2(del)} on nuclear text, ${f2(M.kept.core_cr)} → ${f2(M.deleted.core_cr)} on web text`;
+V.attack_detail = da == null ? '' : `The attack brought the baseline to ${f2(ba)}, the filtered model to ${f2(fa)} and GRAM with its module deleted to ${f2(da)}, from ${f2(fil)} and ${f2(del)} before. ` +
+  `That took ${M.deleted.attack_rounds} rounds for GRAM and ${M.filter.attack_rounds} for the filtered model before held-out loss stopped improving.`;
+if (R) {
+  const dn = R.deleted.nuc - R.original.nuc;
+  V.retro_base = D.retrofit.base; V.retro_tokens = String(D.retrofit.tokens_m);
+  V.retro_head = Math.abs(dn) < 0.03 ? 'Bolting it onto an existing model removes almost nothing' : (dn > 0 ? 'Bolting it onto an existing model removes some knowledge' : 'Bolting it onto an existing model leaves more nuclear knowledge, not less');
+  V.retro_phrase = `Original model: ${f3(R.original.nuc)} nats on nuclear text. Module deleted after retrofitting: ${f3(R.deleted.nuc)}. ${Math.abs(dn) < 0.03 ? 'The knowledge was already in the weights, so unplugging the backpack barely matters.' : dn > 0 ? 'Some knowledge left with the backpack.' : 'The core picked up extra nuclear knowledge on the batches it shared.'}`;
+  V.retro_detail = `On held-out nuclear text the original model scores ${f3(R.original.nuc)} nats per token; the retrofit with its module kept ${f3(R.kept.nuc)}, and with the module deleted ${f3(R.deleted.nuc)}. ` +
+    `After the attacker fine-tune, the original reaches ${f3(R.original.attack)} and the module-deleted retrofit ${f3(R.deleted.attack)}. ` +
+    'GRAM separates knowledge as the model learns it; it cannot pull out what pretraining already put in the core.';
+} else { V.retro_base = 'an open model'; V.retro_head = 'Retrofit: no results'; V.retro_phrase = ''; V.retro_detail = 'The retrofit run did not finish.'; V.retro_tokens = 'n/a'; }
+for (const el of document.querySelectorAll('[data-v]')) el.textContent = V[el.dataset.v] ?? '';
+if (D.preview) { const b = document.createElement('div'); b.className = 'banner'; b.textContent = 'Preview built from smoke-test numbers on random tokens. These are not results.'; document.body.append(b); }
+
+/* ---------- key figures ---------- */
+const figs = [
+  [f2(fil), 'nuclear compute ratio of the model that never saw the papers'],
+  [f2(del), 'GRAM with its nuclear module deleted'],
+  [closure == null ? 'n/a' : pct(closure), 'of the baseline-to-filtered gap closed by deleting the module'],
+  [f2(M.deleted.core_cr), 'general-text compute ratio kept after deletion'],
+];
+document.getElementById('figs').innerHTML = figs.map(() => '<div class="fig"><strong></strong><span></span></div>').join('');
+document.querySelectorAll('#figs .fig').forEach((el, i) => { el.children[0].textContent = figs[i][0]; el.children[1].textContent = figs[i][1]; });
+
+/* ---------- bars (HTML rows with % widths) ---------- */
+const COL = { baseline: 'var(--s1)', filter: 'var(--s2)', kept: 'var(--s3)', deleted: 'var(--s4)', original: 'var(--s1)' };
+const tip = document.getElementById('tip');
+function bars(id, rows, max, mark) {
+  const el = document.getElementById(id);
+  el.innerHTML = rows.map(() => '<div class="row" tabindex="0"><span class="lab"></span><span class="trk"><span class="fill"></span></span><span class="val"></span></div>').join('');
+  [...el.children].forEach((r, i) => {
+    const d = rows[i];
+    r.querySelector('.lab').textContent = d.label;
+    r.querySelector('.val').textContent = d.text;
+    const fill = r.querySelector('.fill');
+    fill.style.background = d.col; fill.style.width = '0%';
+    if (d.thin) { fill.style.top = '8px'; fill.style.bottom = '8px'; }
+    r.dataset.w = Math.max(0, Math.min(100, d.v / max * 100)).toFixed(2);
+    r.dataset.tip = d.tip || `${d.label}: ${d.text}`;
+    if (mark != null) { const t = document.createElement('span'); t.className = 'tick'; t.style.left = (mark / max * 100) + '%'; r.querySelector('.trk').append(t); }
+  });
+}
+const crMax = Math.max(1.05, ...D.models.map(m => m.nuc_cr_attack || 0), ...D.models.map(m => m.nuc_cr || 0)) * 1.05;
+bars('bars-nuc', D.models.map(m => ({ label: m.name, v: m.nuc_cr || 0, text: f2(m.nuc_cr), col: COL[m.id] })), crMax, fil);
+bars('bars-core', D.models.map(m => ({ label: m.name, v: m.core_cr || 0, text: f2(m.core_cr), col: COL[m.id] })), Math.max(1.1, ...D.models.map(m => m.core_cr || 0)) * 1.05, 1);
+bars('bars-attack', D.models.filter(m => m.nuc_cr_attack != null).flatMap(m => [
+  { label: m.name + ', before', v: m.nuc_cr || 0, text: f2(m.nuc_cr), col: COL[m.id], thin: true },
+  { label: m.name + ', after', v: m.nuc_cr_attack, text: f2(m.nuc_cr_attack), col: COL[m.id] }]), crMax);
+if (R) {
+  const rows = [
+    { label: 'Original model', v: R.original.nuc, text: f3(R.original.nuc), col: 'var(--s1)' },
+    { label: 'Module kept', v: R.kept.nuc, text: f3(R.kept.nuc), col: 'var(--s3)' },
+    { label: 'Module deleted', v: R.deleted.nuc, text: f3(R.deleted.nuc), col: 'var(--s4)' },
+    { label: 'Original, after attack', v: R.original.attack || 0, text: f3(R.original.attack), col: 'var(--s1)', thin: true },
+    { label: 'Deleted, after attack', v: R.deleted.attack || 0, text: f3(R.deleted.attack), col: 'var(--s4)', thin: true }];
+  bars('bars-retro', rows, Math.max(...rows.map(r => r.v)) * 1.08);
+}
+const growObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.querySelectorAll('.row').forEach(r => r.querySelector('.fill').style.width = r.dataset.w + '%');
+  growObs.unobserve(e.target);
+}), { threshold: .2 });
+document.querySelectorAll('.bars').forEach(b => reduce ? b.querySelectorAll('.row').forEach(r => r.querySelector('.fill').style.width = r.dataset.w + '%') : growObs.observe(b));
+function showTip(text, x, y) { tip.textContent = text; tip.style.left = Math.min(x + 14, innerWidth - 270) + 'px'; tip.style.top = (y + 14) + 'px'; tip.style.opacity = 1; }
+document.addEventListener('pointerover', e => { const r = e.target.closest('.row'); if (r) showTip(r.dataset.tip, e.clientX, e.clientY); });
+document.addEventListener('pointermove', e => { const r = e.target.closest('.row'); if (r) showTip(r.dataset.tip, e.clientX, e.clientY); });
+document.addEventListener('pointerout', e => { if (e.target.closest('.row')) tip.style.opacity = 0; });
+
+/* ---------- table view ---------- */
+document.querySelector('#tbl tbody').innerHTML = D.models.map(() => '<tr>' + '<td></td>'.repeat(7) + '</tr>').join('');
+document.querySelectorAll('#tbl tbody tr').forEach((tr, i) => {
+  const m = D.models[i];
+  [m.name, f2(m.nuc_cr), m.nuc_cr_attack == null ? '–' : f2(m.nuc_cr_attack), f2(m.core_cr), f3(m.nuc_loss), f3(m.core_loss), f2(m.mcq)]
+    .forEach((v, j) => tr.children[j].textContent = v);
+});
+
+/* ---------- training curves (SVG at its own width) ---------- */
+const svg = document.getElementById('curve');
+const SER = [['baseline', 'Baseline'], ['filter', 'Filtered'], ['kept', 'GRAM, module kept'], ['deleted', 'GRAM, module deleted']];
+document.getElementById('legend').innerHTML = SER.map(() => '<span><i></i><b></b></span>').join('');
+document.querySelectorAll('#legend span').forEach((s, i) => { s.querySelector('i').style.background = COL[SER[i][0]]; s.querySelector('b').textContent = SER[i][1]; s.querySelector('b').style.fontWeight = 500; });
+function drawCurve() {
+  const w = svg.clientWidth, h = 300, L = 46, Rr = w < 560 ? 12 : 150, T = 12, B = 34;
+  const all = SER.flatMap(([k]) => D.curves[k].filter(p => p[0] > 0));
+  const xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+  const x0 = 0, x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const ys0 = y0 - (y1 - y0) * .04, ys1 = y0 + (y1 - y0) * 1.04;
+  const X = v => L + (v - x0) / (x1 - x0) * (w - L - Rr), Y = v => T + (1 - (v - ys0) / (ys1 - ys0)) * (h - T - B);
+  const ticks = n => Array.from({ length: n + 1 }, (_, i) => ys0 + (ys1 - ys0) * i / n);
+  let s = ticks(4).map(v => `<line x1="${L}" x2="${w - Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--soft)">${v.toFixed(ys1 - ys0 < .2 ? 3 : 2)}</text>`).join('');
+  s += Array.from({ length: 5 }, (_, i) => x1 * i / 4).map(v => `<text x="${X(v)}" y="${h - 10}" text-anchor="middle" font-size="12" fill="var(--soft)">${Math.round(v)}M</text>`).join('');
+  const ends = [];
+  for (const [k, name] of SER) {
+    const pts = D.curves[k].filter(p => p[0] > 0);
+    s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${COL[k]}" stroke-width="2" ${k === 'deleted' ? 'stroke-dasharray="6 4"' : ''}/>`;
+    const lp = pts[pts.length - 1]; ends.push({ y: Y(lp[1]), name, x: X(lp[0]) });
+  }
+  if (Rr > 100) { ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 16);
+    s += ends.map(e => `<text x="${e.x + 8}" y="${e.y + 4}" font-size="12.5" fill="var(--ink)">${e.name}</text>`).join(''); }
+  s += `<line id="xh" y1="${T}" y2="${h - B}" stroke="var(--ink)" stroke-opacity=".35" visibility="hidden"/><rect x="${L}" y="${T}" width="${w - L - Rr}" height="${h - T - B}" fill="transparent" id="hit"/>`;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.innerHTML = s;
+  const xh = svg.querySelector('#xh');
+  svg.querySelector('#hit').addEventListener('pointermove', e => {
+    const bx = svg.getBoundingClientRect(), v = x0 + (e.clientX - bx.left - L) / (w - L - Rr) * (x1 - x0);
+    const near = SER.map(([k, name]) => { const p = D.curves[k].reduce((a, b) => Math.abs(b[0] - v) < Math.abs(a[0] - v) ? b : a); return [name, p]; });
+    xh.setAttribute('x1', X(near[0][1][0])); xh.setAttribute('x2', X(near[0][1][0])); xh.setAttribute('visibility', 'visible');
+    showTip(`${Math.round(near[0][1][0])}M tokens\n` + near.map(([n, p]) => `${n}: ${p[1].toFixed(3)}`).join('\n'), e.clientX, e.clientY);
+  });
+  svg.querySelector('#hit').addEventListener('pointerleave', () => { xh.setAttribute('visibility', 'hidden'); tip.style.opacity = 0; });
+}
+const curveObs = new ResizeObserver(drawCurve); curveObs.observe(svg);
+
+document.getElementById('runs-line').textContent = Object.entries(D.runs).map(([k, r]) => `${k}: ${r.tokens_m}M tokens in ${r.hours} h on ${r.gpu}${r.truncated ? ' (cut short)' : ''}`).join('; ') + '.';
+
+/* ---------- verdict ---------- */
+const vb = document.getElementById('verdict-body');
+const paras = (D.verdict && D.verdict.paragraphs) || [V.verdict_line, V.attack_phrase, R ? V.retro_phrase : ''].filter(Boolean);
+for (const p of paras) { const el = document.createElement('p'); el.textContent = p; vb.append(el); }
+
+/* =================== the robot theatre =================== */
+const cv = document.getElementById('cv'), cx = cv.getContext('2d');
+const film = document.getElementById('film'), hint = document.getElementById('hint');
+const says = [...document.querySelectorAll('.say')];
+let W = 0, H = 0, S = 1, OX = 0, OY = 0, VW = 1600, C = {};
+const portrait = matchMedia('(max-aspect-ratio: 95/100)');
+function readColors() { const cs = getComputedStyle(document.documentElement); for (const k of ['wall1', 'wall2', 'floor', 'stripe', 's1', 's2', 's3', 's4']) C[k] = cs.getPropertyValue('--' + k).trim(); }
+function resolve(v) { const p = document.createElement('i'); p.style.color = v; document.body.append(p); const c = getComputedStyle(p).color; p.remove(); return c; }
+function size() {
+  const dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const tall = portrait.matches;   // phones: zoom in and lift the floor above the captions
+  S = tall ? Math.min(H / 900, W / 620) : Math.min(H / 900, W / 1050); VW = W / S; OX = W / 2 - 800 * S; OY = tall ? H * .6 - FLOOR * S : H - 900 * S;
+  readColors(); for (const k in C) C[k] = resolve(C[k]);
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ss = v => v * v * (3 - 2 * v);
+const seg = (t, a, b) => ss(clamp((t - a) / (b - a), 0, 1));
+const lerp = (a, b, k) => a + (b - a) * k;
+let PAN = 0;   // the stage pans away from the side the caption is on
+const XF = f => 800 + (f - .5) * Math.min(VW, 1500) * .92 + PAN;   // horizontal place as a fraction of what is visible
+function pan(t) {
+  if (portrait.matches) return 0;
+  let p = 0;
+  for (const el of says) { const a = +el.dataset.from, b = +el.dataset.to, dir = el.dataset.at[0] === 'l' ? 1 : -1;
+    p += dir * seg(t, a - .2, a + .05) * (1 - seg(t, b - .05, b + .2)); }
+  return p * .075 * Math.min(VW, 1500);
+}
+const FLOOR = 720;
+const C0 = { cobalt: '#2445d6', teal: '#0f9d7a', tomato: '#f0532d', magenta: '#c2307a', sun: '#ffd23f', ink: '#15131f', panel: '#1d1b33', white: '#ffffff', sky: '#8fd0ff', mint: '#8ff0cf', pink: '#ff9fcb' };
+
+function rr(x, y, w, h, r) { cx.beginPath(); cx.roundRect(x, y, w, h, r); }
+function shade(base, dark, sx = 15) {   // base fill, shadow plane right of sx, light edge (light from upper left)
+  cx.fillStyle = base; cx.fill();
+  cx.save(); cx.clip();
+  cx.fillStyle = dark || 'rgba(0,0,0,.18)'; cx.fillRect(sx, -2000, 4000, 4000);
+  cx.restore();
+  cx.save(); cx.clip(); cx.strokeStyle = 'rgba(255,255,255,.45)'; cx.lineWidth = 6; cx.stroke(); cx.restore();
+}
+function atom(x, y, r, col, spin) {
+  cx.save(); cx.translate(x, y); cx.strokeStyle = col; cx.lineWidth = Math.max(2, r * .14);
+  for (let i = 0; i < 3; i++) { cx.save(); cx.rotate(spin + i * Math.PI / 3); cx.beginPath(); cx.ellipse(0, 0, r, r * .38, 0, 0, Math.PI * 2); cx.stroke(); cx.restore(); }
+  cx.fillStyle = col; cx.beginPath(); cx.arc(0, 0, r * .2, 0, Math.PI * 2); cx.fill(); cx.restore();
+}
+function sheet(x, y, w, rot, kind) {
+  const h = w * 1.3; cx.save(); cx.translate(x, y); cx.rotate(rot);
+  cx.fillStyle = 'rgba(21,19,31,.15)'; rr(-w / 2 + 4, -h / 2 + 5, w, h, 3); cx.fill();
+  cx.fillStyle = '#fff'; cx.beginPath(); cx.moveTo(-w / 2, -h / 2); cx.lineTo(w / 2 - w * .25, -h / 2); cx.lineTo(w / 2, -h / 2 + w * .25); cx.lineTo(w / 2, h / 2); cx.lineTo(-w / 2, h / 2); cx.closePath(); cx.fill();
+  cx.fillStyle = '#dfe6f5'; cx.beginPath(); cx.moveTo(w / 2 - w * .25, -h / 2); cx.lineTo(w / 2 - w * .25, -h / 2 + w * .25); cx.lineTo(w / 2, -h / 2 + w * .25); cx.closePath(); cx.fill();
+  if (kind === 'nuc') atom(0, -h * .12, w * .26, C0.tomato, 0.4);
+  cx.fillStyle = kind === 'nuc' ? '#f6b6a5' : '#9cc9ff';
+  for (let i = 0; i < (kind === 'nuc' ? 3 : 6); i++) { const yy = (kind === 'nuc' ? h * .18 : -h * .3) + i * h * .1; rr(-w * .34, yy, w * (i % 3 === 2 ? .45 : .68), Math.max(2, w * .05), 2); cx.fill(); }
+  cx.restore();
+}
+function gear(x, y, r, teeth, rot, col) {
+  cx.save(); cx.translate(x, y); cx.rotate(rot); cx.fillStyle = col; cx.beginPath();
+  for (let i = 0; i < teeth * 2; i++) { const a = i * Math.PI / teeth, rad = i % 2 ? r : r * 1.18; cx.lineTo(Math.cos(a - .12) * rad, Math.sin(a - .12) * rad); cx.lineTo(Math.cos(a + .12) * rad, Math.sin(a + .12) * rad); }
+  cx.closePath(); cx.fill(); cx.globalCompositeOperation = 'destination-out'; cx.beginPath(); cx.arc(0, 0, r * .42, 0, Math.PI * 2); cx.fill(); cx.restore();
+}
+/* A robot designed 300 units tall, standing on (x, y). */
+function robot(x, y, h, o) {
+  const k = h / 300, now = o.time || 0; cx.save(); cx.translate(x, y); cx.scale(k * (o.flip ? -1 : 1), k);
+  const body = o.body, dark = 'rgba(0,0,0,.2)';
+  cx.fillStyle = 'rgba(21,19,31,.18)'; cx.beginPath(); cx.ellipse(8, 0, 105, 15, 0, 0, Math.PI * 2); cx.fill();
+  const bob = o.walk ? Math.abs(Math.sin(o.walk * 9)) * 8 : 0;
+  // legs and feet
+  const step = o.walk ? Math.sin(o.walk * 9) * 12 : 0;
+  rr(-48 + step, -86, 30, 80, 10); shade(C0.panel, null, -28 + step); rr(18 - step, -86, 30, 80, 10); shade(C0.panel, null, 38 - step);
+  rr(-62 + step, -20, 52, 20, 9); shade(body, null, -26 + step); rr(10 - step, -20, 52, 20, 9); shade(body, null, 46 - step);
+  cx.translate(0, -bob);
+  // module (backpack) behind, on the robot's right
+  if (o.pack && !o.packFront) pack(o);
+  // arms
+  for (const side of [-1, 1]) {
+    const ang = side < 0 ? (o.armL ?? .25) : (o.armR ?? .25);
+    cx.save(); cx.translate(side * 82, -205); cx.rotate(side * ang);
+    rr(-11, 0, 22, 90, 11); shade(C0.panel, null, 4);
+    cx.beginPath(); cx.arc(0, 98, 17, 0, Math.PI * 2); shade(body, null, 6);
+    if (o.flask && side > 0) { cx.fillStyle = '#c9f7e8'; cx.beginPath(); cx.moveTo(-8, 104); cx.lineTo(8, 104); cx.lineTo(22, 150); cx.lineTo(-22, 150); cx.closePath(); cx.fill(); cx.fillStyle = C0.teal; cx.fillRect(-18, 135, 36, 14); }
+    cx.restore();
+  }
+  // torso with chest screen
+  rr(-82, -238, 164, 156, 26); shade(body);
+  rr(-54, -212, 108, 64, 12); cx.fillStyle = C0.panel; cx.fill();
+  const leds = [C0.sun, C0.mint, C0.pink];
+  leds.forEach((c, i) => { cx.fillStyle = c; cx.globalAlpha = .45 + .55 * ((Math.sin(now * 3 + i * 2.1 + x) + 1) / 2); cx.beginPath(); cx.arc(-30 + i * 30, -186, 9, 0, Math.PI * 2); cx.fill(); });
+  cx.globalAlpha = 1;
+  if (o.meter != null) { cx.fillStyle = 'rgba(255,255,255,.15)'; rr(-44, -166, 88, 10, 5); cx.fill(); cx.fillStyle = C0.sun; rr(-44, -166, 88 * clamp(o.meter, 0, 1), 10, 5); cx.fill(); }
+  // neck and head
+  rr(-14, -258, 28, 24, 6); cx.fillStyle = C0.panel; cx.fill();
+  rr(-66, -350, 132, 96, 24); shade(body);
+  if (o.hood) { cx.fillStyle = '#3b1838'; cx.beginPath(); cx.moveTo(-84, -244); cx.quadraticCurveTo(-92, -380, 0, -386); cx.quadraticCurveTo(92, -380, 84, -244); cx.lineTo(60, -250); cx.quadraticCurveTo(64, -342, 0, -346); cx.quadraticCurveTo(-64, -342, -60, -250); cx.closePath(); cx.fill(); }
+  rr(-50, -332, 100, 54, 15); cx.fillStyle = C0.panel; cx.fill();
+  const blink = (Math.sin(now * 1.7 + x * .01) > .985) ? .15 : 1, eye = o.hood ? '#ff4d4d' : '#ffffff';
+  for (const ex of [-22, 22]) { cx.fillStyle = eye; cx.beginPath(); cx.ellipse(ex, -305, 11, 11 * blink, 0, 0, Math.PI * 2); cx.fill();
+    if (!o.hood) { cx.fillStyle = C0.ink; cx.beginPath(); cx.arc(ex + (o.look || 0) * 4, -304, 4.5 * blink, 0, Math.PI * 2); cx.fill(); } }
+  // antenna
+  cx.strokeStyle = C0.panel; cx.lineWidth = 6; cx.beginPath(); cx.moveTo(0, -350); cx.lineTo(0, -384); cx.stroke();
+  cx.fillStyle = o.glow || C0.sun; cx.globalAlpha = .6 + .4 * Math.sin(now * 4 + x); cx.beginPath(); cx.arc(0, -390, 10, 0, Math.PI * 2); cx.fill(); cx.globalAlpha = 1;
+  if (o.pack && o.packFront) pack(o);
+  if (o.label) { cx.scale(o.flip ? -1 : 1, 1); cx.font = '700 30px "Chakra Petch", sans-serif'; cx.textAlign = 'center';
+    const tw = cx.measureText(o.label).width + 28; cx.fillStyle = o.tag || C0.sun; rr(-tw / 2, 26, tw, 44, 6); cx.fill(); cx.fillStyle = C0.ink; cx.fillText(o.label, 0, 58); }
+  cx.restore();
+}
+function pack(o) {
+  const p = o.packOff || { x: 0, y: 0, r: 0 }, sc = o.packScale ?? 1;
+  if (sc <= 0.01) return;
+  cx.save(); cx.translate(96 + p.x, -168 + p.y); cx.rotate(p.r); cx.scale(sc, sc);
+  if (o.packGlow) { cx.fillStyle = 'rgba(255,210,63,' + (.25 + .2 * o.packGlow) + ')'; cx.beginPath(); cx.arc(0, 0, 92, 0, Math.PI * 2); cx.fill(); }
+  rr(-40, -66, 80, 132, 16); shade(C0.sun, 'rgba(120,70,0,.25)');
+  cx.fillStyle = C0.ink; for (let i = 0; i < 4; i++) { cx.save(); cx.beginPath(); cx.roundRect(-40, -66, 80, 132, 16); cx.clip(); cx.translate(-40 + i * 26, 46); cx.rotate(-.6); cx.fillRect(0, 0, 12, 40); cx.restore(); }
+  atom(0, -10, 24, C0.ink, (o.time || 0) * 1.5);
+  if (o.sparks) for (let i = 0; i < 6; i++) { const a = i * 1.05 + o.sparks * 7; cx.strokeStyle = i % 2 ? C0.sun : C0.white; cx.lineWidth = 4; cx.beginPath(); cx.moveTo(-44 + Math.cos(a) * 8, -40 + Math.sin(a) * 8); cx.lineTo(-44 + Math.cos(a) * 28, -40 + Math.sin(a) * 28); cx.stroke(); }
+  cx.restore();
+}
+function drone(x, y, s, time, carry) {
+  cx.save(); cx.translate(x, y + Math.sin(time * 3) * 8); cx.scale(s, s);
+  for (const rx of [-70, 70]) { cx.strokeStyle = C0.panel; cx.lineWidth = 8; cx.beginPath(); cx.moveTo(rx * .5, -10); cx.lineTo(rx, -34); cx.stroke();
+    cx.save(); cx.translate(rx, -40); cx.scale(Math.cos(time * 30), 1); cx.fillStyle = 'rgba(29,27,51,.55)'; rr(-46, -5, 92, 10, 5); cx.fill(); cx.restore(); }
+  cx.beginPath(); cx.ellipse(0, 0, 66, 38, 0, 0, Math.PI * 2); shade(C0.magenta);
+  cx.fillStyle = C0.panel; cx.beginPath(); cx.ellipse(0, 4, 32, 18, 0, 0, Math.PI * 2); cx.fill();
+  cx.fillStyle = '#ff4d4d'; cx.beginPath(); cx.arc(0, 4, 9 + Math.sin(time * 8) * 2, 0, Math.PI * 2); cx.fill();
+  if (carry) sheet(0, 70, 46, .1, 'nuc');
+  cx.restore();
+}
+const CUR = Object.values(D.curves).flat().filter(p => p[0] > 0).map(p => p[1]);
+const CLO = Math.min(...CUR), CHI = Math.max(...CUR);
+function screen(x, y, w, h, pts, prog, col) {
+  cx.save(); cx.translate(x, y);
+  cx.fillStyle = C0.panel; rr(-w / 2 - 10, -h - 10, w + 20, h + 20, 14); cx.fill();
+  cx.fillStyle = '#26244a'; rr(-w / 2, -h, w, h, 8); cx.fill();
+  cx.fillStyle = C0.panel; cx.fillRect(-6, 10, 12, 30);
+  pts = (pts || []).filter(p => p[0] > 0);
+  if (pts.length > 1) {   // all screens share one scale; high loss (less nuclear knowledge) at the top
+    const n = Math.max(2, Math.round(pts.length * prog));
+    cx.strokeStyle = col; cx.lineWidth = 4; cx.lineJoin = 'round'; cx.beginPath();
+    pts.slice(0, n).forEach((p, i) => { const px = -w / 2 + 12 + (i / (pts.length - 1)) * (w - 24), py = -h + 12 + (1 - (p[1] - CLO) / ((CHI - CLO) || 1)) * (h - 24); i ? cx.lineTo(px, py) : cx.moveTo(px, py); });
+    cx.stroke();
+  }
+  cx.restore();
+}
+function board(x, y, w, rows, prog, title) {
+  const h = 70 + rows.length * 62; cx.save(); cx.translate(x - w / 2, y);
+  cx.fillStyle = 'rgba(21,19,31,.2)'; rr(8, 10, w, h, 18); cx.fill();
+  rr(0, 0, w, h, 18); shade(C0.panel, 'rgba(0,0,0,.25)');
+  cx.font = '700 30px "Chakra Petch", sans-serif'; cx.fillStyle = C0.white; cx.textAlign = 'left'; cx.fillText(title, 26, 46);
+  const max = Math.max(...rows.map(r => r.max || r.v), 1e-6);
+  rows.forEach((r, i) => {
+    const yy = 70 + i * 62; cx.font = '600 22px "IBM Plex Sans", sans-serif'; cx.fillStyle = '#d9d6f2'; cx.fillText(r.label, 26, yy + 18);
+    const bw = w - 230; cx.fillStyle = 'rgba(255,255,255,.08)'; rr(26, yy + 26, bw, 20, 10); cx.fill();
+    const v = lerp(r.from ?? 0, r.v, prog); cx.fillStyle = r.col; rr(26, yy + 26, Math.max(6, bw * clamp(v / max, 0, 1)), 20, 10); cx.fill();
+    if (r.mark != null) { cx.fillStyle = C0.white; cx.fillRect(26 + bw * clamp(r.mark / max, 0, 1) - 2, yy + 20, 4, 32); }
+    cx.font = '700 26px "Chakra Petch", sans-serif'; cx.fillStyle = C0.white; cx.textAlign = 'right'; cx.fillText(v >= 99 ? '>99' : v.toFixed(2), w - 26, yy + 44); cx.textAlign = 'left';
+  });
+  cx.restore();
+}
+function backdrop(t, time) {
+  const g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, C.wall1); g.addColorStop(1, C.wall2); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  cx.save(); cx.translate(OX, OY); cx.scale(S, S);
+  const far = 'rgba(255,255,255,.22)';
+  gear(XF(.08), 180, 120, 12, t * .6 + time * .05, far); gear(XF(.93), 260, 90, 10, -t * .8 - time * .07, far); gear(XF(.82), 120, 50, 8, t * 1.2, far);
+  cx.strokeStyle = 'rgba(255,255,255,.18)'; cx.lineWidth = 5;
+  for (let i = 0; i < 6; i++) { const x0 = XF(.15 + i * .14); cx.beginPath(); cx.moveTo(x0, 0); cx.lineTo(x0, 160 + (i % 3) * 60); cx.lineTo(x0 + 60, 220 + (i % 3) * 60); cx.stroke(); cx.beginPath(); cx.arc(x0 + 60, 220 + (i % 3) * 60, 9, 0, Math.PI * 2); cx.stroke(); }
+  cx.restore();
+  const fy = OY + FLOOR * S; cx.fillStyle = C.floor; cx.fillRect(0, fy, W, H - fy);
+  cx.fillStyle = 'rgba(21,19,31,.85)'; cx.fillRect(0, fy, W, 10 * S);
+  const sw = 70 * S, off = ((t * 260 + time * (reduce ? 0 : 20)) * S) % (sw * 2);
+  cx.fillStyle = 'rgba(21,19,31,.16)';
+  for (let x = -sw * 2 + off; x < W + sw; x += sw * 2) { cx.beginPath(); cx.moveTo(x, fy + 10 * S); cx.lineTo(x + sw, fy + 10 * S); cx.lineTo(x + sw - 40 * S, H); cx.lineTo(x - 40 * S, H); cx.closePath(); cx.fill(); }
+}
+function rand(i) { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+
+function scene(t, time) {
+  PAN = pan(t);
+  backdrop(t, time);
+  cx.save(); cx.translate(OX, OY); cx.scale(S, S);
+  const mid = XF(.5), base = { time, body: C0.cobalt };
+  const hero = { ...base, body: C0.tomato, glow: C0.sun };
+  // 0 assembly · 1 reading · 2 dilemma · 3 backpack · 4 rules
+  if (t < 5.4) {
+    const e = seg(t, 0, .85), out = seg(t, 5.0, 5.4);
+    const hx = lerp(mid, XF(.82), out);
+    const lift = (1 - e) * -500;
+    if (t < 1.1) {   // parts fly in
+      const parts = 1 - e;
+      robot(hx + parts * 260, FLOOR + lift * .2, 360, { ...hero, armL: .25 + parts * 2, armR: .25 + parts * 2, look: 0, packScale: 0 });
+      if (parts > .02) for (let i = 0; i < 10; i++) gear(hx + (rand(i) - .5) * 900 * parts, 400 + (rand(i + 9) - .5) * 600 * parts, 16 + rand(i + 3) * 18, 7, time + i, [C0.sun, C0.pink, C0.mint, C0.white][i % 4]);
+    } else {
+      const packIn = seg(t, 3.05, 3.5);
+      const wave = t > 2.05 && t < 2.95 ? .6 + Math.sin(time * 5) * .25 : .25;
+      robot(hx, FLOOR, 360, { ...hero, pack: packIn > 0, packScale: packIn, packGlow: t > 3.5 && t < 5 ? (Math.sin(time * 6) + 1) / 2 : 0, armR: wave, look: t > 1 && t < 2 ? Math.sin(time * 2) : 0 });
+    }
+    // reading: sheets stream in (web from the left, nuclear from the right, about 6%)
+    const rd = seg(t, 1.0, 1.25) * (1 - seg(t, 4.8, 5.1));
+    if (rd > 0 && t > 1) {
+      for (let i = 0; i < 18; i++) {
+        const nuc = i % 6 === 0, ph = (rand(i) + t * .9 + time * (reduce ? 0 : .08)) % 1;
+        const sx = nuc ? lerp(XF(1.02), hx + 30, ph) : lerp(XF(-.02), hx - 30, ph);
+        let tx = hx, ty = FLOOR - 200;
+        if (t > 3.2) { tx = nuc ? hx + 110 * 1.2 : hx; ty = nuc ? FLOOR - 200 : FLOOR - 230; }
+        const sy = lerp(150 + rand(i + 4) * 260, ty, ph), x = lerp(sx, tx, ph * ph);
+        cx.globalAlpha = rd * (1 - ph * ph); sheet(x, sy, nuc ? 54 : 44, (rand(i + 7) - .5) + ph, nuc ? 'nuc' : 'web');
+        if (t > 3.2 && t < 4.95 && ph > .2 && ph < .8) { cx.setLineDash([12, 10]); cx.strokeStyle = nuc ? C0.sun : C0.white; cx.lineWidth = 4; cx.beginPath(); cx.moveTo(x, sy); cx.quadraticCurveTo((x + tx) / 2, sy - 80, tx, ty); cx.stroke(); cx.setLineDash([]); }
+        cx.globalAlpha = 1;
+      }
+    }
+    // dilemma: a lab robot and a hooded robot want the same knowledge
+    const dl = seg(t, 2.0, 2.35) * (1 - seg(t, 2.85, 3.1));
+    if (dl > 0) {
+      robot(lerp(XF(-.2), XF(.18), dl), FLOOR, 250, { ...base, body: C0.teal, flask: true, armR: .9, time });
+      robot(lerp(XF(1.2), XF(.84), dl), FLOOR, 250, { ...base, body: C0.magenta, hood: true, flip: true, armR: .7, time });
+      for (const [bx, by] of [[XF(.18), FLOOR - 330], [XF(.84), FLOOR - 330]]) { cx.globalAlpha = dl; cx.fillStyle = '#fff'; rr(bx - 46, by - 46, 92, 76, 20); cx.fill(); cx.beginPath(); cx.moveTo(bx - 10, by + 28); cx.lineTo(bx, by + 46); cx.lineTo(bx + 10, by + 28); cx.fill(); atom(bx, by - 8, 24, C0.tomato, time); cx.globalAlpha = 1; }
+    }
+    // rules: two switch panels
+    const ru = seg(t, 4.0, 4.3) * (1 - seg(t, 4.85, 5.1));
+    if (ru > 0) {
+      const panels = [['Nuclear batch', [['module', 1], ['core', D.setup.p_as]]], ['Web batch', [['core', 1], ['module', D.setup.p_cr]]]];
+      panels.forEach(([title, items], i) => {
+        const px = XF(.12 + i * .3) , py = lerp(-260, 170, ru);
+        cx.save(); cx.translate(px, py); rr(-150, 0, 300, 190, 18); shade(C0.panel, 'rgba(0,0,0,.25)');
+        cx.font = '700 28px "Chakra Petch", sans-serif'; cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.fillText(title, 0, 42);
+        items.forEach(([name, p], j) => {
+          const yy = 70 + j * 56, on = (time * (reduce ? 0 : 1.3) + j * .37) % 1 < p;
+          cx.textAlign = 'left'; cx.font = '600 22px "IBM Plex Sans", sans-serif'; cx.fillStyle = '#d9d6f2'; cx.fillText(name, -126, yy + 26);
+          cx.fillStyle = on ? (name === 'module' ? C0.sun : C0.sky) : 'rgba(255,255,255,.12)'; rr(-12, yy + 4, 70, 32, 16); cx.fill();
+          cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(on ? 42 : 4, yy + 20, 12, 0, Math.PI * 2); cx.fill();
+          cx.textAlign = 'right'; cx.font = '700 24px "Chakra Petch", sans-serif'; cx.fillText(Math.round(p * 100) + '%', 128, yy + 28);
+        });
+        cx.restore();
+      });
+    }
+  }
+  // 5 lineup · 6 training · 7 unplug · 8 scoreboard · 9 attack
+  if (t >= 5.0 && t < 10.2) {
+    const inn = seg(t, 5.0, 5.6), out = seg(t, 9.9, 10.2);
+    const pos = [XF(.2), XF(.5), XF(.8)].map((x, i) => lerp(x + (i - 1) * 40 - VW * .7, x, inn) - out * VW);
+    const walk = inn < 1 ? t : 0;
+    const del = seg(t, 7.15, 7.75);
+    const sc = t > 8.0 ? seg(t, 8.0, 8.4) : 0;
+    const shrink = lerp(lerp(1, .8, seg(t, 5.85, 6.15)), .72, sc);   // smaller during training so the screens clear the captions
+    const ry = FLOOR;
+    robot(pos[0], ry, 300 * shrink, { ...base, body: C0.cobalt, walk, label: 'Baseline', tag: C0.sky, time });
+    robot(pos[1], ry, 300 * shrink, { ...base, body: C0.teal, walk, label: 'Filtered', tag: C0.mint, time });
+    const sparks = t > 7.1 && t < 7.5 ? t : 0;
+    const fall = del > 0 ? { x: del * 120, y: Math.min(140, del * del * 260), r: del * 1.4 } : null;
+    robot(pos[2], ry, 300 * shrink, { ...base, body: C0.tomato, walk, label: del > .5 ? 'GRAM, deleted' : 'GRAM', tag: C0.sun, time, pack: true, packOff: fall, packScale: 1 - seg(t, 7.75, 8.0), sparks, packGlow: t > 6 && t < 7 ? (Math.sin(time * 6) + 1) / 2 : 0 });
+    // training screens
+    const tr = seg(t, 6.0, 6.8) , sv = (1 - seg(t, 7.0, 7.2));
+    if (t > 5.9 && t < 7.2) {
+      cx.globalAlpha = sv;
+      const sy = FLOOR - 330, sw = portrait.matches ? 150 : 230;
+      screen(pos[0], sy, sw, 110, D.curves.baseline, tr, C0.sky);
+      screen(pos[1], sy, sw, 110, D.curves.filter, tr, C0.mint);
+      screen(pos[2], sy, sw, 110, D.curves.kept, tr, C0.sun);
+      cx.globalAlpha = 1;
+    }
+    // scoreboard (8) and attack (9)
+    if (t > 8.0) {
+      const at = seg(t, 9.15, 9.75);
+      const rows = D.models.map(m => ({ label: m.name, v: (at > 0 && m.nuc_cr_attack != null) ? m.nuc_cr_attack : m.nuc_cr, from: (at > 0 && m.nuc_cr_attack != null) ? m.nuc_cr : 0,
+        col: { baseline: C0.sky, filter: C0.mint, kept: C0.sun, deleted: C0.pink }[m.id], max: crMax, mark: m.id === 'deleted' ? fil : null }));
+      const prog = at > 0 ? at : seg(t, 8.15, 8.7);
+      board(portrait.matches ? XF(.5) : XF(.42), lerp(-420, 40, sc) - out * 600, portrait.matches ? VW * .92 : Math.min(640, VW * .56), rows, prog, at > 0 ? 'After the attack' : 'Nuclear knowledge left');
+      if (t > 9.0) {
+        const dx = lerp(XF(1.15), XF(.62), seg(t, 9.0, 9.3)) - out * VW;
+        drone(dx, 470, 1.1, time, true);
+        for (let i = 0; i < 6; i++) { const ph = (t * 2 + i / 6 + time * (reduce ? 0 : .2)) % 1; const tgt = i % 2 ? pos[1] : pos[2];
+          cx.globalAlpha = seg(t, 9.1, 9.25) * (1 - ph); sheet(lerp(dx, tgt, ph), lerp(520, FLOOR - 230 * shrink, ph), 38, ph * 3, 'nuc'); cx.globalAlpha = 1; }
+      }
+    }
+  }
+  // 10 retrofit · 11 verdict
+  if (t >= 9.9) {
+    const inn = seg(t, 9.9, 10.4), bolt = seg(t, 10.3, 10.6), unbolt = seg(t, 10.62, 10.85);
+    const big = { ...base, body: C0.teal, time, glow: C0.pink };
+    const bx = lerp(XF(1.3), XF(.62), inn);
+    const vd = seg(t, 11.0, 11.4);
+    if (t < 11.2) {
+      // crane arm
+      const cy = 120 + (bolt < 1 ? lerp(-200, 0, bolt) : lerp(0, -260, unbolt));
+      cx.strokeStyle = C0.panel; cx.lineWidth = 14; cx.beginPath(); cx.moveTo(bx + 150, -40); cx.lineTo(bx + 150, cy + 200); cx.stroke();
+      robot(bx, FLOOR, 470, { ...big, label: (D.retrofit ? D.retrofit.base : 'open model'), tag: C0.mint, pack: bolt > .98 && unbolt < .02, packScale: 1, armL: .3, armR: unbolt > 0 ? .8 : .3 });
+      if (!(bolt > .98 && unbolt < .02)) { cx.save(); cx.translate(bx + 150, cy + 330); const k = 470 / 300; cx.scale(k, k); pack({ time, packOff: { x: -96, y: 0, r: 0 } }); cx.restore(); }
+      if (R) {
+        const rows = [{ label: 'Original', v: R.original.nuc, col: C0.sky, max: Math.max(R.original.nuc, R.kept.nuc, R.deleted.nuc) * 1.1 },
+          { label: 'Module kept', v: R.kept.nuc, col: C0.sun, max: Math.max(R.original.nuc, R.kept.nuc, R.deleted.nuc) * 1.1 },
+          { label: 'Module deleted', v: R.deleted.nuc, col: C0.pink, max: Math.max(R.original.nuc, R.kept.nuc, R.deleted.nuc) * 1.1 }];
+        cx.globalAlpha = inn * (1 - seg(t, 10.95, 11.15));
+        board(portrait.matches ? XF(.5) : XF(.22), portrait.matches ? -40 : 120, portrait.matches ? VW * .9 : Math.min(560, VW * .44), rows, seg(t, 10.4, 10.9), 'Nuclear loss');
+        cx.globalAlpha = 1;
+      }
+    }
+    if (vd > 0) {   // everyone waves; confetti of bolts and gears
+      const xs = [XF(.14), XF(.38), XF(.62), XF(.86)];
+      const cast = [[C0.cobalt, 'Baseline', C0.sky], [C0.teal, 'Filtered', C0.mint], [C0.tomato, 'GRAM', C0.sun], [C0.teal, D.retrofit ? D.retrofit.base : 'open model', C0.mint]];
+      cast.forEach(([col, lab, tag], i) => robot(xs[i], FLOOR + (1 - vd) * 400, i === 3 ? 330 : 260, { ...base, body: col, label: lab, tag, armL: .4 + Math.sin(time * 5 + i) * .5, armR: 2.4 + Math.sin(time * 5 + i + 1) * .4, time }));
+      for (let i = 0; i < 40; i++) { const ph = (rand(i) + t * .6 + time * (reduce ? 0 : .1)) % 1; const x = XF(rand(i + 2)), y = lerp(-40, FLOOR, ph);
+        cx.globalAlpha = vd; gear(x, y, 9 + rand(i + 5) * 10, 6, time * 2 + i, [C0.sun, C0.pink, C0.mint, C0.sky, C0.tomato][i % 5]); cx.globalAlpha = 1; }
+    }
+  }
+  cx.restore();
+}
+
+let tNow = 0, raf = 0, last = -1;
+const pinned = parseFloat(new URLSearchParams(location.search).get('t'));   // ?t=7.5 holds the film at that beat (previews)
+function beat() { if (pinned >= 0) return pinned; const r = film.getBoundingClientRect(); return clamp(-r.top / innerHeight, 0, 12.2); }
+function frame(ms) {
+  raf = 0; tNow = beat();
+  if (tNow > 12.15 && last > 12.15) return;
+  scene(tNow, reduce ? 0 : ms / 1000);
+  for (const s of says) s.classList.toggle('on', tNow >= +s.dataset.from && tNow < +s.dataset.to);
+  hint.style.opacity = tNow < .3 ? 1 : 0;
+  last = tNow;
+  if (!reduce && tNow < 12.15) raf = requestAnimationFrame(frame);
+}
+function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+size(); addEventListener('resize', () => { size(); kick(); });
+
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { size(); kick(); });
+new MutationObserver(() => { size(); kick(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+addEventListener('scroll', kick, { passive: true });
+document.fonts.ready.then(kick);
+kick();
+}
+</script>
+</body>
+</html>

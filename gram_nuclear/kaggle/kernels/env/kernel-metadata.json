@@ -1,6 +1,6 @@
 {
- "id": "mukulnamagiripm/gram-nuclear-envcheck",
- "title": "gram-nuclear-envcheck",
+ "id": "mukulnamagiripm/gram-nuclear-env",
+ "title": "gram-nuclear-env",
  "code_file": "envcheck.py",
  "language": "python",
  "kernel_type": "script",

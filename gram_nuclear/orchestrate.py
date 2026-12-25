@@ -2,8 +2,12 @@
 """Unattended scheduler for the GRAM nuclear experiments on Kaggle.
 
 Run by cron every 15 minutes (standard library only). Each tick it:
-  1. checks the Kaggle data kernel, then starts the GPU kernels (at most
-     MAX_GPU_CONCURRENT at once) once the tokenized data exists;
+  0. gates everything on `env`: a tiny kernel that must see a GPU and the
+     internet (Kaggle grants neither until the account is phone-verified);
+     until it passes it is re-run every 30 minutes;
+  1. then runs the data kernel and the GPU `probe` (real sizes, ~30 steps);
+     the experiments start only once both have succeeded, at most
+     MAX_GPU_CONCURRENT at once;
   2. downloads results.json / progress.json / the log of each finished kernel;
   3. when Kaggle refuses a run for quota or session limits, marks the stage
      waiting_quota and simply tries again on later ticks, so the work resumes
@@ -29,8 +33,11 @@ STATE = os.path.join(RES, "state.json")
 USER = "mukulnamagiripm"
 KAGGLE = os.path.expanduser("~/.local/bin/kaggle")
 TOKEN_FILE = os.path.expanduser("~/.config/gram-nuclear/kaggle_token")
-STAGES = ["data", "gram", "baseline", "filter", "retrofit"]
-GPU_STAGES = STAGES[1:]
+STAGES = ["env", "data", "probe", "gram", "baseline", "filter", "retrofit"]
+GPU_STAGES = ["gram", "baseline", "filter", "retrofit"]
+ACCEL = {"env", "probe", *GPU_STAGES}  # pushed with --accelerator
+ACCELERATOR = "NvidiaTeslaT4"
+ENV_RETRY_MIN = 30
 MAX_GPU_CONCURRENT = 2
 MAX_ATTEMPTS = 2
 CRON_TAG = "gram_nuclear/orchestrate.py"
@@ -72,7 +79,8 @@ def remote_status(stage):
 
 
 def push(stage, st):
-    rc, out = kaggle("kernels", "push", "-p", os.path.join(KDIR, stage))
+    extra = ["--accelerator", ACCELERATOR] if stage in ACCEL else []
+    rc, out = kaggle("kernels", "push", "-p", os.path.join(KDIR, stage), *extra)
     s = st["stages"][stage]
     others = any(st["stages"][g]["status"] == "running" for g in GPU_STAGES if g != stage)
     if "successfully pushed" in out.lower():
@@ -101,7 +109,12 @@ def log_tail(stage):
     txt = ""
     for f in os.listdir(d):
         if f.endswith(".log"):
-            txt += open(os.path.join(d, f), errors="replace").read()[-6000:]
+            raw = open(os.path.join(d, f), errors="replace").read()
+            try:  # Kaggle logs are a JSON list of {"stream_name", "time", "data"}
+                raw = "".join(e.get("data", "") for e in json.loads(raw))
+            except (ValueError, AttributeError):
+                pass
+            txt += raw[-8000:]
     return txt
 
 
@@ -116,6 +129,27 @@ def handle_running(stage, st):
             fetch(stage, r"progress\.json")
         return
     s["remote"] = word
+    if stage == "env":
+        tail = log_tail(stage)
+        gpu = re.search(r"GPUs: ([1-9])", tail)
+        net = "DNS huggingface.co" in tail and "DNS huggingface.co FAILED" not in tail
+        if gpu and net:
+            s["status"] = "complete"
+            log(f"env: Kaggle now gives {gpu.group(1)} GPU(s) and internet")
+        else:
+            s.update(status="waiting_env", next_try=(datetime.datetime.now() + datetime.timedelta(
+                minutes=ENV_RETRY_MIN)).strftime("%Y-%m-%d %H:%M:%S"))
+            log(f"env: still no {'GPU' if not gpu else ''}{' / ' if not gpu and not net else ''}"
+                f"{'internet' if not net else ''}; Kaggle phone verification needed; next check in {ENV_RETRY_MIN} min")
+        return
+    if stage == "probe":
+        tail = log_tail(stage)
+        ok = word == "complete" and '"gram": 0' in tail and '"retrofit": 0' in tail
+        s["status"] = "complete" if ok else "failed"
+        s["speed"] = re.findall(r"throughput after 20 steps: [^\n]+|peak GPU memory [0-9.]+ GB", tail)[-6:]
+        log(f"probe: {'passed' if ok else 'FAILED; experiments held back'} {s['speed']}"
+            + ("" if ok else f" Log tail: {tail[-600:]!r}"))
+        return
     if word == "complete":
         if stage in GPU_STAGES:
             d = fetch(stage, r"(results|progress)\.json|.*\.log$")
@@ -163,18 +197,28 @@ def main():
         return
 
     for stage in STAGES:
+        st["stages"].setdefault(stage, {"status": "pending"})
         if st["stages"][stage]["status"] == "running":
             handle_running(stage, st)
 
-    if st["stages"]["data"]["status"] in ("pending", "waiting_quota"):
-        push("data", st)
-    elif st["stages"]["data"]["status"] == "failed":
-        log("data stage failed; nothing more can run")
-        for s in GPU_STAGES:
-            if st["stages"][s]["status"] != "complete":
-                st["stages"][s]["status"] = "failed"
+    env = st["stages"]["env"]
+    if env["status"] == "pending" or (env["status"] == "waiting_env" and now() >= env.get("next_try", "")):
+        push("env", st)
+    if env["status"] != "complete":
+        st["updated"] = now()
+        json.dump(st, open(STATE, "w"), indent=1)
+        return
 
-    if st["stages"]["data"]["status"] == "complete":
+    for pre in ("data", "probe"):
+        if st["stages"][pre]["status"] in ("pending", "waiting_quota"):
+            push(pre, st)
+        elif st["stages"][pre]["status"] == "failed":
+            log(f"{pre} stage failed; experiments cannot run")
+            for s in GPU_STAGES:
+                if st["stages"][s]["status"] != "complete":
+                    st["stages"][s]["status"] = "failed"
+
+    if st["stages"]["data"]["status"] == "complete" and st["stages"]["probe"]["status"] == "complete":
         active = sum(st["stages"][s]["status"] == "running" for s in GPU_STAGES)
         for stage in GPU_STAGES:
             if active >= MAX_GPU_CONCURRENT:
