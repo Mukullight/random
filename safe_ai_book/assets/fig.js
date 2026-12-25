@@ -122,19 +122,5 @@ const loop = now => { raf = 0; const dt = Math.min(.05, Math.max(0, now - last) 
 const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
 window.mountFigs = (root = document, manual = false) => { const io = manual ? null : new IntersectionObserver(es => { es.forEach(e => { const f = e.target._fig; f.on = e.isIntersecting; if (f.on) f.start(); }); kick(); }, { rootMargin: '120px 0px' }); root.querySelectorAll('figure.fig[data-fig]').forEach(el => { const sp = REG[el.dataset.fig]; if (!sp) { el.classList.add('fig-missing'); return; } const f = new Fig(el, el.dataset.fig, sp); el._fig = f; inst.push(f); if (io) { f.room(); io.observe(el); } }); let to; addEventListener('resize', () => { clearTimeout(to); to = setTimeout(() => inst.forEach(f => { if (f.seen) { f.fit(); if (f.sp.refit !== false && f.sp.init && f.sp.px) f.reset(); f.paint(); } else f.room(); }), 120); }); return inst; };
-/* A link to a section jumps before formulas and figures have their final height. Hold the section in place until the page settles or the reader moves. */
-(() => { let el = null, moving = false, off = 0;
-  const target = () => { try { return document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return null; } };
-  const line = () => Math.max(parseFloat(getComputedStyle(el).scrollMarginTop) || 0, 0) + (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
-  const align = () => { if (!el || moving) return; const d = el.getBoundingClientRect().top - line(); if (Math.abs(d) > 2) scrollTo({ top: scrollY + d, behavior: 'instant' }); };
-  const hold = (ms, glide) => { el = location.hash.length > 1 ? target() : null; clearTimeout(off); own(!!el); if (!el) return; moving = glide; if (glide) setTimeout(() => { moving = false; align(); }, 'onscrollend' in window ? 4000 : 1500); else align(); off = setTimeout(free, ms); };
-  const own = on => { document.documentElement.style.overflowAnchor = on ? 'none' : ''; };  // the browser's own correction would be added to this one
-  const free = () => { if (el) { el = null; own(false); } };
-  for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, free, { passive: true, capture: true });
-  addEventListener('scrollend', () => { moving = false; align(); });
-  addEventListener('hashchange', () => hold(8000, true));
-  if (window.ResizeObserver) new ResizeObserver(align).observe(document.body);
-  const nav = performance.getEntriesByType('navigation')[0]; if (!nav || nav.type === 'navigate') hold(15000, false);
-})();
 window.rethemeFigs = () => inst.forEach(f => { if (f.seen) { f.g.ic = {}; f.g.theme(); f.paint(); } });
 })();

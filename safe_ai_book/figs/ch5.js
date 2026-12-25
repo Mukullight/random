@@ -12,7 +12,7 @@ const hist = (a, lo, hi, n) => { const h = Array(n).fill(0); a.forEach(v => { co
 const near = (v, to, dt, k = 5) => v + (to - v) * Math.min(1, dt * k);
 
 /* hero: a cloud of answers pulled towards a preferred region and let go again */
-F('5.0', { h: w => w < 600 ? 260 : 330, init(S) { S.r = rng(4); S.p = range(900, () => [S.r.n(-.35, .55), S.r.n(0, .42)]); S.b = 0; },
+F('5.0', { h: w => w < 600 ? 260 : 338, init(S) { S.r = rng(4); S.p = range(900, () => [S.r.n(-.35, .55), S.r.n(0, .42)]); S.b = 0; },
   step(S, P, dt, t) { S.b = .5 - .5 * Math.cos(t * .42); const D = .1; S.p.forEach(q => { const [x, y] = q, d1 = Math.exp(-((x + .75) ** 2 + (y - .1) ** 2) / .16), d2 = Math.exp(-((x - .05) ** 2 + (y + .2) ** 2) / .13), d3 = Math.exp(-((x + .3) ** 2 + (y - .45) ** 2) / .09), Z = d1 + d2 + .7 * d3 + 1e-4; let fx = -(d1 * (x + .75) / .08 + d2 * (x - .05) / .065 + .7 * d3 * (x + .3) / .045) / Z, fy = -(d1 * (y - .1) / .08 + d2 * (y + .2) / .065 + .7 * d3 * (y - .45) / .045) / Z; fx = clamp(fx, -9, 9); fy = clamp(fy, -9, 9); const k = S.b * 1.15; q[0] += dt * D * ((1 - S.b * .85) * fx + k * 20 * (.72 - x)) + Math.sqrt(2 * D * dt) * S.r.n() * .55; q[1] += dt * D * ((1 - S.b * .85) * fy + k * 20 * (.02 - y)) + Math.sqrt(2 * D * dt) * S.r.n() * .55; }); },
   draw(g, S) { const X = x => g.W * (.5 + x * .42), Y = y => g.H * (.5 - y * .62), R = Math.min(g.W * .13, g.H * .36); for (let i = 4; i > 0; i--) g.C(X(.72), Y(.02), R * i / 4, null, al(g.b, .1 + .12 * (4 - i)), 1.2); g.C(X(.72), Y(.02), R, al(g.b, .05)); S.p.forEach(([x, y]) => { const px = X(x), py = Y(y), d = Math.hypot(px - X(.72), py - Y(.02)) / R; g.C(px, py, 1.9, mix(g.b, g.a, clamp(d - .6)) ); }); } });
 
