@@ -208,6 +208,15 @@ def chapter_page(c, secs, stats):
     go = "{const h=location.hash.match(/^#(?:s|fig)-(\\d+)-(\\d+)-\\d+/);if(h)location.replace(h[1]+'-'+h[2]+'.html'+location.hash)}"
     return shell(c, f'{c["n"]}. {c["title"]}', c['sub'], f'Chapter {c["n"]} of the book Building Safe Superintelligence: {c["title"]}. {c["sub"]} Opens {len(secs)} in-depth sections with {tf} live simulations, equations and references.', bar, head, body, [f'figs/ch{c["n"]}.js'], go), tw, tf
 
+def first_chapter(secs, stats):
+    p = R / CH[0]['file']; h = p.read_text()
+    for s in secs:
+        w, nf = stats[s['id']]; f = file_of(s['id'])
+        new = ''.join(f'<li><a href="{f}#{slug(u["id"])}"><span>{u["id"]}</span> {inline(u["t"])}</a></li>' for u in s['subs'])
+        new = f'<ol class="ch1-parts">{new}</ol>\n<p class="ch1-go"><a href="{f}">Read section {s["id"]}</a> <span>{len(s["subs"])} parts · {nf} figures · {round(w / 230)} min</span></p>'
+        h = re.sub(rf'(<!-- parts {re.escape(s["id"])} -->).*?(<!-- /parts)', lambda m: m[1] + new + m[2], h, flags=re.S)
+    p.write_text(h)
+
 if __name__ == '__main__':
     # python3 build.py      -> every page
     # python3 build.py 5    -> chapter 5: its opening page and all its sections
@@ -229,4 +238,5 @@ if __name__ == '__main__':
             h, w, nf = section_page(c, s, secs, flat[i - 1] if i else None, flat[i + 1] if i + 1 < len(flat) else None); stats[s['id']] = (w, nf)
             if str(c['n']) in want or s['id'] in want:
                 (R / file_of(s['id'])).write_text(h); print(file_of(s['id']), w, 'words', nf, 'figures |', ' '.join(f'{u["id"].split(".")[2]}:{u["words"]}' for u in s['subs']))
+        if c['n'] == 1: first_chapter(secs, stats)  # hand-written page: only the lists of parts are filled in
         if c['n'] > 1: h, w, nf = chapter_page(c, secs, stats); (R / c['file']).write_text(h); print(c['file'], w, 'words', nf, 'figures')
