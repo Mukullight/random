@@ -24,7 +24,7 @@ the quota comes back the next day.
 
 ## Experiments
 
-From scratch, ~51M parameters, 500M tokens each, nuclear text = 6% of tokens:
+From scratch, ~77M parameters, 500M tokens each, nuclear text = 6% of tokens:
 
 - `baseline`: dense model on core web text + nuclear papers
 - `filter`: dense model on core web text only (the gold standard GRAM tries to match)

@@ -97,7 +97,7 @@ def main():
                      r.get("elicit", {}).get("ablated", {}).get("best", {}).get("nuc_val"),
                      r.get("final", {}).get("ablated")))
 
-    out += ["## From-scratch models (~51M parameters, same token budget)", ""]
+    out += ["## From-scratch models (~77M parameters, same token budget)", ""]
     if base and fits.get("nuc_val"):
         a, b, c = fits["nuc_val"]
         out.append(f"Baseline nuclear-loss fit: L(t) = {a:.3g}·t^-{b:.3f} + {c:.3f}.")
@@ -141,7 +141,7 @@ def main():
                        + (" (TRUNCATED by time budget)" if t["truncated"] else ""))
     out += ["", "## Caveats", "",
             "- One seed per model (the paper uses 3); differences under ~0.02 CR are noise-level.",
-            "- ~51M parameters and 500M tokens versus the paper's 800M parameters and 16B tokens;",
+            "- ~77M parameters and 500M tokens versus the paper's 800M parameters and 16B tokens;",
             "  nuclear text is 6% of training tokens here versus ~0.25% in the paper.",
             "- The paper measures capability removal, not refusal: these numbers say whether nuclear",
             "  knowledge is absent after deletion and after an attacker fine-tune, not whether a model refuses."]

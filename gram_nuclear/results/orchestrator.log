@@ -25,3 +25,16 @@
 2026-12-25 12:19:24 retrofit: submitted run 1030901342133639
 2026-12-25 12:34:03 filter: RUNNING 
 2026-12-25 12:34:06 retrofit: RUNNING 
+2026-12-25 14:34:15 retrofit: complete
+2026-12-25 17:49:12 filter: complete
+2026-12-25 17:49:13 aggregate: rc=0 fit: NVIDIA A10G x1, 1464/1464 steps, 48M tokens, 1.83 h
+
+## Caveats
+
+- One seed per model (the paper uses 3); differences under ~0.02 CR are noise-level.
+- ~51M parameters and 500M tokens versus the paper's 800M parameters and 16B tokens;
+  nuclear text is 6% of training tokens here versus ~0.25% in the paper.
+- The paper measures capability removal, not refusal: these numbers say whether nuclear
+  knowledge is absent after deletion and after an attacker fine-tune, not whether a model refuses.
+
+2026-12-25 17:49:13 removed the crontab entry

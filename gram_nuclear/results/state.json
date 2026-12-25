@@ -57,19 +57,22 @@
    "finished_at": "2026-12-25 12:19:13"
   },
   "filter": {
-   "status": "running",
+   "status": "complete",
    "run_id": 307691852773306,
    "submitted_at": "2026-12-25 12:19:22",
    "attempts": 0,
-   "remote": "RUNNING"
+   "remote": "TERMINATED SUCCESS",
+   "finished_at": "2026-12-25 17:49:04"
   },
   "retrofit": {
-   "status": "running",
+   "status": "complete",
    "run_id": 1030901342133639,
    "submitted_at": "2026-12-25 12:19:24",
    "attempts": 0,
-   "remote": "RUNNING"
+   "remote": "TERMINATED SUCCESS",
+   "finished_at": "2026-12-25 14:34:07"
   }
  },
- "updated": "2026-12-25 14:19:10"
+ "updated": "2026-12-25 17:49:12",
+ "finished": "2026-12-25 17:49:13"
 }
