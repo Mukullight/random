@@ -1,0 +1,6 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;font:12px Inter,sans-serif;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#fff;--bg:#fff;--ink:#15171a;--mu:#5f6670;--bad:#c1121f;--card:#fff;--a:#c81d25;--b:#1d3557;--c:#e07a1f;--tint:#f8dada}
+div{border:1px solid #ddd}svg{width:100%;display:block}</style></head><body>
+<script src="data/ch1.js"></script><script src="engine.js"></script><script>
+const seen={};(BOOK[0].sections.flatMap(s=>s.subs)).forEach(u=>{if(seen[u.a[0]]>=1)return;seen[u.a[0]]=(seen[u.a[0]]||0)+1;const d=document.createElement('div');d.title=u.id;document.body.appendChild(d);const p=document.createElement('b');p.textContent=u.id+' '+u.a[0];d.appendChild(p);Explainer.mount(d,u.a)});
+</script></body></html>
