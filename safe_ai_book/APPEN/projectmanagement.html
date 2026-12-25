@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appendix A8 · Project Management Principles</title>
+    <meta name="description" content="A structured reference covering goals, scope, stakeholders, estimation, the critical path, uncertainty in schedules, earned value, risk, queues and flow, agile and staged delivery, quality, teams, ethics and the special case of AI projects, with definitions, formulas and worked tables.">
+    <meta name="claude:search" content="Appendix A8 of the book Building Safe Superintelligence: Project Management Principles. A structured reference covering goals, scope, stakeholders, estimation, the critical path, uncertainty in schedules, earned value, risk, queues and flow, agile and staged delivery, quality, teams, ethics and the special case of AI projects, with definitions, formulas and worked tables.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Source+Sans+3:wght@300;400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true } };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+    <style>
+        [data-theme="light"] {
+            --paper: #f7f4ec;
+            --paper2: #eae6db;
+            --paper3: #dedad0;
+            --ink: #080706;
+            --ink2: #1c1a14;
+            --ink3: #3e3830;
+            --ink4: #736c62;
+            --ink5: #b0a99f;
+            --rule: rgba(8, 7, 6, 0.20);
+            --rule2: rgba(8, 7, 6, 0.11);
+            --rule3: rgba(8, 7, 6, 0.06);
+            --crimson: #3f5268;
+            --crimson2: #2b3a4b;
+            --crimson-lo: rgba(63, 82, 104, 0.07);
+            --hover-lo: rgba(8, 7, 6, 0.05);
+            --gold: #513d08;
+            --gold-lo: rgba(81, 61, 8, 0.09);
+            --teal: #0a2d3d;
+            --fm-bg: #080706;
+            --fm-rule: #3f5268;
+            --fm-accent: #7f9ab6;
+            --fm-text: #ffffff;
+            --fm-muted: rgba(255, 255, 255, 0.45);
+            --fm-border: rgba(255, 255, 255, 0.11);
+            --toggle-bg: rgba(255, 255, 255, 0.10);
+            --toggle-ico: rgba(255, 255, 255, 0.60);
+            --section-bg: rgba(8, 7, 6, 0.04);
+            --section-border: rgba(8, 7, 6, 0.16);
+            --section-num: rgba(63, 82, 104, 0.65);
+            --callout-bg: rgba(63, 82, 104, 0.04);
+            --callout-border: rgba(63, 82, 104, 0.22);
+            --eq-bg: rgba(8, 7, 6, 0.025);
+            --eq-border: rgba(8, 7, 6, 0.13);
+            --tag-available-bg: rgba(63, 82, 104, 0.09);
+            --tag-available-border: rgba(63, 82, 104, 0.26);
+            --tag-available-color: #3f5268;
+            --tag-draft-bg: rgba(81, 61, 8, 0.09);
+            --tag-draft-border: rgba(81, 61, 8, 0.24);
+            --tag-draft-color: #513d08;
+        }
+        [data-theme="dark"] {
+            --paper: #0a0c0a;
+            --paper2: #131512;
+            --paper3: #1c1f1a;
+            --ink: #ece8da;
+            --ink2: #d2cebe;
+            --ink3: #a8a394;
+            --ink4: #6e6a5e;
+            --ink5: #383530;
+            --rule: rgba(236, 232, 218, 0.18);
+            --rule2: rgba(236, 232, 218, 0.10);
+            --rule3: rgba(236, 232, 218, 0.05);
+            --crimson: #a6bcd3;
+            --crimson2: #c3d3e4;
+            --crimson-lo: rgba(166, 188, 211, 0.12);
+            --hover-lo: rgba(236, 232, 218, 0.05);
+            --gold: #d4aa55;
+            --gold-lo: rgba(212, 170, 85, 0.11);
+            --teal: #5ab0cc;
+            --fm-bg: #060806;
+            --fm-rule: #4f667f;
+            --fm-accent: #a6bcd3;
+            --fm-text: #ece8da;
+            --fm-muted: rgba(236, 232, 218, 0.42);
+            --fm-border: rgba(236, 232, 218, 0.10);
+            --toggle-bg: rgba(236, 232, 218, 0.10);
+            --toggle-ico: rgba(236, 232, 218, 0.60);
+            --section-bg: rgba(236, 232, 218, 0.04);
+            --section-border: rgba(236, 232, 218, 0.12);
+            --section-num: rgba(166, 188, 211, 0.70);
+            --callout-bg: rgba(166, 188, 211, 0.06);
+            --callout-border: rgba(166, 188, 211, 0.25);
+            --eq-bg: rgba(236, 232, 218, 0.025);
+            --eq-border: rgba(236, 232, 218, 0.11);
+            --tag-available-bg: rgba(166, 188, 211, 0.12);
+            --tag-available-border: rgba(166, 188, 211, 0.30);
+            --tag-available-color: #a6bcd3;
+            --tag-draft-bg: rgba(212, 170, 85, 0.11);
+            --tag-draft-border: rgba(212, 170, 85, 0.28);
+            --tag-draft-color: #d4aa55;
+        }
+        *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;font-size:16px}
+        body{background:var(--paper);color:var(--ink);font-family:'EB Garamond',Georgia,'Times New Roman',serif;overflow-x:hidden;line-height:1.6;transition:background .22s ease,color .22s ease;max-width:100vw}
+        ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--paper2)}::-webkit-scrollbar-thumb{background:var(--ink5)}
+        .frontmatter{background:var(--fm-bg);color:var(--fm-text);position:relative;overflow:hidden;max-width:100vw}
+        .frontmatter::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 6px,rgba(255,255,255,0.012) 6px,rgba(255,255,255,0.012) 7px);pointer-events:none}
+        .fm-rule-top{height:3px;background:var(--fm-rule)}
+        .fm-series-bar{border-bottom:1px solid var(--fm-border);padding:.55rem 3rem;display:flex;justify-content:space-between;align-items:center;font-family:'Source Sans 3',sans-serif;font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.58);flex-wrap:wrap;gap:.4rem}
+        .fm-body{max-width:1080px;margin:0 auto;padding:3.5rem 3rem 3rem;display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:end;position:relative}
+        .fm-eyebrow{font-family:'Source Sans 3',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--fm-accent);margin-bottom:1.1rem}
+        .fm-title{font-family:'EB Garamond',Georgia,serif;font-size:clamp(2.2rem,4.6vw,3.6rem);font-weight:500;font-style:italic;line-height:1.06;letter-spacing:-.015em;color:var(--fm-text);margin-bottom:.85rem;overflow-wrap:break-word;word-break:break-word}
+        .fm-title em{font-style:normal;font-weight:400;color:var(--fm-muted)}
+        .fm-subtitle{font-family:'Source Sans 3',sans-serif;font-size:.9rem;font-weight:300;color:rgba(255,255,255,.62);line-height:1.75;max-width:60ch}
+        .fm-meta{display:flex;flex-direction:column;gap:.85rem;font-family:'Source Code Pro',monospace;font-size:.62rem;min-width:200px;border-left:1px solid var(--fm-border);padding-left:2rem}
+        .fm-meta-row{display:flex;flex-direction:column;gap:.15rem}
+        .fm-meta-label{color:rgba(255,255,255,.40);letter-spacing:.16em;text-transform:uppercase;font-size:.52rem}
+        .fm-meta-value{color:rgba(255,255,255,.90);overflow-wrap:break-word}
+        .fm-rule-bot{height:1px;background:var(--fm-border);margin:0 3rem}
+        .fm-folio-bar{padding:.55rem 3rem;display:flex;justify-content:space-between;font-family:'Source Code Pro',monospace;font-size:.58rem;color:rgba(255,255,255,.38);letter-spacing:.08em;flex-wrap:wrap;gap:.4rem}
+        .theme-toggle{position:absolute;top:0;right:0;padding:.9rem 3rem 0 0;display:flex;align-items:center;gap:.55rem;z-index:10}
+        .toggle-label{font-family:'Source Sans 3',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--fm-muted);user-select:none}
+        .toggle-btn{width:40px;height:20px;background:var(--toggle-bg);border:1px solid rgba(255,255,255,.14);border-radius:10px;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+        .toggle-btn::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.7);transition:transform .22s cubic-bezier(.4,0,.2,1)}
+        [data-theme="dark"] .toggle-btn::after{transform:translateX(20px)}[data-theme="dark"] .toggle-btn{background:rgba(255,255,255,.12)}
+        .page{max-width:1080px;margin:0 auto;padding:0 3rem 6rem;display:grid;grid-template-columns:1fr 268px;gap:5rem;align-items:start}
+        .content{padding-top:3.5rem;max-width:100%;min-width:0}
+        .breadcrumb{display:flex;align-items:center;gap:.55rem;margin-bottom:2rem;font-family:'Source Sans 3',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink4);flex-wrap:wrap;overflow-wrap:break-word}
+        .breadcrumb a{color:var(--crimson);text-decoration:none}.breadcrumb a:hover{color:var(--crimson2);text-decoration:underline}
+        .breadcrumb .sep{color:var(--ink5);font-weight:400}.breadcrumb .current{color:var(--ink2)}
+        .ml-tag{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:.52rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(10,45,61,0.10);color:var(--teal);border:1px solid rgba(10,45,61,0.22);border-radius:3px;padding:.15rem .45rem;margin-left:.6rem;vertical-align:middle;flex-shrink:0}
+        [data-theme="dark"] .ml-tag{background:rgba(90,176,204,0.12);color:var(--teal);border-color:rgba(90,176,204,0.28)}
+        .mt-tag{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:.52rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--gold-lo);color:var(--gold);border:1px solid var(--tag-draft-border);border-radius:3px;padding:.15rem .45rem;margin-left:.6rem;vertical-align:middle;flex-shrink:0}
+        .section-block{margin-bottom:3rem;scroll-margin-top:2rem;max-width:100%}
+        .section-heading{display:flex;align-items:baseline;gap:1rem;margin-bottom:1rem;padding-bottom:.55rem;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+        .section-num-large{font-family:'Source Code Pro',monospace;font-size:1.05rem;font-weight:500;color:var(--crimson);letter-spacing:.04em;flex-shrink:0;min-width:3.6rem}
+        .section-title-large{font-family:'EB Garamond',Georgia,serif;font-size:1.6rem;font-weight:500;color:var(--ink);line-height:1.2;overflow-wrap:break-word}
+        .section-body{font-family:'Source Sans 3',sans-serif;font-size:.88rem;font-weight:400;color:var(--ink2);line-height:1.85;overflow-wrap:break-word;word-break:break-word}
+        .section-body p{margin-bottom:1rem}.section-body strong{color:var(--ink);font-weight:600}
+        .section-body ol,.section-body ul{margin:.6rem 0 1.2rem 1.5rem}.section-body ol li,.section-body ul li{margin-bottom:.45rem;padding-left:.3rem}
+        .intro-note{background:var(--callout-bg);border-left:3px solid var(--callout-border);padding:1.1rem 1.4rem;margin-bottom:2.6rem;font-family:'Source Sans 3',sans-serif;font-size:.84rem;color:var(--ink2);line-height:1.8;border-radius:0 6px 6px 0;overflow-wrap:break-word}
+        .intro-note strong{color:var(--crimson);font-weight:600}
+        .equation-block{background:var(--eq-bg);border:1px solid var(--eq-border);border-radius:5px;padding:1.1rem 1.3rem;margin:1rem 0 1.2rem;font-family:'STIX Two Math','Latin Modern Math','Cambria Math',serif;font-size:.94rem;font-weight:400;font-style:italic;color:var(--ink);overflow-x:auto;overflow-y:hidden;line-height:1.95;letter-spacing:.02em;max-width:100%}
+        .equation-block.multiline{white-space:normal;line-height:2.2;overflow-x:visible;word-break:break-word}
+        .var-def-list{list-style:none;margin:.6rem 0 1.4rem;border-top:1px solid var(--rule3);max-width:100%}
+        .var-def-item{display:flex;gap:.75rem;padding:.38rem 0;border-bottom:1px solid var(--rule3);font-family:'Source Sans 3',sans-serif;font-size:.78rem;font-weight:400;color:var(--ink3);line-height:1.55;align-items:baseline;flex-wrap:wrap}
+        .var-symbol{font-family:'STIX Two Math','Latin Modern Math','Cambria Math',serif;font-weight:500;font-style:italic;color:var(--crimson);min-width:4.6rem;flex-shrink:0;font-size:.82rem;letter-spacing:.03em;text-align:right;overflow-wrap:break-word}
+        .var-desc{flex:1;color:var(--ink2);min-width:0;overflow-wrap:break-word}
+        .conceptual-note{font-family:'Source Sans 3',sans-serif;font-size:.72rem;font-weight:400;color:var(--ink4);font-style:italic;margin-top:.5rem;padding:.4rem .6rem;background:var(--section-bg);border-radius:3px;display:inline-block;max-width:100%;overflow-wrap:break-word}
+        
+        .ml-divider {
+    margin: 1.5rem 0 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ml-divider-line {
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+    min-width: 0;               /* allows line to collapse to zero if label takes space */
+}
+
+.ml-divider-label {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    
+    /* --- Changes for fluid text --- */
+    white-space: normal;        /* remove nowrap → allows line breaks */
+    flex-shrink: 1;            /* allow label to shrink when space is tight */
+    overflow-wrap: break-word; /* break long words if necessary (safety) */
+}
+        
+        .sidebar{padding-top:3.5rem;overflow-y:auto;max-height:100vh;position:sticky;top:0}
+        .sb-section{margin-bottom:2.6rem;max-width:100%}
+        .sb-heading{font-family:'Source Sans 3',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin-bottom:.9rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule);overflow-wrap:break-word}
+        .sb-body{font-family:'Source Sans 3',sans-serif;font-size:.82rem;color:var(--ink3);line-height:1.75;overflow-wrap:break-word}
+        .sb-body p{margin-bottom:.65rem}.sb-body strong{color:var(--ink2);font-weight:600}
+        .sb-nav-list{list-style:none;display:flex;flex-direction:column;max-width:100%}
+        .sb-nav-list li{border-bottom:1px solid var(--rule3)}
+        .sb-nav-list a{display:block;padding:.55rem 0;font-family:'Source Sans 3',sans-serif;font-size:.78rem;font-weight:400;color:var(--ink3);text-decoration:none;transition:color .16s;overflow-wrap:break-word;word-break:break-word;line-height:1.5}
+        .sb-nav-list a:hover{color:var(--crimson)}
+        .sb-nav-list a.ml-nav{color:var(--teal)}
+        .sb-nav-list a.ml-nav:hover{opacity:.75}
+        .sb-nav-num{font-family:'Source Code Pro',monospace;font-size:.6rem;color:var(--crimson);margin-right:.4rem}
+        .sb-nav-num.ml{color:var(--teal)}
+        .sb-nav-sub{font-family:'Source Sans 3',sans-serif;font-size:.56rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);padding:.7rem 0 .2rem;border-bottom:1px solid var(--rule2)}
+        footer{background:var(--paper2);border-top:2px solid var(--ink);max-width:100vw}
+        .ft-inner{max-width:1080px;margin:0 auto;padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+        .ft-title{font-family:'EB Garamond',serif;font-style:italic;font-size:1rem;color:var(--ink2);overflow-wrap:break-word}
+        .ft-right{font-family:'Source Sans 3',sans-serif;font-size:.68rem;color:var(--ink4);letter-spacing:.04em;overflow-wrap:break-word}
+        #hamburger-btn{display:none;position:fixed;top:15px;left:15px;z-index:1001;background:#333;color:white;border:none;font-size:24px;padding:8px 12px;border-radius:5px;cursor:pointer}
+        #mobile-nav{display:none;position:fixed;top:0;left:0;height:100%;width:280px;max-width:80vw;background:#f5f5f5;box-shadow:2px 0 10px rgba(0,0,0,.3);z-index:1000;overflow-y:auto;padding:20px;transition:transform .3s ease;transform:translateX(-100%)}
+        [data-theme="dark"] #mobile-nav{background:#161814;color:#ece8da}[data-theme="dark"] #mobile-nav a{color:#a6bcd3}
+        #mobile-nav.open{transform:translateX(0)}
+        #mobile-nav h3{margin-top:0;color:#333;font-family:'Source Sans 3',sans-serif;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem}[data-theme="dark"] #mobile-nav h3{color:#ece8da}
+        #mobile-nav ul{list-style:none;padding:0;margin:0}#mobile-nav li{margin:5px 0}
+        #mobile-nav a{text-decoration:none;color:#3f5268;font-size:15px;font-family:'Source Sans 3',sans-serif;display:block;padding:.35rem 0}#mobile-nav a:hover{text-decoration:underline}
+        #mobile-nav .mn-sub{font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0a2d3d;padding:.7rem 0 .1rem;display:block}
+        [data-theme="dark"] #mobile-nav .mn-sub{color:#5ab0cc}
+        #nav-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.4);z-index:999}
+        @media (max-width:768px){#hamburger-btn{display:block}#mobile-nav{display:block}}
+        @media(max-width:820px){.page{grid-template-columns:1fr;gap:0}.sidebar{border-top:2px solid var(--ink);padding-top:2.5rem;max-width:100%;max-height:none;position:static}.var-symbol{min-width:3.8rem;font-size:.74rem}.equation-block{font-size:.84rem;padding:.95rem 1rem}.sb-nav-list a{font-size:.82rem;padding:.6rem 0}}
+        @media(max-width:680px){.page{padding:0 1.5rem 4rem}.fm-body{grid-template-columns:1fr;gap:1.5rem;padding:2.5rem 1.5rem 2rem}.fm-meta{border-left:none;border-top:1px solid var(--fm-border);padding-left:0;padding-top:1.25rem;min-width:0}.fm-rule-bot{margin:0 1.5rem}.fm-folio-bar{padding:.55rem 1.5rem}.fm-series-bar{padding:.55rem 1.5rem;font-size:.58rem;letter-spacing:.14em}.ft-inner{padding:1.2rem 1.5rem;flex-direction:column;align-items:flex-start;gap:.4rem}.theme-toggle{padding:.7rem 1.5rem 0 0}.section-num-large{min-width:2.8rem;font-size:.9rem}.section-title-large{font-size:1.3rem}.equation-block{font-size:.78rem;padding:.8rem .75rem}.equation-block.multiline{white-space:normal}.var-symbol{min-width:3.2rem;font-size:.7rem;text-align:left}.var-def-item{gap:.4rem}.sb-nav-list a{font-size:.8rem;padding:.55rem 0;line-height:1.5}.sb-heading{font-size:.58rem;letter-spacing:.16em}.breadcrumb{font-size:.58rem;letter-spacing:.08em;gap:.35rem}}
+        @media(max-width:400px){.page{padding:0 1rem 3rem}.fm-body{padding:2rem 1rem 1.5rem}.fm-rule-bot{margin:0 1rem}.fm-folio-bar{padding:.45rem 1rem}.fm-series-bar{padding:.45rem 1rem;font-size:.52rem;letter-spacing:.1em}.theme-toggle{padding:.5rem 1rem 0 0}.ft-inner{padding:1rem 1rem}.section-num-large{min-width:2.2rem;font-size:.78rem}.section-title-large{font-size:1.15rem}.equation-block{font-size:.72rem;padding:.65rem .6rem;border-radius:3px}.var-symbol{min-width:2.6rem;font-size:.66rem;text-align:left}.var-desc{font-size:.72rem}.sb-nav-list a{font-size:.76rem;padding:.5rem 0}.breadcrumb{font-size:.54rem;letter-spacing:.04em}.intro-note{padding:.85rem 1rem;font-size:.76rem}}
+        @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+        .sb-nav-num,.section-num-large{font-variant-numeric:tabular-nums}
+        .section-body a,.intro-note a,.sb-body a{color:var(--crimson);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+        .section-body a:hover,.intro-note a:hover,.sb-body a:hover{color:var(--crimson2)}
+        .theorem-box{background:var(--callout-bg);border:1px solid var(--callout-border);border-radius:5px;padding:1rem 1.3rem .2rem;margin:1rem 0 1.2rem}
+        .section-body code{font-family:'Source Code Pro',monospace;font-size:.92em;color:var(--ink);overflow-wrap:anywhere}
+        pre.listing{background:var(--eq-bg);border:1px solid var(--eq-border);border-left:3px solid var(--crimson);border-radius:5px;padding:.95rem 1.1rem;margin:1rem 0 1.2rem;overflow-x:auto;max-width:100%;font-family:'Source Code Pro',monospace;font-size:.76rem;line-height:1.65;color:var(--ink);tab-size:4;white-space:pre;word-break:normal;overflow-wrap:normal}
+        pre.listing code{font-size:1em;overflow-wrap:normal}pre.listing .k{color:var(--crimson);font-weight:500}pre.listing .s{color:var(--teal)}pre.listing .c{color:var(--ink4);font-style:italic}
+        pre.listing.out{border-left-color:var(--ink5);margin-top:-.7rem;background:var(--section-bg);color:var(--ink2)}
+        .table-wrap{overflow-x:auto;max-width:100%;margin:1rem 0 1.3rem}
+        table.comparison-table{border-collapse:collapse;width:100%;font-family:'Source Sans 3',sans-serif;font-size:.8rem;line-height:1.55;word-break:normal}
+        .comparison-table th{text-align:left;font-weight:600;color:var(--ink);border-bottom:1.5px solid var(--rule);padding:.45rem .7rem .45rem 0;vertical-align:bottom}
+        .comparison-table td{color:var(--ink2);border-bottom:1px solid var(--rule3);padding:.45rem .7rem .45rem 0;vertical-align:top;min-width:6.5rem}
+        #mobile-nav a .sb-nav-num{font-size:.72rem}
+    </style>
+</head>
+<body>
+    <div class="frontmatter">
+        <div class="fm-rule-top"></div>
+        <div class="fm-series-bar"><span>Engineering Practice Reference Series</span><span>Delivering Difficult Work</span></div>
+        <div class="fm-body">
+            <div class="fm-left">
+                <div class="fm-eyebrow">Appendix A8 · Reference</div>
+                <h1 class="fm-title">Project Management<br><em>Principles</em></h1>
+                <p class="fm-subtitle">A structured reference covering goals, scope, stakeholders, estimation, the critical path, uncertainty in schedules, earned value, risk, queues and flow, agile and staged delivery, quality, teams, ethics and the special case of AI projects, with definitions, formulas and worked tables.</p>
+            </div>
+            <div class="fm-meta">
+                <div class="fm-meta-row"><span class="fm-meta-label">Status</span><span class="fm-meta-value">Open Reference</span></div>
+                <div class="fm-meta-row"><span class="fm-meta-label">Sections</span><span class="fm-meta-value">35 Sections in 9 Parts</span></div>
+                <div class="fm-meta-row"><span class="fm-meta-label">Numbering</span><span class="fm-meta-value">A8.1 — A8.35</span></div>
+                <div class="fm-meta-row"><span class="fm-meta-label">Domain</span><span class="fm-meta-value">Planning · Risk · Flow · Quality · Teams</span></div>
+                <div class="fm-meta-row"><span class="fm-meta-label">Prerequisites</span><span class="fm-meta-value">School algebra. Probability (A3) for the parts on risk and schedules.</span></div>
+            </div>
+            <div class="theme-toggle"><span class="toggle-label" id="toggle-label-text">Light</span><button class="toggle-btn" id="themeToggle" aria-label="Switch to dark mode"></button></div>
+        </div>
+        <div class="fm-rule-bot"></div>
+        <div class="fm-folio-bar"><span>Project Management Principles</span><span>Definitions · Formulas · Worked Tables</span></div>
+    </div>
+    <div class="page">
+        <main class="content">
+            <div class="breadcrumb"><a href="../index.html">Book index</a><span class="sep">›</span><span>Appendix</span><span class="sep">›</span><span class="current">A8 Project Management Principles</span></div>
+            <div class="intro-note"><strong>Project management</strong> is the work of getting a group of people from an intention to a finished, useful result with limited time and money. Its principles are older than software and apply equally to a safety evaluation, a data centre or a law. This reference defines the terms, gives the formulas that carry real information, and says where they stop being reliable. The life cycle of software in particular is in <a href="sdlc.html">Appendix A9</a>. Numbering follows the appendix convention <strong>A8</strong>.</div>
+
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 1 · What a Project Is · A8.1–A8.5</span><div class="ml-divider-line"></div></div>
+<!-- A8.1 -->
+<div class="section-block" id="a8-1">
+<div class="section-heading"><span class="section-num-large">A8.1</span><h2 class="section-title-large">Project, Programme, Operation</h2></div>
+<div class="section-body">
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">project</span><span class="var-desc">temporary work with a start and an end that creates something unique.</span></li><li class="var-def-item"><span class="var-symbol">operation</span><span class="var-desc">continuing work that repeats, such as running a service.</span></li><li class="var-def-item"><span class="var-symbol">programme</span><span class="var-desc">several related projects managed together for a shared benefit.</span></li><li class="var-def-item"><span class="var-symbol">portfolio</span><span class="var-desc">all projects and programmes of an organisation, chosen to serve its aims.</span></li><li class="var-def-item"><span class="var-symbol">product</span><span class="var-desc">the thing itself, which usually outlives the project that made it.</span></li></ul>
+<p>The distinction matters because a project is judged by completion and a product by use. A model that is delivered on time and that nobody monitors afterwards is a finished project and a neglected product.</p>
+</div>
+</div>
+<!-- A8.2 -->
+<div class="section-block" id="a8-2">
+<div class="section-heading"><span class="section-num-large">A8.2</span><h2 class="section-title-large">Output, Outcome, Impact</h2></div>
+<div class="section-body">
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Level</th><th>Question</th><th>Example</th></tr></thead><tbody><tr><td>Input</td><td>What do we spend?</td><td>six people for four months</td></tr><tr><td>Activity</td><td>What do we do?</td><td>build and test a triage tool</td></tr><tr><td>Output</td><td>What exists afterwards?</td><td>the tool, in use at three clinics</td></tr><tr><td>Outcome</td><td>What changes for people?</td><td>urgent cases are seen sooner</td></tr><tr><td>Impact</td><td>What is the lasting effect?</td><td>fewer deaths</td></tr></tbody></table></div>
+<p>Each step down the table is less under the control of the team and more important. Teams report outputs because they are easy to count. A <strong>theory of change</strong> writes down why each level should lead to the next, so that the weakest link can be tested first.</p>
+</div>
+</div>
+<!-- A8.3 -->
+<div class="section-block" id="a8-3">
+<div class="section-heading"><span class="section-num-large">A8.3</span><h2 class="section-title-large">Goals and Success Criteria</h2></div>
+<div class="section-body">
+<p>A goal is usable when two people would agree on whether it was met. Write for each goal a <strong>measure</strong>, its <strong>current value</strong>, a <strong>target</strong>, a <strong>date</strong> and an <strong>owner</strong>.</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Vague</th><th>Usable</th></tr></thead><tbody><tr><td>Improve safety</td><td>Reduce unreviewed releases from $9$ to $0$ by 30 June; owner: release lead</td></tr><tr><td>A better model</td><td>Raise recall on the fixed test set from $0.71$ to $0.80$ with precision at least $0.60$</td></tr></tbody></table></div>
+<p>Add <strong>counter-measures</strong> that must not get worse, since any single measure under pressure can be met in ways nobody wanted (Goodhart’s law, <a href="../aiasathreat.html">Chapter 1</a>). Also write down in advance what would make you stop.</p>
+</div>
+</div>
+<!-- A8.4 -->
+<div class="section-block" id="a8-4">
+<div class="section-heading"><span class="section-num-large">A8.4</span><h2 class="section-title-large">Scope, Time, Cost and Quality</h2></div>
+<div class="section-body">
+<p>The four are tied together. Fix any three and the fourth is decided.</p>
+<div class="equation-block">$$\text{duration}\approx\frac{\text{work}}{\text{people}\times\text{productive share of their time}}$$</div>
+<p>More scope with the same people takes longer. The same scope in less time costs more or is done worse. Quality is the one that gives way silently, because nobody sees it on the day. An honest manager therefore names the constraint that is fixed, the one that may move, and who decides. <strong>Scope creep</strong> is growth by small additions, each reasonable and none decided. A simple change rule prevents it: every addition states its cost and what it displaces.</p>
+</div>
+</div>
+<!-- A8.5 -->
+<div class="section-block" id="a8-5">
+<div class="section-heading"><span class="section-num-large">A8.5</span><h2 class="section-title-large">Life-Cycle Phases</h2></div>
+<div class="section-body">
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Phase</th><th>Main question</th><th>Result</th></tr></thead><tbody><tr><td>Initiation</td><td>Should we do this at all?</td><td>charter with goal, sponsor and limits</td></tr><tr><td>Planning</td><td>How, by when, at what risk?</td><td>plan, budget, risk register</td></tr><tr><td>Execution</td><td>Is the work getting done?</td><td>deliverables</td></tr><tr><td>Monitoring</td><td>Are we where we thought?</td><td>forecasts, decisions, changes</td></tr><tr><td>Closing</td><td>Is it accepted, and what did we learn?</td><td>handover, final report, lessons</td></tr></tbody></table></div>
+<p>Monitoring runs beside execution from the first day. The phases may be passed through once or many times (<a href="#a8-27">A8.27</a>). A <strong>project charter</strong> of one page (why, what, what not, who, when, how much) prevents more trouble than any later document.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 2 · People and Decisions · A8.6–A8.9</span><div class="ml-divider-line"></div></div>
+<!-- A8.6 -->
+<div class="section-block" id="a8-6">
+<div class="section-heading"><span class="section-num-large">A8.6</span><h2 class="section-title-large">Stakeholders</h2></div>
+<div class="section-body">
+<p>A <strong>stakeholder</strong> is anyone who can affect the project or is affected by it. The usual map sorts them by power and interest.</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th></th><th>Low interest</th><th>High interest</th></tr></thead><tbody><tr><td><strong>High power</strong></td><td>keep satisfied</td><td>work with closely</td></tr><tr><td><strong>Low power</strong></td><td>watch</td><td>keep informed</td></tr></tbody></table></div>
+<p>The map has a moral blind spot. People with little power and little awareness, such as patients whose records train a model, land in the corner marked “watch”, although they may carry most of the harm. Add a third question for every group: <em>how badly could this hurt them?</em> <a href="../aigovernance.html">Chapter 6</a> turns that question into duties.</p>
+</div>
+</div>
+<!-- A8.7 -->
+<div class="section-block" id="a8-7">
+<div class="section-heading"><span class="section-num-large">A8.7</span><h2 class="section-title-large">Roles and the RACI Matrix</h2></div>
+<div class="section-body">
+<p>A <strong>RACI</strong> matrix gives every task one letter for each role.</p>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">R, responsible</span><span class="var-desc">does the work.</span></li><li class="var-def-item"><span class="var-symbol">A, accountable</span><span class="var-desc">answers for the result and can say no. <strong>Exactly one</strong> per task.</span></li><li class="var-def-item"><span class="var-symbol">C, consulted</span><span class="var-desc">is asked before the decision.</span></li><li class="var-def-item"><span class="var-symbol">I, informed</span><span class="var-desc">is told afterwards.</span></li></ul>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Task</th><th>Product</th><th>Research</th><th>Security</th><th>Legal</th></tr></thead><tbody><tr><td>Choose use case</td><td>A</td><td>R</td><td>C</td><td>C</td></tr><tr><td>Red-team the model</td><td>I</td><td>R</td><td>A</td><td>C</td></tr><tr><td>Approve release</td><td>R</td><td>C</td><td>C</td><td>A</td></tr></tbody></table></div>
+<p>Read it by rows: no A means nobody decides, and two mean that each waits for the other. Read it by columns: a person with ten A’s is a bottleneck. For safety decisions, the A should not belong to someone whose bonus depends on the release.</p>
+</div>
+</div>
+<!-- A8.8 -->
+<div class="section-block" id="a8-8">
+<div class="section-heading"><span class="section-num-large">A8.8</span><h2 class="section-title-large">Communication Load <span class="ml-tag">Theorem</span></h2></div>
+<div class="section-body">
+<div class="theorem-box"><p><strong>Theorem.</strong> A group of $n$ people has $\binom n2=\frac{n(n-1)}2$ possible pairs that may need to talk.</p></div>
+<p><strong>Proof.</strong> Each of the $n$ people can be paired with $n-1$ others, which counts every pair twice. Five people have $10$ channels, ten have $45$ and twenty have $190$. This is the arithmetic behind <strong>Brooks’s law</strong>: “adding manpower to a late software project makes it later.” Newcomers must be taught by the people who are already short of time, and everybody has more to coordinate. The remedy is to divide work so that teams need little from each other, with clear interfaces between them (<a href="programming.html#a6-15">A6.15</a>).</p>
+</div>
+</div>
+<!-- A8.9 -->
+<div class="section-block" id="a8-9">
+<div class="section-heading"><span class="section-num-large">A8.9</span><h2 class="section-title-large">Decisions and Their Records</h2></div>
+<div class="section-body">
+<p>Distinguish decisions by how hard they are to undo.</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Kind</th><th>Example</th><th>How to decide</th></tr></thead><tbody><tr><td>Reversible</td><td>colour of a button, trial of a tool</td><td>quickly, by those closest to it</td></tr><tr><td>Costly to reverse</td><td>database, main supplier</td><td>written comparison, one owner</td></tr><tr><td>Irreversible</td><td>publishing model weights, deleting data</td><td>slowly, with outside review and a named dissent</td></tr></tbody></table></div>
+<p>A <strong>decision record</strong> needs half a page: the question, the options, the choice, the reasons, what was known and unknown, who decided, and when to look again. It lets later people disagree with the reasons and not with a memory. Judge decisions by what was knowable then, and not by how they turned out.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 3 · Planning the Work · A8.10–A8.15</span><div class="ml-divider-line"></div></div>
+<!-- A8.10 -->
+<div class="section-block" id="a8-10">
+<div class="section-heading"><span class="section-num-large">A8.10</span><h2 class="section-title-large">Work Breakdown Structure</h2></div>
+<div class="section-body">
+<p>A <strong>work breakdown structure</strong> divides the result into parts, and those into smaller parts, until each piece can be estimated and given to one owner. It is a tree of <em>things</em>, not of actions. The <strong>100% rule</strong> says that the children of each node contain all of the parent’s work and nothing else.</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Level</th><th>Example</th></tr></thead><tbody><tr><td>1</td><td>Safety evaluation of model X</td></tr><tr><td>2</td><td>Test set, Test runs, Report</td></tr><tr><td>3 (under Test set)</td><td>Threat list, 400 written cases, Expert review, Licence check</td></tr></tbody></table></div>
+<p>A piece is small enough when it takes between a day and two weeks. What is most often forgotten: reviews, fixing what the reviews find, access to data, documentation, and handover.</p>
+</div>
+</div>
+<!-- A8.11 -->
+<div class="section-block" id="a8-11">
+<div class="section-heading"><span class="section-num-large">A8.11</span><h2 class="section-title-large">Estimation</h2></div>
+<div class="section-body">
+<p>Estimates are predictions and should carry their uncertainty.</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Method</th><th>Basis</th><th>Good when</th></tr></thead><tbody><tr><td>Analogy</td><td>a similar finished project</td><td>there is one</td></tr><tr><td>Parametric</td><td>unit cost times amount</td><td>the unit cost is known from data</td></tr><tr><td>Bottom-up</td><td>sum over the breakdown</td><td>the design is settled</td></tr><tr><td>Three-point</td><td>optimistic, likely, pessimistic</td><td>uncertainty matters</td></tr><tr><td>Relative (story points)</td><td>comparison between tasks</td><td>the team stays the same</td></tr></tbody></table></div>
+<p>People are too optimistic about their own work, even when they know how often it ran late (the <strong>planning fallacy</strong>, Kahneman and Tversky). The best cure is the <strong>outside view</strong>: find a set of similar finished projects, look at the ratio of actual to planned time, and start from there. An estimate is not a promise, and turning it into one spoils the next estimate.</p>
+</div>
+</div>
+<!-- A8.12 -->
+<div class="section-block" id="a8-12">
+<div class="section-heading"><span class="section-num-large">A8.12</span><h2 class="section-title-large">Three-Point Estimates <span class="ml-tag">Formula</span></h2></div>
+<div class="section-body">
+<p>With optimistic time $a$, most likely time $m$ and pessimistic time $b$, the <strong>PERT</strong> formulas take a stretched beta distribution (<a href="stats.html#a3-53">A3.53</a>) and approximate</p>
+<div class="equation-block">$$\mu=\frac{a+4m+b}{6}, \qquad \sigma=\frac{b-a}{6}$$</div>
+<p>For $a=4$, $m=6$, $b=14$ days the mean is $7$ days, one more than the most likely value, because delays have more room than early finishes. For a chain of independent tasks the means add up and so do the variances:</p>
+<div class="equation-block">$$\mu_{\text{chain}}=\sum_i\mu_i,\qquad\sigma_{\text{chain}}=\sqrt{\sum_i\sigma_i^2}$$</div>
+<p><span class="conceptual-note">The weak point is independence. A sick colleague or a late supplier delays many tasks at once, so the true spread is larger than this formula says.</span></p>
+</div>
+</div>
+<!-- A8.13 -->
+<div class="section-block" id="a8-13">
+<div class="section-heading"><span class="section-num-large">A8.13</span><h2 class="section-title-large">Dependencies and the Critical Path</h2></div>
+<div class="section-body">
+<p>Draw the tasks as nodes and “must be finished before” as arrows. The <strong>critical path</strong> is the longest path through the graph, and its length is the shortest possible duration. Go forward for the earliest times, then backward for the latest.</p>
+<div class="equation-block">$$ES_j=\max_{i\to j}EF_i,\quad EF_j=ES_j+d_j, \qquad LF_i=\min_{i\to j}LS_j,\quad LS_i=LF_i-d_i, \qquad \text{slack}_i=LS_i-ES_i$$</div>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Task</th><th>Days</th><th>After</th><th>$ES$</th><th>$EF$</th><th>$LS$</th><th>$LF$</th><th>Slack</th></tr></thead><tbody><tr><td>A design</td><td>3</td><td>–</td><td>0</td><td>3</td><td>0</td><td>3</td><td><strong>0</strong></td></tr><tr><td>B collect data</td><td>6</td><td>A</td><td>3</td><td>9</td><td>3</td><td>9</td><td><strong>0</strong></td></tr><tr><td>C build tool</td><td>4</td><td>A</td><td>3</td><td>7</td><td>5</td><td>9</td><td>2</td></tr><tr><td>D run tests</td><td>5</td><td>B, C</td><td>9</td><td>14</td><td>9</td><td>14</td><td><strong>0</strong></td></tr><tr><td>E write report</td><td>2</td><td>C</td><td>7</td><td>9</td><td>14</td><td>16</td><td>7</td></tr><tr><td>F review</td><td>2</td><td>D</td><td>14</td><td>16</td><td>14</td><td>16</td><td><strong>0</strong></td></tr></tbody></table></div>
+<p>The project takes $16$ days along A, B, D, F. Shortening any other task gains nothing. A small slack, as for C, is a warning: after a delay of more than two days the critical path runs elsewhere.</p>
+</div>
+</div>
+<!-- A8.14 -->
+<div class="section-block" id="a8-14">
+<div class="section-heading"><span class="section-num-large">A8.14</span><h2 class="section-title-large">Parallel Work and Merge Bias <span class="ml-tag">Theorem</span></h2></div>
+<div class="section-body">
+<div class="theorem-box"><p><strong>Theorem.</strong> If a milestone needs all of several tasks with finishing times $T_1,\dots,T_k$, then $\mathbb E[\max_iT_i]\ge\max_i\mathbb E[T_i]$. If the tasks are independent and each is on time with probability $p$, the milestone is on time with probability $p^k$.</p></div>
+<p><strong>Proof.</strong> $\max_iT_i\ge T_j$ for every $j$, so $\mathbb E[\max_iT_i]\ge\mathbb E[T_j]$, and we may take the largest right side. The second statement is the product rule for independent events (<a href="stats.html#a3-11">A3.11</a>). Five independent teams, each with an $80\%$ chance of being on time, are all on time with probability $0.8^5\approx33\%$. Plans built from average durations are therefore too short wherever paths come together. It is the plain statistical reason why large integrations are late.</p>
+</div>
+</div>
+<!-- A8.15 -->
+<div class="section-block" id="a8-15">
+<div class="section-heading"><span class="section-num-large">A8.15</span><h2 class="section-title-large">Schedule Simulation</h2></div>
+<div class="section-body">
+<p>A <strong>Monte Carlo schedule</strong> draws a random duration for every task, computes the length of the critical path, and repeats this thousands of times. The result is a distribution of finishing dates.</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Statement</th><th>What it means</th></tr></thead><tbody><tr><td>P50 = 12 May</td><td>half of the simulated projects are finished by then</td></tr><tr><td>P80 = 2 June</td><td>four out of five are finished by then</td></tr><tr><td>Criticality of task C = 35%</td><td>C lies on the critical path in 35% of the runs</td></tr></tbody></table></div>
+<p>Give a sponsor two dates, P50 and P80, and let them choose which risk to carry. The difference is the <strong>buffer</strong>. Keep it in one place at the end of the project. Hidden in every single task, it gets used up, because work expands to fill the time available (<strong>Parkinson’s law</strong>). The method inherits its inputs: with invented ranges it gives a precise distribution of an invented date.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 4 · Tracking Progress · A8.16–A8.18</span><div class="ml-divider-line"></div></div>
+<!-- A8.16 -->
+<div class="section-block" id="a8-16">
+<div class="section-heading"><span class="section-num-large">A8.16</span><h2 class="section-title-large">Earned Value</h2></div>
+<div class="section-body">
+<p><strong>Earned value</strong> compares three amounts at one date, all in money or hours.</p>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$PV$</span><span class="var-desc">planned value, the budget of the work that should be done by now.</span></li><li class="var-def-item"><span class="var-symbol">$EV$</span><span class="var-desc">earned value, the budget of the work that <em>is</em> done.</span></li><li class="var-def-item"><span class="var-symbol">$AC$</span><span class="var-desc">actual cost so far.</span></li><li class="var-def-item"><span class="var-symbol">$BAC$</span><span class="var-desc">budget for the whole project.</span></li></ul>
+<div class="equation-block">$$CPI=\frac{EV}{AC},\qquad SPI=\frac{EV}{PV},\qquad EAC=\frac{BAC}{CPI}$$</div>
+<p><strong>Example.</strong> With a budget of $100$, planned $50$, earned $40$ and spent $55$, we get $CPI=0.73$ and $SPI=0.80$. If efficiency stays the same, the final cost will be about $100/0.727\approx138$. Two cautions. “Done” must mean accepted, since “90% done” can last for months. And $SPI$ drifts back to $1$ at the end even for late projects, because in the end everything planned is earned.</p>
+</div>
+</div>
+<!-- A8.17 -->
+<div class="section-block" id="a8-17">
+<div class="section-heading"><span class="section-num-large">A8.17</span><h2 class="section-title-large">Milestones, Gates and Go/No-Go</h2></div>
+<div class="section-body">
+<p>A <strong>milestone</strong> is a date at which something can be checked. A <strong>gate</strong> is a milestone at which the project may be stopped. A gate works only if:</p>
+<ol><li>its criteria are written before the results are known;</li><li>somebody with authority and without a stake in “go” decides;</li><li>“stop” and “not yet” have really been used now and then;</li><li>the evidence is presented by those who collected it, including what is missing.</li></ol>
+<p>Gates counter the pull of <strong>sunk costs</strong>. Money already spent is gone under every option, so only future costs and benefits count. The space shuttle <em>Challenger</em> was launched in 1986 after engineers had advised against it, at a gate where they were in effect asked to prove that it was unsafe. The burden of proof belongs on the side that wants to go.</p>
+</div>
+</div>
+<!-- A8.18 -->
+<div class="section-block" id="a8-18">
+<div class="section-heading"><span class="section-num-large">A8.18</span><h2 class="section-title-large">Status Reporting</h2></div>
+<div class="section-body">
+<p>A useful report fits on one page and answers four questions: What is finished? What is the present forecast, and how has it moved since last time? What are the three largest risks? Which decisions are needed, from whom, by when?</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Habit</th><th>Problem</th><th>Better</th></tr></thead><tbody><tr><td>Green, amber, red without definitions</td><td>green until the week before failure (“watermelon”: green outside, red inside)</td><td>define each colour by the forecast</td></tr><tr><td>Hours worked</td><td>measures effort</td><td>show finished and accepted items</td></tr><tr><td>Only good news travels up</td><td>leaders are surprised</td><td>thank the bearer of bad news, visibly</td></tr><tr><td>Average of all tasks</td><td>hides the one late task that matters</td><td>report the critical path</td></tr></tbody></table></div>
+<p>The trend of the forecast tells more than its value. A finishing date that slips by a week every week will not be met.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 5 · Risk · A8.19–A8.23</span><div class="ml-divider-line"></div></div>
+<!-- A8.19 -->
+<div class="section-block" id="a8-19">
+<div class="section-heading"><span class="section-num-large">A8.19</span><h2 class="section-title-large">Risk, Issue, Assumption</h2></div>
+<div class="section-body">
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">risk</span><span class="var-desc">something that may happen and would matter. Described by cause, event and consequence.</span></li><li class="var-def-item"><span class="var-symbol">issue</span><span class="var-desc">something that has happened and needs action now.</span></li><li class="var-def-item"><span class="var-symbol">assumption</span><span class="var-desc">something taken as true without proof. Each is a risk in disguise.</span></li><li class="var-def-item"><span class="var-symbol">opportunity</span><span class="var-desc">an uncertain event with a good effect. It is managed in the same way.</span></li></ul>
+<p>Write risks in one sentence: “<em>Because</em> the only annotator is leaving in March, labels <em>may</em> be late, <em>so that</em> the evaluation slips past the release date.” Risks written as single words (“staff”) cannot be acted upon. In safety work the word also covers harm to people outside the project. Keep the two lists separate, because a risk to the schedule and a risk to patients should never be traded in one table.</p>
+</div>
+</div>
+<!-- A8.20 -->
+<div class="section-block" id="a8-20">
+<div class="section-heading"><span class="section-num-large">A8.20</span><h2 class="section-title-large">Exposure and Reserves</h2></div>
+<div class="section-body">
+<p>The simplest number for a risk is its <strong>expected loss</strong>, probability times impact, $E_i=p_iI_i$. The sum over all risks is a first estimate of the reserve.</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Risk</th><th>$p$</th><th>Impact (days)</th><th>Expected</th></tr></thead><tbody><tr><td>Data licence refused</td><td>$0.2$</td><td>$20$</td><td>$4.0$</td></tr><tr><td>Key person leaves</td><td>$0.1$</td><td>$30$</td><td>$3.0$</td></tr><tr><td>Test machine late</td><td>$0.5$</td><td>$6$</td><td>$3.0$</td></tr><tr><td>Total</td><td></td><td></td><td>$10.0$</td></tr></tbody></table></div>
+<p>The expected value describes the average over many projects. You have one, and here the actual delay will be $0$, $6$, $20$, $26$ or more days and never exactly $10$. For rare and ruinous risks the average is misleading altogether: a one in a thousand chance of destroying the organisation is not a cost of $0.1\%$. Such risks call for avoidance and not for a reserve.</p>
+</div>
+</div>
+<!-- A8.21 -->
+<div class="section-block" id="a8-21">
+<div class="section-heading"><span class="section-num-large">A8.21</span><h2 class="section-title-large">Why Risk Matrices Mislead</h2></div>
+<div class="section-body">
+<p>The common coloured grid of likelihood against impact is easy to read and has known defects (Cox 2008).</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Defect</th><th>Example</th></tr></thead><tbody><tr><td>Very different risks share a cell</td><td>$1\%$ and $9\%$ may both be “low”</td></tr><tr><td>Order can be reversed</td><td>a risk with a higher expected loss may get a milder colour</td></tr><tr><td>Words are read differently</td><td>“unlikely” means $5\%$ to one person and $30\%$ to another</td></tr><tr><td>Multiplying ranks has no meaning</td><td>rank $4$ is not twice rank $2$</td></tr><tr><td>Risks are treated as separate</td><td>a common cause can trigger five of them together</td></tr></tbody></table></div>
+<p>Use the grid to start a conversation and not to end one. Where the decision matters, write ranges for probability and loss and simulate the total. For the largest risks describe a complete story of how things would go wrong.</p>
+</div>
+</div>
+<!-- A8.22 -->
+<div class="section-block" id="a8-22">
+<div class="section-heading"><span class="section-num-large">A8.22</span><h2 class="section-title-large">Responding to Risk</h2></div>
+<div class="section-body">
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Response</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Avoid</td><td>change the plan so that it cannot happen</td><td>do not store the personal data</td></tr><tr><td>Reduce</td><td>lower probability or impact</td><td>second supplier, staged release</td></tr><tr><td>Transfer</td><td>someone else pays</td><td>insurance, contract</td></tr><tr><td>Accept</td><td>decide knowingly to live with it</td><td>small delay</td></tr><tr><td>Escalate</td><td>it is beyond this project’s authority</td><td>tell the board</td></tr></tbody></table></div>
+<p>Every open risk needs an <strong>owner</strong>, a <strong>trigger</strong> (what we shall see first) and a <strong>date for the next look</strong>. Transfer moves the bill and rarely the harm: a contract does not heal a patient. Reducing one risk may create another, called <strong>secondary risk</strong>. Acceptance should be signed by someone entitled to accept it, on behalf of people who would agree.</p>
+</div>
+</div>
+<!-- A8.23 -->
+<div class="section-block" id="a8-23">
+<div class="section-heading"><span class="section-num-large">A8.23</span><h2 class="section-title-large">Premortem</h2></div>
+<div class="section-body">
+<p>In a <strong>premortem</strong> (Klein 2007) the team imagines that the project has failed completely, and each person writes down alone why it did. The lists are then read out and combined. Imagining a failure as <em>certain</em> produces more and better reasons than asking what might go wrong, and it makes doubt socially acceptable. It takes an hour and works best after the plan exists and before anyone has promised it publicly. Its counterpart at the end is the <strong>after-action review</strong>: What did we expect? What happened? Why was there a difference? What will we change? Look for conditions and not for culprits, since people who fear blame stop reporting.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 6 · Flow · A8.24–A8.26</span><div class="ml-divider-line"></div></div>
+<!-- A8.24 -->
+<div class="section-block" id="a8-24">
+<div class="section-heading"><span class="section-num-large">A8.24</span><h2 class="section-title-large">Work in Progress and Little’s Law <span class="ml-tag">Theorem</span></h2></div>
+<div class="section-body">
+<div class="theorem-box"><p><strong>Theorem (Little 1961).</strong> In a system that is stable over a long time, the average number of items in it is $L=\lambda W$.</p></div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$L$</span><span class="var-desc">average number of items in progress.</span></li><li class="var-def-item"><span class="var-symbol">$\lambda$</span><span class="var-desc">average number finished per unit of time.</span></li><li class="var-def-item"><span class="var-symbol">$W$</span><span class="var-desc">average time an item spends in the system.</span></li></ul>
+<p><strong>Proof idea.</strong> Over a long period $T$, add up the time spent by all items. Counted moment by moment it is $L\,T$. Counted item by item it is about $\lambda T\cdot W$. The two differ only by items cut off at the ends, whose share vanishes as $T$ grows. A team that finishes $5$ tasks a week and has $30$ open needs $30/5=6$ weeks for each on average. Starting more tasks does not raise $\lambda$. It lengthens $W$. Hence the advice to <strong>limit work in progress</strong>: stop starting, start finishing.</p>
+</div>
+</div>
+<!-- A8.25 -->
+<div class="section-block" id="a8-25">
+<div class="section-heading"><span class="section-num-large">A8.25</span><h2 class="section-title-large">Utilisation and Waiting</h2></div>
+<div class="section-body">
+<p>For a single worker with randomly arriving tasks of random length (an M/M/1 queue), the average waiting time in units of the average task length is</p>
+<div class="equation-block">$$\frac{W_q}{\tau}=\frac{\rho}{1-\rho}$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$\rho$</span><span class="var-desc">utilisation, the share of time the worker is busy.</span></li><li class="var-def-item"><span class="var-symbol">$\tau$</span><span class="var-desc">average time to do one task.</span></li></ul>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>$\rho$</th><th>$50\%$</th><th>$80\%$</th><th>$90\%$</th><th>$95\%$</th></tr></thead><tbody><tr><td>Wait, in task lengths</td><td>$1$</td><td>$4$</td><td>$9$</td><td>$19$</td></tr></tbody></table></div>
+<p>A review board that is $95\%$ busy makes everyone wait nineteen reviews. Planning people at $100\%$ makes a stable queue impossible. Slack is what keeps a system responsive, and shared specialists such as lawyers and security reviewers need the most. The same formula appears in <a href="../humanmisery.html">Chapter 2</a>, where the desk is an emergency service.</p>
+</div>
+</div>
+<!-- A8.26 -->
+<div class="section-block" id="a8-26">
+<div class="section-heading"><span class="section-num-large">A8.26</span><h2 class="section-title-large">The Bottleneck</h2></div>
+<div class="section-body">
+<p>In a chain of steps, the output of the whole equals the capacity of the slowest step. Improving any other step only builds a larger pile in front of it. The <strong>theory of constraints</strong> (Goldratt) gives an order of work:</p>
+<ol><li>Find the constraint. It is where the work piles up.</li><li>Make sure that it never waits and never does work others could do.</li><li>Let all other steps work at its pace.</li><li>Only then add capacity to it.</li><li>When it is no longer the slowest, start again at step 1.</li></ol>
+<p>In many AI projects the constraint is not computing or programming. It is labelled data, expert review or approval. A tool that writes code ten times faster then changes the delivery date very little.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 7 · Ways of Working · A8.27–A8.29</span><div class="ml-divider-line"></div></div>
+<!-- A8.27 -->
+<div class="section-block" id="a8-27">
+<div class="section-heading"><span class="section-num-large">A8.27</span><h2 class="section-title-large">Predictive, Iterative and Adaptive</h2></div>
+<div class="section-body">
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th></th><th>Predictive (“waterfall”)</th><th>Adaptive (“agile”)</th></tr></thead><tbody><tr><td>Requirements</td><td>fixed early</td><td>expected to change</td></tr><tr><td>Delivery</td><td>once, at the end</td><td>in small usable steps</td></tr><tr><td>Control</td><td>deviation from the plan</td><td>feedback from use</td></tr><tr><td>Fits</td><td>known problem, costly changes, such as a bridge</td><td>unknown problem, cheap changes, such as a web service</td></tr><tr><td>Typical failure</td><td>builds the wrong thing well</td><td>drifts, and neglects architecture and documents</td></tr></tbody></table></div>
+<p>Most real projects mix the two: fixed gates and safety requirements outside, short cycles inside. The question that decides is how expensive it is to change one’s mind later. The agile manifesto (2001) values working software over comprehensive documentation. It adds that the items on the right still have value, a sentence often forgotten.</p>
+</div>
+</div>
+<!-- A8.28 -->
+<div class="section-block" id="a8-28">
+<div class="section-heading"><span class="section-num-large">A8.28</span><h2 class="section-title-large">Scrum and Kanban</h2></div>
+<div class="section-body">
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th></th><th>Scrum</th><th>Kanban</th></tr></thead><tbody><tr><td>Rhythm</td><td>sprints of one to four weeks</td><td>continuous flow</td></tr><tr><td>Limit</td><td>what fits in the sprint</td><td>maximum number of items per column</td></tr><tr><td>Roles</td><td>product owner, scrum master, developers</td><td>none prescribed</td></tr><tr><td>Meetings</td><td>planning, daily, review, retrospective</td><td>as needed</td></tr><tr><td>Measures</td><td>sprint goal met</td><td>cycle time, items finished</td></tr><tr><td>Fits</td><td>building a product step by step</td><td>support, operations, reviews</td></tr></tbody></table></div>
+<p>In both, work waits in an ordered <strong>backlog</strong>, and an item counts only if it meets the <strong>definition of done</strong>. For AI work that definition should include the evaluation, the documentation and a way back. <strong>Velocity</strong>, the number of points finished per sprint, helps a team to plan. Used to compare teams or to set targets, it inflates at once.</p>
+</div>
+</div>
+<!-- A8.29 -->
+<div class="section-block" id="a8-29">
+<div class="section-heading"><span class="section-num-large">A8.29</span><h2 class="section-title-large">Prioritising</h2></div>
+<div class="section-body">
+<p>With more ideas than capacity, order matters more than speed. Let a task have a value for each week that it is available (its <strong>cost of delay</strong> $c$) and a duration $d$.</p>
+<div class="theorem-box"><p><strong>Theorem (Smith 1956).</strong> One worker minimises the total cost of delay $\sum_ic_iF_i$, with $F_i$ the finishing time of task $i$, by doing tasks in decreasing order of $c_i/d_i$.</p></div>
+<p><strong>Proof.</strong> Suppose neighbours $i,j$ are done in this order although $c_i/d_i&lt;c_j/d_j$. Swapping them affects only these two: $i$ finishes $d_j$ later, $j$ finishes $d_i$ earlier. The total changes by $c_id_j-c_jd_i&lt;0$. So any order that breaks the rule can be improved. In agile practice this rule is called <em>weighted shortest job first</em>. For features with unclear value, the simple sorting into <strong>must</strong>, <strong>should</strong>, <strong>could</strong> and <strong>won’t</strong> (MoSCoW) is often enough, as long as the last list is not empty.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 8 · Quality and Learning · A8.30–A8.32</span><div class="ml-divider-line"></div></div>
+<!-- A8.30 -->
+<div class="section-block" id="a8-30">
+<div class="section-heading"><span class="section-num-large">A8.30</span><h2 class="section-title-large">Quality and Its Cost</h2></div>
+<div class="section-body">
+<p><strong>Quality</strong> is the degree to which the result meets needs, both stated and implied. <strong>Quality assurance</strong> improves the process, and <strong>quality control</strong> checks the product. The cost of quality has four parts: prevention, checking, failures found inside, and failures found by users. Spending on the first two lowers the last two. Faults found late usually cost more to repair, because more has been built on top of them. The popular claim of a fixed factor of one hundred, however, rests on thin evidence. The <strong>Deming cycle</strong> describes steady improvement: <em>plan</em> a change, <em>do</em> it on a small scale, <em>study</em> the result, then <em>act</em> on it.</p>
+</div>
+</div>
+<!-- A8.31 -->
+<div class="section-block" id="a8-31">
+<div class="section-heading"><span class="section-num-large">A8.31</span><h2 class="section-title-large">Control Charts</h2></div>
+<div class="section-body">
+<p>A process always varies. A <strong>control chart</strong> separates ordinary variation from signals. For a measure $x_t$ plotted over time the limits are</p>
+<div class="equation-block">$$\text{centre line }\bar x,\qquad\text{limits }\bar x\pm3\,\hat\sigma,\qquad\hat\sigma=\frac{\overline{MR}}{1.128}$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$\overline{MR}$</span><span class="var-desc">average absolute difference between neighbouring values. The constant $1.128$ is its expected value for normal data with $\sigma=1$.</span></li></ul>
+<p>Points inside the limits are <strong>common causes</strong>, part of the system. Asking someone to explain each of them wastes time, and adjusting after each makes the variation worse. A point outside, or eight in a row on one side of the centre, suggests a <strong>special cause</strong> worth looking for. Weekly incident counts are a typical use.</p>
+</div>
+</div>
+<!-- A8.32 -->
+<div class="section-block" id="a8-32">
+<div class="section-heading"><span class="section-num-large">A8.32</span><h2 class="section-title-large">Lessons and Documentation</h2></div>
+<div class="section-body">
+<p>A project should leave behind enough for a stranger to continue. The minimum is: what it is for, how to run it, how it is built and why, what is known to be wrong, and whom to ask. Lessons that stay in a report change nothing, so turn each into something that acts by itself: a checklist item, an automatic test, a changed template, a new default. The strength of a remedy grows as it depends less on memory. “Be more careful” is the weakest. “The system does not allow it” is the strongest.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 9 · AI Projects · A8.33–A8.35</span><div class="ml-divider-line"></div></div>
+<!-- A8.33 -->
+<div class="section-block" id="a8-33">
+<div class="section-heading"><span class="section-num-large">A8.33</span><h2 class="section-title-large">What Is Different About AI Projects</h2></div>
+<div class="section-body">
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Ordinary software</th><th>AI project</th></tr></thead><tbody><tr><td>behaviour is written down</td><td>behaviour is learned, and found out afterwards by testing</td></tr><tr><td>effort can be estimated from the design</td><td>nobody knows in advance whether the target is reachable</td></tr><tr><td>finished when the features work</td><td>drifts after release, so it needs watching (<a href="datascience.html#a7-32">A7.32</a>)</td></tr><tr><td>a fault is a wrong line</td><td>a fault may be a gap in the data</td></tr><tr><td>tests pass or fail</td><td>tests give rates with uncertainty</td></tr></tbody></table></div>
+<p>Consequences for planning: put a cheap <strong>feasibility study</strong> with a time limit first. Fix the evaluation before building (<a href="datascience.html#a7-28">A7.28</a>). Compare with a simple baseline. Reserve a third or more of the effort for data. And plan the operation after release from the start, with a named owner and a budget.</p>
+</div>
+</div>
+<!-- A8.34 -->
+<div class="section-block" id="a8-34">
+<div class="section-heading"><span class="section-num-large">A8.34</span><h2 class="section-title-large">Staged Release</h2></div>
+<div class="section-body">
+<p>Release to more people only as evidence grows.</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Stage</th><th>Who</th><th>Condition for the next stage</th></tr></thead><tbody><tr><td>Shadow</td><td>nobody sees the output</td><td>agrees with experts on past cases</td></tr><tr><td>Internal</td><td>staff</td><td>no serious fault in four weeks</td></tr><tr><td>Pilot</td><td>a few volunteers, who are told</td><td>outcome better than baseline, complaints reviewed</td></tr><tr><td>Limited</td><td>$1\%$, then $10\%$</td><td>measures inside agreed limits</td></tr><tr><td>General</td><td>everyone</td><td>monitoring and way back tested</td></tr></tbody></table></div>
+<p>Three things have to exist before the first stage: a <strong>stop rule</strong> with numbers, a <strong>tested way back</strong>, and a person on duty with the authority to use it. Exposure buys information. By the rule of three (<a href="datascience.html#a7-17">A7.17</a>), $300$ trouble-free uses still allow a failure rate of $1\%$. Some releases cannot be staged. Publishing model weights has no way back, and so belongs under irreversible decisions (<a href="#a8-9">A8.9</a>).</p>
+</div>
+</div>
+<!-- A8.35 -->
+<div class="section-block" id="a8-35">
+<div class="section-heading"><span class="section-num-large">A8.35</span><h2 class="section-title-large">Professional Ethics</h2></div>
+<div class="section-body">
+<p>The codes of the professional bodies agree on the core: put public safety first, be honest about what is known, avoid conflicts of interest, and take responsibility. In a project this becomes concrete:</p>
+<ul><li>Report a forecast that you believe, even if another is wanted.</li><li>Record dissent, and pass it on together with the majority view.</li><li>Do not let the schedule decide a safety question. Move the date or cut the scope.</li><li>Ask who carries the risk and whether they know about it.</li><li>Give everyone a protected way to raise the alarm outside the chain of command.</li></ul>
+<p>A manager controls what is measured, who is in the room and which question is asked first. That is real power over the outcome, and it cannot be handed over to a process. <a href="../aigovernance.html">Chapter 6</a> and <a href="../aieconomics.html">Chapter 7</a> go further into these duties.</p>
+</div>
+</div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="sb-section">
+                <div class="sb-heading">About This Reference</div>
+                <div class="sb-body">
+                    <p><strong>Project Management Principles</strong> covers planning, uncertainty, risk and people, with small worked examples that can be checked by hand.</p>
+                    <p>Terms follow common usage in the PMI and ISO 21502 traditions and in agile practice. Where schools disagree, the entry says so.</p>
+                </div>
+            </div>
+            <div class="sb-section">
+                <div class="sb-heading">Quick Navigation</div>
+                <ul class="sb-nav-list">
+<li class="sb-nav-sub">What a Project Is</li>
+<li><a href="#a8-1"><span class="sb-nav-num">A8.1</span> Project, Programme, Operation</a></li>
+<li><a href="#a8-2"><span class="sb-nav-num">A8.2</span> Output, Outcome, Impact</a></li>
+<li><a href="#a8-3"><span class="sb-nav-num">A8.3</span> Goals and Success Criteria</a></li>
+<li><a href="#a8-4"><span class="sb-nav-num">A8.4</span> Scope, Time, Cost and Quality</a></li>
+<li><a href="#a8-5"><span class="sb-nav-num">A8.5</span> Life-Cycle Phases</a></li>
+<li class="sb-nav-sub">People and Decisions</li>
+<li><a href="#a8-6"><span class="sb-nav-num">A8.6</span> Stakeholders</a></li>
+<li><a href="#a8-7"><span class="sb-nav-num">A8.7</span> Roles and the RACI Matrix</a></li>
+<li><a href="#a8-8"><span class="sb-nav-num">A8.8</span> Communication Load</a></li>
+<li><a href="#a8-9"><span class="sb-nav-num">A8.9</span> Decisions and Their Records</a></li>
+<li class="sb-nav-sub">Planning the Work</li>
+<li><a href="#a8-10"><span class="sb-nav-num">A8.10</span> Work Breakdown Structure</a></li>
+<li><a href="#a8-11"><span class="sb-nav-num">A8.11</span> Estimation</a></li>
+<li><a href="#a8-12"><span class="sb-nav-num">A8.12</span> Three-Point Estimates</a></li>
+<li><a href="#a8-13"><span class="sb-nav-num">A8.13</span> Dependencies and the Critical Path</a></li>
+<li><a href="#a8-14"><span class="sb-nav-num">A8.14</span> Parallel Work and Merge Bias</a></li>
+<li><a href="#a8-15"><span class="sb-nav-num">A8.15</span> Schedule Simulation</a></li>
+<li class="sb-nav-sub">Tracking Progress</li>
+<li><a href="#a8-16"><span class="sb-nav-num">A8.16</span> Earned Value</a></li>
+<li><a href="#a8-17"><span class="sb-nav-num">A8.17</span> Milestones, Gates and Go/No-Go</a></li>
+<li><a href="#a8-18"><span class="sb-nav-num">A8.18</span> Status Reporting</a></li>
+<li class="sb-nav-sub">Risk</li>
+<li><a href="#a8-19"><span class="sb-nav-num">A8.19</span> Risk, Issue, Assumption</a></li>
+<li><a href="#a8-20"><span class="sb-nav-num">A8.20</span> Exposure and Reserves</a></li>
+<li><a href="#a8-21"><span class="sb-nav-num">A8.21</span> Why Risk Matrices Mislead</a></li>
+<li><a href="#a8-22"><span class="sb-nav-num">A8.22</span> Responding to Risk</a></li>
+<li><a href="#a8-23"><span class="sb-nav-num">A8.23</span> Premortem</a></li>
+<li class="sb-nav-sub">Flow</li>
+<li><a href="#a8-24"><span class="sb-nav-num">A8.24</span> Work in Progress and Little’s Law</a></li>
+<li><a href="#a8-25"><span class="sb-nav-num">A8.25</span> Utilisation and Waiting</a></li>
+<li><a href="#a8-26"><span class="sb-nav-num">A8.26</span> The Bottleneck</a></li>
+<li class="sb-nav-sub">Ways of Working</li>
+<li><a href="#a8-27"><span class="sb-nav-num">A8.27</span> Predictive, Iterative and Adaptive</a></li>
+<li><a href="#a8-28"><span class="sb-nav-num">A8.28</span> Scrum and Kanban</a></li>
+<li><a href="#a8-29"><span class="sb-nav-num">A8.29</span> Prioritising</a></li>
+<li class="sb-nav-sub">Quality and Learning</li>
+<li><a href="#a8-30"><span class="sb-nav-num">A8.30</span> Quality and Its Cost</a></li>
+<li><a href="#a8-31"><span class="sb-nav-num">A8.31</span> Control Charts</a></li>
+<li><a href="#a8-32"><span class="sb-nav-num">A8.32</span> Lessons and Documentation</a></li>
+<li class="sb-nav-sub">AI Projects</li>
+<li><a href="#a8-33"><span class="sb-nav-num">A8.33</span> What Is Different About AI Projects</a></li>
+<li><a href="#a8-34"><span class="sb-nav-num">A8.34</span> Staged Release</a></li>
+<li><a href="#a8-35"><span class="sb-nav-num">A8.35</span> Professional Ethics</a></li>
+                </ul>
+            </div>
+            <div class="sb-section">
+                <div class="sb-heading">Used in the Book</div>
+                <div class="sb-body"><p><a href="../aigovernance.html">Chapter 6</a> uses roles, gates and risk registers. <a href="../safeaiandevaluation.html">Chapter 5</a> uses staged release. <a href="../agenticai.html">Chapter 4</a> uses coordination and responsibility.</p></div>
+            </div>
+        </aside>
+    </div>
+
+    <footer><div class="ft-inner"><span class="ft-title">Project Management Principles · Reference</span><span class="ft-right">Appendix A8.1–A8.35 · Open Reference</span></div></footer>
+
+    <button id="hamburger-btn" aria-label="Open navigation menu">☰</button>
+    <div id="nav-overlay"></div>
+    <nav id="mobile-nav">
+        <h3>Navigation</h3>
+        <ul>
+<li><a href="../index.html">Book index</a></li>
+<li><span class="mn-sub">What a Project Is</span></li>
+<li><a href="#a8-1"><span class="sb-nav-num">A8.1</span> Project, Programme, Operation</a></li>
+<li><a href="#a8-2"><span class="sb-nav-num">A8.2</span> Output, Outcome, Impact</a></li>
+<li><a href="#a8-3"><span class="sb-nav-num">A8.3</span> Goals and Success Criteria</a></li>
+<li><a href="#a8-4"><span class="sb-nav-num">A8.4</span> Scope, Time, Cost and Quality</a></li>
+<li><a href="#a8-5"><span class="sb-nav-num">A8.5</span> Life-Cycle Phases</a></li>
+<li><span class="mn-sub">People and Decisions</span></li>
+<li><a href="#a8-6"><span class="sb-nav-num">A8.6</span> Stakeholders</a></li>
+<li><a href="#a8-7"><span class="sb-nav-num">A8.7</span> Roles and the RACI Matrix</a></li>
+<li><a href="#a8-8"><span class="sb-nav-num">A8.8</span> Communication Load</a></li>
+<li><a href="#a8-9"><span class="sb-nav-num">A8.9</span> Decisions and Their Records</a></li>
+<li><span class="mn-sub">Planning the Work</span></li>
+<li><a href="#a8-10"><span class="sb-nav-num">A8.10</span> Work Breakdown Structure</a></li>
+<li><a href="#a8-11"><span class="sb-nav-num">A8.11</span> Estimation</a></li>
+<li><a href="#a8-12"><span class="sb-nav-num">A8.12</span> Three-Point Estimates</a></li>
+<li><a href="#a8-13"><span class="sb-nav-num">A8.13</span> Dependencies and the Critical Path</a></li>
+<li><a href="#a8-14"><span class="sb-nav-num">A8.14</span> Parallel Work and Merge Bias</a></li>
+<li><a href="#a8-15"><span class="sb-nav-num">A8.15</span> Schedule Simulation</a></li>
+<li><span class="mn-sub">Tracking Progress</span></li>
+<li><a href="#a8-16"><span class="sb-nav-num">A8.16</span> Earned Value</a></li>
+<li><a href="#a8-17"><span class="sb-nav-num">A8.17</span> Milestones, Gates and Go/No-Go</a></li>
+<li><a href="#a8-18"><span class="sb-nav-num">A8.18</span> Status Reporting</a></li>
+<li><span class="mn-sub">Risk</span></li>
+<li><a href="#a8-19"><span class="sb-nav-num">A8.19</span> Risk, Issue, Assumption</a></li>
+<li><a href="#a8-20"><span class="sb-nav-num">A8.20</span> Exposure and Reserves</a></li>
+<li><a href="#a8-21"><span class="sb-nav-num">A8.21</span> Why Risk Matrices Mislead</a></li>
+<li><a href="#a8-22"><span class="sb-nav-num">A8.22</span> Responding to Risk</a></li>
+<li><a href="#a8-23"><span class="sb-nav-num">A8.23</span> Premortem</a></li>
+<li><span class="mn-sub">Flow</span></li>
+<li><a href="#a8-24"><span class="sb-nav-num">A8.24</span> Work in Progress and Little’s Law</a></li>
+<li><a href="#a8-25"><span class="sb-nav-num">A8.25</span> Utilisation and Waiting</a></li>
+<li><a href="#a8-26"><span class="sb-nav-num">A8.26</span> The Bottleneck</a></li>
+<li><span class="mn-sub">Ways of Working</span></li>
+<li><a href="#a8-27"><span class="sb-nav-num">A8.27</span> Predictive, Iterative and Adaptive</a></li>
+<li><a href="#a8-28"><span class="sb-nav-num">A8.28</span> Scrum and Kanban</a></li>
+<li><a href="#a8-29"><span class="sb-nav-num">A8.29</span> Prioritising</a></li>
+<li><span class="mn-sub">Quality and Learning</span></li>
+<li><a href="#a8-30"><span class="sb-nav-num">A8.30</span> Quality and Its Cost</a></li>
+<li><a href="#a8-31"><span class="sb-nav-num">A8.31</span> Control Charts</a></li>
+<li><a href="#a8-32"><span class="sb-nav-num">A8.32</span> Lessons and Documentation</a></li>
+<li><span class="mn-sub">AI Projects</span></li>
+<li><a href="#a8-33"><span class="sb-nav-num">A8.33</span> What Is Different About AI Projects</a></li>
+<li><a href="#a8-34"><span class="sb-nav-num">A8.34</span> Staged Release</a></li>
+<li><a href="#a8-35"><span class="sb-nav-num">A8.35</span> Professional Ethics</a></li>
+        </ul>
+    </nav>
+
+    <script>
+        const html = document.documentElement;
+        const btn = document.getElementById('themeToggle');
+        const lbl = document.getElementById('toggle-label-text');
+        const saved = localStorage.getItem('ns-theme');
+        if (saved) { html.setAttribute('data-theme', saved); }
+        syncUI();
+        btn.addEventListener('click', () => {
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('ns-theme', next);
+            syncUI();
+        });
+        function syncUI() {
+            const isDark = html.getAttribute('data-theme') === 'dark';
+            lbl.textContent = isDark ? 'Dark' : 'Light';
+            btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        }
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+        const navOverlay = document.getElementById('nav-overlay');
+        function openNav(){ mobileNav.classList.add('open'); navOverlay.style.display='block'; hamburgerBtn.style.display='none'; }
+        function closeNav(){ mobileNav.classList.remove('open'); navOverlay.style.display='none'; hamburgerBtn.style.display=''; }
+        hamburgerBtn.addEventListener('click', openNav);
+        navOverlay.addEventListener('click', closeNav);
+        mobileNav.querySelectorAll('a[href]').forEach(link => { link.addEventListener('click', closeNav); });
+    </script>
+</body>
+</html>

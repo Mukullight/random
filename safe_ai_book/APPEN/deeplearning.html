@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appendix A5 · Introduction to Deep Learning</title>
+    <meta name="description" content="A structured reference covering neurons, networks, losses, backpropagation, optimisers, normalisation, convolution, attention, language models, generative models and reliability, presented through definitions, equations, theorems and proofs.">
+    <meta name="claude:search" content="Appendix A5 of the book Building Safe Superintelligence: Introduction to Deep Learning. A structured reference covering neurons, networks, losses, backpropagation, optimisers, normalisation, convolution, attention, language models, generative models and reliability, presented through definitions, equations, theorems and proofs.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Source+Sans+3:wght@300;400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true } };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+    <style>
+        [data-theme="light"] {
+            --paper: #f7f4ec;
+            --paper2: #eae6db;
+            --paper3: #dedad0;
+            --ink: #080706;
+            --ink2: #1c1a14;
+            --ink3: #3e3830;
+            --ink4: #736c62;
+            --ink5: #b0a99f;
+            --rule: rgba(8, 7, 6, 0.20);
+            --rule2: rgba(8, 7, 6, 0.11);
+            --rule3: rgba(8, 7, 6, 0.06);
+            --crimson: #9b1159;
+            --crimson2: #6f0a3f;
+            --crimson-lo: rgba(155, 17, 89, 0.07);
+            --hover-lo: rgba(8, 7, 6, 0.05);
+            --gold: #513d08;
+            --gold-lo: rgba(81, 61, 8, 0.09);
+            --teal: #0a2d3d;
+            --fm-bg: #080706;
+            --fm-rule: #9b1159;
+            --fm-accent: #e0528f;
+            --fm-text: #ffffff;
+            --fm-muted: rgba(255, 255, 255, 0.45);
+            --fm-border: rgba(255, 255, 255, 0.11);
+            --toggle-bg: rgba(255, 255, 255, 0.10);
+            --toggle-ico: rgba(255, 255, 255, 0.60);
+            --section-bg: rgba(8, 7, 6, 0.04);
+            --section-border: rgba(8, 7, 6, 0.16);
+            --section-num: rgba(155, 17, 89, 0.65);
+            --callout-bg: rgba(155, 17, 89, 0.04);
+            --callout-border: rgba(155, 17, 89, 0.22);
+            --eq-bg: rgba(8, 7, 6, 0.025);
+            --eq-border: rgba(8, 7, 6, 0.13);
+            --tag-available-bg: rgba(155, 17, 89, 0.09);
+            --tag-available-border: rgba(155, 17, 89, 0.26);
+            --tag-available-color: #9b1159;
+            --tag-draft-bg: rgba(81, 61, 8, 0.09);
+            --tag-draft-border: rgba(81, 61, 8, 0.24);
+            --tag-draft-color: #513d08;
+        }
+        [data-theme="dark"] {
+            --paper: #0a0c0a;
+            --paper2: #131512;
+            --paper3: #1c1f1a;
+            --ink: #ece8da;
+            --ink2: #d2cebe;
+            --ink3: #a8a394;
+            --ink4: #6e6a5e;
+            --ink5: #383530;
+            --rule: rgba(236, 232, 218, 0.18);
+            --rule2: rgba(236, 232, 218, 0.10);
+            --rule3: rgba(236, 232, 218, 0.05);
+            --crimson: #f08cb8;
+            --crimson2: #f7b1cf;
+            --crimson-lo: rgba(240, 140, 184, 0.12);
+            --hover-lo: rgba(236, 232, 218, 0.05);
+            --gold: #d4aa55;
+            --gold-lo: rgba(212, 170, 85, 0.11);
+            --teal: #5ab0cc;
+            --fm-bg: #060806;
+            --fm-rule: #8a1f56;
+            --fm-accent: #f08cb8;
+            --fm-text: #ece8da;
+            --fm-muted: rgba(236, 232, 218, 0.42);
+            --fm-border: rgba(236, 232, 218, 0.10);
+            --toggle-bg: rgba(236, 232, 218, 0.10);
+            --toggle-ico: rgba(236, 232, 218, 0.60);
+            --section-bg: rgba(236, 232, 218, 0.04);
+            --section-border: rgba(236, 232, 218, 0.12);
+            --section-num: rgba(240, 140, 184, 0.70);
+            --callout-bg: rgba(240, 140, 184, 0.06);
+            --callout-border: rgba(240, 140, 184, 0.25);
+            --eq-bg: rgba(236, 232, 218, 0.025);
+            --eq-border: rgba(236, 232, 218, 0.11);
+            --tag-available-bg: rgba(240, 140, 184, 0.12);
+            --tag-available-border: rgba(240, 140, 184, 0.30);
+            --tag-available-color: #f08cb8;
+            --tag-draft-bg: rgba(212, 170, 85, 0.11);
+            --tag-draft-border: rgba(212, 170, 85, 0.28);
+            --tag-draft-color: #d4aa55;
+        }
+        *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;font-size:16px}
+        body{background:var(--paper);color:var(--ink);font-family:'EB Garamond',Georgia,'Times New Roman',serif;overflow-x:hidden;line-height:1.6;transition:background .22s ease,color .22s ease;max-width:100vw}
+        ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--paper2)}::-webkit-scrollbar-thumb{background:var(--ink5)}
+        .frontmatter{background:var(--fm-bg);color:var(--fm-text);position:relative;overflow:hidden;max-width:100vw}
+        .frontmatter::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 6px,rgba(255,255,255,0.012) 6px,rgba(255,255,255,0.012) 7px);pointer-events:none}
+        .fm-rule-top{height:3px;background:var(--fm-rule)}
+        .fm-series-bar{border-bottom:1px solid var(--fm-border);padding:.55rem 3rem;display:flex;justify-content:space-between;align-items:center;font-family:'Source Sans 3',sans-serif;font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.58);flex-wrap:wrap;gap:.4rem}
+        .fm-body{max-width:1080px;margin:0 auto;padding:3.5rem 3rem 3rem;display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:end;position:relative}
+        .fm-eyebrow{font-family:'Source Sans 3',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--fm-accent);margin-bottom:1.1rem}
+        .fm-title{font-family:'EB Garamond',Georgia,serif;font-size:clamp(2.2rem,4.6vw,3.6rem);font-weight:500;font-style:italic;line-height:1.06;letter-spacing:-.015em;color:var(--fm-text);margin-bottom:.85rem;overflow-wrap:break-word;word-break:break-word}
+        .fm-title em{font-style:normal;font-weight:400;color:var(--fm-muted)}
+        .fm-subtitle{font-family:'Source Sans 3',sans-serif;font-size:.9rem;font-weight:300;color:rgba(255,255,255,.62);line-height:1.75;max-width:60ch}
+        .fm-meta{display:flex;flex-direction:column;gap:.85rem;font-family:'Source Code Pro',monospace;font-size:.62rem;min-width:200px;border-left:1px solid var(--fm-border);padding-left:2rem}
+        .fm-meta-row{display:flex;flex-direction:column;gap:.15rem}
+        .fm-meta-label{color:rgba(255,255,255,.40);letter-spacing:.16em;text-transform:uppercase;font-size:.52rem}
+        .fm-meta-value{color:rgba(255,255,255,.90);overflow-wrap:break-word}
+        .fm-rule-bot{height:1px;background:var(--fm-border);margin:0 3rem}
+        .fm-folio-bar{padding:.55rem 3rem;display:flex;justify-content:space-between;font-family:'Source Code Pro',monospace;font-size:.58rem;color:rgba(255,255,255,.38);letter-spacing:.08em;flex-wrap:wrap;gap:.4rem}
+        .theme-toggle{position:absolute;top:0;right:0;padding:.9rem 3rem 0 0;display:flex;align-items:center;gap:.55rem;z-index:10}
+        .toggle-label{font-family:'Source Sans 3',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--fm-muted);user-select:none}
+        .toggle-btn{width:40px;height:20px;background:var(--toggle-bg);border:1px solid rgba(255,255,255,.14);border-radius:10px;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+        .toggle-btn::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.7);transition:transform .22s cubic-bezier(.4,0,.2,1)}
+        [data-theme="dark"] .toggle-btn::after{transform:translateX(20px)}[data-theme="dark"] .toggle-btn{background:rgba(255,255,255,.12)}
+        .page{max-width:1080px;margin:0 auto;padding:0 3rem 6rem;display:grid;grid-template-columns:1fr 268px;gap:5rem;align-items:start}
+        .content{padding-top:3.5rem;max-width:100%;min-width:0}
+        .breadcrumb{display:flex;align-items:center;gap:.55rem;margin-bottom:2rem;font-family:'Source Sans 3',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink4);flex-wrap:wrap;overflow-wrap:break-word}
+        .breadcrumb a{color:var(--crimson);text-decoration:none}.breadcrumb a:hover{color:var(--crimson2);text-decoration:underline}
+        .breadcrumb .sep{color:var(--ink5);font-weight:400}.breadcrumb .current{color:var(--ink2)}
+        .ml-tag{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:.52rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(10,45,61,0.10);color:var(--teal);border:1px solid rgba(10,45,61,0.22);border-radius:3px;padding:.15rem .45rem;margin-left:.6rem;vertical-align:middle;flex-shrink:0}
+        [data-theme="dark"] .ml-tag{background:rgba(90,176,204,0.12);color:var(--teal);border-color:rgba(90,176,204,0.28)}
+        .mt-tag{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:.52rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--gold-lo);color:var(--gold);border:1px solid var(--tag-draft-border);border-radius:3px;padding:.15rem .45rem;margin-left:.6rem;vertical-align:middle;flex-shrink:0}
+        .section-block{margin-bottom:3rem;scroll-margin-top:2rem;max-width:100%}
+        .section-heading{display:flex;align-items:baseline;gap:1rem;margin-bottom:1rem;padding-bottom:.55rem;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+        .section-num-large{font-family:'Source Code Pro',monospace;font-size:1.05rem;font-weight:500;color:var(--crimson);letter-spacing:.04em;flex-shrink:0;min-width:3.6rem}
+        .section-title-large{font-family:'EB Garamond',Georgia,serif;font-size:1.6rem;font-weight:500;color:var(--ink);line-height:1.2;overflow-wrap:break-word}
+        .section-body{font-family:'Source Sans 3',sans-serif;font-size:.88rem;font-weight:400;color:var(--ink2);line-height:1.85;overflow-wrap:break-word;word-break:break-word}
+        .section-body p{margin-bottom:1rem}.section-body strong{color:var(--ink);font-weight:600}
+        .section-body ol,.section-body ul{margin:.6rem 0 1.2rem 1.5rem}.section-body ol li,.section-body ul li{margin-bottom:.45rem;padding-left:.3rem}
+        .intro-note{background:var(--callout-bg);border-left:3px solid var(--callout-border);padding:1.1rem 1.4rem;margin-bottom:2.6rem;font-family:'Source Sans 3',sans-serif;font-size:.84rem;color:var(--ink2);line-height:1.8;border-radius:0 6px 6px 0;overflow-wrap:break-word}
+        .intro-note strong{color:var(--crimson);font-weight:600}
+        .equation-block{background:var(--eq-bg);border:1px solid var(--eq-border);border-radius:5px;padding:1.1rem 1.3rem;margin:1rem 0 1.2rem;font-family:'STIX Two Math','Latin Modern Math','Cambria Math',serif;font-size:.94rem;font-weight:400;font-style:italic;color:var(--ink);overflow-x:auto;overflow-y:hidden;line-height:1.95;letter-spacing:.02em;max-width:100%}
+        .equation-block.multiline{white-space:normal;line-height:2.2;overflow-x:visible;word-break:break-word}
+        .var-def-list{list-style:none;margin:.6rem 0 1.4rem;border-top:1px solid var(--rule3);max-width:100%}
+        .var-def-item{display:flex;gap:.75rem;padding:.38rem 0;border-bottom:1px solid var(--rule3);font-family:'Source Sans 3',sans-serif;font-size:.78rem;font-weight:400;color:var(--ink3);line-height:1.55;align-items:baseline;flex-wrap:wrap}
+        .var-symbol{font-family:'STIX Two Math','Latin Modern Math','Cambria Math',serif;font-weight:500;font-style:italic;color:var(--crimson);min-width:4.6rem;flex-shrink:0;font-size:.82rem;letter-spacing:.03em;text-align:right;overflow-wrap:break-word}
+        .var-desc{flex:1;color:var(--ink2);min-width:0;overflow-wrap:break-word}
+        .conceptual-note{font-family:'Source Sans 3',sans-serif;font-size:.72rem;font-weight:400;color:var(--ink4);font-style:italic;margin-top:.5rem;padding:.4rem .6rem;background:var(--section-bg);border-radius:3px;display:inline-block;max-width:100%;overflow-wrap:break-word}
+        
+        .ml-divider {
+    margin: 1.5rem 0 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ml-divider-line {
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+    min-width: 0;               /* allows line to collapse to zero if label takes space */
+}
+
+.ml-divider-label {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    
+    /* --- Changes for fluid text --- */
+    white-space: normal;        /* remove nowrap → allows line breaks */
+    flex-shrink: 1;            /* allow label to shrink when space is tight */
+    overflow-wrap: break-word; /* break long words if necessary (safety) */
+}
+        
+        .sidebar{padding-top:3.5rem;overflow-y:auto;max-height:100vh;position:sticky;top:0}
+        .sb-section{margin-bottom:2.6rem;max-width:100%}
+        .sb-heading{font-family:'Source Sans 3',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin-bottom:.9rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule);overflow-wrap:break-word}
+        .sb-body{font-family:'Source Sans 3',sans-serif;font-size:.82rem;color:var(--ink3);line-height:1.75;overflow-wrap:break-word}
+        .sb-body p{margin-bottom:.65rem}.sb-body strong{color:var(--ink2);font-weight:600}
+        .sb-nav-list{list-style:none;display:flex;flex-direction:column;max-width:100%}
+        .sb-nav-list li{border-bottom:1px solid var(--rule3)}
+        .sb-nav-list a{display:block;padding:.55rem 0;font-family:'Source Sans 3',sans-serif;font-size:.78rem;font-weight:400;color:var(--ink3);text-decoration:none;transition:color .16s;overflow-wrap:break-word;word-break:break-word;line-height:1.5}
+        .sb-nav-list a:hover{color:var(--crimson)}
+        .sb-nav-list a.ml-nav{color:var(--teal)}
+        .sb-nav-list a.ml-nav:hover{opacity:.75}
+        .sb-nav-num{font-family:'Source Code Pro',monospace;font-size:.6rem;color:var(--crimson);margin-right:.4rem}
+        .sb-nav-num.ml{color:var(--teal)}
+        .sb-nav-sub{font-family:'Source Sans 3',sans-serif;font-size:.56rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);padding:.7rem 0 .2rem;border-bottom:1px solid var(--rule2)}
+        footer{background:var(--paper2);border-top:2px solid var(--ink);max-width:100vw}
+        .ft-inner{max-width:1080px;margin:0 auto;padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+        .ft-title{font-family:'EB Garamond',serif;font-style:italic;font-size:1rem;color:var(--ink2);overflow-wrap:break-word}
+        .ft-right{font-family:'Source Sans 3',sans-serif;font-size:.68rem;color:var(--ink4);letter-spacing:.04em;overflow-wrap:break-word}
+        #hamburger-btn{display:none;position:fixed;top:15px;left:15px;z-index:1001;background:#333;color:white;border:none;font-size:24px;padding:8px 12px;border-radius:5px;cursor:pointer}
+        #mobile-nav{display:none;position:fixed;top:0;left:0;height:100%;width:280px;max-width:80vw;background:#f5f5f5;box-shadow:2px 0 10px rgba(0,0,0,.3);z-index:1000;overflow-y:auto;padding:20px;transition:transform .3s ease;transform:translateX(-100%)}
+        [data-theme="dark"] #mobile-nav{background:#161814;color:#ece8da}[data-theme="dark"] #mobile-nav a{color:#f08cb8}
+        #mobile-nav.open{transform:translateX(0)}
+        #mobile-nav h3{margin-top:0;color:#333;font-family:'Source Sans 3',sans-serif;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem}[data-theme="dark"] #mobile-nav h3{color:#ece8da}
+        #mobile-nav ul{list-style:none;padding:0;margin:0}#mobile-nav li{margin:5px 0}
+        #mobile-nav a{text-decoration:none;color:#9b1159;font-size:15px;font-family:'Source Sans 3',sans-serif;display:block;padding:.35rem 0}#mobile-nav a:hover{text-decoration:underline}
+        #mobile-nav .mn-sub{font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0a2d3d;padding:.7rem 0 .1rem;display:block}
+        [data-theme="dark"] #mobile-nav .mn-sub{color:#5ab0cc}
+        #nav-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.4);z-index:999}
+        @media (max-width:768px){#hamburger-btn{display:block}#mobile-nav{display:block}}
+        @media(max-width:820px){.page{grid-template-columns:1fr;gap:0}.sidebar{border-top:2px solid var(--ink);padding-top:2.5rem;max-width:100%;max-height:none;position:static}.var-symbol{min-width:3.8rem;font-size:.74rem}.equation-block{font-size:.84rem;padding:.95rem 1rem}.sb-nav-list a{font-size:.82rem;padding:.6rem 0}}
+        @media(max-width:680px){.page{padding:0 1.5rem 4rem}.fm-body{grid-template-columns:1fr;gap:1.5rem;padding:2.5rem 1.5rem 2rem}.fm-meta{border-left:none;border-top:1px solid var(--fm-border);padding-left:0;padding-top:1.25rem;min-width:0}.fm-rule-bot{margin:0 1.5rem}.fm-folio-bar{padding:.55rem 1.5rem}.fm-series-bar{padding:.55rem 1.5rem;font-size:.58rem;letter-spacing:.14em}.ft-inner{padding:1.2rem 1.5rem;flex-direction:column;align-items:flex-start;gap:.4rem}.theme-toggle{padding:.7rem 1.5rem 0 0}.section-num-large{min-width:2.8rem;font-size:.9rem}.section-title-large{font-size:1.3rem}.equation-block{font-size:.78rem;padding:.8rem .75rem}.equation-block.multiline{white-space:normal}.var-symbol{min-width:3.2rem;font-size:.7rem;text-align:left}.var-def-item{gap:.4rem}.sb-nav-list a{font-size:.8rem;padding:.55rem 0;line-height:1.5}.sb-heading{font-size:.58rem;letter-spacing:.16em}.breadcrumb{font-size:.58rem;letter-spacing:.08em;gap:.35rem}}
+        @media(max-width:400px){.page{padding:0 1rem 3rem}.fm-body{padding:2rem 1rem 1.5rem}.fm-rule-bot{margin:0 1rem}.fm-folio-bar{padding:.45rem 1rem}.fm-series-bar{padding:.45rem 1rem;font-size:.52rem;letter-spacing:.1em}.theme-toggle{padding:.5rem 1rem 0 0}.ft-inner{padding:1rem 1rem}.section-num-large{min-width:2.2rem;font-size:.78rem}.section-title-large{font-size:1.15rem}.equation-block{font-size:.72rem;padding:.65rem .6rem;border-radius:3px}.var-symbol{min-width:2.6rem;font-size:.66rem;text-align:left}.var-desc{font-size:.72rem}.sb-nav-list a{font-size:.76rem;padding:.5rem 0}.breadcrumb{font-size:.54rem;letter-spacing:.04em}.intro-note{padding:.85rem 1rem;font-size:.76rem}}
+        @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+        .sb-nav-num,.section-num-large{font-variant-numeric:tabular-nums}
+        .section-body a,.intro-note a,.sb-body a{color:var(--crimson);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+        .section-body a:hover,.intro-note a:hover,.sb-body a:hover{color:var(--crimson2)}
+        .theorem-box{background:var(--callout-bg);border:1px solid var(--callout-border);border-radius:5px;padding:1rem 1.3rem .2rem;margin:1rem 0 1.2rem}
+        .section-body code{font-family:'Source Code Pro',monospace;font-size:.92em;color:var(--ink);overflow-wrap:anywhere}
+        pre.listing{background:var(--eq-bg);border:1px solid var(--eq-border);border-left:3px solid var(--crimson);border-radius:5px;padding:.95rem 1.1rem;margin:1rem 0 1.2rem;overflow-x:auto;max-width:100%;font-family:'Source Code Pro',monospace;font-size:.76rem;line-height:1.65;color:var(--ink);tab-size:4;white-space:pre;word-break:normal;overflow-wrap:normal}
+        pre.listing code{font-size:1em;overflow-wrap:normal}pre.listing .k{color:var(--crimson);font-weight:500}pre.listing .s{color:var(--teal)}pre.listing .c{color:var(--ink4);font-style:italic}
+        pre.listing.out{border-left-color:var(--ink5);margin-top:-.7rem;background:var(--section-bg);color:var(--ink2)}
+        .table-wrap{overflow-x:auto;max-width:100%;margin:1rem 0 1.3rem}
+        table.comparison-table{border-collapse:collapse;width:100%;font-family:'Source Sans 3',sans-serif;font-size:.8rem;line-height:1.55;word-break:normal}
+        .comparison-table th{text-align:left;font-weight:600;color:var(--ink);border-bottom:1.5px solid var(--rule);padding:.45rem .7rem .45rem 0;vertical-align:bottom}
+        .comparison-table td{color:var(--ink2);border-bottom:1px solid var(--rule3);padding:.45rem .7rem .45rem 0;vertical-align:top;min-width:6.5rem}
+        #mobile-nav a .sb-nav-num{font-size:.72rem}
+    </style>
+</head>
+<body>
+    <div class="frontmatter">
+        <div class="fm-rule-top"></div>
+        <div class="fm-series-bar"><span>Machine Learning Reference Series</span><span>Foundations for Modern AI</span></div>
+        <div class="fm-body">
+            <div class="fm-left">
+                <div class="fm-eyebrow">Appendix A5 · Reference</div>
+                <h1 class="fm-title">Introduction to<br><em>Deep Learning</em></h1>
+                <p class="fm-subtitle">A structured reference covering neurons, networks, losses, backpropagation, optimisers, normalisation, convolution, attention, language models, generative models and reliability, presented through definitions, equations, theorems and proofs.</p>
+            </div>
+            <div class="fm-meta">
+                <div class="fm-meta-row"><span class="fm-meta-label">Status</span><span class="fm-meta-value">Open Reference</span></div>
+                <div class="fm-meta-row"><span class="fm-meta-label">Sections</span><span class="fm-meta-value">50 Sections in 11 Parts</span></div>
+                <div class="fm-meta-row"><span class="fm-meta-label">Numbering</span><span class="fm-meta-value">A5.1 — A5.50</span></div>
+                <div class="fm-meta-row"><span class="fm-meta-label">Domain</span><span class="fm-meta-value">Neural Networks · Optimisation · Representation Learning</span></div>
+                <div class="fm-meta-row"><span class="fm-meta-label">Prerequisites</span><span class="fm-meta-value">Linear Algebra (A1) · Calculus (A2) · Machine Learning (A4)</span></div>
+            </div>
+            <div class="theme-toggle"><span class="toggle-label" id="toggle-label-text">Light</span><button class="toggle-btn" id="themeToggle" aria-label="Switch to dark mode"></button></div>
+        </div>
+        <div class="fm-rule-bot"></div>
+        <div class="fm-folio-bar"><span>Introduction to Deep Learning</span><span>Definitions · Theorems · Architectures</span></div>
+    </div>
+    <div class="page">
+        <main class="content">
+            <div class="breadcrumb"><a href="../index.html">Book index</a><span class="sep">›</span><span>Appendix</span><span class="sep">›</span><span class="current">A5 Introduction to Deep Learning</span></div>
+            <div class="intro-note"><strong>Deep learning</strong> is the part of machine learning in which the features are learned together with the predictor, by composing many simple differentiable functions and adjusting all of them at once. This reference starts from one neuron, derives the training algorithm, and ends with the transformer networks behind current language models. It assumes the chain rule (<a href="%20Calculus.html#a2-32">A2.32</a>), matrix products (<a href="Linearalgebra.html#a1-51">A1.51</a>) and empirical risk (<a href="ml.html#a4-13">A4.13</a>). Numbering follows the appendix convention <strong>A5</strong>.</div>
+
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 1 · Networks · A5.1–A5.6</span><div class="ml-divider-line"></div></div>
+<!-- A5.1 -->
+<div class="section-block" id="a5-1">
+<div class="section-heading"><span class="section-num-large">A5.1</span><h2 class="section-title-large">The Artificial Neuron</h2></div>
+<div class="section-body">
+<p>A <strong>neuron</strong> takes a weighted sum of its inputs, adds a bias, and passes the result through a nonlinear function.</p>
+<div class="equation-block">$$a = \phi(z), \qquad z = \mathbf{w}^\top \mathbf{x} + b = \sum_{i=1}^{d} w_i x_i + b$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$\mathbf{x}\in\mathbb{R}^d$</span><span class="var-desc">input vector.</span></li><li class="var-def-item"><span class="var-symbol">$\mathbf{w}\in\mathbb{R}^d$</span><span class="var-desc">weights, one per input.</span></li><li class="var-def-item"><span class="var-symbol">$b\in\mathbb{R}$</span><span class="var-desc">bias, which shifts the threshold.</span></li><li class="var-def-item"><span class="var-symbol">$z$</span><span class="var-desc">pre-activation, a linear score.</span></li><li class="var-def-item"><span class="var-symbol">$\phi$</span><span class="var-desc">activation function (<a href="#a5-3">A5.3</a>).</span></li><li class="var-def-item"><span class="var-symbol">$a$</span><span class="var-desc">activation, the neuron’s output.</span></li></ul>
+<p>With $\phi$ the step function this is Rosenblatt’s perceptron (<a href="supervised.html#b1-38">A11, B1.38</a>). With $\phi$ the sigmoid it is logistic regression (<a href="supervised.html#b1-28">A11, B1.28</a>). The set $\{\mathbf{x}: \mathbf{w}^\top\mathbf{x}+b=0\}$ is a hyperplane, so one neuron can only cut the input space with a flat surface.</p>
+</div>
+</div>
+<!-- A5.2 -->
+<div class="section-block" id="a5-2">
+<div class="section-heading"><span class="section-num-large">A5.2</span><h2 class="section-title-large">Layers and the Feed-Forward Network</h2></div>
+<div class="section-body">
+<p>A <strong>layer</strong> applies many neurons to the same input. A <strong>feed-forward network</strong>, or multi-layer perceptron, composes $L$ layers, each fed by the one before.</p>
+<div class="equation-block">$$\mathbf{a}^{(0)} = \mathbf{x}, \qquad \mathbf{z}^{(\ell)} = \mathbf{W}^{(\ell)}\mathbf{a}^{(\ell-1)} + \mathbf{b}^{(\ell)}, \qquad \mathbf{a}^{(\ell)} = \phi_\ell\big(\mathbf{z}^{(\ell)}\big), \qquad \ell = 1,\dots,L$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$n_\ell$</span><span class="var-desc">width of layer $\ell$, with $n_0=d$.</span></li><li class="var-def-item"><span class="var-symbol">$\mathbf{W}^{(\ell)}$</span><span class="var-desc">weight matrix of size $n_\ell\times n_{\ell-1}$.</span></li><li class="var-def-item"><span class="var-symbol">$\mathbf{b}^{(\ell)}$</span><span class="var-desc">bias vector of length $n_\ell$.</span></li><li class="var-def-item"><span class="var-symbol">$L$</span><span class="var-desc">depth, the number of weight layers.</span></li><li class="var-def-item"><span class="var-symbol">$\theta$</span><span class="var-desc">all weights and biases together.</span></li></ul>
+<p>The network is the function $f_\theta(\mathbf{x}) = \mathbf{a}^{(L)}$. Layers $1$ to $L-1$ are called hidden because the data never say what their values should be.</p>
+</div>
+</div>
+<!-- A5.3 -->
+<div class="section-block" id="a5-3">
+<div class="section-heading"><span class="section-num-large">A5.3</span><h2 class="section-title-large">Activation Functions</h2></div>
+<div class="section-body">
+<p>The <strong>activation function</strong> supplies the nonlinearity. Without it, a product of matrices is still one matrix (<a href="Linearalgebra.html#a1-52">A1.52</a>), and any depth collapses to a single linear map.</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Name</th><th>$\phi(z)$</th><th>$\phi'(z)$</th><th>Range</th></tr></thead><tbody><tr><td>Sigmoid</td><td>$\sigma(z)=1/(1+e^{-z})$</td><td>$\sigma(z)(1-\sigma(z))$</td><td>$(0,1)$</td></tr><tr><td>Tanh</td><td>$\tanh z$</td><td>$1-\tanh^2 z$</td><td>$(-1,1)$</td></tr><tr><td>ReLU</td><td>$\max(0,z)$</td><td>$\mathbf{1}_{z&gt;0}$</td><td>$[0,\infty)$</td></tr><tr><td>Leaky ReLU</td><td>$\max(\alpha z, z)$, small $\alpha$</td><td>$1$ or $\alpha$</td><td>$\mathbb{R}$</td></tr><tr><td>GELU</td><td>$z\,\Phi(z)$</td><td>$\Phi(z)+z\,\varphi(z)$</td><td>about $(-0.17,\infty)$</td></tr><tr><td>SiLU (Swish)</td><td>$z\,\sigma(z)$</td><td>$\sigma(z)+z\,\sigma(z)(1-\sigma(z))$</td><td>about $(-0.28,\infty)$</td></tr></tbody></table></div>
+<p>Here $\Phi$ and $\varphi$ are the standard normal distribution function and density (<a href="stats.html#a3-36">A3.36</a>). The sigmoid’s derivative never exceeds $1/4$, which matters in <a href="#a5-14">A5.14</a>. ReLU is not differentiable at $0$; software uses the value $0$ there.</p>
+</div>
+</div>
+<!-- A5.4 -->
+<div class="section-block" id="a5-4">
+<div class="section-heading"><span class="section-num-large">A5.4</span><h2 class="section-title-large">Universal Approximation <span class="ml-tag">Theorem</span></h2></div>
+<div class="section-body">
+<div class="theorem-box"><p><strong>Theorem (Cybenko 1989; Hornik 1991; Leshno et al. 1993).</strong> Let $K\subset\mathbb{R}^d$ be compact, $g:K\to\mathbb{R}$ continuous and $\phi$ continuous and not a polynomial. For every $\varepsilon&gt;0$ there exist a width $N$ and parameters $v_i,\mathbf{w}_i,b_i$ such that</p>
+<div class="equation-block">$$\sup_{\mathbf{x}\in K}\Big|\,g(\mathbf{x}) - \sum_{i=1}^{N} v_i\,\phi(\mathbf{w}_i^\top\mathbf{x}+b_i)\Big| &lt; \varepsilon.$$</div></div>
+<p><strong>Proof idea for ReLU in one dimension.</strong></p>
+<ol class="proof-steps"><li>A continuous function on a closed interval is uniformly continuous, so some piecewise linear function with finitely many kinks is within $\varepsilon$ of it everywhere.</li><li>The function $\max(0,x-c)$ has exactly one kink, at $c$. A linear function plus a weighted sum of such terms can therefore reproduce any piecewise linear function, taking each weight to be the change of slope at that kink.</li></ol>
+<p>The theorem says that good parameters exist. It gives no bound on how large $N$ must be, and no promise that training will find them.</p>
+</div>
+</div>
+<!-- A5.5 -->
+<div class="section-block" id="a5-5">
+<div class="section-heading"><span class="section-num-large">A5.5</span><h2 class="section-title-large">Depth and Linear Regions</h2></div>
+<div class="section-body">
+<p>A ReLU network is <strong>piecewise linear</strong>: the pattern of active and inactive neurons splits the input space into polytopes, and on each one the network is an affine map. A single hidden layer of $n$ ReLU units in $\mathbb{R}^d$ creates at most</p>
+<div class="equation-block">$$\sum_{j=0}^{d}\binom{n}{j}$$</div>
+<p>regions, which grows like $n^d$. With $L$ hidden layers of width $n\ge d$ the maximum grows at least like $(n/d)^{d(L-1)}\,n^d$ (Montúfar et al. 2014), exponentially in depth. Each extra layer folds the space and reuses the pieces the previous layers made. This is the usual argument for depth. It is about what a network <em>can</em> represent, and trained networks use far fewer regions.</p>
+</div>
+</div>
+<!-- A5.6 -->
+<div class="section-block" id="a5-6">
+<div class="section-heading"><span class="section-num-large">A5.6</span><h2 class="section-title-large">Counting Parameters</h2></div>
+<div class="section-body">
+<p>A fully connected layer from $n_{\ell-1}$ to $n_\ell$ units has $n_\ell(n_{\ell-1}+1)$ parameters, so the network has</p>
+<div class="equation-block">$$|\theta| = \sum_{\ell=1}^{L} n_\ell\,(n_{\ell-1}+1).$$</div>
+<p>A network with layers $784$–$128$–$10$ has $128\cdot785 + 10\cdot129 = 101{,}770$ parameters. Stored as 32-bit numbers that is about $0.4$ MB. For a transformer with model width $d$, $N$ blocks and a feed-forward width of $4d$, the count is close to $12Nd^2$ plus $Vd$ for a vocabulary of size $V$ (<a href="#a5-36">A5.36</a>).</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 2 · Losses and Outputs · A5.7–A5.9</span><div class="ml-divider-line"></div></div>
+<!-- A5.7 -->
+<div class="section-block" id="a5-7">
+<div class="section-heading"><span class="section-num-large">A5.7</span><h2 class="section-title-large">Output Layers and Matching Losses</h2></div>
+<div class="section-body">
+<p>The last layer is chosen to produce the parameters of a probability distribution, and the <strong>loss</strong> is the negative log-likelihood of the data under it (<a href="stats.html#a3-96">A3.96</a>).</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Task</th><th>Output layer</th><th>Loss for one example</th></tr></thead><tbody><tr><td>Regression</td><td>identity, $\hat y = z$</td><td>$\tfrac12(\hat y-y)^2$</td></tr><tr><td>Binary classification</td><td>sigmoid, $\hat p=\sigma(z)$</td><td>$-y\log\hat p-(1-y)\log(1-\hat p)$</td></tr><tr><td>One of $K$ classes</td><td>softmax, $\hat{\mathbf p}$</td><td>$-\log\hat p_y$</td></tr><tr><td>Several labels at once</td><td>$K$ sigmoids</td><td>sum of $K$ binary losses</td></tr><tr><td>Counts</td><td>exponential, $\hat\lambda=e^z$</td><td>$\hat\lambda-y\log\hat\lambda$</td></tr></tbody></table></div>
+<p>The training objective averages the loss over the data and usually adds a penalty: $J(\theta)=\frac1n\sum_{i}\ell(f_\theta(\mathbf{x}_i),y_i)+\lambda\,\Omega(\theta)$.</p>
+</div>
+</div>
+<!-- A5.8 -->
+<div class="section-block" id="a5-8">
+<div class="section-heading"><span class="section-num-large">A5.8</span><h2 class="section-title-large">Softmax and Temperature</h2></div>
+<div class="section-body">
+<p>The <strong>softmax</strong> turns a vector of real scores, called logits, into a probability vector.</p>
+<div class="equation-block">$$\hat p_k = \operatorname{softmax}(\mathbf{z}/T)_k = \frac{e^{z_k/T}}{\sum_{j=1}^{K}e^{z_j/T}}$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$z_k$</span><span class="var-desc">logit of class $k$.</span></li><li class="var-def-item"><span class="var-symbol">$T&gt;0$</span><span class="var-desc">temperature. $T\to0$ puts all mass on the largest logit; $T\to\infty$ gives the uniform distribution.</span></li></ul>
+<p>Adding a constant to every logit leaves the result unchanged. Implementations use this: they subtract $\max_j z_j$ first, so that no exponential overflows. The log of the denominator is the log-sum-exp function, a smooth stand-in for the maximum.</p>
+</div>
+</div>
+<!-- A5.9 -->
+<div class="section-block" id="a5-9">
+<div class="section-heading"><span class="section-num-large">A5.9</span><h2 class="section-title-large">Gradient of Softmax Cross-Entropy <span class="ml-tag">Theorem</span></h2></div>
+<div class="section-body">
+<div class="theorem-box"><p><strong>Theorem.</strong> Let $\ell(\mathbf{z},\mathbf{y}) = -\sum_k y_k\log\hat p_k$ with $\hat{\mathbf p}=\operatorname{softmax}(\mathbf z)$ and $\sum_k y_k=1$. Then $\nabla_{\mathbf z}\,\ell = \hat{\mathbf p}-\mathbf y$.</p></div>
+<p><strong>Proof.</strong></p>
+<ol class="proof-steps"><li>Write $\log\hat p_k = z_k - \log\sum_j e^{z_j}$.</li><li>Then $\partial\log\hat p_k/\partial z_m = \mathbf{1}_{k=m} - e^{z_m}/\sum_j e^{z_j} = \mathbf{1}_{k=m}-\hat p_m$.</li><li>So $\partial\ell/\partial z_m = -\sum_k y_k(\mathbf{1}_{k=m}-\hat p_m) = -y_m + \hat p_m\sum_k y_k = \hat p_m-y_m$.</li></ol>
+<p>The error signal is simply prediction minus target. It does not vanish when the network is confidently wrong, which is why this pair of output and loss trains much better than a sigmoid with squared error.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 3 · Backpropagation · A5.10–A5.14</span><div class="ml-divider-line"></div></div>
+<!-- A5.10 -->
+<div class="section-block" id="a5-10">
+<div class="section-heading"><span class="section-num-large">A5.10</span><h2 class="section-title-large">Computational Graph</h2></div>
+<div class="section-body">
+<p>A <strong>computational graph</strong> is a directed acyclic graph whose nodes are intermediate values and whose edges say which value feeds which operation. Each node $v_j=g_j(v_{\text{parents}(j)})$ has a known local derivative. Evaluating nodes in topological order is the <strong>forward pass</strong>. The derivative of the scalar loss $\ell$ with respect to every node follows from one rule, applied in the reverse order:</p>
+<div class="equation-block">$$\bar v_i \;:=\; \frac{\partial \ell}{\partial v_i} \;=\; \sum_{j\,:\,i\in\text{parents}(j)} \bar v_j\,\frac{\partial g_j}{\partial v_i}$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$\bar v_i$</span><span class="var-desc">adjoint of node $i$; the loss itself has adjoint $1$.</span></li></ul>
+<p>This is reverse-mode automatic differentiation. See also <a href="%20Calculus.html#a2-49">A2.49</a> and <a href="%20Calculus.html#a2-50">A2.50</a>.</p>
+</div>
+</div>
+<!-- A5.11 -->
+<div class="section-block" id="a5-11">
+<div class="section-heading"><span class="section-num-large">A5.11</span><h2 class="section-title-large">The Backpropagation Equations <span class="ml-tag">Theorem</span></h2></div>
+<div class="section-body">
+<div class="theorem-box"><p><strong>Theorem.</strong> For the network of <a href="#a5-2">A5.2</a> define the error signal $\boldsymbol\delta^{(\ell)}=\nabla_{\mathbf z^{(\ell)}}\ell$. Then</p>
+<div class="equation-block">$$\boldsymbol\delta^{(L)} = \nabla_{\mathbf a^{(L)}}\ell\odot\phi_L'(\mathbf z^{(L)}), \qquad \boldsymbol\delta^{(\ell)} = \big(\mathbf W^{(\ell+1)\top}\boldsymbol\delta^{(\ell+1)}\big)\odot\phi_\ell'(\mathbf z^{(\ell)})$$</div>
+<div class="equation-block">$$\nabla_{\mathbf W^{(\ell)}}\ell = \boldsymbol\delta^{(\ell)}\,\mathbf a^{(\ell-1)\top}, \qquad \nabla_{\mathbf b^{(\ell)}}\ell = \boldsymbol\delta^{(\ell)}$$</div></div>
+<p><strong>Proof.</strong></p>
+<ol class="proof-steps"><li>Elementwise activations give $\partial\ell/\partial z^{(L)}_i = (\partial\ell/\partial a^{(L)}_i)\,\phi_L'(z^{(L)}_i)$, the first equation. For softmax with cross-entropy use <a href="#a5-9">A5.9</a> instead.</li><li>The score $z^{(\ell+1)}_k=\sum_i W^{(\ell+1)}_{ki}\phi_\ell(z^{(\ell)}_i)+b^{(\ell+1)}_k$ depends on $z^{(\ell)}_i$ with derivative $W^{(\ell+1)}_{ki}\phi_\ell'(z^{(\ell)}_i)$. Summing over $k$ by the chain rule gives the second.</li><li>Since $z^{(\ell)}_i=\sum_j W^{(\ell)}_{ij}a^{(\ell-1)}_j+b^{(\ell)}_i$, we have $\partial\ell/\partial W^{(\ell)}_{ij}=\delta^{(\ell)}_i a^{(\ell-1)}_j$ and $\partial\ell/\partial b^{(\ell)}_i=\delta^{(\ell)}_i$.</li></ol>
+<p>The symbol $\odot$ is the elementwise product.</p>
+</div>
+</div>
+<!-- A5.12 -->
+<div class="section-block" id="a5-12">
+<div class="section-heading"><span class="section-num-large">A5.12</span><h2 class="section-title-large">Cost of a Gradient</h2></div>
+<div class="section-body">
+<p>Reverse mode computes the gradient of one scalar with respect to all $|\theta|$ parameters for a small constant multiple of the cost of evaluating the scalar once (the Baur–Strassen bound gives a factor of at most about $4$ to $5$ in arithmetic operations). Forward mode, or finite differences, would need about $|\theta|$ evaluations. The price is memory: the activations $\mathbf a^{(\ell)}$ must be kept until the backward pass uses them. <strong>Gradient checkpointing</strong> stores only some of them and recomputes the rest, trading roughly one extra forward pass for memory that grows like $\sqrt L$ instead of $L$.</p>
+</div>
+</div>
+<!-- A5.13 -->
+<div class="section-block" id="a5-13">
+<div class="section-heading"><span class="section-num-large">A5.13</span><h2 class="section-title-large">Checking a Gradient Numerically</h2></div>
+<div class="section-body">
+<p>A hand-written gradient is tested against the <strong>central difference</strong></p>
+<div class="equation-block">$$\frac{\partial J}{\partial\theta_i} \approx \frac{J(\theta+h\,\mathbf e_i)-J(\theta-h\,\mathbf e_i)}{2h},$$</div>
+<p>whose error is $O(h^2)$ from truncation plus $O(\epsilon_{\text{mach}}/h)$ from rounding. In double precision $h\approx10^{-5}$ balances the two. Compare using the relative error $\|g-\hat g\|/(\|g\|+\|\hat g\|)$. Values near $10^{-7}$ are fine, and values above $10^{-3}$ usually mean a bug. A complete worked listing is in <a href="mlpython.html#a10-13">A10.13</a>.</p>
+</div>
+</div>
+<!-- A5.14 -->
+<div class="section-block" id="a5-14">
+<div class="section-heading"><span class="section-num-large">A5.14</span><h2 class="section-title-large">Vanishing and Exploding Gradients</h2></div>
+<div class="section-body">
+<p>Unrolling the recursion of <a href="#a5-11">A5.11</a> shows that the error at an early layer is a product of many Jacobians.</p>
+<div class="equation-block">$$\boldsymbol\delta^{(\ell)} = \Big[\prod_{k=\ell}^{L-1}\operatorname{diag}\big(\phi_k'(\mathbf z^{(k)})\big)\mathbf W^{(k+1)\top}\Big]\boldsymbol\delta^{(L)}, \qquad \|\boldsymbol\delta^{(\ell)}\| \le \Big(\max_k\|\phi_k'\|_\infty\|\mathbf W^{(k+1)}\|_{2}\Big)^{L-\ell}\|\boldsymbol\delta^{(L)}\|$$</div>
+<p>If the bracketed factor is below $1$ the gradient shrinks exponentially with depth and early layers stop learning. If typical factors are above $1$ it can blow up. With sigmoids the derivative is at most $1/4$, so shrinking is the normal case. The remedies are activations with derivative $1$, careful initial scales (<a href="#a5-21">A5.21</a>), normalisation (<a href="#a5-23">A5.23</a>), residual connections (<a href="#a5-24">A5.24</a>) and gradient clipping (<a href="#a5-20">A5.20</a>).</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 4 · Optimisation · A5.15–A5.20</span><div class="ml-divider-line"></div></div>
+<!-- A5.15 -->
+<div class="section-block" id="a5-15">
+<div class="section-heading"><span class="section-num-large">A5.15</span><h2 class="section-title-large">Mini-Batch Stochastic Gradient Descent</h2></div>
+<div class="section-body">
+<p>At step $t$ draw a random batch $B_t$ of $m$ examples and move against the average gradient on that batch.</p>
+<div class="equation-block">$$\mathbf g_t = \frac1m\sum_{i\in B_t}\nabla_\theta\,\ell(f_{\theta_t}(\mathbf x_i),y_i), \qquad \theta_{t+1}=\theta_t-\eta_t\,\mathbf g_t$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$\eta_t$</span><span class="var-desc">learning rate, the step size.</span></li><li class="var-def-item"><span class="var-symbol">$m$</span><span class="var-desc">batch size.</span></li><li class="var-def-item"><span class="var-symbol">epoch</span><span class="var-desc">one pass through the whole data set, $n/m$ steps.</span></li></ul>
+<p>The batch gradient is unbiased, $\mathbb E[\mathbf g_t]=\nabla J(\theta_t)$, and its variance falls like $1/m$. Theory for convex problems is in <a href="ml.html#a4-215">A4.215</a> and <a href="%20Calculus.html#a2-47">A2.47</a>. For the non-convex losses of deep networks the standard guarantee is weaker: the gradient norm becomes small, not that the minimum is global.</p>
+</div>
+</div>
+<!-- A5.16 -->
+<div class="section-block" id="a5-16">
+<div class="section-heading"><span class="section-num-large">A5.16</span><h2 class="section-title-large">Momentum</h2></div>
+<div class="section-body">
+<p><strong>Momentum</strong> (Polyak’s heavy ball) accumulates a decaying sum of past gradients.</p>
+<div class="equation-block">$$\mathbf v_{t+1} = \beta\,\mathbf v_t + \mathbf g_t, \qquad \theta_{t+1}=\theta_t-\eta\,\mathbf v_{t+1}$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$\beta\in[0,1)$</span><span class="var-desc">momentum coefficient, often $0.9$.</span></li></ul>
+<p>Under a constant gradient $\mathbf g$ the velocity converges to $\mathbf g/(1-\beta)$, so $\beta=0.9$ multiplies the effective step by $10$ along consistent directions. Directions in which the gradient keeps changing sign cancel out. On a quadratic with condition number $\kappa$ (<a href="Linearalgebra.html#a1-103">A1.103</a>) the number of steps needed drops from order $\kappa$ to order $\sqrt\kappa$ with the best choice of $\eta$ and $\beta$.</p>
+</div>
+</div>
+<!-- A5.17 -->
+<div class="section-block" id="a5-17">
+<div class="section-heading"><span class="section-num-large">A5.17</span><h2 class="section-title-large">Adam and AdamW</h2></div>
+<div class="section-body">
+<p><strong>Adam</strong> (Kingma and Ba 2015) keeps running averages of the gradient and of its square, corrects their bias towards zero, and scales each coordinate separately.</p>
+<div class="equation-block">$$\mathbf m_t=\beta_1\mathbf m_{t-1}+(1-\beta_1)\mathbf g_t, \qquad \mathbf s_t=\beta_2\mathbf s_{t-1}+(1-\beta_2)\mathbf g_t^2$$</div>
+<div class="equation-block">$$\hat{\mathbf m}_t=\frac{\mathbf m_t}{1-\beta_1^t}, \qquad \hat{\mathbf s}_t=\frac{\mathbf s_t}{1-\beta_2^t}, \qquad \theta_t=\theta_{t-1}-\eta\,\frac{\hat{\mathbf m}_t}{\sqrt{\hat{\mathbf s}_t}+\epsilon}$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$\beta_1,\beta_2$</span><span class="var-desc">decay rates, usually $0.9$ and $0.999$.</span></li><li class="var-def-item"><span class="var-symbol">$\epsilon$</span><span class="var-desc">small constant against division by zero, usually $10^{-8}$.</span></li></ul>
+<p><strong>Why the correction.</strong> If the gradients have constant mean, $\mathbb E[\mathbf m_t]=(1-\beta_1)\sum_{k=1}^{t}\beta_1^{t-k}\,\mathbb E[\mathbf g]=(1-\beta_1^t)\,\mathbb E[\mathbf g]$, so dividing by $1-\beta_1^t$ removes the bias. <strong>AdamW</strong> subtracts the weight decay term $\eta\lambda\theta$ directly from the weights and leaves it out of $\mathbf m_t$ and $\mathbf s_t$. It is the usual choice for transformers.</p>
+</div>
+</div>
+<!-- A5.18 -->
+<div class="section-block" id="a5-18">
+<div class="section-heading"><span class="section-num-large">A5.18</span><h2 class="section-title-large">Learning-Rate Schedules</h2></div>
+<div class="section-body">
+<p>A <strong>schedule</strong> changes $\eta_t$ during training. The common pattern for large models is a linear <strong>warm-up</strong> followed by a <strong>cosine decay</strong>.</p>
+<div class="equation-block">$$\eta_t = \begin{cases}\eta_{\max}\,t/T_w &amp; t\le T_w\\[4pt] \eta_{\min}+\tfrac12(\eta_{\max}-\eta_{\min})\Big(1+\cos\dfrac{\pi(t-T_w)}{T-T_w}\Big) &amp; t&gt;T_w\end{cases}$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$T_w$</span><span class="var-desc">number of warm-up steps.</span></li><li class="var-def-item"><span class="var-symbol">$T$</span><span class="var-desc">total number of steps.</span></li></ul>
+<p>Warm-up keeps early steps small while the running averages of Adam are unreliable. Decay reduces the noise of the last steps so that the parameters can settle. If only one hyperparameter can be tuned, it should be $\eta_{\max}$.</p>
+</div>
+</div>
+<!-- A5.19 -->
+<div class="section-block" id="a5-19">
+<div class="section-heading"><span class="section-num-large">A5.19</span><h2 class="section-title-large">Batch Size and Gradient Noise</h2></div>
+<div class="section-body">
+<p>The batch gradient equals the true gradient plus noise with covariance $\Sigma(\theta)/m$. For small steps, SGD behaves like a diffusion whose temperature is proportional to $\eta/m$. Two consequences are used in practice. The <strong>linear scaling rule</strong> raises $\eta$ in proportion to $m$, which keeps that temperature fixed. The <strong>critical batch size</strong> is the size</p>
+<div class="equation-block">$$m^\ast \approx \frac{\operatorname{tr}\Sigma(\theta)}{\|\nabla J(\theta)\|^2}$$</div>
+<p>beyond which further averaging stops paying: below $m^\ast$, doubling the batch nearly halves the number of steps, and above it the number of steps hardly falls (McCandlish et al. 2018). The critical size grows as the loss falls, which is why the largest training runs can use very large batches.</p>
+</div>
+</div>
+<!-- A5.20 -->
+<div class="section-block" id="a5-20">
+<div class="section-heading"><span class="section-num-large">A5.20</span><h2 class="section-title-large">Gradient Clipping</h2></div>
+<div class="section-body">
+<p><strong>Clipping by norm</strong> rescales a gradient that is too long and leaves its direction alone.</p>
+<div class="equation-block">$$\mathbf g \leftarrow \mathbf g\cdot\min\Big(1,\frac{c}{\|\mathbf g\|}\Big)$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$c$</span><span class="var-desc">largest norm allowed, often $1$ for transformers.</span></li></ul>
+<p>It protects against the rare steep cliffs in the loss surface of recurrent and very deep networks. The clipped gradient is a biased estimate of the true one. The same operation, applied to each example separately and followed by added Gaussian noise, is the core of differentially private training (DP-SGD).</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 5 · Initialisation and Normalisation · A5.21–A5.24</span><div class="ml-divider-line"></div></div>
+<!-- A5.21 -->
+<div class="section-block" id="a5-21">
+<div class="section-heading"><span class="section-num-large">A5.21</span><h2 class="section-title-large">Initial Weight Scale <span class="ml-tag">Theorem</span></h2></div>
+<div class="section-body">
+<div class="theorem-box"><p><strong>Theorem (variance propagation).</strong> Let $z=\sum_{j=1}^{n}w_j a_j$ with $w_j$ independent of each other and of the $a_j$, $\mathbb E[w_j]=0$ and $\operatorname{Var}(w_j)=\sigma_w^2$. Then $\operatorname{Var}(z)=n\,\sigma_w^2\,\mathbb E[a^2]$, where $\mathbb E[a^2]$ is the average second moment of the inputs.</p></div>
+<p><strong>Proof.</strong></p>
+<ol class="proof-steps"><li>$\mathbb E[z]=\sum_j\mathbb E[w_j]\mathbb E[a_j]=0$.</li><li>$\mathbb E[z^2]=\sum_{j,k}\mathbb E[w_jw_k]\,\mathbb E[a_ja_k]=\sum_j\sigma_w^2\,\mathbb E[a_j^2]$, because the cross terms have $\mathbb E[w_jw_k]=0$.</li></ol>
+<p>Keeping the scale constant from layer to layer therefore fixes $\sigma_w^2$. For $\tanh$ near zero, $\mathbb E[a^2]\approx\operatorname{Var}(z)$, and balancing the forward and backward passes gives the <strong>Xavier</strong> rule $\sigma_w^2=2/(n_{\text{in}}+n_{\text{out}})$. For ReLU, half of a symmetric distribution is cut off, so $\mathbb E[a^2]=\tfrac12\operatorname{Var}(z)$, and the <strong>He</strong> rule is $\sigma_w^2=2/n_{\text{in}}$.</p>
+</div>
+</div>
+<!-- A5.22 -->
+<div class="section-block" id="a5-22">
+<div class="section-heading"><span class="section-num-large">A5.22</span><h2 class="section-title-large">Why Weights Must Start Different</h2></div>
+<div class="section-body">
+<p>If two hidden neurons begin with identical incoming and outgoing weights, they compute the same activation and receive the same gradient, so they stay identical for ever. Setting all weights to zero is the extreme case: every hidden unit is a copy of every other. Random initialisation <strong>breaks the symmetry</strong>. Biases may start at zero, because the weights already differ. The same argument shows that any permutation of the hidden units of a layer, with the matching permutation of weights, gives the same function. A layer of width $n$ thus has $n!$ equivalent settings, and the global minimum of a network is never unique.</p>
+</div>
+</div>
+<!-- A5.23 -->
+<div class="section-block" id="a5-23">
+<div class="section-heading"><span class="section-num-large">A5.23</span><h2 class="section-title-large">Batch, Layer and RMS Normalisation</h2></div>
+<div class="section-body">
+<p><strong>Normalisation layers</strong> rescale activations to a standard size and then let the network choose a new scale $\gamma$ and shift $\beta$.</p>
+<div class="equation-block">$$\hat a = \frac{a-\mu}{\sqrt{\sigma^2+\epsilon}}, \qquad \tilde a = \gamma\,\hat a+\beta$$</div>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Kind</th><th>$\mu,\sigma^2$ taken over</th><th>Typical use</th></tr></thead><tbody><tr><td>Batch norm</td><td>the batch, for each feature</td><td>convolutional networks</td></tr><tr><td>Layer norm</td><td>the features of one example</td><td>transformers, recurrent networks</td></tr><tr><td>RMS norm</td><td>features, with $\mu=0$ and no shift</td><td>recent language models</td></tr></tbody></table></div>
+<p>Batch norm behaves differently in training and in use, since at test time it needs stored averages. Layer norm does not, and it works with a batch of one. Both make the loss far less sensitive to the learning rate. They also make the loss invariant to the scale of the weights feeding them.</p>
+</div>
+</div>
+<!-- A5.24 -->
+<div class="section-block" id="a5-24">
+<div class="section-heading"><span class="section-num-large">A5.24</span><h2 class="section-title-large">Residual Connections</h2></div>
+<div class="section-body">
+<p>A <strong>residual block</strong> adds its input to its output, so each block only learns a correction.</p>
+<div class="equation-block">$$\mathbf a^{(\ell+1)} = \mathbf a^{(\ell)} + F_\ell\big(\mathbf a^{(\ell)}\big), \qquad \frac{\partial\mathbf a^{(L)}}{\partial\mathbf a^{(\ell)}} = \prod_{k=\ell}^{L-1}\Big(\mathbf I+\frac{\partial F_k}{\partial\mathbf a^{(k)}}\Big)$$</div>
+<p>Expanding the product gives $\mathbf I$ plus other terms, so there is always a path on which the gradient reaches layer $\ell$ undamped. This is what made networks with hundreds of layers trainable (He et al. 2016). In a transformer the running sum $\mathbf a^{(\ell)}$ is called the <strong>residual stream</strong>. Because every block reads from it and writes to it by addition, it is the natural place to look for what a model represents, a view used in <a href="../safeaiandevaluation.html">Chapter 5</a>.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 6 · Generalisation · A5.25–A5.28</span><div class="ml-divider-line"></div></div>
+<!-- A5.25 -->
+<div class="section-block" id="a5-25">
+<div class="section-heading"><span class="section-num-large">A5.25</span><h2 class="section-title-large">Weight Decay</h2></div>
+<div class="section-body">
+<p><strong>Weight decay</strong> adds $\tfrac\lambda2\|\theta\|^2$ to the objective, usually for weights and not for biases. The gradient step becomes</p>
+<div class="equation-block">$$\theta_{t+1} = (1-\eta\lambda)\,\theta_t - \eta\,\nabla J(\theta_t),$$</div>
+<p>so every step shrinks the weights by a fixed fraction. For linear models this is ridge regression (<a href="Linearalgebra.html#a1-123">A1.123</a>, <a href="supervised.html#b1-25">A11, B1.25</a>), and it is the maximum a posteriori estimate under a Gaussian prior (<a href="stats.html#a3-107">A3.107</a>). With adaptive optimisers the penalty and the shrinkage are no longer the same thing, which is the point of AdamW (<a href="#a5-17">A5.17</a>).</p>
+</div>
+</div>
+<!-- A5.26 -->
+<div class="section-block" id="a5-26">
+<div class="section-heading"><span class="section-num-large">A5.26</span><h2 class="section-title-large">Dropout</h2></div>
+<div class="section-body">
+<p>During training, <strong>dropout</strong> sets each hidden activation to zero with probability $p$ and scales the survivors up.</p>
+<div class="equation-block">$$\tilde a_i = \frac{r_i}{1-p}\,a_i, \qquad r_i\sim\text{Bernoulli}(1-p)$$</div>
+<p>The scaling keeps the mean: $\mathbb E[\tilde a_i]=a_i$. Its variance is $a_i^2\,p/(1-p)$. At test time all units are used and nothing is scaled. Dropout can be read as training a large family of thinned networks that share weights and then averaging them. For linear regression with standardised features it is equivalent, on average, to an $\ell^2$ penalty with weight $p/(1-p)$. Applied at test time as well, the spread of several random passes gives a rough estimate of the model’s uncertainty.</p>
+</div>
+</div>
+<!-- A5.27 -->
+<div class="section-block" id="a5-27">
+<div class="section-heading"><span class="section-num-large">A5.27</span><h2 class="section-title-large">Early Stopping and Data Augmentation</h2></div>
+<div class="section-body">
+<p><strong>Early stopping</strong> keeps the parameters from the step with the lowest validation loss (<a href="supervised.html#b1-102">A11, B1.102</a>). For a quadratic objective, gradient descent from zero stopped after $t$ steps of size $\eta$ shrinks the solution along each eigenvector much as ridge regression with $\lambda\approx1/(\eta t)$ does, so stopping early is itself a form of regularisation. <strong>Data augmentation</strong> trains on transformed copies $T(\mathbf x)$ whose label is known not to change, such as flipped photographs or paraphrased sentences. It encodes an invariance as data instead of building it into the architecture. The danger is a transformation that does change the label, such as turning a $6$ upside down.</p>
+</div>
+</div>
+<!-- A5.28 -->
+<div class="section-block" id="a5-28">
+<div class="section-heading"><span class="section-num-large">A5.28</span><h2 class="section-title-large">Overparameterisation and Double Descent</h2></div>
+<div class="section-body">
+<p>Classical theory expects test error to be U-shaped in model size (<a href="ml.html#a4-25">A4.25</a>). Deep networks often have more parameters than training examples, can fit random labels exactly, and still generalise. As the number of parameters $P$ passes the number of examples $n$, the test error can rise to a peak near $P\approx n$, the <strong>interpolation threshold</strong>, and then fall again. This is <strong>double descent</strong> (<a href="ml.html#a4-184">A4.184</a>). At the threshold there is barely one solution that fits the data, and it is forced to be wild. Beyond it there are many, and gradient descent from a small start tends to pick one of small norm. The lesson is that parameter count alone is a poor measure of complexity.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 7 · Convolution · A5.29–A5.31</span><div class="ml-divider-line"></div></div>
+<!-- A5.29 -->
+<div class="section-block" id="a5-29">
+<div class="section-heading"><span class="section-num-large">A5.29</span><h2 class="section-title-large">The Convolutional Layer</h2></div>
+<div class="section-body">
+<p>A <strong>convolutional layer</strong> slides a small set of weights, the kernel, over a grid and computes the same weighted sum at every position.</p>
+<div class="equation-block">$$z_{i,j,c} = b_c + \sum_{u=0}^{k-1}\sum_{v=0}^{k-1}\sum_{c'=1}^{C_{\text{in}}} K_{u,v,c',c}\;x_{i+u,\,j+v,\,c'}$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$k$</span><span class="var-desc">kernel size.</span></li><li class="var-def-item"><span class="var-symbol">$C_{\text{in}},C_{\text{out}}$</span><span class="var-desc">numbers of input and output channels.</span></li><li class="var-def-item"><span class="var-symbol">$K$</span><span class="var-desc">kernel, with $k^2C_{\text{in}}C_{\text{out}}$ weights whatever the image size.</span></li></ul>
+<p>Strictly, this is cross-correlation; true convolution flips the kernel, and since the kernel is learned the difference is only a naming habit. Two ideas save parameters: <strong>locality</strong> (a unit sees only a small patch) and <strong>weight sharing</strong> (the same detector is used everywhere).</p>
+</div>
+</div>
+<!-- A5.30 -->
+<div class="section-block" id="a5-30">
+<div class="section-heading"><span class="section-num-large">A5.30</span><h2 class="section-title-large">Output Size and Receptive Field</h2></div>
+<div class="section-body">
+<p>For input length $n$, kernel $k$, padding $p$ on each side, stride $s$ and dilation $d$, the output length is</p>
+<div class="equation-block">$$n_{\text{out}} = \Big\lfloor\frac{n+2p-d(k-1)-1}{s}\Big\rfloor+1.$$</div>
+<p>The <strong>receptive field</strong> $r_\ell$ is the length of input that can influence one unit in layer $\ell$. It obeys</p>
+<div class="equation-block">$$r_\ell = r_{\ell-1}+(k_\ell-1)\,d_\ell\prod_{i&lt;\ell}s_i, \qquad r_0=1.$$</div>
+<p>Three layers of $3\times3$ kernels with stride $1$ see $7\times7$ pixels, with $27C^2$ weights in place of the $49C^2$ of one $7\times7$ layer. <strong>Pooling</strong> replaces a patch by its maximum or mean, which reduces the resolution and adds a little tolerance to shifts.</p>
+</div>
+</div>
+<!-- A5.31 -->
+<div class="section-block" id="a5-31">
+<div class="section-heading"><span class="section-num-large">A5.31</span><h2 class="section-title-large">Translation Equivariance <span class="ml-tag">Theorem</span></h2></div>
+<div class="section-body">
+<div class="theorem-box"><p><strong>Theorem.</strong> Let $(T_a x)(i)=x(i-a)$ be a shift and $(K\star x)(i)=\sum_u K(u)\,x(i+u)$. Then $K\star(T_a x)=T_a(K\star x)$ for every $a$.</p></div>
+<p><strong>Proof.</strong> $(K\star T_ax)(i)=\sum_uK(u)\,x(i+u-a)=(K\star x)(i-a)=(T_a(K\star x))(i)$. In words, if the picture moves, the feature map moves with it. The converse also holds: every linear map on sequences that commutes with all shifts is a convolution. Convolution is therefore the general answer to a specific demand, namely that a detector should not care where it looks. Boundaries and strides break the property slightly.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 8 · Sequences and Attention · A5.32–A5.37</span><div class="ml-divider-line"></div></div>
+<!-- A5.32 -->
+<div class="section-block" id="a5-32">
+<div class="section-heading"><span class="section-num-large">A5.32</span><h2 class="section-title-large">Tokens and Embeddings</h2></div>
+<div class="section-body">
+<p>Text is cut into <strong>tokens</strong>, units from a fixed vocabulary of size $V$, usually pieces of words. An <strong>embedding</strong> gives each token a learned vector.</p>
+<div class="equation-block">$$\mathbf x_t = \mathbf E\,\mathbf e_{w_t}\in\mathbb R^{d}, \qquad \mathbf E\in\mathbb R^{d\times V}$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$w_t$</span><span class="var-desc">index of the token at position $t$.</span></li><li class="var-def-item"><span class="var-symbol">$\mathbf e_{w_t}$</span><span class="var-desc">one-hot vector (<a href="supervised.html#b1-109">A11, B1.109</a>), so the product simply reads out a column.</span></li></ul>
+<p><strong>Byte-pair encoding</strong> builds the vocabulary by starting from single bytes and repeatedly merging the most frequent neighbouring pair. Closeness between embeddings is usually measured with cosine similarity (<a href="Linearalgebra.html#a1-70">A1.70</a>). A model never sees letters, only token indices, which explains some odd failures at spelling and arithmetic.</p>
+</div>
+</div>
+<!-- A5.33 -->
+<div class="section-block" id="a5-33">
+<div class="section-heading"><span class="section-num-large">A5.33</span><h2 class="section-title-large">Recurrent Networks and LSTM</h2></div>
+<div class="section-body">
+<p>A <strong>recurrent network</strong> reads a sequence one step at a time and carries a state: $\mathbf h_t=\tanh(\mathbf W\mathbf h_{t-1}+\mathbf U\mathbf x_t+\mathbf b)$. Training unrolls it through time, so gradients pass through the same matrix $\mathbf W$ again and again and vanish or explode (<a href="#a5-14">A5.14</a>). The <strong>long short-term memory</strong> adds a cell $\mathbf c_t$ that is updated by addition, under the control of gates with values between $0$ and $1$.</p>
+<div class="equation-block">$$\mathbf c_t = \mathbf f_t\odot\mathbf c_{t-1}+\mathbf i_t\odot\tilde{\mathbf c}_t, \qquad \mathbf h_t=\mathbf o_t\odot\tanh(\mathbf c_t)$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$\mathbf f_t,\mathbf i_t,\mathbf o_t$</span><span class="var-desc">forget, input and output gates, each a sigmoid of a linear map of $(\mathbf h_{t-1},\mathbf x_t)$.</span></li><li class="var-def-item"><span class="var-symbol">$\tilde{\mathbf c}_t$</span><span class="var-desc">candidate content, a $\tanh$ of the same inputs.</span></li></ul>
+<p>When $\mathbf f_t\approx1$ the content, and its gradient, pass through unchanged. The recurrence cannot be computed in parallel over time, which is a main reason transformers replaced it.</p>
+</div>
+</div>
+<!-- A5.34 -->
+<div class="section-block" id="a5-34">
+<div class="section-heading"><span class="section-num-large">A5.34</span><h2 class="section-title-large">Scaled Dot-Product Attention</h2></div>
+<div class="section-body">
+<p><strong>Attention</strong> lets every position collect information from the others, weighted by relevance.</p>
+<div class="equation-block">$$\operatorname{Attn}(\mathbf Q,\mathbf K,\mathbf V)=\operatorname{softmax}\!\Big(\frac{\mathbf Q\mathbf K^\top}{\sqrt{d_k}}+\mathbf M\Big)\mathbf V, \qquad \mathbf Q=\mathbf X\mathbf W_Q,\;\mathbf K=\mathbf X\mathbf W_K,\;\mathbf V=\mathbf X\mathbf W_V$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$\mathbf X\in\mathbb R^{n\times d}$</span><span class="var-desc">one row for each of the $n$ tokens.</span></li><li class="var-def-item"><span class="var-symbol">$\mathbf Q$</span><span class="var-desc">queries, what each position is looking for.</span></li><li class="var-def-item"><span class="var-symbol">$\mathbf K$</span><span class="var-desc">keys, what each position offers.</span></li><li class="var-def-item"><span class="var-symbol">$\mathbf V$</span><span class="var-desc">values, what is copied when a key matches.</span></li><li class="var-def-item"><span class="var-symbol">$\mathbf M$</span><span class="var-desc">mask. For language models $M_{ij}=-\infty$ when $j&gt;i$, so that no token sees the future.</span></li></ul>
+<p><strong>Why $\sqrt{d_k}$.</strong> If the entries of $\mathbf q$ and $\mathbf k$ are independent with mean $0$ and variance $1$, then $\mathbf q^\top\mathbf k$ has mean $0$ and variance $d_k$. Without the scaling, large $d_k$ would push the softmax to a one-hot vector whose gradient is almost zero.</p>
+</div>
+</div>
+<!-- A5.35 -->
+<div class="section-block" id="a5-35">
+<div class="section-heading"><span class="section-num-large">A5.35</span><h2 class="section-title-large">Multi-Head Attention</h2></div>
+<div class="section-body">
+<p>Several attention maps run side by side in smaller subspaces, and their outputs are joined.</p>
+<div class="equation-block">$$\operatorname{MHA}(\mathbf X)=\big[\operatorname{head}_1;\dots;\operatorname{head}_h\big]\mathbf W_O, \qquad \operatorname{head}_i=\operatorname{Attn}(\mathbf X\mathbf W_Q^i,\mathbf X\mathbf W_K^i,\mathbf X\mathbf W_V^i)$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$h$</span><span class="var-desc">number of heads, with $d_k=d/h$ in each.</span></li><li class="var-def-item"><span class="var-symbol">$\mathbf W_O$</span><span class="var-desc">output matrix of size $d\times d$.</span></li></ul>
+<p>The parameter count, about $4d^2$, does not depend on $h$. Different heads learn different jobs. A well-studied example is the <strong>induction head</strong>, which finds an earlier occurrence of the current token and copies what came after it. Attention treats its input as a set, so the order of the tokens must be supplied separately: by adding a position vector to each embedding, or by rotating queries and keys through an angle proportional to position (rotary embeddings), which makes $\mathbf q^\top\mathbf k$ depend only on the distance between them.</p>
+</div>
+</div>
+<!-- A5.36 -->
+<div class="section-block" id="a5-36">
+<div class="section-heading"><span class="section-num-large">A5.36</span><h2 class="section-title-large">The Transformer Block</h2></div>
+<div class="section-body">
+<p>A <strong>transformer</strong> (Vaswani et al. 2017) stacks $N$ identical blocks. Each has attention, which moves information between positions, and a feed-forward network, which works on each position alone. In the common pre-norm form:</p>
+<div class="equation-block">$$\mathbf X' = \mathbf X+\operatorname{MHA}(\operatorname{LN}(\mathbf X)), \qquad \mathbf X''=\mathbf X'+\operatorname{FFN}(\operatorname{LN}(\mathbf X')), \qquad \operatorname{FFN}(\mathbf x)=\mathbf W_2\,\phi(\mathbf W_1\mathbf x)$$</div>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Part</th><th>Parameters</th><th>Work for $n$ tokens</th></tr></thead><tbody><tr><td>Attention</td><td>$\approx4d^2$</td><td>$O(nd^2+n^2d)$</td></tr><tr><td>Feed-forward, width $4d$</td><td>$\approx8d^2$</td><td>$O(nd^2)$</td></tr><tr><td>Embedding</td><td>$Vd$</td><td>look-up</td></tr></tbody></table></div>
+<p>The $n^2$ term is why long contexts are expensive. When text is generated token by token, keys and values of earlier tokens are stored in a <strong>KV cache</strong>, so each new token costs $O(d^2+nd)$ per block and not a full recomputation.</p>
+</div>
+</div>
+<!-- A5.37 -->
+<div class="section-block" id="a5-37">
+<div class="section-heading"><span class="section-num-large">A5.37</span><h2 class="section-title-large">Mixture of Experts</h2></div>
+<div class="section-body">
+<p>A <strong>mixture-of-experts</strong> layer replaces one feed-forward network by $E$ of them and a small router that sends each token to only a few.</p>
+<div class="equation-block">$$\mathbf y=\sum_{e\in S(\mathbf x)} g_e(\mathbf x)\,\operatorname{FFN}_e(\mathbf x), \qquad S(\mathbf x)=\text{top-}k\text{ of } \mathbf g(\mathbf x)=\operatorname{softmax}(\mathbf W_g\mathbf x)$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$E$</span><span class="var-desc">number of experts.</span></li><li class="var-def-item"><span class="var-symbol">$k$</span><span class="var-desc">experts used for each token, often $1$ to $8$.</span></li></ul>
+<p>The model then has two sizes: the parameters it stores and the smaller number it uses per token. Computing cost follows the second. An extra loss term keeps the router from sending everything to a few favourites. Reports of a model’s “parameter count” should say which size is meant.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 9 · Language Models · A5.38–A5.42</span><div class="ml-divider-line"></div></div>
+<!-- A5.38 -->
+<div class="section-block" id="a5-38">
+<div class="section-heading"><span class="section-num-large">A5.38</span><h2 class="section-title-large">Autoregressive Language Models</h2></div>
+<div class="section-body">
+<p>A <strong>language model</strong> assigns a probability to every sequence. The chain rule of probability (<a href="stats.html#a3-19">A3.19</a>) splits it into next-token predictions, and one network learns them all.</p>
+<div class="equation-block">$$p_\theta(w_1,\dots,w_T)=\prod_{t=1}^{T}p_\theta(w_t\mid w_1,\dots,w_{t-1}), \qquad \mathcal L(\theta)=-\frac1T\sum_{t=1}^{T}\log p_\theta(w_t\mid w_{&lt;t})$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$\mathcal L$</span><span class="var-desc">average cross-entropy, in nats per token.</span></li><li class="var-def-item"><span class="var-symbol">$e^{\mathcal L}$</span><span class="var-desc"><strong>perplexity</strong>, the size of a uniform choice that would be equally hard.</span></li></ul>
+<p>The minimum over all models is the entropy of the language itself (<a href="stats.html#a3-99">A3.99</a>, <a href="stats.html#a3-101">A3.101</a>). The gap above it is what training can still remove. The text supplies its own labels, a set-up called <strong>self-supervised learning</strong> (<a href="unsupervised.html#a12-36">A12.36</a>).</p>
+</div>
+</div>
+<!-- A5.39 -->
+<div class="section-block" id="a5-39">
+<div class="section-heading"><span class="section-num-large">A5.39</span><h2 class="section-title-large">Decoding</h2></div>
+<div class="section-body">
+<p>Generation repeats three steps: compute the distribution of the next token, choose one, append it. The choice rule matters.</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Rule</th><th>Choice of next token</th><th>Character</th></tr></thead><tbody><tr><td>Greedy</td><td>the most probable</td><td>repeatable, often repetitive</td></tr><tr><td>Temperature $T$</td><td>sample from $\operatorname{softmax}(\mathbf z/T)$</td><td>$T&lt;1$ safer, $T&gt;1$ more varied</td></tr><tr><td>Top-$k$</td><td>sample among the $k$ most probable</td><td>cuts the long tail</td></tr><tr><td>Top-$p$ (nucleus)</td><td>sample among the smallest set with total mass $\ge p$</td><td>the cut adapts to how sure the model is</td></tr><tr><td>Beam search</td><td>keep the $b$ best partial sequences</td><td>good when there is one right answer</td></tr></tbody></table></div>
+<p>Because sampling is random, a single run says little about a model. Evaluations should report a rate over many samples together with its uncertainty (<a href="stats.html#a3-106">A3.106</a>, <a href="../safeaiandevaluation.html">Chapter 5</a>).</p>
+</div>
+</div>
+<!-- A5.40 -->
+<div class="section-block" id="a5-40">
+<div class="section-heading"><span class="section-num-large">A5.40</span><h2 class="section-title-large">Scaling Laws</h2></div>
+<div class="section-body">
+<p>Across many orders of magnitude, the test loss of a well-tuned language model follows a power law in its resources (Kaplan et al. 2020). With parameters $P$ and training tokens $D$, Hoffmann et al. (2022) fit</p>
+<div class="equation-block">$$L(P,D) = E + \frac{A}{P^{\alpha}}+\frac{B}{D^{\beta}}, \qquad C\approx6PD$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$E$</span><span class="var-desc">irreducible loss.</span></li><li class="var-def-item"><span class="var-symbol">$\alpha,\beta$</span><span class="var-desc">fitted exponents, about $0.34$ and $0.28$ in that paper.</span></li><li class="var-def-item"><span class="var-symbol">$C$</span><span class="var-desc">training compute in floating-point operations: about $2PD$ for the forward passes and $4PD$ for the backward ones.</span></li></ul>
+<p>Minimising $L$ for fixed $C$ gives $P\propto C^{\beta/(\alpha+\beta)}$ and $D\propto C^{\alpha/(\alpha+\beta)}$. As the exponents are similar, both should grow roughly as $\sqrt C$. The authors’ rule of thumb is about $20$ tokens per parameter. <a href="../scalinglaws.html">Chapter 3</a> discusses where these curves might bend.</p>
+</div>
+</div>
+<!-- A5.41 -->
+<div class="section-block" id="a5-41">
+<div class="section-heading"><span class="section-num-large">A5.41</span><h2 class="section-title-large">Fine-Tuning and LoRA</h2></div>
+<div class="section-body">
+<p><strong>Fine-tuning</strong> continues training a pre-trained model on a smaller, specific data set. <strong>Low-rank adaptation</strong> (LoRA) freezes the original weights and learns only a low-rank change.</p>
+<div class="equation-block">$$\mathbf W' = \mathbf W+\frac{\alpha}{r}\,\mathbf B\mathbf A, \qquad \mathbf B\in\mathbb R^{d_{\text{out}}\times r},\;\mathbf A\in\mathbb R^{r\times d_{\text{in}}}$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$r$</span><span class="var-desc">rank, typically $4$ to $64$.</span></li><li class="var-def-item"><span class="var-symbol">$\alpha$</span><span class="var-desc">scale factor.</span></li></ul>
+<p>With $\mathbf B=\mathbf 0$ at the start, training begins from the original model exactly. For $d_{\text{in}}=d_{\text{out}}=4096$ and $r=8$ the update has $65{,}536$ parameters in place of $16.8$ million. For safety this cuts both ways: adapting an open model, including removing its safeguards, takes little compute.</p>
+</div>
+</div>
+<!-- A5.42 -->
+<div class="section-block" id="a5-42">
+<div class="section-heading"><span class="section-num-large">A5.42</span><h2 class="section-title-large">Learning from Preferences</h2></div>
+<div class="section-body">
+<p>People find it easier to compare two answers than to write a perfect one. In <strong>RLHF</strong> a reward model $r_\psi$ is fitted to such comparisons with the Bradley–Terry model, and the language model is then trained to score well without drifting far from where it started.</p>
+<div class="equation-block">$$P(y_1\succ y_2\mid x)=\sigma\big(r_\psi(x,y_1)-r_\psi(x,y_2)\big), \qquad \max_\theta\;\mathbb E_{y\sim\pi_\theta}\big[r_\psi(x,y)\big]-\beta\,\mathrm{KL}\big(\pi_\theta\,\|\,\pi_{\text{ref}}\big)$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$\pi_{\text{ref}}$</span><span class="var-desc">the model before this stage.</span></li><li class="var-def-item"><span class="var-symbol">$\beta$</span><span class="var-desc">strength of the pull back towards it (<a href="stats.html#a3-100">A3.100</a>).</span></li></ul>
+<p><strong>Direct preference optimisation</strong> (DPO) uses the closed form of the optimum, $\pi^\ast\propto\pi_{\text{ref}}\,e^{r/\beta}$, to train on the comparisons without a separate reward model or reinforcement learning (<a href="REINFORCMENT.html">A13</a>). Either way, the target is what raters prefer, which is only a proxy for what is true or good. Pushing hard on it causes the over-optimisation described in <a href="../aiasathreat.html">Chapter 1</a>.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 10 · Generative Models · A5.43–A5.46</span><div class="ml-divider-line"></div></div>
+<!-- A5.43 -->
+<div class="section-block" id="a5-43">
+<div class="section-heading"><span class="section-num-large">A5.43</span><h2 class="section-title-large">Autoencoders</h2></div>
+<div class="section-body">
+<p>An <strong>autoencoder</strong> compresses its input into a code and rebuilds it.</p>
+<div class="equation-block">$$\mathbf h=f_\theta(\mathbf x),\qquad \hat{\mathbf x}=g_\psi(\mathbf h),\qquad \min_{\theta,\psi}\;\frac1n\sum_i\|\mathbf x_i-g_\psi(f_\theta(\mathbf x_i))\|^2$$</div>
+<p>If $f$ and $g$ are linear and the code has $k$ dimensions, the best solution spans the first $k$ principal components (<a href="unsupervised.html#a12-22">A12.22</a>). A <strong>sparse autoencoder</strong> makes the code larger than the input but adds $\lambda\|\mathbf h\|_1$ so that only a few entries are active at a time. Applied to the activations of a language model, it is one of the main tools for finding interpretable features (<a href="../safeaiandevaluation.html">Chapter 5</a>).</p>
+</div>
+</div>
+<!-- A5.44 -->
+<div class="section-block" id="a5-44">
+<div class="section-heading"><span class="section-num-large">A5.44</span><h2 class="section-title-large">Variational Autoencoder and the ELBO <span class="ml-tag">Theorem</span></h2></div>
+<div class="section-body">
+<p>A <strong>variational autoencoder</strong> is a latent variable model $p_\theta(\mathbf x)=\int p_\theta(\mathbf x\mid\mathbf z)\,p(\mathbf z)\,d\mathbf z$ with an encoder $q_\phi(\mathbf z\mid\mathbf x)$ that approximates the posterior.</p>
+<div class="theorem-box"><p><strong>Theorem (evidence lower bound).</strong> For every $q_\phi$,</p>
+<div class="equation-block">$$\log p_\theta(\mathbf x)=\underbrace{\mathbb E_{q_\phi}\big[\log p_\theta(\mathbf x\mid\mathbf z)\big]-\mathrm{KL}\big(q_\phi(\mathbf z\mid\mathbf x)\,\|\,p(\mathbf z)\big)}_{\text{ELBO}}+\mathrm{KL}\big(q_\phi(\mathbf z\mid\mathbf x)\,\|\,p_\theta(\mathbf z\mid\mathbf x)\big).$$</div></div>
+<p><strong>Proof.</strong></p>
+<ol class="proof-steps"><li>Bayes’ rule gives $\log p_\theta(\mathbf x)=\log p_\theta(\mathbf x\mid\mathbf z)+\log p(\mathbf z)-\log p_\theta(\mathbf z\mid\mathbf x)$ for every $\mathbf z$.</li><li>Add and subtract $\log q_\phi(\mathbf z\mid\mathbf x)$ and take the expectation under $q_\phi$. The left side does not depend on $\mathbf z$. Group the terms.</li><li>The last divergence is non-negative (<a href="stats.html#a3-100">A3.100</a>), so the ELBO is a lower bound, tight when $q_\phi$ is the true posterior.</li></ol>
+<p>Gradients pass through the sampling step by writing $\mathbf z=\boldsymbol\mu_\phi+\boldsymbol\sigma_\phi\odot\boldsymbol\epsilon$ with $\boldsymbol\epsilon\sim\mathcal N(0,\mathbf I)$ (<a href="stats.html#a3-112">A3.112</a>).</p>
+</div>
+</div>
+<!-- A5.45 -->
+<div class="section-block" id="a5-45">
+<div class="section-heading"><span class="section-num-large">A5.45</span><h2 class="section-title-large">Generative Adversarial Networks</h2></div>
+<div class="section-body">
+<p>A <strong>GAN</strong> trains a generator $G$ against a discriminator $D$ that tries to tell real data from generated data.</p>
+<div class="equation-block">$$\min_G\max_D\;\mathbb E_{\mathbf x\sim p_{\text{data}}}[\log D(\mathbf x)]+\mathbb E_{\mathbf z\sim p(\mathbf z)}[\log(1-D(G(\mathbf z)))]$$</div>
+<p>For a fixed generator with density $p_g$, the integrand $p_{\text{data}}\log D+p_g\log(1-D)$ is largest at $D^\ast=p_{\text{data}}/(p_{\text{data}}+p_g)$. Substituting it back gives $2\,\mathrm{JS}(p_{\text{data}}\|p_g)-\log4$, with JS the Jensen–Shannon divergence, so the game is solved when $p_g=p_{\text{data}}$. In practice the training is unstable and can suffer <strong>mode collapse</strong>, in which the generator covers only part of the data. The adversarial idea survives in detectors of synthetic media, where every better detector can also be used to train a better forger.</p>
+</div>
+</div>
+<!-- A5.46 -->
+<div class="section-block" id="a5-46">
+<div class="section-heading"><span class="section-num-large">A5.46</span><h2 class="section-title-large">Diffusion Models</h2></div>
+<div class="section-body">
+<p>A <strong>diffusion model</strong> gradually adds noise to data and learns to undo it. With a schedule $\bar\alpha_t$ falling from $1$ to nearly $0$, the noisy version at step $t$ is available in one jump:</p>
+<div class="equation-block">$$\mathbf x_t=\sqrt{\bar\alpha_t}\,\mathbf x_0+\sqrt{1-\bar\alpha_t}\,\boldsymbol\epsilon, \qquad \min_\theta\;\mathbb E_{t,\mathbf x_0,\boldsymbol\epsilon}\big\|\boldsymbol\epsilon-\boldsymbol\epsilon_\theta(\mathbf x_t,t)\big\|^2$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$\boldsymbol\epsilon$</span><span class="var-desc">standard Gaussian noise.</span></li><li class="var-def-item"><span class="var-symbol">$\boldsymbol\epsilon_\theta$</span><span class="var-desc">network that guesses the noise in $\mathbf x_t$.</span></li></ul>
+<p>The best guess is tied to the <strong>score</strong> of the noisy distribution, $\nabla_{\mathbf x_t}\log p_t(\mathbf x_t)=-\boldsymbol\epsilon^\ast(\mathbf x_t,t)/\sqrt{1-\bar\alpha_t}$. Generation starts from pure noise and takes many small denoising steps. Training is ordinary regression, so it is far more stable than a GAN. Most current image and video generators are of this family or its close relative, flow matching.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 11 · Reliability · A5.47–A5.50</span><div class="ml-divider-line"></div></div>
+<!-- A5.47 -->
+<div class="section-block" id="a5-47">
+<div class="section-heading"><span class="section-num-large">A5.47</span><h2 class="section-title-large">Adversarial Examples</h2></div>
+<div class="section-body">
+<p>An <strong>adversarial example</strong> is an input changed by a small perturbation chosen to raise the loss.</p>
+<div class="equation-block">$$\mathbf x^{\text{adv}}=\mathbf x+\boldsymbol\delta^\ast,\qquad \boldsymbol\delta^\ast=\arg\max_{\|\boldsymbol\delta\|_\infty\le\varepsilon}\ell(f_\theta(\mathbf x+\boldsymbol\delta),y)\;\approx\;\varepsilon\,\operatorname{sign}\big(\nabla_{\mathbf x}\ell(f_\theta(\mathbf x),y)\big)$$</div>
+<p>The approximation is the fast gradient sign method. It is exact when the loss is linear in $\mathbf x$, since $\max_{\|\boldsymbol\delta\|_\infty\le\varepsilon}\mathbf g^\top\boldsymbol\delta=\varepsilon\|\mathbf g\|_1$. That formula also explains why the attack works: in $d$ dimensions many tiny changes add up, and $\varepsilon\|\mathbf g\|_1$ can grow like $d$. <strong>Adversarial training</strong> minimises the worst-case loss instead of the ordinary one. It helps, costs several times more, and usually lowers accuracy on clean inputs. Defences are treated in <a href="../safeaiandevaluation.html">Chapter 5</a>.</p>
+</div>
+</div>
+<!-- A5.48 -->
+<div class="section-block" id="a5-48">
+<div class="section-heading"><span class="section-num-large">A5.48</span><h2 class="section-title-large">Calibration</h2></div>
+<div class="section-body">
+<p>A classifier is <strong>calibrated</strong> if its confidence means what it says: among all cases given confidence $p$, a share $p$ is right. The usual summary splits predictions into bins by confidence.</p>
+<div class="equation-block">$$P(\hat y=y\mid\hat p=p)=p\quad\text{for all }p, \qquad \mathrm{ECE}=\sum_{b=1}^{B}\frac{|S_b|}{n}\,\big|\operatorname{acc}(S_b)-\operatorname{conf}(S_b)\big|$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$S_b$</span><span class="var-desc">predictions falling in bin $b$.</span></li><li class="var-def-item"><span class="var-symbol">$\operatorname{acc},\operatorname{conf}$</span><span class="var-desc">share correct and average confidence in the bin.</span></li></ul>
+<p>Large networks are often overconfident. <strong>Temperature scaling</strong> divides all logits by one number $T$ fitted on validation data. It repairs much of the problem without changing which class is chosen. Binned estimates depend on the number of bins, so report it. See also <a href="supervised.html#b1-114">A11, B1.114</a> and <a href="supervised.html#b1-115">A11, B1.115</a>.</p>
+</div>
+</div>
+<!-- A5.49 -->
+<div class="section-block" id="a5-49">
+<div class="section-heading"><span class="section-num-large">A5.49</span><h2 class="section-title-large">Distribution Shift</h2></div>
+<div class="section-body">
+<p>Training guarantees assume that new data come from the same distribution as the old (<a href="ml.html#a4-3">A4.3</a>). <strong>Distribution shift</strong> is any failure of that assumption.</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Kind</th><th>What changes</th><th>What stays</th><th>Example</th></tr></thead><tbody><tr><td>Covariate shift</td><td>$p(\mathbf x)$</td><td>$p(y\mid\mathbf x)$</td><td>a new hospital with older patients</td></tr><tr><td>Label shift</td><td>$p(y)$</td><td>$p(\mathbf x\mid y)$</td><td>a disease becomes common</td></tr><tr><td>Concept drift</td><td>$p(y\mid\mathbf x)$</td><td>perhaps $p(\mathbf x)$</td><td>what counts as spam changes</td></tr></tbody></table></div>
+<p>Under covariate shift, weighting each training example by $p_{\text{new}}(\mathbf x)/p_{\text{old}}(\mathbf x)$ corrects the risk (<a href="stats.html#a3-117">A3.117</a>), provided the old data cover the new region at all. A model gives no warning when its input is unlike anything it has seen, so the shift has to be monitored from outside (<a href="datascience.html#a7-32">A7.32</a>).</p>
+</div>
+</div>
+<!-- A5.50 -->
+<div class="section-block" id="a5-50">
+<div class="section-heading"><span class="section-num-large">A5.50</span><h2 class="section-title-large">Common Failure Signs in Training</h2></div>
+<div class="section-body">
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>What you see</th><th>Likely cause</th><th>First thing to try</th></tr></thead><tbody><tr><td>Loss is NaN</td><td>learning rate too high, log of zero, overflow</td><td>lower $\eta$, clip gradients, use log-softmax</td></tr><tr><td>Loss does not move</td><td>gradient not flowing, $\eta$ far too small, shuffled labels</td><td>overfit one batch of ten examples first</td></tr><tr><td>Training falls, validation rises</td><td>overfitting</td><td>more data, weight decay, early stopping</td></tr><tr><td>Both stay high</td><td>underfitting</td><td>larger model, longer training</td></tr><tr><td>Validation better than training</td><td>dropout active in training only, or leakage</td><td>compare in evaluation mode, check the split (<a href="datascience.html#a7-29">A7.29</a>)</td></tr><tr><td>Very different results per seed</td><td>small validation set, unstable set-up</td><td>report mean and spread over seeds</td></tr></tbody></table></div>
+<p>The cheapest test of a training loop is to make it memorise a handful of examples. If the loss does not go to almost zero, the bug is in the code and not in the data.</p>
+</div>
+</div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="sb-section">
+                <div class="sb-heading">About This Reference</div>
+                <div class="sb-body">
+                    <p><strong>Introduction to Deep Learning</strong> gives the definitions the book relies on when it talks about networks, training, attention and scaling.</p>
+                    <p>Each entry states an object, its formula and what the symbols mean. Proofs are given where they are short enough to teach something.</p>
+                </div>
+            </div>
+            <div class="sb-section">
+                <div class="sb-heading">Quick Navigation</div>
+                <ul class="sb-nav-list">
+<li class="sb-nav-sub">Networks</li>
+<li><a href="#a5-1"><span class="sb-nav-num">A5.1</span> The Artificial Neuron</a></li>
+<li><a href="#a5-2"><span class="sb-nav-num">A5.2</span> Layers and the Feed-Forward Network</a></li>
+<li><a href="#a5-3"><span class="sb-nav-num">A5.3</span> Activation Functions</a></li>
+<li><a href="#a5-4"><span class="sb-nav-num">A5.4</span> Universal Approximation</a></li>
+<li><a href="#a5-5"><span class="sb-nav-num">A5.5</span> Depth and Linear Regions</a></li>
+<li><a href="#a5-6"><span class="sb-nav-num">A5.6</span> Counting Parameters</a></li>
+<li class="sb-nav-sub">Losses and Outputs</li>
+<li><a href="#a5-7"><span class="sb-nav-num">A5.7</span> Output Layers and Matching Losses</a></li>
+<li><a href="#a5-8"><span class="sb-nav-num">A5.8</span> Softmax and Temperature</a></li>
+<li><a href="#a5-9"><span class="sb-nav-num">A5.9</span> Gradient of Softmax Cross-Entropy</a></li>
+<li class="sb-nav-sub">Backpropagation</li>
+<li><a href="#a5-10"><span class="sb-nav-num">A5.10</span> Computational Graph</a></li>
+<li><a href="#a5-11"><span class="sb-nav-num">A5.11</span> The Backpropagation Equations</a></li>
+<li><a href="#a5-12"><span class="sb-nav-num">A5.12</span> Cost of a Gradient</a></li>
+<li><a href="#a5-13"><span class="sb-nav-num">A5.13</span> Checking a Gradient Numerically</a></li>
+<li><a href="#a5-14"><span class="sb-nav-num">A5.14</span> Vanishing and Exploding Gradients</a></li>
+<li class="sb-nav-sub">Optimisation</li>
+<li><a href="#a5-15"><span class="sb-nav-num">A5.15</span> Mini-Batch Stochastic Gradient Descent</a></li>
+<li><a href="#a5-16"><span class="sb-nav-num">A5.16</span> Momentum</a></li>
+<li><a href="#a5-17"><span class="sb-nav-num">A5.17</span> Adam and AdamW</a></li>
+<li><a href="#a5-18"><span class="sb-nav-num">A5.18</span> Learning-Rate Schedules</a></li>
+<li><a href="#a5-19"><span class="sb-nav-num">A5.19</span> Batch Size and Gradient Noise</a></li>
+<li><a href="#a5-20"><span class="sb-nav-num">A5.20</span> Gradient Clipping</a></li>
+<li class="sb-nav-sub">Initialisation and Normalisation</li>
+<li><a href="#a5-21"><span class="sb-nav-num">A5.21</span> Initial Weight Scale</a></li>
+<li><a href="#a5-22"><span class="sb-nav-num">A5.22</span> Why Weights Must Start Different</a></li>
+<li><a href="#a5-23"><span class="sb-nav-num">A5.23</span> Batch, Layer and RMS Normalisation</a></li>
+<li><a href="#a5-24"><span class="sb-nav-num">A5.24</span> Residual Connections</a></li>
+<li class="sb-nav-sub">Generalisation</li>
+<li><a href="#a5-25"><span class="sb-nav-num">A5.25</span> Weight Decay</a></li>
+<li><a href="#a5-26"><span class="sb-nav-num">A5.26</span> Dropout</a></li>
+<li><a href="#a5-27"><span class="sb-nav-num">A5.27</span> Early Stopping and Data Augmentation</a></li>
+<li><a href="#a5-28"><span class="sb-nav-num">A5.28</span> Overparameterisation and Double Descent</a></li>
+<li class="sb-nav-sub">Convolution</li>
+<li><a href="#a5-29"><span class="sb-nav-num">A5.29</span> The Convolutional Layer</a></li>
+<li><a href="#a5-30"><span class="sb-nav-num">A5.30</span> Output Size and Receptive Field</a></li>
+<li><a href="#a5-31"><span class="sb-nav-num">A5.31</span> Translation Equivariance</a></li>
+<li class="sb-nav-sub">Sequences and Attention</li>
+<li><a href="#a5-32"><span class="sb-nav-num">A5.32</span> Tokens and Embeddings</a></li>
+<li><a href="#a5-33"><span class="sb-nav-num">A5.33</span> Recurrent Networks and LSTM</a></li>
+<li><a href="#a5-34"><span class="sb-nav-num">A5.34</span> Scaled Dot-Product Attention</a></li>
+<li><a href="#a5-35"><span class="sb-nav-num">A5.35</span> Multi-Head Attention</a></li>
+<li><a href="#a5-36"><span class="sb-nav-num">A5.36</span> The Transformer Block</a></li>
+<li><a href="#a5-37"><span class="sb-nav-num">A5.37</span> Mixture of Experts</a></li>
+<li class="sb-nav-sub">Language Models</li>
+<li><a href="#a5-38"><span class="sb-nav-num">A5.38</span> Autoregressive Language Models</a></li>
+<li><a href="#a5-39"><span class="sb-nav-num">A5.39</span> Decoding</a></li>
+<li><a href="#a5-40"><span class="sb-nav-num">A5.40</span> Scaling Laws</a></li>
+<li><a href="#a5-41"><span class="sb-nav-num">A5.41</span> Fine-Tuning and LoRA</a></li>
+<li><a href="#a5-42"><span class="sb-nav-num">A5.42</span> Learning from Preferences</a></li>
+<li class="sb-nav-sub">Generative Models</li>
+<li><a href="#a5-43"><span class="sb-nav-num">A5.43</span> Autoencoders</a></li>
+<li><a href="#a5-44"><span class="sb-nav-num">A5.44</span> Variational Autoencoder and the ELBO</a></li>
+<li><a href="#a5-45"><span class="sb-nav-num">A5.45</span> Generative Adversarial Networks</a></li>
+<li><a href="#a5-46"><span class="sb-nav-num">A5.46</span> Diffusion Models</a></li>
+<li class="sb-nav-sub">Reliability</li>
+<li><a href="#a5-47"><span class="sb-nav-num">A5.47</span> Adversarial Examples</a></li>
+<li><a href="#a5-48"><span class="sb-nav-num">A5.48</span> Calibration</a></li>
+<li><a href="#a5-49"><span class="sb-nav-num">A5.49</span> Distribution Shift</a></li>
+<li><a href="#a5-50"><span class="sb-nav-num">A5.50</span> Common Failure Signs in Training</a></li>
+                </ul>
+            </div>
+            <div class="sb-section">
+                <div class="sb-heading">Used in the Book</div>
+                <div class="sb-body"><p><a href="../scalinglaws.html">Chapter 3</a> uses scaling laws and training. <a href="../agenticai.html">Chapter 4</a> uses language models as agents. <a href="../safeaiandevaluation.html">Chapter 5</a> uses activations, attention, adversarial examples and calibration.</p></div>
+            </div>
+        </aside>
+    </div>
+
+    <footer><div class="ft-inner"><span class="ft-title">Introduction to Deep Learning · Reference</span><span class="ft-right">Appendix A5.1–A5.50 · Open Reference</span></div></footer>
+
+    <button id="hamburger-btn" aria-label="Open navigation menu">☰</button>
+    <div id="nav-overlay"></div>
+    <nav id="mobile-nav">
+        <h3>Navigation</h3>
+        <ul>
+<li><a href="../index.html">Book index</a></li>
+<li><span class="mn-sub">Networks</span></li>
+<li><a href="#a5-1"><span class="sb-nav-num">A5.1</span> The Artificial Neuron</a></li>
+<li><a href="#a5-2"><span class="sb-nav-num">A5.2</span> Layers and the Feed-Forward Network</a></li>
+<li><a href="#a5-3"><span class="sb-nav-num">A5.3</span> Activation Functions</a></li>
+<li><a href="#a5-4"><span class="sb-nav-num">A5.4</span> Universal Approximation</a></li>
+<li><a href="#a5-5"><span class="sb-nav-num">A5.5</span> Depth and Linear Regions</a></li>
+<li><a href="#a5-6"><span class="sb-nav-num">A5.6</span> Counting Parameters</a></li>
+<li><span class="mn-sub">Losses and Outputs</span></li>
+<li><a href="#a5-7"><span class="sb-nav-num">A5.7</span> Output Layers and Matching Losses</a></li>
+<li><a href="#a5-8"><span class="sb-nav-num">A5.8</span> Softmax and Temperature</a></li>
+<li><a href="#a5-9"><span class="sb-nav-num">A5.9</span> Gradient of Softmax Cross-Entropy</a></li>
+<li><span class="mn-sub">Backpropagation</span></li>
+<li><a href="#a5-10"><span class="sb-nav-num">A5.10</span> Computational Graph</a></li>
+<li><a href="#a5-11"><span class="sb-nav-num">A5.11</span> The Backpropagation Equations</a></li>
+<li><a href="#a5-12"><span class="sb-nav-num">A5.12</span> Cost of a Gradient</a></li>
+<li><a href="#a5-13"><span class="sb-nav-num">A5.13</span> Checking a Gradient Numerically</a></li>
+<li><a href="#a5-14"><span class="sb-nav-num">A5.14</span> Vanishing and Exploding Gradients</a></li>
+<li><span class="mn-sub">Optimisation</span></li>
+<li><a href="#a5-15"><span class="sb-nav-num">A5.15</span> Mini-Batch Stochastic Gradient Descent</a></li>
+<li><a href="#a5-16"><span class="sb-nav-num">A5.16</span> Momentum</a></li>
+<li><a href="#a5-17"><span class="sb-nav-num">A5.17</span> Adam and AdamW</a></li>
+<li><a href="#a5-18"><span class="sb-nav-num">A5.18</span> Learning-Rate Schedules</a></li>
+<li><a href="#a5-19"><span class="sb-nav-num">A5.19</span> Batch Size and Gradient Noise</a></li>
+<li><a href="#a5-20"><span class="sb-nav-num">A5.20</span> Gradient Clipping</a></li>
+<li><span class="mn-sub">Initialisation and Normalisation</span></li>
+<li><a href="#a5-21"><span class="sb-nav-num">A5.21</span> Initial Weight Scale</a></li>
+<li><a href="#a5-22"><span class="sb-nav-num">A5.22</span> Why Weights Must Start Different</a></li>
+<li><a href="#a5-23"><span class="sb-nav-num">A5.23</span> Batch, Layer and RMS Normalisation</a></li>
+<li><a href="#a5-24"><span class="sb-nav-num">A5.24</span> Residual Connections</a></li>
+<li><span class="mn-sub">Generalisation</span></li>
+<li><a href="#a5-25"><span class="sb-nav-num">A5.25</span> Weight Decay</a></li>
+<li><a href="#a5-26"><span class="sb-nav-num">A5.26</span> Dropout</a></li>
+<li><a href="#a5-27"><span class="sb-nav-num">A5.27</span> Early Stopping and Data Augmentation</a></li>
+<li><a href="#a5-28"><span class="sb-nav-num">A5.28</span> Overparameterisation and Double Descent</a></li>
+<li><span class="mn-sub">Convolution</span></li>
+<li><a href="#a5-29"><span class="sb-nav-num">A5.29</span> The Convolutional Layer</a></li>
+<li><a href="#a5-30"><span class="sb-nav-num">A5.30</span> Output Size and Receptive Field</a></li>
+<li><a href="#a5-31"><span class="sb-nav-num">A5.31</span> Translation Equivariance</a></li>
+<li><span class="mn-sub">Sequences and Attention</span></li>
+<li><a href="#a5-32"><span class="sb-nav-num">A5.32</span> Tokens and Embeddings</a></li>
+<li><a href="#a5-33"><span class="sb-nav-num">A5.33</span> Recurrent Networks and LSTM</a></li>
+<li><a href="#a5-34"><span class="sb-nav-num">A5.34</span> Scaled Dot-Product Attention</a></li>
+<li><a href="#a5-35"><span class="sb-nav-num">A5.35</span> Multi-Head Attention</a></li>
+<li><a href="#a5-36"><span class="sb-nav-num">A5.36</span> The Transformer Block</a></li>
+<li><a href="#a5-37"><span class="sb-nav-num">A5.37</span> Mixture of Experts</a></li>
+<li><span class="mn-sub">Language Models</span></li>
+<li><a href="#a5-38"><span class="sb-nav-num">A5.38</span> Autoregressive Language Models</a></li>
+<li><a href="#a5-39"><span class="sb-nav-num">A5.39</span> Decoding</a></li>
+<li><a href="#a5-40"><span class="sb-nav-num">A5.40</span> Scaling Laws</a></li>
+<li><a href="#a5-41"><span class="sb-nav-num">A5.41</span> Fine-Tuning and LoRA</a></li>
+<li><a href="#a5-42"><span class="sb-nav-num">A5.42</span> Learning from Preferences</a></li>
+<li><span class="mn-sub">Generative Models</span></li>
+<li><a href="#a5-43"><span class="sb-nav-num">A5.43</span> Autoencoders</a></li>
+<li><a href="#a5-44"><span class="sb-nav-num">A5.44</span> Variational Autoencoder and the ELBO</a></li>
+<li><a href="#a5-45"><span class="sb-nav-num">A5.45</span> Generative Adversarial Networks</a></li>
+<li><a href="#a5-46"><span class="sb-nav-num">A5.46</span> Diffusion Models</a></li>
+<li><span class="mn-sub">Reliability</span></li>
+<li><a href="#a5-47"><span class="sb-nav-num">A5.47</span> Adversarial Examples</a></li>
+<li><a href="#a5-48"><span class="sb-nav-num">A5.48</span> Calibration</a></li>
+<li><a href="#a5-49"><span class="sb-nav-num">A5.49</span> Distribution Shift</a></li>
+<li><a href="#a5-50"><span class="sb-nav-num">A5.50</span> Common Failure Signs in Training</a></li>
+        </ul>
+    </nav>
+
+    <script>
+        const html = document.documentElement;
+        const btn = document.getElementById('themeToggle');
+        const lbl = document.getElementById('toggle-label-text');
+        const saved = localStorage.getItem('ns-theme');
+        if (saved) { html.setAttribute('data-theme', saved); }
+        syncUI();
+        btn.addEventListener('click', () => {
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('ns-theme', next);
+            syncUI();
+        });
+        function syncUI() {
+            const isDark = html.getAttribute('data-theme') === 'dark';
+            lbl.textContent = isDark ? 'Dark' : 'Light';
+            btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        }
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+        const navOverlay = document.getElementById('nav-overlay');
+        function openNav(){ mobileNav.classList.add('open'); navOverlay.style.display='block'; hamburgerBtn.style.display='none'; }
+        function closeNav(){ mobileNav.classList.remove('open'); navOverlay.style.display='none'; hamburgerBtn.style.display=''; }
+        hamburgerBtn.addEventListener('click', openNav);
+        navOverlay.addEventListener('click', closeNav);
+        mobileNav.querySelectorAll('a[href]').forEach(link => { link.addEventListener('click', closeNav); });
+    </script>
+</body>
+</html>

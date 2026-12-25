@@ -1,0 +1,3098 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction to Linear Algebra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── THEME TOKENS ── */
+       [data-theme="light"] {
+    --paper: #f7f4ec;
+    --paper2: #eae6db;
+    --paper3: #dedad0;
+    --ink: #080706;
+    --ink2: #1c1a14;
+    --ink3: #3e3830;
+    --ink4: #736c62;
+    --ink5: #b0a99f;
+    --rule: rgba(8, 7, 6, 0.20);
+    --rule2: rgba(8, 7, 6, 0.11);
+    --rule3: rgba(8, 7, 6, 0.06);
+
+    /* Orange replaces Crimson */
+    --crimson: #c44d0e;                /* deep burnt orange */
+    --crimson2: #8b3300;               /* darker orange */
+    --crimson-lo: rgba(196, 77, 14, 0.07);
+
+    --hover-lo: rgba(8, 7, 6, 0.05);
+    --gold: #513d08;
+    --gold-lo: rgba(81, 61, 8, 0.09);
+    --teal: #0a2d3d;
+
+    --fm-bg: #080705;
+    --fm-rule: #c44d0e;                /* previously #5c0a0a */
+    --fm-accent: #e06020;              /* bright orange, was #a02020 */
+    --fm-text: #ffffff;
+    --fm-muted: rgba(255, 255, 255, 0.45);
+    --fm-border: rgba(255, 255, 255, 0.11);
+    --toggle-bg: rgba(255, 255, 255, 0.10);
+    --toggle-ico: rgba(255, 255, 255, 0.60);
+
+    --section-bg: rgba(8, 7, 6, 0.04);
+    --section-border: rgba(8, 7, 6, 0.16);
+    --section-num: rgba(196, 77, 14, 0.60);  /* previously rgba(92,10,10,0.60) */
+
+    --callout-bg: rgba(196, 77, 14, 0.04);
+    --callout-border: rgba(196, 77, 14, 0.22);
+
+    --eq-bg: rgba(8, 7, 6, 0.025);
+    --eq-border: rgba(8, 7, 6, 0.13);
+
+    --tag-available-bg: rgba(196, 77, 14, 0.09);
+    --tag-available-border: rgba(196, 77, 14, 0.26);
+    --tag-available-color: #c44d0e;
+
+    --tag-draft-bg: rgba(81, 61, 8, 0.09);
+    --tag-draft-border: rgba(81, 61, 8, 0.24);
+    --tag-draft-color: #513d08;
+}
+
+[data-theme="dark"] {
+    --paper: #0c0b08;
+    --paper2: #141310;
+    --paper3: #1d1c18;
+    --ink: #f2ede2;
+    --ink2: #d8d2c4;
+    --ink3: #b0a898;
+    --ink4: #766e62;
+    --ink5: #3a3730;
+    --rule: rgba(242, 237, 226, 0.18);
+    --rule2: rgba(242, 237, 226, 0.10);
+    --rule3: rgba(242, 237, 226, 0.05);
+
+    /* Orange replaces Crimson */
+    --crimson: #e09050;                /* warm light orange */
+    --crimson2: #f0b070;               /* softer light orange */
+    --crimson-lo: rgba(224, 144, 80, 0.12);
+
+    --hover-lo: rgba(242, 237, 226, 0.05);
+    --gold: #d4aa55;
+    --gold-lo: rgba(212, 170, 85, 0.11);
+    --teal: #5ab0cc;
+
+    --fm-bg: #080706;
+    --fm-rule: #a04010;                /* dark orange, was #8b2020 */
+    --fm-accent: #e09050;              /* matches --crimson, was #e07070 */
+    --fm-text: #f2ede2;
+    --fm-muted: rgba(242, 237, 226, 0.42);
+    --fm-border: rgba(242, 237, 226, 0.10);
+    --toggle-bg: rgba(242, 237, 226, 0.10);
+    --toggle-ico: rgba(242, 237, 226, 0.60);
+
+    --section-bg: rgba(242, 237, 226, 0.04);
+    --section-border: rgba(242, 237, 226, 0.12);
+    --section-num: rgba(224, 144, 80, 0.65);  /* previously crimson rgba */
+
+    --callout-bg: rgba(224, 144, 80, 0.06);
+    --callout-border: rgba(224, 144, 80, 0.25);
+
+    --eq-bg: rgba(242, 237, 226, 0.025);
+    --eq-border: rgba(242, 237, 226, 0.11);
+
+    --tag-available-bg: rgba(224, 144, 80, 0.12);
+    --tag-available-border: rgba(224, 144, 80, 0.30);
+    --tag-available-color: #e09050;
+
+    --tag-draft-bg: rgba(212, 170, 85, 0.11);
+    --tag-draft-border: rgba(212, 170, 85, 0.28);
+    --tag-draft-color: #d4aa55;
+}
+
+        /* ── RESET ── */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background 0.22s ease, color 0.22s ease;
+            max-width: 100vw;
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--paper2);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--ink5);
+        }
+
+        /* ── FRONTMATTER ── */
+        .frontmatter {
+            background: var(--fm-bg);
+            color: var(--fm-text);
+            position: relative;
+            overflow: hidden;
+            max-width: 100vw;
+        }
+        .frontmatter::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(0deg,
+                    transparent,
+                    transparent 6px,
+                    rgba(255, 255, 255, 0.012) 6px,
+                    rgba(255, 255, 255, 0.012) 7px);
+            pointer-events: none;
+        }
+        .fm-rule-top {
+            height: 3px;
+            background: var(--fm-rule);
+        }
+        .fm-series-bar {
+            border-bottom: 1px solid var(--fm-border);
+            padding: .55rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Source Sans 3', system-ui, sans-serif;
+            font-size: .65rem;
+            font-weight: 600;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.58);
+            flex-wrap: wrap;
+            gap: .4rem;
+        }
+        .fm-body {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 3.5rem 3rem 3rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 3rem;
+            align-items: end;
+            position: relative;
+        }
+        .fm-eyebrow {
+            font-family: 'Source Sans 3', system-ui, sans-serif;
+            font-size: .65rem;
+            font-weight: 700;
+            letter-spacing: .26em;
+            text-transform: uppercase;
+            color: var(--fm-accent);
+            margin-bottom: 1.1rem;
+        }
+        .fm-title {
+            font-family: 'EB Garamond', Georgia, serif;
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            font-weight: 500;
+            font-style: italic;
+            line-height: 1.04;
+            letter-spacing: -.015em;
+            color: var(--fm-text);
+            margin-bottom: .85rem;
+            overflow-wrap: break-word;
+            word-break: break-word;
+        }
+        .fm-title em {
+            font-style: normal;
+            font-weight: 400;
+            color: var(--fm-muted);
+        }
+        .fm-subtitle {
+            font-family: 'Source Sans 3', system-ui, sans-serif;
+            font-size: .9rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, .62);
+            line-height: 1.75;
+            max-width: 58ch;
+        }
+        .fm-meta {
+            display: flex;
+            flex-direction: column;
+            gap: .85rem;
+            font-family: 'Source Code Pro', monospace;
+            font-size: .62rem;
+            min-width: 200px;
+            border-left: 1px solid var(--fm-border);
+            padding-left: 2rem;
+        }
+        .fm-meta-row {
+            display: flex;
+            flex-direction: column;
+            gap: .15rem;
+        }
+        .fm-meta-label {
+            color: rgba(255, 255, 255, .40);
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            font-size: .52rem;
+        }
+        .fm-meta-value {
+            color: rgba(255, 255, 255, .90);
+            overflow-wrap: break-word;
+        }
+        .fm-rule-bot {
+            height: 1px;
+            background: var(--fm-border);
+            margin: 0 3rem;
+        }
+        .fm-folio-bar {
+            padding: .55rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Source Code Pro', monospace;
+            font-size: .58rem;
+            color: rgba(255, 255, 255, .38);
+            letter-spacing: .08em;
+            flex-wrap: wrap;
+            gap: .4rem;
+        }
+
+        /* ── THEME TOGGLE ── */
+        .theme-toggle {
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding: .9rem 3rem 0 0;
+            display: flex;
+            align-items: center;
+            gap: .55rem;
+            z-index: 10;
+        }
+        .toggle-label {
+            font-family: 'Source Sans 3', system-ui, sans-serif;
+            font-size: .6rem;
+            font-weight: 600;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--fm-muted);
+            user-select: none;
+        }
+        .toggle-btn {
+            width: 40px;
+            height: 20px;
+            background: var(--toggle-bg);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            transition: background .2s;
+            flex-shrink: 0;
+        }
+        .toggle-btn::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.7);
+            transition: transform .22s cubic-bezier(.4, 0, .2, 1);
+        }
+        [data-theme="dark"] .toggle-btn::after {
+            transform: translateX(20px);
+        }
+        [data-theme="dark"] .toggle-btn {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* ── PAGE BODY ── */
+        .page {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 3rem 6rem;
+            display: grid;
+            grid-template-columns: 1fr 268px;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        /* ── MAIN CONTENT ── */
+        .content {
+            padding-top: 3.5rem;
+            max-width: 100%;
+            min-width: 0;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: .55rem;
+            margin-bottom: 2rem;
+            font-family: 'Source Sans 3', system-ui, sans-serif;
+            font-size: .62rem;
+            font-weight: 600;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--ink4);
+            flex-wrap: wrap;
+            overflow-wrap: break-word;
+        }
+        .breadcrumb a {
+            color: var(--crimson);
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            color: var(--crimson2);
+            text-decoration: underline;
+        }
+        .breadcrumb .sep {
+            color: var(--ink5);
+            font-weight: 400;
+        }
+        .breadcrumb .current {
+            color: var(--ink2);
+        }
+
+        .section-block {
+            margin-bottom: 3rem;
+            scroll-margin-top: 2rem;
+            max-width: 100%;
+        }
+        .section-heading {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: .55rem;
+            border-bottom: 1px solid var(--rule);
+            flex-wrap: wrap;
+        }
+        .section-num-large {
+            font-family: 'Source Code Pro', monospace;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--crimson);
+            letter-spacing: .04em;
+            flex-shrink: 0;
+            min-width: 3.6rem;
+        }
+        .section-title-large {
+            font-family: 'EB Garamond', Georgia, serif;
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: var(--ink);
+            line-height: 1.2;
+            overflow-wrap: break-word;
+        }
+        .section-body {
+            font-family: 'Source Sans 3', system-ui, sans-serif;
+            font-size: .88rem;
+            font-weight: 400;
+            color: var(--ink2);
+            line-height: 1.85;
+            overflow-wrap: break-word;
+            word-break: break-word;
+        }
+        .section-body p {
+            margin-bottom: 1rem;
+        }
+        .section-body strong {
+            color: var(--ink);
+            font-weight: 600;
+        }
+        .section-body ol,
+        .section-body ul {
+            margin: .6rem 0 1.2rem 1.5rem;
+        }
+        .section-body ol li,
+        .section-body ul li {
+            margin-bottom: .35rem;
+            padding-left: .3rem;
+        }
+
+        .intro-note {
+            background: var(--callout-bg);
+            border-left: 3px solid var(--callout-border);
+            padding: 1.1rem 1.4rem;
+            margin-bottom: 2.6rem;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: .84rem;
+            color: var(--ink2);
+            line-height: 1.8;
+            border-radius: 0 6px 6px 0;
+            overflow-wrap: break-word;
+        }
+        .intro-note strong {
+            color: var(--crimson);
+            font-weight: 600;
+        }
+
+        .equation-block {
+            background: var(--eq-bg);
+            border: 1px solid var(--eq-border);
+            border-radius: 5px;
+            padding: 1.1rem 1.3rem;
+            margin: 1rem 0 1.2rem;
+            font-family: 'STIX Two Math', 'Latin Modern Math', 'Cambria Math', serif;
+            font-size: .94rem;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--ink);
+            overflow-x: auto;
+            overflow-y: hidden;
+            line-height: 1.95;
+            letter-spacing: .02em;
+            white-space: nowrap;
+            max-width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+        .equation-block.multiline {
+            white-space: normal;
+            line-height: 2.2;
+            overflow-x: visible;
+            word-break: break-word;
+        }
+
+        .var-def-list {
+            list-style: none;
+            margin: .6rem 0 1.4rem;
+            border-top: 1px solid var(--rule3);
+            max-width: 100%;
+        }
+        .var-def-item {
+            display: flex;
+            gap: .75rem;
+            padding: .38rem 0;
+            border-bottom: 1px solid var(--rule3);
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: .78rem;
+            font-weight: 400;
+            color: var(--ink3);
+            line-height: 1.55;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+        .var-symbol {
+            font-family: 'STIX Two Math', 'Latin Modern Math', 'Cambria Math', serif;
+            font-weight: 500;
+            font-style: italic;
+            color: var(--crimson);
+            min-width: 4.6rem;
+            flex-shrink: 0;
+            font-size: .82rem;
+            letter-spacing: .03em;
+            text-align: right;
+            overflow-wrap: break-word;
+        }
+        .var-desc {
+            flex: 1;
+            color: var(--ink2);
+            min-width: 0;
+            overflow-wrap: break-word;
+        }
+
+        .conceptual-note {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: .72rem;
+            font-weight: 400;
+            color: var(--ink4);
+            font-style: italic;
+            margin-top: .5rem;
+            padding: .4rem .6rem;
+            background: var(--section-bg);
+            border-radius: 3px;
+            display: inline-block;
+            max-width: 100%;
+            overflow-wrap: break-word;
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            padding-top: 3.5rem;
+            overflow-y: auto;
+            max-height: 100vh;
+            position: sticky;
+            top: 0;
+        }
+        .sb-section {
+            margin-bottom: 2.6rem;
+            max-width: 100%;
+        }
+        .sb-heading {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: .6rem;
+            font-weight: 700;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--ink);
+            margin-bottom: .9rem;
+            padding-bottom: .4rem;
+            border-bottom: 1px solid var(--rule);
+            overflow-wrap: break-word;
+        }
+        .sb-body {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: .82rem;
+            color: var(--ink3);
+            line-height: 1.75;
+            overflow-wrap: break-word;
+        }
+        .sb-body p {
+            margin-bottom: .65rem;
+        }
+        .sb-body strong {
+            color: var(--ink2);
+            font-weight: 600;
+        }
+        .sb-nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            max-width: 100%;
+        }
+        .sb-nav-list li {
+            border-bottom: 1px solid var(--rule3);
+        }
+        .sb-nav-list a {
+            display: block;
+            padding: .55rem 0;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: .78rem;
+            font-weight: 400;
+            color: var(--ink3);
+            text-decoration: none;
+            transition: color .16s;
+            overflow-wrap: break-word;
+            word-break: break-word;
+            line-height: 1.5;
+        }
+        .sb-nav-list a:hover {
+            color: var(--crimson);
+        }
+        .sb-nav-num {
+            font-family: 'Source Code Pro', monospace;
+            font-size: .6rem;
+            color: var(--crimson);
+            margin-right: .4rem;
+        }
+
+        /* ── SIDEBAR NAV GROUP HEADERS ── */
+        .sb-nav-group {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: .58rem;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--ink5);
+            padding: .9rem 0 .3rem;
+        }
+        .sb-nav-list li:first-child .sb-nav-group {
+            padding-top: 0;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--paper2);
+            border-top: 2px solid var(--ink);
+            max-width: 100vw;
+        }
+        .ft-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: .5rem;
+        }
+        .ft-title {
+            font-family: 'EB Garamond', serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--ink2);
+            overflow-wrap: break-word;
+        }
+        .ft-right {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: .68rem;
+            color: var(--ink4);
+            letter-spacing: .04em;
+            overflow-wrap: break-word;
+        }
+
+        /* ── HAMBURGER MENU ── */
+        #hamburger-btn {
+            display: none;
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 1001;
+            background: #333;
+            color: white;
+            border: none;
+            font-size: 24px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 280px;
+            max-width: 80vw;
+            background: #f5f5f5;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+            transition: transform 0.3s ease;
+            transform: translateX(-100%);
+        }
+        [data-theme="dark"] #mobile-nav {
+            background: #1a1a16;
+            color: #f2ede2;
+        }
+        [data-theme="dark"] #mobile-nav a {
+            color: #e07070;
+        }
+        #mobile-nav.open {
+            transform: translateX(0);
+        }
+        #mobile-nav h3 {
+            margin-top: 0;
+            color: #333;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: .75rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        [data-theme="dark"] #mobile-nav h3 {
+            color: #f2ede2;
+        }
+        #mobile-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        #mobile-nav li {
+            margin: 5px 0;
+        }
+        #mobile-nav a {
+            text-decoration: none;
+            color: #5c0a0a;
+            font-size: 15px;
+            font-family: 'Source Sans 3', sans-serif;
+            display: block;
+            padding: .35rem 0;
+        }
+        #mobile-nav a:hover {
+            text-decoration: underline;
+        }
+        #mobile-nav .mnav-group {
+            font-size: 11px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #999;
+            padding: .8rem 0 .25rem;
+            font-family: 'Source Sans 3', sans-serif;
+        }
+        #nav-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 999;
+        }
+
+        @media (max-width: 768px) {
+            #hamburger-btn {
+                display: block;
+            }
+            #mobile-nav {
+                display: block;
+            }
+        }
+
+        /* ── RESPONSIVE ── */
+        @media(max-width:820px) {
+            .page {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .sidebar {
+                border-top: 2px solid var(--ink);
+                padding-top: 2.5rem;
+                max-width: 100%;
+                max-height: none;
+                position: static;
+            }
+            .var-symbol {
+                min-width: 3.8rem;
+                font-size: .74rem;
+            }
+            .equation-block {
+                font-size: .84rem;
+                padding: .95rem 1rem;
+            }
+            .sb-nav-list a {
+                font-size: .82rem;
+                padding: .6rem 0;
+            }
+        }
+        @media(max-width:680px) {
+            .page {
+                padding: 0 1.5rem 4rem;
+            }
+            .fm-body {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding: 2.5rem 1.5rem 2rem;
+            }
+            .fm-meta {
+                border-left: none;
+                border-top: 1px solid var(--fm-border);
+                padding-left: 0;
+                padding-top: 1.25rem;
+                min-width: 0;
+            }
+            .fm-rule-bot {
+                margin: 0 1.5rem;
+            }
+            .fm-folio-bar {
+                padding: .55rem 1.5rem;
+            }
+            .fm-series-bar {
+                padding: .55rem 1.5rem;
+                font-size: .58rem;
+                letter-spacing: .14em;
+            }
+            .ft-inner {
+                padding: 1.2rem 1.5rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: .4rem;
+            }
+            .theme-toggle {
+                padding: .7rem 1.5rem 0 0;
+            }
+            .section-num-large {
+                min-width: 2.8rem;
+                font-size: .9rem;
+            }
+            .section-title-large {
+                font-size: 1.3rem;
+            }
+            .equation-block {
+                font-size: .78rem;
+                padding: .8rem .75rem;
+            }
+            .equation-block.multiline {
+                white-space: normal;
+            }
+            .var-symbol {
+                min-width: 3.2rem;
+                font-size: .7rem;
+                text-align: left;
+            }
+            .var-def-item {
+                gap: .4rem;
+            }
+            .sb-nav-list a {
+                font-size: .8rem;
+                padding: .55rem 0;
+                line-height: 1.5;
+            }
+            .sb-heading {
+                font-size: .58rem;
+                letter-spacing: .16em;
+            }
+            .breadcrumb {
+                font-size: .58rem;
+                letter-spacing: .08em;
+                gap: .35rem;
+            }
+        }
+        @media(max-width:400px) {
+            .page {
+                padding: 0 1rem 3rem;
+            }
+            .fm-body {
+                padding: 2rem 1rem 1.5rem;
+            }
+            .fm-rule-bot {
+                margin: 0 1rem;
+            }
+            .fm-folio-bar {
+                padding: .45rem 1rem;
+            }
+            .fm-series-bar {
+                padding: .45rem 1rem;
+                font-size: .52rem;
+                letter-spacing: .1em;
+            }
+            .theme-toggle {
+                padding: .5rem 1rem 0 0;
+            }
+            .ft-inner {
+                padding: 1rem 1rem;
+            }
+            .section-num-large {
+                min-width: 2.2rem;
+                font-size: .78rem;
+            }
+            .section-title-large {
+                font-size: 1.15rem;
+            }
+            .equation-block {
+                font-size: .72rem;
+                padding: .65rem .6rem;
+                border-radius: 3px;
+            }
+            .var-symbol {
+                min-width: 2.6rem;
+                font-size: .66rem;
+                text-align: left;
+            }
+            .var-desc {
+                font-size: .72rem;
+            }
+            .sb-nav-list a {
+                font-size: .76rem;
+                padding: .5rem 0;
+            }
+            .breadcrumb {
+                font-size: .54rem;
+                letter-spacing: .04em;
+            }
+            .intro-note {
+                padding: .85rem 1rem;
+                font-size: .76rem;
+            }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── FRONTMATTER / TITLE PAGE ── -->
+    <div class="frontmatter">
+        <div class="fm-rule-top"></div>
+        <div class="fm-series-bar">
+            <span>Mathematics Reference Series</span>
+            <span>Foundations for Machine Learning</span>
+        </div>
+        <div class="fm-body">
+            <div class="fm-left">
+                <div class="fm-eyebrow">Reference</div>
+                <h1 class="fm-title">Introduction to<br><em>Linear Algebra</em></h1>
+                <p class="fm-subtitle">A structured mathematical reference covering vector spaces, linear transformations, matrices, determinants, eigenvalues, the SVD, and the optimization theory that underpins modern machine learning — presented through definitions, theorems, and proofs.</p>
+            </div>
+            <div class="fm-meta">
+                <div class="fm-meta-row">
+                    <span class="fm-meta-label">Status</span>
+                    <span class="fm-meta-value">Open Reference</span>
+                </div>
+                <div class="fm-meta-row">
+                    <span class="fm-meta-label">Sections</span>
+                    <span class="fm-meta-value">130 Sections</span>
+                </div>
+                <div class="fm-meta-row">
+                    <span class="fm-meta-label">Numbering</span>
+                    <span class="fm-meta-value">A1.1 — A1.130</span>
+                </div>
+                <div class="fm-meta-row">
+                    <span class="fm-meta-label">Domain</span>
+                    <span class="fm-meta-value">Linear Algebra · Vector Spaces · Optimization</span>
+                </div>
+                <div class="fm-meta-row">
+                    <span class="fm-meta-label">Prerequisites</span>
+                    <span class="fm-meta-value">High School Algebra</span>
+                </div>
+            </div>
+            <div class="theme-toggle" aria-label="Toggle colour theme">
+                <span class="toggle-label" id="toggle-label-text">Light</span>
+                <button class="toggle-btn" id="themeToggle" aria-label="Switch to dark mode" role="switch" aria-checked="false"></button>
+            </div>
+        </div>
+        <div class="fm-rule-bot"></div>
+        <div class="fm-folio-bar">
+            <span>Linear Algebra</span>
+            <span>Definitions · Theorems · Proofs — Reference</span>
+        </div>
+    </div>
+
+    <!-- ── PAGE BODY ── -->
+    <div class="page">
+
+        <!-- MAIN CONTENT -->
+        <main class="content">
+
+            <div class="breadcrumb">
+                <a href="#">Mathematics</a>
+                <span class="sep">›</span>
+                <a href="#">Linear Algebra</a>
+                <span class="sep">›</span>
+                <span class="current">Vector Spaces, Transformations &amp; Optimization</span>
+            </div>
+
+            <div class="intro-note">
+                <strong>Linear algebra</strong> is the study of vector spaces and linear transformations between them. It provides the mathematical language for geometry, physics, optimization, and nearly all of modern machine learning — from linear regression to deep neural networks. This reference builds from first principles: notation and set‑theoretic preliminaries (A1.1–A1.19), then the axioms of a vector space and onward through subspaces, bases, linear transformations, determinants, inner products, eigenvalues, the singular value decomposition, and the calculus of optimization (A1.20–A1.130), with each claim stated as a formal <strong>definition</strong>, <strong>theorem</strong>, or <strong>lemma</strong> accompanied by a proof or proof sketch.
+            </div>
+
+            <!-- A1.1 Power Set -->
+<div class="section-block" id="a1-1">
+    <div class="section-heading"><span class="section-num-large">A1.1</span><h2 class="section-title-large">Power Set</h2></div>
+    <div class="section-body">
+        <p>For any set <em>A</em>, the <strong>power set</strong> of <em>A</em>, denoted <em>P</em>(<em>A</em>), is the set whose elements are all subsets of <em>A</em>. Formally,</p>
+        <div class="equation-block multiline">
+            P(A) = { B ∣ B ⊆ A }.
+        </div>
+        <p>If <em>A</em> has <em>n</em> elements, then <em>P(A)</em> has <em>2<sup>n</sup></em> elements.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">P(A)</span><span class="var-desc">the power set of <em>A</em> — the collection of all subsets of <em>A</em>.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.2 Set of Functions -->
+<div class="section-block" id="a1-2">
+    <div class="section-heading"><span class="section-num-large">A1.2</span><h2 class="section-title-large">Set of Functions</h2></div>
+    <div class="section-body">
+        <p>If <em>A</em> and <em>B</em> are two sets, the notation <em>B<sup>A</sup></em> refers to the set of all functions from <em>A</em> to <em>B</em>:</p>
+        <div class="equation-block multiline">
+            B<sup>A</sup> = { f : A → B }.
+        </div>
+        <p>Each function <em>f ∈ B<sup>A</sup></em> assigns to every element of <em>A</em> exactly one element of <em>B</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">B<sup>A</sup></span><span class="var-desc">the set of all functions <em>f : A → B</em>.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.3 Real‑Valued Function Space -->
+<div class="section-block" id="a1-3">
+    <div class="section-heading"><span class="section-num-large">A1.3</span><h2 class="section-title-large">Real‑Valued Function Space</h2></div>
+    <div class="section-body">
+        <p>When the codomain is the field of real numbers <em>ℝ</em>, the set <em>ℝ<sup>A</sup></em> is the space of all real‑valued functions on <em>A</em>. This set becomes a <strong>vector space</strong> with pointwise addition and scalar multiplication:</p>
+        <div class="equation-block multiline">
+            (f + g)(x) = f(x) + g(x),  (α f)(x) = α · f(x)
+        </div>
+        <p>for all <em>f, g ∈ ℝ<sup>A</sup></em>, <em>α ∈ ℝ</em>, and <em>x ∈ A</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">ℝ<sup>A</sup></span><span class="var-desc">the vector space of real‑valued functions on <em>A</em>.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.4 Cardinality -->
+<div class="section-block" id="a1-4">
+    <div class="section-heading"><span class="section-num-large">A1.4</span><h2 class="section-title-large">Cardinality of a Finite Set</h2></div>
+    <div class="section-body">
+        <p>For a finite set <em>A</em>, the <strong>cardinality</strong> <em>|A|</em> is the number of elements in <em>A</em>. If <em>A</em> is finite, then <em>ℝ<sup>A</sup></em> can be identified with the familiar coordinate space <em>ℝ<sup>|A|</sup></em> by enumerating the elements of <em>A</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">|A|</span><span class="var-desc">cardinality (number of elements) of the finite set <em>A</em>.</span></li>
+            <li class="var-def-item"><span class="var-symbol">ℝ<sup>|A|</sup></span><span class="var-desc">the standard coordinate space of dimension |A|, isomorphic to ℝ<sup>A</sup> when <em>A</em> is finite.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.5 Indicator Function -->
+<div class="section-block" id="a1-5">
+    <div class="section-heading"><span class="section-num-large">A1.5</span><h2 class="section-title-large">Indicator Function</h2></div>
+    <div class="section-body">
+        <p>For a subset <em>C ⊆ A</em>, the <strong>indicator function</strong> of <em>C</em> is the function <em>1<sub>C</sub> : A → {0,1}</em> defined by</p>
+        <div class="equation-block multiline">
+            1<sub>C</sub>(x) = { 1 if x ∈ C,<br>     0 if x ∉ C. }
+        </div>
+        <p>The notation <em>1<sub>x∈C</sub></em> is sometimes used as a compact equivalent of <em>1<sub>C</sub>(x)</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">1<sub>C</sub></span><span class="var-desc">indicator function of the set <em>C</em>; maps any <em>x</em> to 1 if <em>x ∈ C</em>, else 0.</span></li>
+            <li class="var-def-item"><span class="var-symbol">1<sub>x∈C</sub></span><span class="var-desc">alternative compact notation for <em>1<sub>C</sub>(x)</em>.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.6 Euclidean Space and Coordinates -->
+<div class="section-block" id="a1-6">
+    <div class="section-heading"><span class="section-num-large">A1.6</span><h2 class="section-title-large">Euclidean Space and Coordinate Notation</h2></div>
+    <div class="section-body">
+        <p>The <em>d</em>-dimensional <strong>Euclidean space</strong> <em>ℝ<sup>d</sup></em> consists of all ordered <em>d</em>-tuples of real numbers. Its elements (called <strong>vectors</strong>) are usually written as column vectors with coordinates indexed by parenthesized exponents:</p>
+        <div class="equation-block multiline">
+            x = (x<sup>(1)</sup>, x<sup>(2)</sup>, …, x<sup>(d)</sup>)<sup>T</sup>.
+        </div>
+        <p>The parentheses around the index distinguish a coordinate from a power. Thus <em>x<sup>(i)</sup></em> denotes the <em>i</em>-th coordinate, not the <em>i</em>-th power of <em>x</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">ℝ<sup>d</sup></span><span class="var-desc">the <em>d</em>-dimensional Euclidean space.</span></li>
+            <li class="var-def-item"><span class="var-symbol">x<sup>(i)</sup></span><span class="var-desc">the <em>i</em>-th coordinate of vector <em>x</em>, <em>i = 1,…, d</em>.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.7 Points, Vectors, and Affine Space -->
+<div class="section-block" id="a1-7">
+    <div class="section-heading"><span class="section-num-large">A1.7</span><h2 class="section-title-large">Points, Vectors, and the Affine Viewpoint</h2></div>
+    <div class="section-body">
+        <p>Geometrically, <em>ℝ<sup>d</sup></em> can be seen in two ways:</p>
+        <ul>
+            <li>As an <strong>affine space</strong>: its elements are <em>points</em> — fixed locations.</li>
+            <li>As a <strong>vector space</strong>: its elements are <em>vectors</em> — directions and magnitudes that can be added and scaled.</li>
+        </ul>
+        <p>After choosing the origin <em>0<sub>d</sub></em>, every point can be identified with the vector from the origin to that point. In this text we will not distinguish notationally between points and vectors; both are treated as elements of the vector space <em>ℝ<sup>d</sup></em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">affine space</span><span class="var-desc">a set of points; a point is a position.</span></li>
+            <li class="var-def-item"><span class="var-symbol">vector space</span><span class="var-desc">a set of vectors; a vector is a translation (direction + magnitude).</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.8 Zero Vector, Ones Vector, Identity Matrix -->
+<div class="section-block" id="a1-8">
+    <div class="section-heading"><span class="section-num-large">A1.8</span><h2 class="section-title-large">Zero Vector, Ones Vector, and Identity Matrix</h2></div>
+    <div class="section-body">
+        <p>Three fundamental objects are given special notation:</p>
+        <ul>
+            <li><strong>Zero vector</strong> <em>0<sub>d</sub></em>: the vector in <em>ℝ<sup>d</sup></em> with all coordinates 0.</li>
+            <li><strong>Ones vector</strong> <em>1<sub>d</sub></em>: the vector in <em>ℝ<sup>d</sup></em> with all coordinates 1.</li>
+            <li><strong>Identity matrix</strong> <em>I<sub>d</sub></em>: the <em>d × d</em> matrix with 1 on the main diagonal and 0 elsewhere.</li>
+        </ul>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">0<sub>d</sub></span><span class="var-desc">the <em>d</em>-dimensional zero vector.</span></li>
+            <li class="var-def-item"><span class="var-symbol">1<sub>d</sub></span><span class="var-desc">the <em>d</em>-dimensional ones vector.</span></li>
+            <li class="var-def-item"><span class="var-symbol">I<sub>d</sub></span><span class="var-desc">the <em>d × d</em> identity matrix.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.9 Canonical Basis -->
+<div class="section-block" id="a1-9">
+    <div class="section-heading"><span class="section-num-large">A1.9</span><h2 class="section-title-large">Canonical Basis</h2></div>
+    <div class="section-body">
+        <p>The columns of the identity matrix <em>I<sub>d</sub></em> form the <strong>canonical basis</strong> (or standard basis) of <em>ℝ<sup>d</sup></em>. They are denoted <em>e<sub>1</sub>, e<sub>2</sub>, …, e<sub>d</sub></em>, where <em>e<sub>i</sub></em> has a 1 in the <em>i</em>-th coordinate and zeros elsewhere:</p>
+        <div class="equation-block">
+            e<sub>i</sub> = (0, …, 0, 1, 0, …, 0)<sup>T</sup> (1 at position <em>i</em>).
+        </div>
+        <p>Every <em>x ∈ ℝ<sup>d</sup></em> can be uniquely expressed as <em>x = ∑<sub>i=1</sub><sup>d</sup> x<sup>(i)</sup> e<sub>i</sub></em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">e<sub>i</sub></span><span class="var-desc">the <em>i</em>-th standard basis vector, <em>i = 1,…, d</em>.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.10 Euclidean Norm -->
+<div class="section-block" id="a1-10">
+    <div class="section-heading"><span class="section-num-large">A1.10</span><h2 class="section-title-large">Euclidean Norm (ℓ<sup>2</sup> Norm)</h2></div>
+    <div class="section-body">
+        <p>The <strong>Euclidean norm</strong> (or <strong>ℓ<sup>2</sup> norm</strong>) of a vector <em>x ∈ ℝ<sup>d</sup></em> is denoted <em>|x|</em> and defined by</p>
+        <div class="equation-block">
+            |x| = √( (x<sup>(1)</sup>)<sup>2</sup> + (x<sup>(2)</sup>)<sup>2</sup> + ⋯ + (x<sup>(d)</sup>)<sup>2</sup> ).
+        </div>
+        <p>It satisfies the axioms of a norm: positive definiteness, homogeneity, and the triangle inequality. The notation <em>∥x∥<sub>2</sub></em> is also used.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">|x|</span><span class="var-desc">the Euclidean (ℓ<sup>2</sup>) norm of <em>x</em>.</span></li>
+            <li class="var-def-item"><span class="var-symbol">∥x∥<sub>2</sub></span><span class="var-desc">alternative notation for the Euclidean norm.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.11 ℓp Norm for p ≥ 1 -->
+<div class="section-block" id="a1-11">
+    <div class="section-heading"><span class="section-num-large">A1.11</span><h2 class="section-title-large">ℓ<sup>p</sup> Norm for <em>p ≥ 1</em></h2></div>
+    <div class="section-body">
+        <p>For any real number <em>p ≥ 1</em>, the <strong>ℓ<sup>p</sup> norm</strong> of <em>x ∈ ℝ<sup>d</sup></em> is defined by</p>
+        <div class="equation-block multiline">
+            ∥x∥<sub>p</sub> = ( |x<sup>(1)</sup>|<sup>p</sup> + |x<sup>(2)</sup>|<sup>p</sup> + ⋯ + |x<sup>(d)</sup>|<sup>p</sup> )<sup>1/p</sup>.  (1.1)
+        </div>
+        <p>For every <em>p ≥ 1</em>, <em>∥·∥<sub>p</sub></em> satisfies the triangle inequality (Minkowski's inequality) and therefore is a genuine norm. Important special cases:</p>
+        <ul>
+            <li><em>p = 1</em>: Manhattan (or ℓ<sup>1</sup>) norm.</li>
+            <li><em>p = 2</em>: Euclidean norm (<em>|x|</em>).</li>
+            <li><em>p → ∞</em>: maximum norm (the largest absolute coordinate).</li>
+        </ul>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">∥x∥<sub>p</sub></span><span class="var-desc">the ℓ<sup>p</sup> norm of <em>x</em>, <em>p ≥ 1</em>.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.12 ℓp for 0 < p < 1 and the ℓ0 “Norm” -->
+<div class="section-block" id="a1-12">
+    <div class="section-heading"><span class="section-num-large">A1.12</span><h2 class="section-title-large">ℓ<sup>p</sup> for <em>0 < p < 1</em> and the ℓ<sup>0</sup> "Norm"</h2></div>
+    <div class="section-body">
+        <p>For <em>0 < p < 1</em> the formula (1.1) remains well‑defined, but it <strong>does not</strong> define a norm: the triangle inequality fails. Despite this, the family is used in the study of sparsity because the limit</p>
+        <div class="equation-block">
+            ∥x∥<sub>0</sub> ≝ lim<sub>p→0</sub> ∥x∥<sub>p</sub><sup>p</sup> = lim<sub>p→0</sub> ∑<sub>i=1</sub><sup>d</sup> |x<sup>(i)</sup>|<sup>p</sup>
+        </div>
+        <p>counts exactly the number of non‑zero coordinates of <em>x</em>. This quantity is called the <strong>ℓ<sup>0</sup> "norm"</strong> (though it is not a norm). It is the natural measure of sparsity.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">∥x∥<sub>p</sub> (0 < p < 1)</span><span class="var-desc">a non‑norm quantity; fails the triangle inequality.</span></li>
+            <li class="var-def-item"><span class="var-symbol">∥x∥<sub>0</sub></span><span class="var-desc">the number of non‑zero entries of <em>x</em>; the ℓ<sup>0</sup> "norm".</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.13 Norm Notation Conventions -->
+<div class="section-block" id="a1-13">
+    <div class="section-heading"><span class="section-num-large">A1.13</span><h2 class="section-title-large">Norm Notation Conventions</h2></div>
+    <div class="section-body">
+        <p>Throughout the text we follow these conventions:</p>
+        <ul>
+            <li><strong>Single bars</strong> <em>|·|</em> are used for norms of <strong>finite‑dimensional vectors</strong> (typically the Euclidean norm).</li>
+            <li><strong>Double bars</strong> <em>∥·∥</em> are reserved for norms of <strong>infinite‑dimensional objects</strong>, such as functions in Hilbert spaces.</li>
+            <li>The notation <em>|A|</em> with a set <em>A</em> denotes the <strong>cardinality</strong> of <em>A</em>; the meaning (vector norm vs. set size) is always clear from context.</li>
+        </ul>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">|·|</span><span class="var-desc">norm on a finite‑dimensional space.</span></li>
+            <li class="var-def-item"><span class="var-symbol">∥·∥</span><span class="var-desc">norm on an infinite‑dimensional space.</span></li>
+            <li class="var-def-item"><span class="var-symbol">|A|</span><span class="var-desc">cardinality of the set <em>A</em>.</span></li>
+        </ul>
+    </div>
+</div>
+
+
+<!-- A1.14 Matrix Spaces -->
+<div class="section-block" id="a1-14">
+    <div class="section-heading"><span class="section-num-large">A1.14</span><h2 class="section-title-large">Matrix Spaces</h2></div>
+    <div class="section-body">
+        <p>The set of all <em>m × d</em> real matrices (i.e., matrices with <em>m</em> rows and <em>d</em> columns, all entries real) is denoted <em>M<sub>m,d</sub>(ℝ)</em>, or simply <em>M<sub>m,d</sub></em>. When <em>m = d</em> we also write <em>M<sub>d</sub></em> for the space of square matrices of size <em>d × d</em>.</p>
+        <p>The subset of <em>d × d</em> matrices that are <strong>invertible</strong> (i.e., have a two‑sided multiplicative inverse) is the <strong>general linear group</strong>, denoted <em>GL<sub>d</sub>(ℝ)</em>:</p>
+        <div class="equation-block multiline">
+            GL<sub>d</sub>(ℝ) = { A ∈ M<sub>d</sub> ∣ there exists A<sup>−1</sup> ∈ M<sub>d</sub> with A A<sup>−1</sup> = A<sup>−1</sup> A = I<sub>d</sub> }.
+        </div>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">M<sub>m,d</sub>(ℝ)</span><span class="var-desc">the set of all real <em>m × d</em> matrices; often just <em>M<sub>m,d</sub></em>.</span></li>
+            <li class="var-def-item"><span class="var-symbol">M<sub>d</sub></span><span class="var-desc">shorthand for <em>M<sub>d,d</sub></em>, the set of <em>d × d</em> square matrices.</span></li>
+            <li class="var-def-item"><span class="var-symbol">GL<sub>d</sub>(ℝ)</span><span class="var-desc">the general linear group: the set of invertible <em>d × d</em> real matrices.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.15 Matrix from Column Vectors -->
+<div class="section-block" id="a1-15">
+    <div class="section-heading"><span class="section-num-large">A1.15</span><h2 class="section-title-large">Matrix Construction from Column Vectors</h2></div>
+    <div class="section-body">
+        <p>Given <em>m</em> column vectors <em>x<sub>1</sub>, …, x<sub>m</sub> ∈ ℝ<sup>d</sup></em>, the notation <em>[x<sub>1</sub>, …, x<sub>m</sub>]</em> stands for the <em>d × m</em> matrix whose <em>j</em>-th column is <em>x<sub>j</sub></em>. Thus the <em>d × d</em> identity matrix can be written as</p>
+        <div class="equation-block">
+            I<sub>d</sub> = [e<sub>1</sub>, e<sub>2</sub>, …, e<sub>d</sub>],
+        </div>
+        <p>where <em>e<sub>1</sub>, …, e<sub>d</sub></em> are the canonical basis vectors.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">[x<sub>1</sub>, …, x<sub>m</sub>]</span><span class="var-desc">the <em>d × m</em> matrix formed by horizontally stacking the column vectors <em>x<sub>1</sub>, …, x<sub>m</sub></em>.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.16 Matrix Entries, Rows, and Columns -->
+<div class="section-block" id="a1-16">
+    <div class="section-heading"><span class="section-num-large">A1.16</span><h2 class="section-title-large">Matrix Entries, Rows, and Columns Notation</h2></div>
+    <div class="section-body">
+        <p>For a matrix <em>A ∈ M<sub>m,d</sub>(ℝ)</em>, the entry in row <em>i</em> and column <em>j</em> is denoted either <em>A(i, j)</em> or <em>A<sup>(i)</sup><sub>j</sub></em>. The whole <em>i</em>-th row (as a row vector) is denoted <em>A<sup>(i)</sup></em>, and the <em>j</em>-th column (as a column vector) is denoted <em>A<sub>j</sub></em>. Thus</p>
+        <div class="equation-block multiline">
+            A = (A<sub>1</sub> A<sub>2</sub> ⋯ A<sub>d</sub>) = (A<sup>(1)</sup>; A<sup>(2)</sup>; …; A<sup>(m)</sup>).
+        </div>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">A(i, j)</span><span class="var-desc">the entry of <em>A</em> in row <em>i</em>, column <em>j</em> (first index = row).</span></li>
+            <li class="var-def-item"><span class="var-symbol">A<sup>(i)</sup><sub>j</sub></span><span class="var-desc">alternative notation for the same entry; superscript in parentheses = row.</span></li>
+            <li class="var-def-item"><span class="var-symbol">A<sup>(i)</sup></span><span class="var-desc">the <em>i</em>-th row of <em>A</em> (a row vector).</span></li>
+            <li class="var-def-item"><span class="var-symbol">A<sub>j</sub></span><span class="var-desc">the <em>j</em>-th column of <em>A</em> (a column vector).</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.17 Operator Norm -->
+<div class="section-block" id="a1-17">
+    <div class="section-heading"><span class="section-num-large">A1.17</span><h2 class="section-title-large">Operator Norm of a Matrix</h2></div>
+    <div class="section-body">
+        <p>For a matrix <em>A ∈ M<sub>m,d</sub></em>, its <strong>operator norm</strong> (induced by the Euclidean vector norm) is defined by</p>
+        <div class="equation-block">
+            |A|<sub>op</sub> = max{ |Ax| : x ∈ ℝ<sup>d</sup>, |x| = 1 }.
+        </div>
+        <p>It measures the maximum factor by which <em>A</em> can stretch a unit vector. Equivalently, <em>|A|<sub>op</sub></em> is the largest singular value of <em>A</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">|A|<sub>op</sub></span><span class="var-desc">the operator norm of <em>A</em> (induced by the Euclidean norm).</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.18 Symmetric and Positive (Semi-)Definite Matrices -->
+<div class="section-block" id="a1-18">
+    <div class="section-heading"><span class="section-num-large">A1.18</span><h2 class="section-title-large">Symmetric, PSD, and PD Matrices</h2></div>
+    <div class="section-body">
+        <p>The set of <em>d × d</em> real <strong>symmetric</strong> matrices (satisfying <em>A<sup>T</sup> = A</em>) is denoted <em>S<sup>d</sup></em>. Two important subsets are defined by the sign of the quadratic form <em>x<sup>T</sup> A x</em>:</p>
+        <ul>
+            <li><strong>Positive semi‑definite (PSD)</strong> matrices: <em>S<sub>+</sub><sup>d</sup> = { A ∈ S<sup>d</sup> ∣ x<sup>T</sup> A x ≥ 0 for all x ∈ ℝ<sup>d</sup> }</em>.</li>
+            <li><strong>Positive definite (PD)</strong> matrices: <em>S<sub>++</sub><sup>d</sup> = { A ∈ S<sup>d</sup> ∣ x<sup>T</sup> A x > 0 for all non‑zero x ∈ ℝ<sup>d</sup> }</em>.</li>
+        </ul>
+        <p>Every <em>A ∈ S<sub>++</sub><sup>d</sup></em> is invertible, but the converse is false.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">S<sup>d</sup></span><span class="var-desc">the set of <em>d × d</em> real symmetric matrices.</span></li>
+            <li class="var-def-item"><span class="var-symbol">S<sub>+</sub><sup>d</sup></span><span class="var-desc">the set of positive semi‑definite <em>d × d</em> matrices.</span></li>
+            <li class="var-def-item"><span class="var-symbol">S<sub>++</sub><sup>d</sup></span><span class="var-desc">the set of positive definite <em>d × d</em> matrices.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.19 Orthogonal and Rotation Matrices -->
+<div class="section-block" id="a1-19">
+    <div class="section-heading"><span class="section-num-large">A1.19</span><h2 class="section-title-large">Orthogonal and Rotation Matrices</h2></div>
+    <div class="section-body">
+        <p>For <em>m ≤ d</em>, the set <em>O<sub>m,d</sub></em> consists of all <em>m × d</em> real matrices <em>A</em> whose rows are orthonormal, i.e.,</p>
+        <div class="equation-block">
+            A A<sup>T</sup> = I<sub>m</sub>.
+        </div>
+        <p>When <em>m = d</em>, we write <em>O<sub>d</sub></em> for the set of <strong>orthogonal matrices</strong> (square matrices with orthonormal rows and columns). A matrix <em>A ∈ O<sub>d</sub></em> satisfies <em>A<sup>T</sup> = A<sup>−1</sup></em> and has determinant ±1.</p>
+        <p>The <strong>special orthogonal group</strong> <em>SO<sub>d</sub></em> is the subset of <em>O<sub>d</sub></em> consisting of orthogonal matrices with determinant exactly 1; these are precisely the <strong>rotation matrices</strong> in <em>ℝ<sup>d</sup></em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">O<sub>m,d</sub> (m ≤ d)</span><span class="var-desc">set of <em>m × d</em> matrices with orthonormal rows (A A<sup>T</sup> = I<sub>m</sub>).</span></li>
+            <li class="var-def-item"><span class="var-symbol">O<sub>d</sub></span><span class="var-desc">the orthogonal group: <em>d × d</em> matrices with A<sup>T</sup> A = I<sub>d</sub>.</span></li>
+            <li class="var-def-item"><span class="var-symbol">SO<sub>d</sub></span><span class="var-desc">the special orthogonal group: { A ∈ O<sub>d</sub> ∣ det(A) = 1 }, i.e., rotation matrices.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.20 Vector Space -->
+<div class="section-block" id="a1-20">
+    <div class="section-heading"><span class="section-num-large">A1.20</span><h2 class="section-title-large">Vector Space (Definition)</h2></div>
+    <div class="section-body">
+        <p>A <strong>vector space</strong> over a field <em>𝔽</em> (we take <em>𝔽 = ℝ</em> throughout, unless noted) is a set <em>V</em> together with an addition <em>+ : V × V → V</em> and a scalar multiplication <em>· : 𝔽 × V → V</em> satisfying, for all <em>u, v, w ∈ V</em> and <em>α, β ∈ 𝔽</em>:</p>
+        <div class="equation-block multiline">
+            (i) (u + v) + w = u + (v + w)         (associativity)<br>
+            (ii) u + v = v + u                (commutativity)<br>
+            (iii) ∃ 0 ∈ V : v + 0 = v for all v       (additive identity)<br>
+            (iv) ∀ v, ∃ (−v) : v + (−v) = 0        (additive inverse)<br>
+            (v) α(βv) = (αβ)v                 (associativity of scaling)<br>
+            (vi) 1·v = v                    (scalar identity)<br>
+            (vii) α(u + v) = αu + αv             (distributivity over V)<br>
+            (viii) (α + β)v = αv + βv             (distributivity over 𝔽)
+        </div>
+        <p>Elements of <em>V</em> are called <strong>vectors</strong>. The spaces <em>ℝ<sup>d</sup></em>, <em>M<sub>m,d</sub></em>, and <em>ℝ<sup>A</sup></em> introduced earlier are all examples of vector spaces over ℝ.</p>
+        <div class="conceptual-note">ML relevance: feature vectors, weight vectors, gradients, and parameter tensors all live in vector spaces — this is the algebraic scaffolding underneath every model.</div>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">V</span><span class="var-desc">a vector space over 𝔽.</span></li>
+            <li class="var-def-item"><span class="var-symbol">0 ∈ V</span><span class="var-desc">the additive identity (zero vector) of V.</span></li>
+            <li class="var-def-item"><span class="var-symbol">−v</span><span class="var-desc">the additive inverse of v.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.21 Subspace -->
+<div class="section-block" id="a1-21">
+    <div class="section-heading"><span class="section-num-large">A1.21</span><h2 class="section-title-large">Subspace</h2></div>
+    <div class="section-body">
+        <p>A subset <em>W ⊆ V</em> is a <strong>subspace</strong> of <em>V</em> if <em>W</em> is itself a vector space under the addition and scalar multiplication inherited from <em>V</em>. Equivalently, <em>W</em> is a subspace if and only if:</p>
+        <div class="equation-block multiline">
+            (i) 0 ∈ W,<br>
+            (ii) u, v ∈ W ⇒ u + v ∈ W      (closed under addition),<br>
+            (iii) v ∈ W, α ∈ ℝ ⇒ αv ∈ W     (closed under scalar multiplication).
+        </div>
+        <p>Conditions (ii) and (iii) can be combined into a single closure condition: <em>αu + βv ∈ W</em> for all <em>u, v ∈ W</em>, <em>α, β ∈ ℝ</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">W ⊆ V</span><span class="var-desc">a subspace of V.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.22 Sum of Subspaces -->
+<div class="section-block" id="a1-22">
+    <div class="section-heading"><span class="section-num-large">A1.22</span><h2 class="section-title-large">Sum of Subspaces</h2></div>
+    <div class="section-body">
+        <p>If <em>U, W</em> are subspaces of <em>V</em>, their <strong>sum</strong> is</p>
+        <div class="equation-block">
+            U + W = { u + w : u ∈ U, w ∈ W }.
+        </div>
+        <p><em>U + W</em> is itself a subspace of <em>V</em>, and is in fact the smallest subspace containing both <em>U</em> and <em>W</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">U + W</span><span class="var-desc">the sum of subspaces U and W.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.23 Intersection of Subspaces -->
+<div class="section-block" id="a1-23">
+    <div class="section-heading"><span class="section-num-large">A1.23</span><h2 class="section-title-large">Theorem — Intersection of Subspaces is a Subspace</h2></div>
+    <div class="section-body">
+        <p>If <em>U</em> and <em>W</em> are subspaces of <em>V</em>, then <em>U ∩ W</em> is also a subspace of <em>V</em>.</p>
+        <p><strong>Proof.</strong> Since <em>0 ∈ U</em> and <em>0 ∈ W</em>, we have <em>0 ∈ U ∩ W</em>. Now let <em>x, y ∈ U ∩ W</em> and <em>α, β ∈ ℝ</em>. Since <em>x, y ∈ U</em> and <em>U</em> is a subspace, <em>αx + βy ∈ U</em>. Likewise <em>αx + βy ∈ W</em>. Hence <em>αx + βy ∈ U ∩ W</em>, so <em>U ∩ W</em> is closed under linear combinations and contains 0 — it is a subspace. ∎</p>
+        <div class="conceptual-note">Note: U ∪ W is generally NOT a subspace — closure under addition typically fails.</div>
+    </div>
+</div>
+
+<!-- A1.24 Direct Sum -->
+<div class="section-block" id="a1-24">
+    <div class="section-heading"><span class="section-num-large">A1.24</span><h2 class="section-title-large">Direct Sum</h2></div>
+    <div class="section-body">
+        <p>The sum <em>U + W</em> is called a <strong>direct sum</strong>, written <em>U ⊕ W</em>, if every element of <em>U + W</em> can be written uniquely as <em>u + w</em> with <em>u ∈ U, w ∈ W</em>. This holds if and only if <em>U ∩ W = {0}</em>.</p>
+        <div class="equation-block">
+            U ⊕ W := U + W,  provided U ∩ W = {0}.
+        </div>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">U ⊕ W</span><span class="var-desc">direct sum of U and W; well‑defined exactly when U ∩ W = {0}.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.25 Linear Combination -->
+<div class="section-block" id="a1-25">
+    <div class="section-heading"><span class="section-num-large">A1.25</span><h2 class="section-title-large">Linear Combination</h2></div>
+    <div class="section-body">
+        <p>Given vectors <em>v<sub>1</sub>, …, v<sub>k</sub> ∈ V</em> and scalars <em>α<sub>1</sub>, …, α<sub>k</sub> ∈ ℝ</em>, the vector</p>
+        <div class="equation-block">
+            v = α<sub>1</sub>v<sub>1</sub> + α<sub>2</sub>v<sub>2</sub> + ⋯ + α<sub>k</sub>v<sub>k</sub>
+        </div>
+        <p>is called a <strong>linear combination</strong> of <em>v<sub>1</sub>, …, v<sub>k</sub></em>. The scalars <em>α<sub>i</sub></em> are the <strong>coefficients</strong> of the combination.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">α<sub>i</sub></span><span class="var-desc">coefficient of v<sub>i</sub> in the linear combination.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.26 Span -->
+<div class="section-block" id="a1-26">
+    <div class="section-heading"><span class="section-num-large">A1.26</span><h2 class="section-title-large">Span</h2></div>
+    <div class="section-body">
+        <p>The <strong>span</strong> of a set <em>S = {v<sub>1</sub>, …, v<sub>k</sub>} ⊆ V</em> is the set of all linear combinations of its elements:</p>
+        <div class="equation-block">
+            span(S) = { α<sub>1</sub>v<sub>1</sub> + ⋯ + α<sub>k</sub>v<sub>k</sub> : α<sub>i</sub> ∈ ℝ }.
+        </div>
+        <p>By convention, <em>span(∅) = {0}</em>. A set <em>S</em> is said to <strong>span</strong> <em>V</em> (or to be a <strong>generating set</strong>) if <em>span(S) = V</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">span(S)</span><span class="var-desc">the set of all finite linear combinations of vectors in S.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.27 Span is a Subspace -->
+<div class="section-block" id="a1-27">
+    <div class="section-heading"><span class="section-num-large">A1.27</span><h2 class="section-title-large">Theorem — Span is the Smallest Containing Subspace</h2></div>
+    <div class="section-body">
+        <p>For any <em>S ⊆ V</em>, <em>span(S)</em> is a subspace of <em>V</em>, and it is the smallest subspace of <em>V</em> containing <em>S</em>: if <em>W</em> is any subspace with <em>S ⊆ W</em>, then <em>span(S) ⊆ W</em>.</p>
+        <p><strong>Proof sketch.</strong> Closure under linear combinations is immediate from the definition of span. For minimality: any subspace containing <em>S</em> must, by closure, contain every linear combination of elements of <em>S</em>, hence must contain <em>span(S)</em>. ∎</p>
+    </div>
+</div>
+
+<!-- A1.28 Linear Independence -->
+<div class="section-block" id="a1-28">
+    <div class="section-heading"><span class="section-num-large">A1.28</span><h2 class="section-title-large">Linear Independence</h2></div>
+    <div class="section-body">
+        <p>Vectors <em>v<sub>1</sub>, …, v<sub>k</sub> ∈ V</em> are <strong>linearly independent</strong> if the only solution to</p>
+        <div class="equation-block">
+            α<sub>1</sub>v<sub>1</sub> + α<sub>2</sub>v<sub>2</sub> + ⋯ + α<sub>k</sub>v<sub>k</sub> = 0
+        </div>
+        <p>is the trivial one, <em>α<sub>1</sub> = α<sub>2</sub> = ⋯ = α<sub>k</sub> = 0</em>. If a non‑trivial solution exists, the vectors are <strong>linearly dependent</strong>.</p>
+        <div class="conceptual-note">ML relevance: linearly dependent features are redundant — this is the algebraic root of multicollinearity in regression.</div>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">linearly independent</span><span class="var-desc">no non‑trivial linear combination of the vectors equals 0.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.29 Linear Dependence Lemma -->
+<div class="section-block" id="a1-29">
+    <div class="section-heading"><span class="section-num-large">A1.29</span><h2 class="section-title-large">Lemma — Linear Dependence Characterization</h2></div>
+    <div class="section-body">
+        <p>Vectors <em>v<sub>1</sub>, …, v<sub>k</sub></em> (with <em>k ≥ 2</em>) are linearly dependent if and only if at least one <em>v<sub>i</sub></em> can be written as a linear combination of the others.</p>
+        <p><strong>Proof.</strong> (⇒) If dependent, some non‑trivial combination <em>∑ α<sub>i</sub>v<sub>i</sub> = 0</em> has a coefficient <em>α<sub>j</sub> ≠ 0</em>. Solving for <em>v<sub>j</sub></em> gives <em>v<sub>j</sub> = −α<sub>j</sub><sup>−1</sup> ∑<sub>i≠j</sub> α<sub>i</sub>v<sub>i</sub></em>, a combination of the others. (⇐) If <em>v<sub>j</sub> = ∑<sub>i≠j</sub> β<sub>i</sub>v<sub>i</sub></em>, then <em>v<sub>j</sub> − ∑<sub>i≠j</sub> β<sub>i</sub>v<sub>i</sub> = 0</em> is a non‑trivial combination summing to zero (coefficient of <em>v<sub>j</sub></em> is 1 ≠ 0). ∎</p>
+    </div>
+</div>
+
+<!-- A1.30 Steinitz Exchange Lemma -->
+<div class="section-block" id="a1-30">
+    <div class="section-heading"><span class="section-num-large">A1.30</span><h2 class="section-title-large">Steinitz Exchange Lemma</h2></div>
+    <div class="section-body">
+        <p>If <em>{v<sub>1</sub>, …, v<sub>m</sub>}</em> is linearly independent and <em>{w<sub>1</sub>, …, w<sub>n</sub>}</em> spans <em>V</em>, then <em>m ≤ n</em>, and it is possible to replace <em>m</em> of the <em>w<sub>i</sub></em> with the <em>v<sub>i</sub></em> so that the resulting set still spans <em>V</em>.</p>
+        <div class="conceptual-note">This single combinatorial lemma is the engine behind the "all bases have the same size" theorem (A1.39) and, ultimately, the well‑definedness of dimension.</div>
+    </div>
+</div>
+
+<!-- A1.31 Basis -->
+<div class="section-block" id="a1-31">
+    <div class="section-heading"><span class="section-num-large">A1.31</span><h2 class="section-title-large">Basis</h2></div>
+    <div class="section-body">
+        <p>A set <em>B = {v<sub>1</sub>, …, v<sub>d</sub>} ⊆ V</em> is a <strong>basis</strong> of <em>V</em> if it is both:</p>
+        <ul>
+            <li>linearly independent, and</li>
+            <li>spanning, i.e., <em>span(B) = V</em>.</li>
+        </ul>
+        <p>Equivalently, <em>B</em> is a basis if and only if every <em>v ∈ V</em> can be written <strong>uniquely</strong> as a linear combination of elements of <em>B</em>.</p>
+        <div class="conceptual-note">ML relevance: choosing a basis is choosing a coordinate system for representing data — feature engineering and learned embeddings are, in this sense, basis‑construction problems.</div>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">B</span><span class="var-desc">a basis of V.</span></li>
+        </ul>
+    </div>
+</div>
+<!-- A1.32 Existence of a Basis -->
+<div class="section-block" id="a1-32">
+    <div class="section-heading"><span class="section-num-large">A1.32</span><h2 class="section-title-large">Theorem — Every Finitely Spanned Vector Space Has a Basis</h2></div>
+    <div class="section-body">
+        <p>If <em>V</em> is spanned by a finite set, then <em>V</em> has a basis. Moreover, any spanning set contains a basis, and any linearly independent set can be extended to a basis.</p>
+        <p><strong>Proof sketch.</strong> Start with a finite spanning set <em>S</em>. If <em>S</em> is linearly dependent, remove a vector that is a linear combination of the others (A1.29); the smaller set still spans <em>V</em>. Repeat until the remaining set is linearly independent — it is then a basis (the process terminates since <em>S</em> is finite). ∎</p>
+    </div>
+</div>
+
+<!-- A1.33 All Bases Have the Same Size -->
+<div class="section-block" id="a1-33">
+    <div class="section-heading"><span class="section-num-large">A1.33</span><h2 class="section-title-large">Theorem — All Bases of V Have the Same Cardinality</h2></div>
+    <div class="section-body">
+        <p>If <em>V</em> has a finite basis, then every basis of <em>V</em> has the same number of elements.</p>
+        <p><strong>Proof.</strong> Let <em>B<sub>1</sub> = {v<sub>1</sub>,…,v<sub>m</sub>}</em> and <em>B<sub>2</sub> = {w<sub>1</sub>,…,w<sub>n</sub>}</em> both be bases. Since <em>B<sub>1</sub></em> is linearly independent and <em>B<sub>2</sub></em> spans <em>V</em>, the Exchange Lemma (A1.30) gives <em>m ≤ n</em>. By symmetry (swapping the roles), <em>n ≤ m</em>. Hence <em>m = n</em>. ∎</p>
+        <div class="conceptual-note">This theorem is what makes "dimension" a well‑defined number rather than a choice‑dependent quantity.</div>
+    </div>
+</div>
+
+<!-- A1.34 Dimension -->
+<div class="section-block" id="a1-34">
+    <div class="section-heading"><span class="section-num-large">A1.34</span><h2 class="section-title-large">Dimension</h2></div>
+    <div class="section-body">
+        <p>The <strong>dimension</strong> of a vector space <em>V</em>, denoted <em>dim(V)</em>, is the number of vectors in any basis of <em>V</em> (well‑defined by A1.33). A vector space is <strong>finite‑dimensional</strong> if it has a finite basis, and <strong>infinite‑dimensional</strong> otherwise (e.g., <em>ℝ<sup>ℕ</sup></em>, the space of all real sequences).</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">dim(V)</span><span class="var-desc">the dimension of V; size of any basis of V.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.35 Dimension Formula for Sums -->
+<div class="section-block" id="a1-35">
+    <div class="section-heading"><span class="section-num-large">A1.35</span><h2 class="section-title-large">Theorem — Dimension Formula</h2></div>
+    <div class="section-body">
+        <p>If <em>U, W</em> are finite‑dimensional subspaces of <em>V</em>, then</p>
+        <div class="equation-block">
+            dim(U + W) = dim(U) + dim(W) − dim(U ∩ W).
+        </div>
+        <p>In particular, if the sum is direct (<em>U ∩ W = {0}</em>), then <em>dim(U ⊕ W) = dim(U) + dim(W)</em>.</p>
+    </div>
+</div>
+
+<!-- A1.36 Coordinates Relative to a Basis -->
+<div class="section-block" id="a1-36">
+    <div class="section-heading"><span class="section-num-large">A1.36</span><h2 class="section-title-large">Coordinate Vector</h2></div>
+    <div class="section-body">
+        <p>Fix an ordered basis <em>B = (v<sub>1</sub>, …, v<sub>d</sub>)</em> of <em>V</em>. By the basis property, every <em>v ∈ V</em> has a unique representation <em>v = ∑<sub>i=1</sub><sup>d</sup> α<sub>i</sub>v<sub>i</sub></em>. The <strong>coordinate vector</strong> of <em>v</em> relative to <em>B</em> is</p>
+        <div class="equation-block">
+            [v]<sub>B</sub> = (α<sub>1</sub>, …, α<sub>d</sub>)<sup>T</sup> ∈ ℝ<sup>d</sup>.
+        </div>
+        <p>The map <em>v ↦ [v]<sub>B</sub></em> is a linear bijection (an isomorphism, A1.50) between <em>V</em> and <em>ℝ<sup>d</sup></em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">[v]<sub>B</sub></span><span class="var-desc">the coordinate vector of v relative to ordered basis B.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.37 Change of Basis Matrix -->
+<div class="section-block" id="a1-37">
+    <div class="section-heading"><span class="section-num-large">A1.37</span><h2 class="section-title-large">Change‑of‑Basis Matrix</h2></div>
+    <div class="section-body">
+        <p>If <em>B = (v<sub>1</sub>,…,v<sub>d</sub>)</em> and <em>B′ = (v′<sub>1</sub>,…,v′<sub>d</sub>)</em> are two ordered bases of <em>V</em>, the <strong>change‑of‑basis matrix</strong> <em>P</em> from <em>B</em> to <em>B′</em> is the matrix whose <em>j</em>-th column is <em>[v<sub>j</sub>]<sub>B′</sub></em>. It satisfies</p>
+        <div class="equation-block">
+            [v]<sub>B′</sub> = P [v]<sub>B</sub>  for every v ∈ V.
+        </div>
+        <p><em>P</em> is always invertible, with <em>P<sup>−1</sup></em> the change‑of‑basis matrix from <em>B′</em> to <em>B</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">P</span><span class="var-desc">change‑of‑basis matrix from B to B′.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.38 Subspace Spanned by Independent Set Has Matching Dimension -->
+<div class="section-block" id="a1-38">
+    <div class="section-heading"><span class="section-num-large">A1.38</span><h2 class="section-title-large">Theorem — Dimension Bounds for Subspaces</h2></div>
+    <div class="section-body">
+        <p>If <em>W</em> is a subspace of a finite‑dimensional <em>V</em>, then <em>dim(W) ≤ dim(V)</em>, with equality if and only if <em>W = V</em>.</p>
+        <p><strong>Proof.</strong> Any linearly independent subset of <em>W</em> is also linearly independent in <em>V</em>, so by the Exchange Lemma its size cannot exceed <em>dim(V)</em>; hence a basis of <em>W</em> has at most <em>dim(V)</em> elements. If <em>dim(W) = dim(V)</em>, a basis of <em>W</em> is a maximal independent set in <em>V</em> and therefore must already span <em>V</em>, so <em>W = V</em>. ∎</p>
+    </div>
+</div>
+
+<!-- A1.39 Linear Transformation -->
+<div class="section-block" id="a1-39">
+    <div class="section-heading"><span class="section-num-large">A1.39</span><h2 class="section-title-large">Linear Transformation (Linear Map)</h2></div>
+    <div class="section-body">
+        <p>A function <em>T : V → W</em> between vector spaces is a <strong>linear transformation</strong> (or <strong>linear map</strong>, or <strong>linear operator</strong> when <em>V = W</em>) if for all <em>u, v ∈ V</em> and <em>α ∈ ℝ</em>:</p>
+        <div class="equation-block multiline">
+            T(u + v) = T(u) + T(v)    (additivity)<br>
+            T(αv) = α T(v)        (homogeneity)
+        </div>
+        <p>Equivalently, <em>T(αu + βv) = αT(u) + βT(v)</em> for all scalars <em>α, β</em> — linear maps "commute" with linear combinations. The set of all linear maps from <em>V</em> to <em>W</em> is denoted <em>ℒ(V, W)</em>; it is itself a vector space.</p>
+        <div class="conceptual-note">ML relevance: the layers of a linear model (and the linear part of every neural network layer, before the nonlinearity) are linear transformations.</div>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">T : V → W</span><span class="var-desc">a linear transformation from V to W.</span></li>
+            <li class="var-def-item"><span class="var-symbol">ℒ(V, W)</span><span class="var-desc">the vector space of all linear maps from V to W.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.40 Linear Maps Send 0 to 0 -->
+<div class="section-block" id="a1-40">
+    <div class="section-heading"><span class="section-num-large">A1.40</span><h2 class="section-title-large">Lemma — Linear Maps Preserve the Zero Vector</h2></div>
+    <div class="section-body">
+        <p>If <em>T : V → W</em> is linear, then <em>T(0<sub>V</sub>) = 0<sub>W</sub></em>.</p>
+        <p><strong>Proof.</strong> <em>T(0) = T(0 · 0) = 0 · T(0) = 0</em>, using homogeneity with <em>α = 0</em>. ∎</p>
+    </div>
+</div>
+
+<!-- A1.41 Linear Map Determined by Action on a Basis -->
+<div class="section-block" id="a1-41">
+    <div class="section-heading"><span class="section-num-large">A1.41</span><h2 class="section-title-large">Theorem — A Linear Map is Determined by its Action on a Basis</h2></div>
+    <div class="section-body">
+        <p>Let <em>{v<sub>1</sub>,…,v<sub>d</sub>}</em> be a basis of <em>V</em>, and let <em>w<sub>1</sub>,…,w<sub>d</sub> ∈ W</em> be arbitrary. There exists a <strong>unique</strong> linear map <em>T : V → W</em> with <em>T(v<sub>i</sub>) = w<sub>i</sub></em> for each <em>i</em>, given by</p>
+        <div class="equation-block">
+            T(α<sub>1</sub>v<sub>1</sub> + ⋯ + α<sub>d</sub>v<sub>d</sub>) = α<sub>1</sub>w<sub>1</sub> + ⋯ + α<sub>d</sub>w<sub>d</sub>.
+        </div>
+        <div class="conceptual-note">This is precisely why a matrix (which records where each basis vector is sent) fully specifies a linear map — see A1.59.</div>
+    </div>
+</div>
+
+<!-- A1.42 Kernel (Null Space) -->
+<div class="section-block" id="a1-42">
+    <div class="section-heading"><span class="section-num-large">A1.42</span><h2 class="section-title-large">Kernel (Null Space)</h2></div>
+    <div class="section-body">
+        <p>The <strong>kernel</strong> (or <strong>null space</strong>) of a linear map <em>T : V → W</em> is</p>
+        <div class="equation-block">
+            ker(T) = { v ∈ V : T(v) = 0<sub>W</sub> }.
+        </div>
+        <p><em>ker(T)</em> is always a subspace of <em>V</em> (it is non‑empty since <em>T(0) = 0</em>, and closed under linear combinations by linearity of <em>T</em>).</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">ker(T)</span><span class="var-desc">the kernel/null space of T; preimage of 0.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.43 Image (Range) -->
+<div class="section-block" id="a1-43">
+    <div class="section-heading"><span class="section-num-large">A1.43</span><h2 class="section-title-large">Image (Range)</h2></div>
+    <div class="section-body">
+        <p>The <strong>image</strong> (or <strong>range</strong>) of <em>T : V → W</em> is</p>
+        <div class="equation-block">
+            im(T) = { T(v) : v ∈ V } ⊆ W.
+        </div>
+        <p><em>im(T)</em> is a subspace of <em>W</em>. The dimension of <em>im(T)</em> is called the <strong>rank</strong> of <em>T</em>, denoted <em>rank(T)</em>, and the dimension of <em>ker(T)</em> is called the <strong>nullity</strong> of <em>T</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">im(T)</span><span class="var-desc">the image/range of T.</span></li>
+            <li class="var-def-item"><span class="var-symbol">rank(T)</span><span class="var-desc">dim(im(T)).</span></li>
+            <li class="var-def-item"><span class="var-symbol">nullity(T)</span><span class="var-desc">dim(ker(T)).</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.44 Injective Linear Map iff Trivial Kernel -->
+<div class="section-block" id="a1-44">
+    <div class="section-heading"><span class="section-num-large">A1.44</span><h2 class="section-title-large">Theorem — Injectivity ⟺ Trivial Kernel</h2></div>
+    <div class="section-body">
+        <p>A linear map <em>T : V → W</em> is injective (one‑to‑one) if and only if <em>ker(T) = {0}</em>.</p>
+        <p><strong>Proof.</strong> (⇒) If <em>T</em> is injective and <em>v ∈ ker(T)</em>, then <em>T(v) = 0 = T(0)</em>, so <em>v = 0</em>. (⇐) Suppose <em>ker(T) = {0}</em> and <em>T(u) = T(v)</em>. By linearity, <em>T(u − v) = 0</em>, so <em>u − v ∈ ker(T) = {0}</em>, i.e., <em>u = v</em>. ∎</p>
+    </div>
+</div>
+
+<!-- A1.45 Rank–Nullity Theorem -->
+<div class="section-block" id="a1-45">
+    <div class="section-heading"><span class="section-num-large">A1.45</span><h2 class="section-title-large">Rank–Nullity Theorem</h2></div>
+    <div class="section-body">
+        <p>Let <em>T : V → W</em> be a linear map with <em>V</em> finite‑dimensional. Then</p>
+        <div class="equation-block">
+            dim(V) = rank(T) + nullity(T) = dim(im(T)) + dim(ker(T)).
+        </div>
+        <p><strong>Proof sketch.</strong> Extend a basis <em>{u<sub>1</sub>,…,u<sub>k</sub>}</em> of <em>ker(T)</em> to a basis <em>{u<sub>1</sub>,…,u<sub>k</sub>,v<sub>1</sub>,…,v<sub>r</sub>}</em> of <em>V</em>. One shows <em>{T(v<sub>1</sub>),…,T(v<sub>r</sub>)}</em> is a basis of <em>im(T)</em>, giving <em>dim(V) = k + r = nullity(T) + rank(T)</em>. ∎</p>
+        <div class="conceptual-note">ML relevance: this theorem explains why a linear layer mapping ℝⁿ → ℝᵏ with k < n necessarily has a non‑trivial null space — information is provably lost whenever you project to a lower dimension.</div>
+    </div>
+</div>
+<!-- A1.46 Isomorphism -->
+<div class="section-block" id="a1-46">
+    <div class="section-heading"><span class="section-num-large">A1.46</span><h2 class="section-title-large">Isomorphism</h2></div>
+    <div class="section-body">
+        <p>A linear map <em>T : V → W</em> is an <strong>isomorphism</strong> if it is bijective (both injective and surjective). Two vector spaces are <strong>isomorphic</strong>, written <em>V ≅ W</em>, if there exists an isomorphism between them. Isomorphic spaces are "the same" as far as linear‑algebraic structure is concerned.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">V ≅ W</span><span class="var-desc">V and W are isomorphic (related by a bijective linear map).</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.47 Finite-Dimensional Spaces of Equal Dimension are Isomorphic -->
+<div class="section-block" id="a1-47">
+    <div class="section-heading"><span class="section-num-large">A1.47</span><h2 class="section-title-large">Theorem — Classification of Finite‑Dimensional Vector Spaces</h2></div>
+    <div class="section-body">
+        <p>Two finite‑dimensional vector spaces <em>V</em> and <em>W</em> are isomorphic if and only if <em>dim(V) = dim(W)</em>. In particular, every <em>d</em>-dimensional real vector space is isomorphic to <em>ℝ<sup>d</sup></em> (via the coordinate map of A1.36).</p>
+        <div class="conceptual-note">This is why we can always "just work in ℝ^d with matrices" — every finite‑dimensional vector space and linear map can be represented this way without loss of generality.</div>
+    </div>
+</div>
+
+<!-- A1.48 Matrix Representation of a Linear Map -->
+<div class="section-block" id="a1-48">
+    <div class="section-heading"><span class="section-num-large">A1.48</span><h2 class="section-title-large">Matrix Representation of a Linear Map</h2></div>
+    <div class="section-body">
+        <p>Fix bases <em>B = (v<sub>1</sub>,…,v<sub>d</sub>)</em> of <em>V</em> and <em>C = (w<sub>1</sub>,…,w<sub>m</sub>)</em> of <em>W</em>. For a linear map <em>T : V → W</em>, the <strong>matrix representation</strong> <em>[T]<sub>C,B</sub> ∈ M<sub>m,d</sub></em> is the matrix whose <em>j</em>-th column is the coordinate vector <em>[T(v<sub>j</sub>)]<sub>C</sub></em>:</p>
+        <div class="equation-block">
+            [T]<sub>C,B</sub> = [ [T(v<sub>1</sub>)]<sub>C</sub>, …, [T(v<sub>d</sub>)]<sub>C</sub> ].
+        </div>
+        <p>It satisfies <em>[T(v)]<sub>C</sub> = [T]<sub>C,B</sub> [v]<sub>B</sub></em> for every <em>v ∈ V</em> — applying <em>T</em> corresponds exactly to matrix–vector multiplication in coordinates.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">[T]<sub>C,B</sub></span><span class="var-desc">matrix of T relative to bases B (domain) and C (codomain).</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.49 Matrix-Vector Product -->
+<div class="section-block" id="a1-49">
+    <div class="section-heading"><span class="section-num-large">A1.49</span><h2 class="section-title-large">Matrix–Vector Product</h2></div>
+    <div class="section-body">
+        <p>For <em>A ∈ M<sub>m,d</sub></em> and <em>x ∈ ℝ<sup>d</sup></em>, the product <em>Ax ∈ ℝ<sup>m</sup></em> is defined coordinate‑wise by</p>
+        <div class="equation-block">
+            (Ax)<sup>(i)</sup> = ∑<sub>j=1</sub><sup>d</sup> A(i,j) x<sup>(j)</sup>,  i = 1,…,m.
+        </div>
+        <p>Equivalently, <em>Ax = ∑<sub>j=1</sub><sup>d</sup> x<sup>(j)</sup> A<sub>j</sub></em> — a linear combination of the columns of <em>A</em>, weighted by the entries of <em>x</em>. The map <em>x ↦ Ax</em> is linear, and every linear map <em>ℝ<sup>d</sup> → ℝ<sup>m</sup></em> arises this way for a unique <em>A</em> (A1.41).</p>
+        <div class="conceptual-note">ML relevance: a linear layer's forward pass, x ↦ Wx + b, is exactly this operation — A1.49 is the single most‑executed equation in machine learning.</div>
+    </div>
+</div>
+
+<!-- A1.50 Matrix Addition and Scalar Multiplication -->
+<div class="section-block" id="a1-50">
+    <div class="section-heading"><span class="section-num-large">A1.50</span><h2 class="section-title-large">Matrix Addition and Scalar Multiplication</h2></div>
+    <div class="section-body">
+        <p>For <em>A, B ∈ M<sub>m,d</sub></em> and <em>α ∈ ℝ</em>, addition and scalar multiplication are defined entrywise:</p>
+        <div class="equation-block multiline">
+            (A + B)(i,j) = A(i,j) + B(i,j),<br>
+            (αA)(i,j) = α · A(i,j).
+        </div>
+        <p>Under these operations <em>M<sub>m,d</sub></em> is itself a vector space, isomorphic to <em>ℝ<sup>md</sup></em>, with <em>dim(M<sub>m,d</sub>) = md</em>.</p>
+    </div>
+</div>
+
+<!-- A1.51 Matrix Multiplication -->
+<div class="section-block" id="a1-51">
+    <div class="section-heading"><span class="section-num-large">A1.51</span><h2 class="section-title-large">Matrix Multiplication</h2></div>
+    <div class="section-body">
+        <p>For <em>A ∈ M<sub>m,n</sub></em> and <em>B ∈ M<sub>n,d</sub></em>, the product <em>AB ∈ M<sub>m,d</sub></em> is defined by</p>
+        <div class="equation-block">
+            (AB)(i,j) = ∑<sub>k=1</sub><sup>n</sup> A(i,k) B(k,j).
+        </div>
+        <p>Equivalently, the <em>j</em>-th column of <em>AB</em> is <em>A</em> applied to the <em>j</em>-th column of <em>B</em>: <em>(AB)<sub>j</sub> = A B<sub>j</sub></em>. The number of columns of <em>A</em> must equal the number of rows of <em>B</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">AB</span><span class="var-desc">matrix product, defined when A is m×n and B is n×d.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.52 Matrix Multiplication Represents Composition -->
+<div class="section-block" id="a1-52">
+    <div class="section-heading"><span class="section-num-large">A1.52</span><h2 class="section-title-large">Theorem — Composition of Linear Maps ⟺ Matrix Multiplication</h2></div>
+    <div class="section-body">
+        <p>If <em>S : U → V</em> and <em>T : V → W</em> are linear maps with matrix representations <em>[S]</em> and <em>[T]</em> (relative to compatible bases), then the composition <em>T ∘ S : U → W</em> is linear and</p>
+        <div class="equation-block">
+            [T ∘ S] = [T] [S].
+        </div>
+        <p><strong>Proof sketch.</strong> Both sides agree on every basis vector of <em>U</em> by direct computation using A1.49; by A1.41, agreement on a basis implies the maps (matrices) are identical. ∎</p>
+        <div class="conceptual-note">This is why stacking neural network layers corresponds to multiplying their weight matrices when the activations are linear — and why a composition of purely linear layers collapses to a single linear layer.</div>
+    </div>
+</div>
+
+<!-- A1.53 Matrix Multiplication is Associative but Not Commutative -->
+<div class="section-block" id="a1-53">
+    <div class="section-heading"><span class="section-num-large">A1.53</span><h2 class="section-title-large">Properties of Matrix Multiplication</h2></div>
+    <div class="section-body">
+        <p>For matrices of compatible sizes:</p>
+        <div class="equation-block multiline">
+            (AB)C = A(BC)        (associativity)<br>
+            A(B + C) = AB + AC    (left distributivity)<br>
+            (A + B)C = AC + BC    (right distributivity)<br>
+            AI = IA = A         (identity)
+        </div>
+        <p>Crucially, matrix multiplication is <strong>not commutative</strong> in general: <em>AB ≠ BA</em>, even when both products are defined (e.g., when <em>A, B</em> are square).</p>
+    </div>
+</div>
+
+<!-- A1.54 Transpose -->
+<div class="section-block" id="a1-54">
+    <div class="section-heading"><span class="section-num-large">A1.54</span><h2 class="section-title-large">Transpose</h2></div>
+    <div class="section-body">
+        <p>The <strong>transpose</strong> of <em>A ∈ M<sub>m,d</sub></em> is the matrix <em>A<sup>T</sup> ∈ M<sub>d,m</sub></em> defined by <em>A<sup>T</sup>(i,j) = A(j,i)</em>. Transposition satisfies:</p>
+        <div class="equation-block multiline">
+            (A<sup>T</sup>)<sup>T</sup> = A,<br>
+            (A + B)<sup>T</sup> = A<sup>T</sup> + B<sup>T</sup>,<br>
+            (AB)<sup>T</sup> = B<sup>T</sup>A<sup>T</sup>     (order reverses).
+        </div>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">A<sup>T</sup></span><span class="var-desc">the transpose of A.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.55 Trace -->
+<div class="section-block" id="a1-55">
+    <div class="section-heading"><span class="section-num-large">A1.55</span><h2 class="section-title-large">Trace</h2></div>
+    <div class="section-body">
+        <p>The <strong>trace</strong> of a square matrix <em>A ∈ M<sub>d</sub></em> is the sum of its diagonal entries:</p>
+        <div class="equation-block">
+            tr(A) = ∑<sub>i=1</sub><sup>d</sup> A(i,i).
+        </div>
+        <p>Trace is linear (<em>tr(αA + βB) = α tr(A) + β tr(B)</em>) and satisfies the <strong>cyclic property</strong>: for compatible <em>A, B</em>, <em>tr(AB) = tr(BA)</em> (even though <em>AB ≠ BA</em> in general).</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">tr(A)</span><span class="var-desc">the trace of square matrix A.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.56 Trace as Inner Product on Matrices -->
+<div class="section-block" id="a1-56">
+    <div class="section-heading"><span class="section-num-large">A1.56</span><h2 class="section-title-large">Trace Identity for Quadratic Forms</h2></div>
+    <div class="section-body">
+        <p>For <em>x ∈ ℝ<sup>d</sup></em> and <em>A ∈ M<sub>d</sub></em>, the scalar quadratic form can be rewritten using trace:</p>
+        <div class="equation-block">
+            x<sup>T</sup>Ax = tr(A x x<sup>T</sup>).
+        </div>
+        <p>This identity is heavily used to manipulate expectations of quadratic forms, since <em>tr</em> and expectation (a linear operator) commute: <em>𝔼[x<sup>T</sup>Ax] = tr(A · 𝔼[xx<sup>T</sup>])</em>.</p>
+        <div class="conceptual-note">ML relevance: this is the standard trick for computing expected squared error and variance terms in closed form (e.g., bias–variance decompositions, Gaussian process kernels).</div>
+    </div>
+</div>
+
+<!-- A1.57 Invertible Matrix -->
+<div class="section-block" id="a1-57">
+    <div class="section-heading"><span class="section-num-large">A1.57</span><h2 class="section-title-large">Invertible Matrix</h2></div>
+    <div class="section-body">
+        <p>A matrix <em>A ∈ M<sub>d</sub></em> is <strong>invertible</strong> if there exists <em>A<sup>−1</sup> ∈ M<sub>d</sub></em> such that <em>AA<sup>−1</sup> = A<sup>−1</sup>A = I<sub>d</sub></em> (see A1.14, <em>GL<sub>d</sub>(ℝ)</em>). If it exists, the inverse is unique.</p>
+        <p><strong>Proof of uniqueness.</strong> If <em>B</em> and <em>C</em> both satisfy <em>AB = I = AC</em>, then <em>B = B(AC) = (BA)C = IC = C</em>. ∎</p>
+    </div>
+</div>
+
+<!-- A1.58 Invertibility ⟺ Bijective ⟺ Full Rank -->
+<div class="section-block" id="a1-58">
+    <div class="section-heading"><span class="section-num-large">A1.58</span><h2 class="section-title-large">Theorem — Equivalent Characterizations of Invertibility</h2></div>
+    <div class="section-body">
+        <p>For <em>A ∈ M<sub>d</sub></em>, the following are equivalent:</p>
+        <ul>
+            <li>(i) <em>A</em> is invertible;</li>
+            <li>(ii) the linear map <em>x ↦ Ax</em> is bijective on <em>ℝ<sup>d</sup></em>;</li>
+            <li>(iii) <em>ker(A) = {0}</em> (the only solution to <em>Ax = 0</em> is <em>x = 0</em>);</li>
+            <li>(iv) <em>rank(A) = d</em> (the columns of <em>A</em> are linearly independent and span <em>ℝ<sup>d</sup></em>);</li>
+            <li>(v) <em>det(A) ≠ 0</em> (see A1.65).</li>
+        </ul>
+        <p><strong>Proof sketch.</strong> (i)⟺(ii) is the definition of an inverse function. (ii)⟺(iii) is A1.44 combined with rank–nullity (A1.45), since for a square matrix injective implies surjective. (iii)⟺(iv) follows directly from the definition of linear independence and span applied to the columns. (iv)⟺(v) is proved once the determinant is introduced. ∎</p>
+        <div class="conceptual-note">ML relevance: this equivalence is exactly why a design matrix XᵀX must be full rank for ordinary least squares to have a unique solution — see A1.130.</div>
+    </div>
+</div>
+<!-- A1.59 Determinant: Axiomatic Definition -->
+<div class="section-block" id="a1-59">
+    <div class="section-heading"><span class="section-num-large">A1.59</span><h2 class="section-title-large">Determinant (Axiomatic Definition)</h2></div>
+    <div class="section-body">
+        <p>The <strong>determinant</strong> <em>det : M<sub>d</sub> → ℝ</em> is the unique function satisfying:</p>
+        <ul>
+            <li>(i) <em>det</em> is linear in each column of <em>A</em> separately, with the other columns fixed (multilinearity, cf. A1.20 in the earlier notation block);</li>
+            <li>(ii) <em>det</em> changes sign when two columns are swapped (alternating);</li>
+            <li>(iii) <em>det(I<sub>d</sub>) = 1</em> (normalization).</li>
+        </ul>
+        <p>These three properties determine <em>det</em> uniquely on all of <em>M<sub>d</sub></em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">det(A)</span><span class="var-desc">the determinant of A; also written |A| in some texts (context disambiguates from the norm, A1.13).</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.60 Determinant via Cofactor Expansion -->
+<div class="section-block" id="a1-60">
+    <div class="section-heading"><span class="section-num-large">A1.60</span><h2 class="section-title-large">Cofactor (Laplace) Expansion</h2></div>
+    <div class="section-body">
+        <p>For <em>A ∈ M<sub>d</sub></em>, let <em>A<sub>ij</sub></em> denote the <em>(d−1)×(d−1)</em> submatrix obtained by deleting row <em>i</em> and column <em>j</em>. Expanding along row <em>i</em>:</p>
+        <div class="equation-block">
+            det(A) = ∑<sub>j=1</sub><sup>d</sup> (−1)<sup>i+j</sup> A(i,j) det(A<sub>ij</sub>).
+        </div>
+        <p>The quantity <em>C<sub>ij</sub> = (−1)<sup>i+j</sup> det(A<sub>ij</sub>)</em> is the <strong>cofactor</strong> of entry <em>(i,j)</em>. For the base case <em>d = 1</em>, <em>det([a]) = a</em>; for <em>d = 2</em>, <em>det = ad − bc</em> for <em>A = [[a,b],[c,d]]</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">A<sub>ij</sub></span><span class="var-desc">the (d−1)×(d−1) minor obtained by deleting row i and column j.</span></li>
+            <li class="var-def-item"><span class="var-symbol">C<sub>ij</sub></span><span class="var-desc">the (i,j) cofactor.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.61 Determinant of a Product -->
+<div class="section-block" id="a1-61">
+    <div class="section-heading"><span class="section-num-large">A1.61</span><h2 class="section-title-large">Theorem — Multiplicativity of the Determinant</h2></div>
+    <div class="section-body">
+        <p>For <em>A, B ∈ M<sub>d</sub></em>,</p>
+        <div class="equation-block">
+            det(AB) = det(A) det(B).
+        </div>
+        <p>Consequently, if <em>A</em> is invertible, <em>det(A<sup>−1</sup>) = 1/det(A)</em>, and <em>det(A) ≠ 0</em> is necessary for invertibility — this completes the proof of A1.58 (v).</p>
+    </div>
+</div>
+
+<!-- A1.62 Determinant and Transpose -->
+<div class="section-block" id="a1-62">
+    <div class="section-heading"><span class="section-num-large">A1.62</span><h2 class="section-title-large">Determinant of the Transpose</h2></div>
+    <div class="section-body">
+        <div class="equation-block">
+            det(A<sup>T</sup>) = det(A).
+        </div>
+        <p>A direct consequence is that the alternating/multilinear properties of A1.59 hold equally well for rows as for columns.</p>
+    </div>
+</div>
+
+<!-- A1.63 Determinant of Triangular Matrices -->
+<div class="section-block" id="a1-63">
+    <div class="section-heading"><span class="section-num-large">A1.63</span><h2 class="section-title-large">Determinant of a Triangular Matrix</h2></div>
+    <div class="section-body">
+        <p>If <em>A</em> is upper‑ or lower‑triangular (all entries on one side of the diagonal are zero), then</p>
+        <div class="equation-block">
+            det(A) = ∏<sub>i=1</sub><sup>d</sup> A(i,i)
+        </div>
+        <p>— the determinant is simply the product of the diagonal entries. This is the computational basis for evaluating determinants via LU‑type decompositions.</p>
+    </div>
+</div>
+
+<!-- A1.64 Determinant as Signed Volume -->
+<div class="section-block" id="a1-64">
+    <div class="section-heading"><span class="section-num-large">A1.64</span><h2 class="section-title-large">Geometric Interpretation — Signed Volume</h2></div>
+    <div class="section-body">
+        <p><em>|det(A)|</em> equals the <em>d</em>-dimensional volume of the parallelepiped spanned by the columns of <em>A</em>. The sign of <em>det(A)</em> records whether the linear map <em>x ↦ Ax</em> preserves orientation (<em>det &gt; 0</em>) or reverses it (<em>det &lt; 0</em>). A linear map scales every volume by exactly the factor <em>|det(A)|</em>.</p>
+        <div class="conceptual-note">ML relevance: this is exactly the Jacobian determinant correction factor used in the change‑of‑variables formula for probability densities — the backbone of normalizing flows.</div>
+    </div>
+</div>
+
+<!-- A1.65 Determinant Detects Invertibility -->
+<div class="section-block" id="a1-65">
+    <div class="section-heading"><span class="section-num-large">A1.65</span><h2 class="section-title-large">Theorem — det(A) ≠ 0 ⟺ A Invertible</h2></div>
+    <div class="section-body">
+        <p>A square matrix <em>A</em> is invertible if and only if <em>det(A) ≠ 0</em>, in which case</p>
+        <div class="equation-block">
+            A<sup>−1</sup> = (1/det(A)) · adj(A),
+        </div>
+        <p>where <em>adj(A)</em>, the <strong>adjugate</strong>, is the transpose of the cofactor matrix: <em>adj(A)(i,j) = C<sub>ji</sub></em>.</p>
+    </div>
+</div>
+
+<!-- A1.66 Determinant of Block Triangular Matrices -->
+<div class="section-block" id="a1-66">
+    <div class="section-heading"><span class="section-num-large">A1.66</span><h2 class="section-title-large">Determinant of Block‑Triangular Matrices</h2></div>
+    <div class="section-body">
+        <p>If <em>A</em> is block upper‑triangular with square diagonal blocks <em>A<sub>1</sub>,…,A<sub>k</sub></em>,</p>
+        <div class="equation-block">
+            det(A) = det(A<sub>1</sub>) det(A<sub>2</sub>) ⋯ det(A<sub>k</sub>).
+        </div>
+    </div>
+</div>
+
+<!-- A1.67 Determinant of Orthogonal Matrices -->
+<div class="section-block" id="a1-67">
+    <div class="section-heading"><span class="section-num-large">A1.67</span><h2 class="section-title-large">Determinant of an Orthogonal Matrix</h2></div>
+    <div class="section-body">
+        <p>If <em>A ∈ O<sub>d</sub></em> (A1.19 in the earlier notation block), then <em>AA<sup>T</sup> = I<sub>d</sub></em>, so by A1.61 and A1.62, <em>det(A)<sup>2</sup> = det(AA<sup>T</sup>) = det(I<sub>d</sub>) = 1</em>, hence</p>
+        <div class="equation-block">
+            det(A) ∈ {+1, −1}.
+        </div>
+        <p><em>det(A) = +1</em> corresponds to a rotation (<em>A ∈ SO<sub>d</sub></em>); <em>det(A) = −1</em> corresponds to a rotation composed with a reflection.</p>
+    </div>
+</div>
+<!-- A1.68 Inner Product -->
+<div class="section-block" id="a1-68">
+    <div class="section-heading"><span class="section-num-large">A1.68</span><h2 class="section-title-large">Inner Product</h2></div>
+    <div class="section-body">
+        <p>An <strong>inner product</strong> on a real vector space <em>V</em> is a function <em>⟨·,·⟩ : V × V → ℝ</em> satisfying, for all <em>u, v, w ∈ V</em> and <em>α ∈ ℝ</em>:</p>
+        <div class="equation-block multiline">
+            (i) ⟨u, v⟩ = ⟨v, u⟩            (symmetry)<br>
+            (ii) ⟨αu + v, w⟩ = α⟨u,w⟩ + ⟨v,w⟩  (linearity in first argument)<br>
+            (iii) ⟨v, v⟩ ≥ 0, with equality iff v = 0  (positive definiteness)
+        </div>
+        <p>The standard (Euclidean) inner product, or <strong>dot product</strong>, on <em>ℝ<sup>d</sup></em> is <em>⟨x,y⟩ = x<sup>T</sup>y = ∑<sub>i=1</sub><sup>d</sup> x<sup>(i)</sup>y<sup>(i)</sup></em>, and induces the Euclidean norm via <em>|x| = √⟨x,x⟩</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">⟨u, v⟩</span><span class="var-desc">inner product of u and v.</span></li>
+            <li class="var-def-item"><span class="var-symbol">x<sup>T</sup>y</span><span class="var-desc">the standard dot product on ℝ<sup>d</sup>.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.69 Cauchy–Schwarz Inequality -->
+<div class="section-block" id="a1-69">
+    <div class="section-heading"><span class="section-num-large">A1.69</span><h2 class="section-title-large">Cauchy–Schwarz Inequality</h2></div>
+    <div class="section-body">
+        <p>For all <em>x, y</em> in an inner product space,</p>
+        <div class="equation-block">
+            |⟨x, y⟩| ≤ |x| |y|,
+        </div>
+        <p>with equality if and only if <em>x</em> and <em>y</em> are linearly dependent (parallel).</p>
+        <p><strong>Proof sketch.</strong> For any <em>t ∈ ℝ</em>, <em>0 ≤ ⟨x − ty, x − ty⟩ = |x|<sup>2</sup> − 2t⟨x,y⟩ + t<sup>2</sup>|y|<sup>2</sup></em>. This quadratic in <em>t</em> is non‑negative for all <em>t</em>, so its discriminant must be ≤ 0, which rearranges directly to the inequality. ∎</p>
+    </div>
+</div>
+
+<!-- A1.70 Angle Between Vectors -->
+<div class="section-block" id="a1-70">
+    <div class="section-heading"><span class="section-num-large">A1.70</span><h2 class="section-title-large">Angle Between Two Vectors / Cosine Similarity</h2></div>
+    <div class="section-body">
+        <p>For non‑zero <em>x, y ∈ ℝ<sup>d</sup></em>, the Cauchy–Schwarz inequality guarantees that the quantity</p>
+        <div class="equation-block">
+            cos(θ) = ⟨x, y⟩ / (|x| |y|)
+        </div>
+        <p>lies in <em>[−1, 1]</em>, defining the <strong>angle</strong> <em>θ</em> between <em>x</em> and <em>y</em>. This quantity, also called <strong>cosine similarity</strong>, is widely used directly (without inverting to recover <em>θ</em>) as a similarity score.</p>
+        <div class="conceptual-note">ML relevance: cosine similarity is the standard comparison metric for word/sentence embeddings, recommendation systems, and retrieval.</div>
+    </div>
+</div>
+
+<!-- A1.71 Orthogonality -->
+<div class="section-block" id="a1-71">
+    <div class="section-heading"><span class="section-num-large">A1.71</span><h2 class="section-title-large">Orthogonality</h2></div>
+    <div class="section-body">
+        <p>Vectors <em>x, y</em> are <strong>orthogonal</strong>, written <em>x ⟂ y</em>, if <em>⟨x, y⟩ = 0</em>. A set of vectors is <strong>orthogonal</strong> if every distinct pair is orthogonal, and <strong>orthonormal</strong> if it is orthogonal and every vector has unit norm.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">x ⟂ y</span><span class="var-desc">x is orthogonal to y, i.e., ⟨x,y⟩ = 0.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.72 Pythagorean Theorem -->
+<div class="section-block" id="a1-72">
+    <div class="section-heading"><span class="section-num-large">A1.72</span><h2 class="section-title-large">Pythagorean Theorem (Vector Form)</h2></div>
+    <div class="section-body">
+        <p>If <em>x ⟂ y</em>, then</p>
+        <div class="equation-block">
+            |x + y|<sup>2</sup> = |x|<sup>2</sup> + |y|<sup>2</sup>.
+        </div>
+        <p><strong>Proof.</strong> <em>|x+y|<sup>2</sup> = ⟨x+y,x+y⟩ = |x|<sup>2</sup> + 2⟨x,y⟩ + |y|<sup>2</sup> = |x|<sup>2</sup> + |y|<sup>2</sup></em>, using <em>⟨x,y⟩=0</em>. ∎</p>
+    </div>
+</div>
+
+<!-- A1.73 Orthogonal Sets are Linearly Independent -->
+<div class="section-block" id="a1-73">
+    <div class="section-heading"><span class="section-num-large">A1.73</span><h2 class="section-title-large">Theorem — Orthogonal Non‑zero Vectors are Linearly Independent</h2></div>
+    <div class="section-body">
+        <p>If <em>v<sub>1</sub>,…,v<sub>k</sub></em> are pairwise orthogonal and non‑zero, they are linearly independent.</p>
+        <p><strong>Proof.</strong> Suppose <em>∑<sub>i</sub> α<sub>i</sub>v<sub>i</sub> = 0</em>. Taking the inner product of both sides with <em>v<sub>j</sub></em>: <em>∑<sub>i</sub> α<sub>i</sub>⟨v<sub>i</sub>,v<sub>j</sub>⟩ = α<sub>j</sub>|v<sub>j</sub>|<sup>2</sup> = 0</em> (all cross terms vanish by orthogonality). Since <em>v<sub>j</sub> ≠ 0</em>, <em>α<sub>j</sub> = 0</em>, for every <em>j</em>. ∎</p>
+    </div>
+</div>
+
+<!-- A1.74 Orthonormal Basis -->
+<div class="section-block" id="a1-74">
+    <div class="section-heading"><span class="section-num-large">A1.74</span><h2 class="section-title-large">Orthonormal Basis</h2></div>
+    <div class="section-body">
+        <p>A basis <em>{u<sub>1</sub>,…,u<sub>d</sub>}</em> of <em>V</em> that is orthonormal is called an <strong>orthonormal basis</strong>. The canonical basis <em>{e<sub>1</sub>,…,e<sub>d</sub>}</em> of <em>ℝ<sup>d</sup></em> is the prototypical example. Relative to an orthonormal basis, coordinates are obtained simply by inner products:</p>
+        <div class="equation-block">
+            v = ∑<sub>i=1</sub><sup>d</sup> ⟨v, u<sub>i</sub>⟩ u<sub>i</sub>.
+        </div>
+        <div class="conceptual-note">No matrix inversion is needed to find coordinates in an orthonormal basis — this is exactly why orthogonal/orthonormal bases (e.g., from SVD or Fourier analysis) are so computationally convenient.</div>
+    </div>
+</div>
+
+<!-- A1.75 Gram-Schmidt Process -->
+<div class="section-block" id="a1-75">
+    <div class="section-heading"><span class="section-num-large">A1.75</span><h2 class="section-title-large">Theorem — Gram–Schmidt Orthogonalization</h2></div>
+    <div class="section-body">
+        <p>Given linearly independent <em>v<sub>1</sub>,…,v<sub>k</sub></em>, define recursively</p>
+        <div class="equation-block multiline">
+            u<sub>1</sub> = v<sub>1</sub>,<br>
+            u<sub>i</sub> = v<sub>i</sub> − ∑<sub>j=1</sub><sup>i−1</sup> ( ⟨v<sub>i</sub>, u<sub>j</sub>⟩ / ⟨u<sub>j</sub>, u<sub>j</sub>⟩ ) u<sub>j</sub>,  i = 2,…,k.
+        </div>
+        <p>Then <em>{u<sub>1</sub>,…,u<sub>k</sub>}</em> is an orthogonal set with <em>span(u<sub>1</sub>,…,u<sub>i</sub>) = span(v<sub>1</sub>,…,v<sub>i</sub>)</em> for every <em>i</em>. Normalizing each <em>u<sub>i</sub></em> by its norm produces an orthonormal set spanning the same subspace, and underlies the <strong>QR decomposition</strong> <em>A = QR</em> with <em>Q</em> orthonormal columns and <em>R</em> upper triangular.</p>
+    </div>
+</div>
+
+<!-- A1.76 Orthogonal Complement -->
+<div class="section-block" id="a1-76">
+    <div class="section-heading"><span class="section-num-large">A1.76</span><h2 class="section-title-large">Orthogonal Complement</h2></div>
+    <div class="section-body">
+        <p>For a subspace <em>W ⊆ V</em>, the <strong>orthogonal complement</strong> is</p>
+        <div class="equation-block">
+            W<sup>⟂</sup> = { v ∈ V : ⟨v, w⟩ = 0 for all w ∈ W }.
+        </div>
+        <p><em>W<sup>⟂</sup></em> is always a subspace, and when <em>V</em> is finite‑dimensional, <em>V = W ⊕ W<sup>⟂</sup></em> (direct sum, A1.24), so <em>dim(W) + dim(W<sup>⟂</sup>) = dim(V)</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">W<sup>⟂</sup></span><span class="var-desc">orthogonal complement of W.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.77 Orthogonal Projection onto a Subspace -->
+<div class="section-block" id="a1-77">
+    <div class="section-heading"><span class="section-num-large">A1.77</span><h2 class="section-title-large">Orthogonal Projection Theorem</h2></div>
+    <div class="section-body">
+        <p>Let <em>W ⊆ ℝ<sup>d</sup></em> be a subspace. For every <em>x ∈ ℝ<sup>d</sup></em> there is a unique <em>p ∈ W</em>, called the <strong>orthogonal projection</strong> of <em>x</em> onto <em>W</em> and written <em>p = proj<sub>W</sub>(x)</em>, satisfying <em>(x − p) ⟂ W</em>. It is also the unique closest point of <em>W</em> to <em>x</em>:</p>
+        <div class="equation-block">
+            proj<sub>W</sub>(x) = argmin<sub>w ∈ W</sub> |x − w|.
+        </div>
+        <p>If <em>{u<sub>1</sub>,…,u<sub>k</sub>}</em> is an orthonormal basis of <em>W</em>, then <em>proj<sub>W</sub>(x) = ∑<sub>i=1</sub><sup>k</sup> ⟨x,u<sub>i</sub>⟩ u<sub>i</sub></em>.</p>
+        <div class="conceptual-note">ML relevance: this minimization characterization is precisely the least‑squares problem — see A1.130.</div>
+    </div>
+</div>
+
+<!-- A1.78 Projection Matrix -->
+<div class="section-block" id="a1-78">
+    <div class="section-heading"><span class="section-num-large">A1.78</span><h2 class="section-title-large">Projection Matrix</h2></div>
+    <div class="section-body">
+        <p>If <em>U ∈ M<sub>d,k</sub></em> has orthonormal columns spanning <em>W</em>, the orthogonal projection onto <em>W</em> is given by the matrix</p>
+        <div class="equation-block">
+            P<sub>W</sub> = U U<sup>T</sup>,  with proj<sub>W</sub>(x) = P<sub>W</sub> x.
+        </div>
+        <p>A projection matrix <em>P</em> is characterized algebraically by being <strong>idempotent</strong> and <strong>symmetric</strong>: <em>P<sup>2</sup> = P</em> and <em>P<sup>T</sup> = P</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">P<sub>W</sub></span><span class="var-desc">orthogonal projection matrix onto subspace W.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.79 Bessel's Inequality -->
+<div class="section-block" id="a1-79">
+    <div class="section-heading"><span class="section-num-large">A1.79</span><h2 class="section-title-large">Bessel's Inequality</h2></div>
+    <div class="section-body">
+        <p>If <em>{u<sub>1</sub>,…,u<sub>k</sub>}</em> is orthonormal in <em>V</em>, then for any <em>x ∈ V</em>,</p>
+        <div class="equation-block">
+            ∑<sub>i=1</sub><sup>k</sup> ⟨x, u<sub>i</sub>⟩<sup>2</sup> ≤ |x|<sup>2</sup>,
+        </div>
+        <p>with equality if and only if <em>x ∈ span(u<sub>1</sub>,…,u<sub>k</sub>)</em>. This is an immediate consequence of the Pythagorean theorem applied to <em>x = proj<sub>W</sub>(x) + (x − proj<sub>W</sub>(x))</em>.</p>
+    </div>
+</div>
+
+<!-- A1.80 Parseval's Identity -->
+<div class="section-block" id="a1-80">
+    <div class="section-heading"><span class="section-num-large">A1.80</span><h2 class="section-title-large">Parseval's Identity</h2></div>
+    <div class="section-body">
+        <p>If <em>{u<sub>1</sub>,…,u<sub>d</sub>}</em> is an orthonormal basis of <em>ℝ<sup>d</sup></em>, then for any <em>x</em>,</p>
+        <div class="equation-block">
+            |x|<sup>2</sup> = ∑<sub>i=1</sub><sup>d</sup> ⟨x, u<sub>i</sub>⟩<sup>2</sup>.
+        </div>
+        <p>Norm is preserved exactly when expressed in orthonormal coordinates — a special case of Bessel's inequality (A1.79) becoming an equality because the basis spans the whole space.</p>
+    </div>
+</div>
+<!-- A1.81 Eigenvalue and Eigenvector -->
+<div class="section-block" id="a1-81">
+    <div class="section-heading"><span class="section-num-large">A1.81</span><h2 class="section-title-large">Eigenvalue and Eigenvector</h2></div>
+    <div class="section-body">
+        <p>For <em>A ∈ M<sub>d</sub></em>, a non‑zero vector <em>v ∈ ℝ<sup>d</sup></em> is an <strong>eigenvector</strong> of <em>A</em> with corresponding <strong>eigenvalue</strong> <em>λ ∈ ℂ</em> if</p>
+        <div class="equation-block">
+            A v = λ v.
+        </div>
+        <p>Geometrically, <em>A</em> acts on an eigenvector purely by scaling — it does not rotate or change the direction of <em>v</em>. The set of all eigenvalues of <em>A</em> is the <strong>spectrum</strong> of <em>A</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">λ</span><span class="var-desc">an eigenvalue of A.</span></li>
+            <li class="var-def-item"><span class="var-symbol">v</span><span class="var-desc">an eigenvector of A associated with λ.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.82 Eigenspace -->
+<div class="section-block" id="a1-82">
+    <div class="section-heading"><span class="section-num-large">A1.82</span><h2 class="section-title-large">Eigenspace</h2></div>
+    <div class="section-body">
+        <p>For an eigenvalue <em>λ</em> of <em>A</em>, the <strong>eigenspace</strong> is</p>
+        <div class="equation-block">
+            E<sub>λ</sub> = { v ∈ ℝ<sup>d</sup> : Av = λv } = ker(A − λI).
+        </div>
+        <p><em>E<sub>λ</sub></em> is a subspace of <em>ℝ<sup>d</sup></em> (the null space of <em>A − λI</em>) of dimension at least 1. Its dimension is the <strong>geometric multiplicity</strong> of <em>λ</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">E<sub>λ</sub></span><span class="var-desc">eigenspace of A for eigenvalue λ.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.83 Characteristic Polynomial -->
+<div class="section-block" id="a1-83">
+    <div class="section-heading"><span class="section-num-large">A1.83</span><h2 class="section-title-large">Characteristic Polynomial</h2></div>
+    <div class="section-body">
+        <p><em>λ</em> is an eigenvalue of <em>A</em> if and only if <em>A − λI</em> is not invertible, i.e., <em>det(A − λI) = 0</em> (A1.65). The function</p>
+        <div class="equation-block">
+            p<sub>A</sub>(λ) = det(A − λI)
+        </div>
+        <p>is the <strong>characteristic polynomial</strong> of <em>A</em>, a degree‑<em>d</em> polynomial in <em>λ</em>. Its roots are exactly the eigenvalues of <em>A</em>. The multiplicity of <em>λ</em> as a root of <em>p<sub>A</sub></em> is the <strong>algebraic multiplicity</strong> of <em>λ</em>, and is always ≥ the geometric multiplicity (A1.82).</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">p<sub>A</sub>(λ)</span><span class="var-desc">the characteristic polynomial det(A − λI).</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.84 Every Matrix Has an Eigenvalue (Over ℂ) -->
+<div class="section-block" id="a1-84">
+    <div class="section-heading"><span class="section-num-large">A1.84</span><h2 class="section-title-large">Theorem — Existence of Eigenvalues (Fundamental Theorem of Algebra)</h2></div>
+    <div class="section-body">
+        <p>Every <em>A ∈ M<sub>d</sub>(ℂ)</em> has at least one (complex) eigenvalue, since the characteristic polynomial <em>p<sub>A</sub></em> has degree <em>d ≥ 1</em> and, by the fundamental theorem of algebra, every non‑constant complex polynomial has a root. Real matrices may have genuinely complex eigenvalues (occurring in conjugate pairs), which is why the spectrum is defined over <em>ℂ</em> even for real <em>A</em>.</p>
+    </div>
+</div>
+
+<!-- A1.85 Eigenvalues of Triangular Matrices -->
+<div class="section-block" id="a1-85">
+    <div class="section-heading"><span class="section-num-large">A1.85</span><h2 class="section-title-large">Eigenvalues of a Triangular Matrix</h2></div>
+    <div class="section-body">
+        <p>If <em>A</em> is triangular, its eigenvalues are exactly its diagonal entries <em>A(1,1),…,A(d,d)</em>, since <em>A − λI</em> is also triangular and (A1.63) <em>det(A − λI) = ∏<sub>i</sub>(A(i,i) − λ)</em>.</p>
+    </div>
+</div>
+
+<!-- A1.86 Trace and Determinant in Terms of Eigenvalues -->
+<div class="section-block" id="a1-86">
+    <div class="section-heading"><span class="section-num-large">A1.86</span><h2 class="section-title-large">Theorem — Trace and Determinant via Eigenvalues</h2></div>
+    <div class="section-body">
+        <p>If <em>λ<sub>1</sub>,…,λ<sub>d</sub></em> are the eigenvalues of <em>A</em> (with multiplicity, over ℂ), then</p>
+        <div class="equation-block multiline">
+            tr(A) = ∑<sub>i=1</sub><sup>d</sup> λ<sub>i</sub>,<br>
+            det(A) = ∏<sub>i=1</sub><sup>d</sup> λ<sub>i</sub>.
+        </div>
+        <p>This follows from expanding the characteristic polynomial <em>p<sub>A</sub>(λ) = ∏<sub>i</sub>(λ<sub>i</sub> − λ)</em> and comparing coefficients with <em>det(A − λI)</em>.</p>
+    </div>
+</div>
+
+<!-- A1.87 Eigenvectors for Distinct Eigenvalues are Independent -->
+<div class="section-block" id="a1-87">
+    <div class="section-heading"><span class="section-num-large">A1.87</span><h2 class="section-title-large">Theorem — Eigenvectors of Distinct Eigenvalues are Linearly Independent</h2></div>
+    <div class="section-body">
+        <p>If <em>λ<sub>1</sub>,…,λ<sub>k</sub></em> are distinct eigenvalues of <em>A</em> with eigenvectors <em>v<sub>1</sub>,…,v<sub>k</sub></em>, then <em>{v<sub>1</sub>,…,v<sub>k</sub>}</em> is linearly independent.</p>
+        <p><strong>Proof sketch (induction).</strong> Suppose, for contradiction, a minimal dependent relation <em>∑ α<sub>i</sub>v<sub>i</sub> = 0</em> with all <em>α<sub>i</sub> ≠ 0</em>. Apply <em>A</em>: <em>∑ α<sub>i</sub>λ<sub>i</sub>v<sub>i</sub> = 0</em>. Subtract <em>λ<sub>k</sub></em> times the original relation: <em>∑<sub>i&lt;k</sub> α<sub>i</sub>(λ<sub>i</sub> − λ<sub>k</sub>)v<sub>i</sub> = 0</em>, a shorter non‑trivial relation (since <em>λ<sub>i</sub> ≠ λ<sub>k</sub></em>) — contradicting minimality. ∎</p>
+    </div>
+</div>
+
+<!-- A1.88 Diagonalizable Matrix -->
+<div class="section-block" id="a1-88">
+    <div class="section-heading"><span class="section-num-large">A1.88</span><h2 class="section-title-large">Diagonalizable Matrix</h2></div>
+    <div class="section-body">
+        <p><em>A ∈ M<sub>d</sub></em> is <strong>diagonalizable</strong> if there exists an invertible <em>P ∈ M<sub>d</sub></em> and diagonal <em>D ∈ M<sub>d</sub></em> such that</p>
+        <div class="equation-block">
+            A = P D P<sup>−1</sup>.
+        </div>
+        <p>The columns of <em>P</em> are eigenvectors of <em>A</em>, and the diagonal entries of <em>D</em> are the corresponding eigenvalues. Diagonalization expresses <em>A</em> as "the same scaling operation as <em>D</em>, viewed in a different basis."</p>
+    </div>
+</div>
+
+<!-- A1.89 Diagonalizability Criterion -->
+<div class="section-block" id="a1-89">
+    <div class="section-heading"><span class="section-num-large">A1.89</span><h2 class="section-title-large">Theorem — Criterion for Diagonalizability</h2></div>
+    <div class="section-body">
+        <p><em>A ∈ M<sub>d</sub></em> is diagonalizable if and only if <em>ℝ<sup>d</sup></em> (or <em>ℂ<sup>d</sup></em>) has a basis of eigenvectors of <em>A</em>, which holds if and only if, for every eigenvalue, the geometric multiplicity equals the algebraic multiplicity. A sufficient (but not necessary) condition is that <em>A</em> has <em>d</em> distinct eigenvalues (by A1.87).</p>
+        <div class="conceptual-note">Not every matrix is diagonalizable — e.g., [[0,1],[0,0]] has eigenvalue 0 with algebraic multiplicity 2 but geometric multiplicity 1.</div>
+    </div>
+</div>
+
+<!-- A1.90 Powers of a Diagonalizable Matrix -->
+<div class="section-block" id="a1-90">
+    <div class="section-heading"><span class="section-num-large">A1.90</span><h2 class="section-title-large">Matrix Powers via Diagonalization</h2></div>
+    <div class="section-body">
+        <p>If <em>A = PDP<sup>−1</sup></em>, then for any integer <em>k ≥ 1</em>,</p>
+        <div class="equation-block">
+            A<sup>k</sup> = P D<sup>k</sup> P<sup>−1</sup>,
+        </div>
+        <p>where <em>D<sup>k</sup></em> is obtained by simply raising each diagonal entry to the <em>k</em>-th power — turning an expensive repeated matrix product into <em>d</em> scalar exponentiations.</p>
+        <div class="conceptual-note">ML relevance: this underlies the convergence analysis of iterative algorithms (e.g., power iteration, gradient descent on quadratics) — convergence rate is governed by the ratio of eigenvalues.</div>
+    </div>
+</div>
+
+<!-- A1.91 Spectral Theorem (Symmetric Matrices) -->
+<div class="section-block" id="a1-91">
+    <div class="section-heading"><span class="section-num-large">A1.91</span><h2 class="section-title-large">Spectral Theorem for Symmetric Matrices</h2></div>
+    <div class="section-body">
+        <p>If <em>A ∈ S<sup>d</sup></em> (real symmetric, <em>A<sup>T</sup>=A</em>), then:</p>
+        <ul>
+            <li>(i) all eigenvalues of <em>A</em> are real;</li>
+            <li>(ii) eigenvectors corresponding to distinct eigenvalues are orthogonal;</li>
+            <li>(iii) <em>A</em> is diagonalizable by an <strong>orthogonal</strong> matrix: there exists <em>U ∈ O<sub>d</sub></em> and diagonal <em>D</em> such that</li>
+        </ul>
+        <div class="equation-block">
+            A = U D U<sup>T</sup> = ∑<sub>i=1</sub><sup>d</sup> λ<sub>i</sub> u<sub>i</sub> u<sub>i</sub><sup>T</sup>.
+        </div>
+        <p>This is arguably the single most important theorem in applied linear algebra: every symmetric matrix has a complete orthonormal eigenbasis.</p>
+        <div class="conceptual-note">ML relevance: covariance matrices, Hessians, and kernel/Gram matrices are all symmetric — this theorem is what makes PCA (A1.108), Newton's method, and kernel methods analytically tractable.</div>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">U</span><span class="var-desc">orthogonal matrix of eigenvectors (eigenbasis) of A.</span></li>
+            <li class="var-def-item"><span class="var-symbol">∑<sub>i</sub> λ<sub>i</sub> u<sub>i</sub> u<sub>i</sub><sup>T</sup></span><span class="var-desc">the spectral decomposition of A.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.92 Proof Sketch of Spectral Theorem -->
+<div class="section-block" id="a1-92">
+    <div class="section-heading"><span class="section-num-large">A1.92</span><h2 class="section-title-large">Proof Sketch — Spectral Theorem</h2></div>
+    <div class="section-body">
+        <p><strong>Real eigenvalues:</strong> if <em>Av = λv</em> with <em>v</em> possibly complex, then <em>v̄<sup>T</sup>Av = λ v̄<sup>T</sup>v</em>; taking conjugate transposes and using <em>A<sup>T</sup>=A</em> real shows <em>λ̄ = λ</em>, so <em>λ</em> is real.</p>
+        <p><strong>Orthogonality:</strong> if <em>Av = λv</em>, <em>Aw = μw</em> with <em>λ ≠ μ</em>, then <em>λ⟨v,w⟩ = ⟨Av,w⟩ = ⟨v,A<sup>T</sup>w⟩ = ⟨v,Aw⟩ = μ⟨v,w⟩</em>, forcing <em>⟨v,w⟩=0</em>.</p>
+        <p><strong>Full diagonalization:</strong> by induction on dimension using the existence of at least one real eigenvector (from (i)) and restricting <em>A</em> to the orthogonal complement of that eigenvector, which is itself invariant under <em>A</em>. ∎</p>
+    </div>
+</div>
+
+<!-- A1.93 Eigenvalue Characterization of PSD/PD Matrices -->
+<div class="section-block" id="a1-93">
+    <div class="section-heading"><span class="section-num-large">A1.93</span><h2 class="section-title-large">Theorem — Eigenvalue Test for PSD / PD Matrices</h2></div>
+    <div class="section-body">
+        <p>For <em>A ∈ S<sup>d</sup></em> with eigenvalues <em>λ<sub>1</sub>,…,λ<sub>d</sub></em> (all real, by A1.91):</p>
+        <div class="equation-block multiline">
+            A ⪰ 0  ⟺  λ<sub>i</sub> ≥ 0 for all i,<br>
+            A ≻ 0  ⟺  λ<sub>i</sub> &gt; 0 for all i.
+        </div>
+        <p><strong>Proof sketch.</strong> Write <em>x = ∑ c<sub>i</sub>u<sub>i</sub></em> in the eigenbasis; then <em>x<sup>T</sup>Ax = ∑<sub>i</sub> λ<sub>i</sub>c<sub>i</sub><sup>2</sup></em> by orthonormality. This is non‑negative for all <em>x</em> (all <em>c<sub>i</sub></em>) iff every <em>λ<sub>i</sub> ≥ 0</em>, and strictly positive for all <em>x≠0</em> iff every <em>λ<sub>i</sub> &gt; 0</em>. ∎</p>
+        <div class="conceptual-note">ML relevance: a stationary point of a loss function is a local minimum exactly when the Hessian there is PSD — this theorem makes that check computable via eigenvalues.</div>
+    </div>
+</div>
+
+<!-- A1.94 Rayleigh Quotient -->
+<div class="section-block" id="a1-94">
+    <div class="section-heading"><span class="section-num-large">A1.94</span><h2 class="section-title-large">Rayleigh Quotient and the Variational Characterization of Eigenvalues</h2></div>
+    <div class="section-body">
+        <p>For <em>A ∈ S<sup>d</sup></em>, the <strong>Rayleigh quotient</strong> is</p>
+        <div class="equation-block">
+            R(x) = (x<sup>T</sup>Ax) / (x<sup>T</sup>x),  x ≠ 0.
+        </div>
+        <p>If <em>λ<sub>max</sub></em> and <em>λ<sub>min</sub></em> are the largest and smallest eigenvalues of <em>A</em>, then</p>
+        <div class="equation-block">
+            λ<sub>min</sub> ≤ R(x) ≤ λ<sub>max</sub>  for all x ≠ 0,
+        </div>
+        <p>with equality at the corresponding eigenvectors. More generally, the eigenvectors are exactly the stationary points of <em>R</em>, and successive eigenvalues solve constrained maximizations of <em>R</em> over the orthogonal complement of previously found eigenvectors.</p>
+        <div class="conceptual-note">ML relevance: this variational principle is precisely how PCA's top components are characterized as directions of maximum variance — see A1.108.</div>
+    </div>
+</div>
+
+<!-- A1.95 Operator Norm via Eigenvalues -->
+<div class="section-block" id="a1-95">
+    <div class="section-heading"><span class="section-num-large">A1.95</span><h2 class="section-title-large">Theorem — Operator Norm of a Symmetric Matrix</h2></div>
+    <div class="section-body">
+        <p>For <em>A ∈ S<sup>d</sup></em>,</p>
+        <div class="equation-block">
+            |A|<sub>op</sub> = max{ |λ<sub>1</sub>|, …, |λ<sub>d</sub>| } = max<sub>i</sub> |λ<sub>i</sub>|,
+        </div>
+        <p>i.e., the operator norm (A1.17) equals the largest eigenvalue in absolute value, a direct consequence of the Rayleigh quotient bound (A1.94) applied to <em>±A</em>.</p>
+    </div>
+</div>
+<!-- A1.96 Singular Value Decomposition -->
+<div class="section-block" id="a1-96">
+    <div class="section-heading"><span class="section-num-large">A1.96</span><h2 class="section-title-large">Singular Value Decomposition (SVD)</h2></div>
+    <div class="section-body">
+        <p>Every matrix <em>A ∈ M<sub>m,d</sub></em> (not necessarily square or symmetric) admits a decomposition</p>
+        <div class="equation-block">
+            A = U Σ V<sup>T</sup>,
+        </div>
+        <p>where <em>U ∈ O<sub>m</sub></em>, <em>V ∈ O<sub>d</sub></em> are orthogonal, and <em>Σ ∈ M<sub>m,d</sub></em> is rectangular‑diagonal with non‑negative entries <em>σ<sub>1</sub> ≥ σ<sub>2</sub> ≥ ⋯ ≥ σ<sub>r</sub> &gt; 0</em> (and zeros elsewhere), called the <strong>singular values</strong> of <em>A</em>, where <em>r = rank(A)</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">U, V</span><span class="var-desc">orthogonal matrices of left/right singular vectors.</span></li>
+            <li class="var-def-item"><span class="var-symbol">σ<sub>i</sub></span><span class="var-desc">the i‑th singular value of A.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.97 SVD Existence and Relation to Eigendecomposition -->
+<div class="section-block" id="a1-97">
+    <div class="section-heading"><span class="section-num-large">A1.97</span><h2 class="section-title-large">Theorem — Existence of the SVD and Its Connection to Eigendecomposition</h2></div>
+    <div class="section-body">
+        <p>The matrices <em>A<sup>T</sup>A ∈ S<sup>d</sup></em> and <em>AA<sup>T</sup> ∈ S<sup>m</sup></em> are both positive semidefinite (A1.93), since <em>x<sup>T</sup>(A<sup>T</sup>A)x = |Ax|<sup>2</sup> ≥ 0</em>. By the spectral theorem (A1.91), they are orthogonally diagonalizable, and:</p>
+        <div class="equation-block multiline">
+            columns of V = eigenvectors of A<sup>T</sup>A,<br>
+            columns of U = eigenvectors of AA<sup>T</sup>,<br>
+            σ<sub>i</sub><sup>2</sup> = the corresponding (shared, non‑zero) eigenvalue.
+        </div>
+        <p><strong>Proof sketch.</strong> Diagonalize <em>A<sup>T</sup>A = VΛV<sup>T</sup></em>. Set <em>σ<sub>i</sub> = √λ<sub>i</sub></em> for <em>λ<sub>i</sub> &gt; 0</em>, and <em>u<sub>i</sub> = Av<sub>i</sub>/σ<sub>i</sub></em>; one checks these <em>u<sub>i</sub></em> are orthonormal and extend to a full orthogonal basis <em>U</em> of ℝ<sup>m</sup>, giving <em>A = UΣV<sup>T</sup></em>. ∎</p>
+    </div>
+</div>
+
+<!-- A1.98 SVD and the Four Fundamental Subspaces -->
+<div class="section-block" id="a1-98">
+    <div class="section-heading"><span class="section-num-large">A1.98</span><h2 class="section-title-large">SVD and the Four Fundamental Subspaces</h2></div>
+    <div class="section-body">
+        <p>Given <em>A = UΣV<sup>T</sup></em> with rank <em>r</em>, the singular vectors decompose the domain and codomain exactly:</p>
+        <ul>
+            <li><em>v<sub>1</sub>,…,v<sub>r</sub></em>: orthonormal basis for <em>im(A<sup>T</sup>)</em> ("row space");</li>
+            <li><em>v<sub>r+1</sub>,…,v<sub>d</sub></em>: orthonormal basis for <em>ker(A)</em>;</li>
+            <li><em>u<sub>1</sub>,…,u<sub>r</sub></em>: orthonormal basis for <em>im(A)</em> ("column space");</li>
+            <li><em>u<sub>r+1</sub>,…,u<sub>m</sub></em>: orthonormal basis for <em>ker(A<sup>T</sup>)</em>.</li>
+        </ul>
+        <p>This refines the rank–nullity theorem (A1.45) into an explicit, orthogonal geometric picture of how <em>A</em> acts.</p>
+    </div>
+</div>
+
+<!-- A1.99 Best Low-Rank Approximation -->
+<div class="section-block" id="a1-99">
+    <div class="section-heading"><span class="section-num-large">A1.99</span><h2 class="section-title-large">Eckart–Young Theorem — Optimal Low‑Rank Approximation</h2></div>
+    <div class="section-body">
+        <p>Given the SVD <em>A = ∑<sub>i=1</sub><sup>r</sup> σ<sub>i</sub> u<sub>i</sub> v<sub>i</sub><sup>T</sup></em>, the best rank‑<em>k</em> approximation to <em>A</em> (for <em>k &lt; r</em>) in operator norm — and also in the Frobenius norm — is obtained by truncating the sum:</p>
+        <div class="equation-block multiline">
+            A<sub>k</sub> = ∑<sub>i=1</sub><sup>k</sup> σ<sub>i</sub> u<sub>i</sub> v<sub>i</sub><sup>T</sup> = argmin{ |A − B|<sub>op</sub> : rank(B) ≤ k },
+        </div>
+        <p>with approximation error <em>|A − A<sub>k</sub>|<sub>op</sub> = σ<sub>k+1</sub></em>.</p>
+        <div class="conceptual-note">ML relevance: this is the mathematical foundation of PCA‑based compression, recommender system matrix factorization, and model/weight compression via low‑rank approximation (e.g., LoRA‑style adaptation).</div>
+    </div>
+</div>
+
+<!-- A1.100 Frobenius Norm -->
+<div class="section-block" id="a1-100">
+    <div class="section-heading"><span class="section-num-large">A1.100</span><h2 class="section-title-large">Frobenius Norm</h2></div>
+    <div class="section-body">
+        <p>The <strong>Frobenius norm</strong> of <em>A ∈ M<sub>m,d</sub></em> is defined by</p>
+        <div class="equation-block multiline">
+            |A|<sub>F</sub> = √( ∑<sub>i,j</sub> A(i,j)<sup>2</sup> ) = √tr(A<sup>T</sup>A) = √( ∑<sub>i</sub> σ<sub>i</sub><sup>2</sup> ).
+        </div>
+        <p>It treats <em>A</em> as a vector in <em>ℝ<sup>md</sup></em> and applies the Euclidean norm — it is the matrix analogue of the ℓ² norm and is the natural choice for measuring reconstruction error in matrix factorization.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">|A|<sub>F</sub></span><span class="var-desc">Frobenius norm of A.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.101 Pseudoinverse -->
+<div class="section-block" id="a1-101">
+    <div class="section-heading"><span class="section-num-large">A1.101</span><h2 class="section-title-large">Moore–Penrose Pseudoinverse</h2></div>
+    <div class="section-body">
+        <p>For <em>A = UΣV<sup>T</sup></em> (possibly non‑square, non‑invertible), the <strong>pseudoinverse</strong> is</p>
+        <div class="equation-block">
+            A<sup>+</sup> = V Σ<sup>+</sup> U<sup>T</sup>,
+        </div>
+        <p>where <em>Σ<sup>+</sup></em> replaces each non‑zero singular value <em>σ<sub>i</sub></em> with <em>1/σ<sub>i</sub></em> and transposes the rectangular shape. When <em>A</em> is square and invertible, <em>A<sup>+</sup> = A<sup>−1</sup></em>. In general, <em>x = A<sup>+</sup>b</em> gives the minimum‑norm solution to the least‑squares problem <em>min<sub>x</sub>|Ax − b|</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">A<sup>+</sup></span><span class="var-desc">the Moore–Penrose pseudoinverse of A.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.102 Quadratic Form -->
+<div class="section-block" id="a1-102">
+    <div class="section-heading"><span class="section-num-large">A1.102</span><h2 class="section-title-large">Quadratic Form (Recap and Diagonal Form)</h2></div>
+    <div class="section-body">
+        <p>Recall (A1.24–A1.25 of the notation block) that a quadratic form is <em>q(x) = x<sup>T</sup>Ax</em> for symmetric <em>A</em>. Using the spectral theorem, substituting <em>x = Uy</em> (a rotation of coordinates) diagonalizes the form:</p>
+        <div class="equation-block">
+            q(Uy) = y<sup>T</sup>(U<sup>T</sup>AU)y = y<sup>T</sup>Dy = ∑<sub>i=1</sub><sup>d</sup> λ<sub>i</sub> y<sub>i</sub><sup>2</sup>.
+        </div>
+        <p>In the eigenbasis, every quadratic form is simply a weighted sum of squares — geometrically, level sets <em>q(x)=c</em> are ellipsoids (PD case) whose axes point along eigenvectors and whose lengths scale as <em>1/√λ<sub>i</sub></em>.</p>
+        <div class="conceptual-note">ML relevance: this is exactly the geometric picture behind interpreting loss landscapes, confidence ellipses of Gaussian distributions, and Newton's method step directions.</div>
+    </div>
+</div>
+
+<!-- A1.103 Condition Number -->
+<div class="section-block" id="a1-103">
+    <div class="section-heading"><span class="section-num-large">A1.103</span><h2 class="section-title-large">Condition Number</h2></div>
+    <div class="section-body">
+        <p>For invertible <em>A</em>, the <strong>condition number</strong> (in the operator norm) is</p>
+        <div class="equation-block">
+            κ(A) = |A|<sub>op</sub> |A<sup>−1</sup>|<sub>op</sub> = σ<sub>max</sub>(A) / σ<sub>min</sub>(A).
+        </div>
+        <p>A large condition number indicates <em>A</em> is "nearly singular" and that solving <em>Ax = b</em> (or optimizing a quadratic with Hessian <em>A</em>) is numerically sensitive to perturbations — small changes in input can produce large changes in output.</p>
+        <div class="conceptual-note">ML relevance: a poorly conditioned Hessian or feature covariance matrix is the textbook explanation for slow, zig‑zagging convergence of gradient descent — see A1.130.</div>
+    </div>
+</div>
+
+<!-- A1.104 Gradient -->
+<div class="section-block" id="a1-104">
+    <div class="section-heading"><span class="section-num-large">A1.104</span><h2 class="section-title-large">Gradient of a Scalar Function</h2></div>
+    <div class="section-body">
+        <p>For a differentiable function <em>f : ℝ<sup>d</sup> → ℝ</em>, the <strong>gradient</strong> at <em>x</em> is the vector of partial derivatives</p>
+        <div class="equation-block">
+            ∇f(x) = ( ∂f/∂x<sup>(1)</sup>, …, ∂f/∂x<sup>(d)</sup> )<sup>T</sup>,
+        </div>
+        <p>characterized as the unique vector satisfying the first‑order approximation <em>f(x+h) = f(x) + ⟨∇f(x), h⟩ + o(|h|)</em> as <em>h → 0</em>. The gradient points in the direction of steepest increase of <em>f</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">∇f(x)</span><span class="var-desc">gradient of f at x.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.105 Gradient of a Linear and Quadratic Function -->
+<div class="section-block" id="a1-105">
+    <div class="section-heading"><span class="section-num-large">A1.105</span><h2 class="section-title-large">Standard Gradient Identities</h2></div>
+    <div class="section-body">
+        <p>For <em>a ∈ ℝ<sup>d</sup></em> and symmetric <em>A ∈ S<sup>d</sup></em>:</p>
+        <div class="equation-block multiline">
+            ∇<sub>x</sub>(a<sup>T</sup>x) = a,<br>
+            ∇<sub>x</sub>(x<sup>T</sup>Ax) = 2Ax    (A symmetric),<br>
+            ∇<sub>x</sub>(|x|<sup>2</sup>) = 2x.
+        </div>
+        <p>If <em>A</em> is not symmetric, the more general identity is <em>∇<sub>x</sub>(x<sup>T</sup>Ax) = (A + A<sup>T</sup>)x</em>.</p>
+        <div class="conceptual-note">ML relevance: these three identities alone are sufficient to derive the gradients used in linear regression, ridge regression, and the quadratic approximation in Newton's method.</div>
+    </div>
+</div>
+
+<!-- A1.106 Jacobian -->
+<div class="section-block" id="a1-106">
+    <div class="section-heading"><span class="section-num-large">A1.106</span><h2 class="section-title-large">Jacobian Matrix</h2></div>
+    <div class="section-body">
+        <p>For a differentiable vector‑valued function <em>F : ℝ<sup>d</sup> → ℝ<sup>m</sup></em>, the <strong>Jacobian</strong> at <em>x</em> is the <em>m × d</em> matrix of partial derivatives</p>
+        <div class="equation-block">
+            J<sub>F</sub>(x)(i,j) = ∂F<sub>i</sub>/∂x<sup>(j)</sup>,
+        </div>
+        <p>which gives the best local linear approximation: <em>F(x+h) ≈ F(x) + J<sub>F</sub>(x) h</em>. Each row of <em>J<sub>F</sub></em> is the gradient (transposed) of the corresponding component function <em>F<sub>i</sub></em>.</p>
+        <div class="conceptual-note">ML relevance: backpropagation is precisely the systematic application of the chain rule for Jacobians, layer by layer, through a computational graph.</div>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">J<sub>F</sub>(x)</span><span class="var-desc">the Jacobian matrix of F at x.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.107 Chain Rule (Matrix Form) -->
+<div class="section-block" id="a1-107">
+    <div class="section-heading"><span class="section-num-large">A1.107</span><h2 class="section-title-large">Chain Rule (Jacobian Form)</h2></div>
+    <div class="section-body">
+        <p>If <em>G : ℝ<sup>n</sup> → ℝ<sup>d</sup></em> and <em>F : ℝ<sup>d</sup> → ℝ<sup>m</sup></em> are differentiable, then <em>F ∘ G</em> is differentiable and</p>
+        <div class="equation-block">
+            J<sub>F∘G</sub>(x) = J<sub>F</sub>(G(x)) · J<sub>G</sub>(x),
+        </div>
+        <p>i.e., Jacobians compose by matrix multiplication, exactly mirroring composition of linear maps (A1.52). This single identity, applied recursively through a network's layers, is the chain rule that backpropagation implements.</p>
+    </div>
+</div>
+
+<!-- A1.108 Hessian -->
+<div class="section-block" id="a1-108">
+    <div class="section-heading"><span class="section-num-large">A1.108</span><h2 class="section-title-large">Hessian Matrix</h2></div>
+    <div class="section-body">
+        <p>For a twice‑differentiable <em>f : ℝ<sup>d</sup> → ℝ</em>, the <strong>Hessian</strong> at <em>x</em> is the matrix of second partial derivatives</p>
+        <div class="equation-block">
+            H<sub>f</sub>(x)(i,j) = ∂<sup>2</sup>f / (∂x<sup>(i)</sup> ∂x<sup>(j)</sup>).
+        </div>
+        <p>By equality of mixed partials (Clairaut's theorem, under mild continuity assumptions), <em>H<sub>f</sub>(x)</em> is symmetric: <em>H<sub>f</sub>(x) ∈ S<sup>d</sup></em>. It is the Jacobian of the gradient: <em>H<sub>f</sub>(x) = J<sub>∇f</sub>(x)</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">H<sub>f</sub>(x)</span><span class="var-desc">the Hessian of f at x.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.109 Second-Order Taylor Approximation -->
+<div class="section-block" id="a1-109">
+    <div class="section-heading"><span class="section-num-large">A1.109</span><h2 class="section-title-large">Second‑Order Taylor Expansion</h2></div>
+    <div class="section-body">
+        <p>For twice‑differentiable <em>f</em>,</p>
+        <div class="equation-block">
+            f(x+h) ≈ f(x) + ∇f(x)<sup>T</sup>h + (1/2) h<sup>T</sup> H<sub>f</sub>(x) h.
+        </div>
+        <p>This is the quadratic local model of <em>f</em>: a linear term (gradient) plus a curvature correction (Hessian). The Hessian term captures exactly the "bowl shape" of the function near <em>x</em>.</p>
+        <div class="conceptual-note">ML relevance: Newton's method minimizes this quadratic approximation exactly at each step, giving the update x ← x − H<sub>f</sub>(x)<sup>−1</sup>∇f(x).</div>
+    </div>
+</div>
+
+<!-- A1.110 Second-Order Optimality Conditions -->
+<div class="section-block" id="a1-110">
+    <div class="section-heading"><span class="section-num-large">A1.110</span><h2 class="section-title-large">Theorem — Second‑Order Optimality Conditions</h2></div>
+    <div class="section-body">
+        <p>Suppose <em>x⋆</em> is a critical point of <em>f</em> (i.e. <em>∇f(x⋆) = 0</em>). Then:</p>
+        <ul>
+            <li>if <em>H<sub>f</sub>(x⋆) ≻ 0</em> (positive definite), <em>x⋆</em> is a strict local minimum;</li>
+            <li>if <em>H<sub>f</sub>(x⋆) ≺ 0</em> (negative definite), <em>x⋆</em> is a strict local maximum;</li>
+            <li>if <em>H<sub>f</sub>(x⋆)</em> is indefinite (mixed‑sign eigenvalues), <em>x⋆</em> is a <strong>saddle point</strong>.</li>
+        </ul>
+        <p>This follows directly from A1.93 and A1.102 applied to the quadratic term of A1.109.</p>
+        <div class="conceptual-note">ML relevance: in high‑dimensional non‑convex loss landscapes (as in deep learning), saddle points — not bad local minima — are now understood to be the dominant obstacle to optimization.</div>
+    </div>
+</div>
+
+<!-- A1.111 Convex Function (Linear-Algebraic Characterization) -->
+<div class="section-block" id="a1-111">
+    <div class="section-heading"><span class="section-num-large">A1.111</span><h2 class="section-title-large">Convexity via the Hessian</h2></div>
+    <div class="section-body">
+        <p>A twice‑differentiable function <em>f : ℝ<sup>d</sup> → ℝ</em> is <strong>convex</strong> on a convex domain if and only if <em>H<sub>f</sub>(x) ⪰ 0</em> for every <em>x</em> in the domain, and <strong>strictly convex</strong> if <em>H<sub>f</sub>(x) ≻ 0</em> everywhere. Convex functions have the crucial property that every local minimum is a global minimum.</p>
+        <div class="conceptual-note">ML relevance: showing a loss function (e.g. squared error, logistic loss) is convex is almost always done by checking that its Hessian is PSD — this guarantees gradient descent cannot get permanently stuck.</div>
+    </div>
+</div>
+<!-- A1.112 Covariance Matrix -->
+<div class="section-block" id="a1-112">
+    <div class="section-heading"><span class="section-num-large">A1.112</span><h2 class="section-title-large">Covariance Matrix</h2></div>
+    <div class="section-body">
+        <p>Given a random vector <em>x ∈ ℝ<sup>d</sup></em> with mean <em>μ = 𝔼[x]</em>, the <strong>covariance matrix</strong> is</p>
+        <div class="equation-block">
+            Σ = Cov(x) = 𝔼[ (x − μ)(x − μ)<sup>T</sup> ] ∈ S<sup>d</sup><sub>+</sub>.
+        </div>
+        <p><em>Σ</em> is always symmetric positive semidefinite (A1.93): for any <em>w</em>, <em>w<sup>T</sup>Σw = Var(w<sup>T</sup>x) ≥ 0</em>. For a data matrix <em>X ∈ M<sub>n,d</sub></em> with rows being <em>n</em> centered observations, the empirical covariance is <em>Σ̂ = (1/n) X<sup>T</sup>X</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">Σ</span><span class="var-desc">the covariance matrix of x.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.113 PCA: Variational Definition -->
+<div class="section-block" id="a1-113">
+    <div class="section-heading"><span class="section-num-large">A1.113</span><h2 class="section-title-large">Principal Component Analysis — Variational Formulation</h2></div>
+    <div class="section-body">
+        <p>Given centered data with empirical covariance <em>Σ̂</em>, the <strong>first principal component</strong> direction <em>u<sub>1</sub></em> is the unit vector maximizing the variance of the projected data:</p>
+        <div class="equation-block">
+            u<sub>1</sub> = argmax<sub>|u|=1</sub> u<sup>T</sup> Σ̂ u.
+        </div>
+        <p>Subsequent components <em>u<sub>2</sub>, u<sub>3</sub>, …</em> solve the same maximization subject to being orthogonal to all previously found components.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">u<sub>1</sub></span><span class="var-desc">the first principal component direction.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.114 PCA: Solution via Eigendecomposition -->
+<div class="section-block" id="a1-114">
+    <div class="section-heading"><span class="section-num-large">A1.114</span><h2 class="section-title-large">Theorem — PCA Solves an Eigenvalue Problem</h2></div>
+    <div class="section-body">
+        <p>The variational problem of A1.113 is solved exactly by the eigenvectors of <em>Σ̂</em>: if <em>Σ̂ = ∑<sub>i</sub> λ<sub>i</sub> u<sub>i</sub> u<sub>i</sub><sup>T</sup></em> with <em>λ<sub>1</sub> ≥ λ<sub>2</sub> ≥ ⋯ ≥ 0</em> (spectral theorem, A1.91), then <em>u<sub>i</sub></em> is the <em>i</em>-th principal component, and the maximal variance achieved is exactly <em>λ<sub>i</sub></em>.</p>
+        <p><strong>Proof sketch.</strong> This is the Rayleigh quotient maximization of A1.94, restricted to the unit sphere and, successively, to orthogonal complements — exactly the setting in which the variational characterization of eigenvalues applies. ∎</p>
+        <div class="conceptual-note">ML relevance: PCA is implemented either by eigendecomposing the covariance matrix directly, or — more numerically stably for high‑dimensional data — by taking the SVD of the centered data matrix X directly (A1.115).</div>
+    </div>
+</div>
+
+<!-- A1.115 PCA via SVD of the Data Matrix -->
+<div class="section-block" id="a1-115">
+    <div class="section-heading"><span class="section-num-large">A1.115</span><h2 class="section-title-large">PCA via the SVD of the Data Matrix</h2></div>
+    <div class="section-body">
+        <p>If <em>X ∈ M<sub>n,d</sub></em> is the centered data matrix and <em>X = UΣV<sup>T</sup></em> is its SVD, then since <em>X<sup>T</sup>X = VΣ<sup>2</sup>V<sup>T</sup></em>, the columns of <em>V</em> are exactly the principal component directions, and the principal component <strong>scores</strong> (projected coordinates) are the columns of <em>XV = UΣ</em>.</p>
+        <div class="equation-block">
+            X<sup>T</sup>X / n = V (Σ<sup>2</sup>/n) V<sup>T</sup>  ⇒  principal directions = columns of V.
+        </div>
+        <p>This avoids ever explicitly forming the (potentially ill‑conditioned) covariance matrix <em>Σ̂</em>.</p>
+    </div>
+</div>
+
+<!-- A1.116 Dimensionality Reduction Error Bound -->
+<div class="section-block" id="a1-116">
+    <div class="section-heading"><span class="section-num-large">A1.116</span><h2 class="section-title-large">Theorem — Reconstruction Error of PCA</h2></div>
+    <div class="section-body">
+        <p>Projecting onto the top <em>k</em> principal components and reconstructing minimizes the total squared reconstruction error among all rank‑<em>k</em> linear projections, with</p>
+        <div class="equation-block">
+            min error = ∑<sub>i=k+1</sub><sup>d</sup> λ<sub>i</sub>,
+        </div>
+        <p>the sum of the discarded eigenvalues — a direct corollary of the Eckart–Young theorem (A1.99) applied to the data matrix.</p>
+        <div class="conceptual-note">This is the formal justification for the common heuristic of choosing k via the "elbow" of the eigenvalue/explained‑variance plot.</div>
+    </div>
+</div>
+
+<!-- A1.117 Whitening Transform -->
+<div class="section-block" id="a1-117">
+    <div class="section-heading"><span class="section-num-large">A1.117</span><h2 class="section-title-large">Whitening Transformation</h2></div>
+    <div class="section-body">
+        <p>Given <em>Σ = UΛU<sup>T</sup> ≻ 0</em>, the matrix square root <em>Σ<sup>1/2</sup> = UΛ<sup>1/2</sup>U<sup>T</sup></em> and inverse square root <em>Σ<sup>−1/2</sup> = UΛ<sup>−1/2</sup>U<sup>T</sup></em> are well‑defined symmetric PD matrices satisfying <em>Σ<sup>1/2</sup>Σ<sup>1/2</sup> = Σ</em>. The <strong>whitening transform</strong></p>
+        <div class="equation-block">
+            z = Σ<sup>−1/2</sup>(x − μ)
+        </div>
+        <p>produces a random vector <em>z</em> with identity covariance: <em>Cov(z) = I<sub>d</sub></em> — uncorrelated, unit‑variance coordinates.</p>
+        <div class="conceptual-note">ML relevance: whitening is a standard preprocessing step, and is also the construction used to sample from any multivariate Gaussian by transforming standard normal noise.</div>
+    </div>
+</div>
+
+<!-- A1.118 Mahalanobis Distance -->
+<div class="section-block" id="a1-118">
+    <div class="section-heading"><span class="section-num-large">A1.118</span><h2 class="section-title-large">Mahalanobis Distance</h2></div>
+    <div class="section-body">
+        <p>Given a PD covariance matrix <em>Σ</em>, the <strong>Mahalanobis distance</strong> between <em>x</em> and a reference point <em>μ</em> is</p>
+        <div class="equation-block">
+            d<sub>Σ</sub>(x, μ) = √( (x−μ)<sup>T</sup> Σ<sup>−1</sup> (x−μ) ).
+        </div>
+        <p>It equals the ordinary Euclidean distance after the whitening transform of A1.117: <em>d<sub>Σ</sub>(x,μ) = |Σ<sup>−1/2</sup>(x−μ)|</em>. It accounts for the scale and correlation of each coordinate, unlike the raw Euclidean norm.</p>
+    </div>
+</div>
+
+<!-- A1.119 Norm Equivalence and the A-Norm -->
+<div class="section-block" id="a1-119">
+    <div class="section-heading"><span class="section-num-large">A1.119</span><h2 class="section-title-large">The A‑Norm Induced by a PD Matrix</h2></div>
+    <div class="section-body">
+        <p>For <em>A ≻ 0</em>, the function <em>|x|<sub>A</sub> = √(x<sup>T</sup>Ax)</em> defines a genuine norm on <em>ℝ<sup>d</sup></em> (the "A‑norm" or "energy norm"), since positive definiteness of <em>A</em> supplies exactly the positive‑definiteness axiom required of a norm, and the triangle inequality follows from Cauchy–Schwarz applied to the inner product <em>⟨x,y⟩<sub>A</sub> = x<sup>T</sup>Ay</em>.</p>
+        <div class="conceptual-note">ML relevance: the A‑norm with A = Hessian appears throughout convergence analyses of optimization methods (e.g., conjugate gradient).</div>
+    </div>
+</div>
+
+<!-- A1.120 Linear Least Squares -->
+<div class="section-block" id="a1-120">
+    <div class="section-heading"><span class="section-num-large">A1.120</span><h2 class="section-title-large">Linear Least Squares — Problem Statement</h2></div>
+    <div class="section-body">
+        <p>Given <em>X ∈ M<sub>n,d</sub></em> and <em>y ∈ ℝ<sup>n</sup></em>, the <strong>least squares</strong> problem seeks</p>
+        <div class="equation-block">
+            β̂ = argmin<sub>β ∈ ℝ<sup>d</sup></sub> |Xβ − y|<sup>2</sup>.
+        </div>
+        <p>Geometrically (A1.77), this asks for the point <em>Xβ</em> in <em>im(X)</em> closest to <em>y</em> — i.e., <em>Xβ̂</em> is the orthogonal projection of <em>y</em> onto the column space of <em>X</em>.</p>
+        <ul class="var-def-list">
+            <li class="var-def-item"><span class="var-symbol">X</span><span class="var-desc">the design (feature) matrix.</span></li>
+            <li class="var-def-item"><span class="var-symbol">β̂</span><span class="var-desc">the least squares estimate.</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- A1.121 Normal Equations -->
+<div class="section-block" id="a1-121">
+    <div class="section-heading"><span class="section-num-large">A1.121</span><h2 class="section-title-large">Theorem — The Normal Equations</h2></div>
+    <div class="section-body">
+        <p>The least squares objective <em>f(β) = |Xβ − y|<sup>2</sup></em> is convex (its Hessian is <em>2X<sup>T</sup>X ⪰ 0</em>, A1.111), and setting the gradient (A1.105) to zero gives the <strong>normal equations</strong>:</p>
+        <div class="equation-block">
+            X<sup>T</sup>X β = X<sup>T</sup>y.
+        </div>
+        <p><strong>Proof.</strong> <em>∇<sub>β</sub>|Xβ−y|<sup>2</sup> = ∇<sub>β</sub>(β<sup>T</sup>X<sup>T</sup>Xβ − 2y<sup>T</sup>Xβ + y<sup>T</sup>y) = 2X<sup>T</sup>Xβ − 2X<sup>T</sup>y</em>; setting to 0 gives the claim. Since <em>f</em> is convex, any solution of the normal equations is a global minimizer. ∎</p>
+    </div>
+</div>
+
+<!-- A1.122 Uniqueness of the Least Squares Solution -->
+<div class="section-block" id="a1-122">
+    <div class="section-heading"><span class="section-num-large">A1.122</span><h2 class="section-title-large">Theorem — Uniqueness and the Closed‑Form Solution</h2></div>
+    <div class="section-body">
+        <p>If <em>X<sup>T</sup>X</em> is invertible — equivalently (A1.58), if <em>X</em> has full column rank (its columns/features are linearly independent) — the least squares solution is unique:</p>
+        <div class="equation-block">
+            β̂ = (X<sup>T</sup>X)<sup>−1</sup> X<sup>T</sup>y = X<sup>+</sup>y.
+        </div>
+        <p>If <em>X<sup>T</sup>X</em> is singular (e.g., more features than samples, or collinear features, A1.28), infinitely many minimizers exist; the pseudoinverse <em>X<sup>+</sup></em> (A1.101) selects the minimum‑norm one among them.</p>
+        <div class="conceptual-note">ML relevance: this is precisely why perfectly collinear features make ordinary least squares regression coefficients ill‑defined, and why regularization (A1.123) is introduced.</div>
+    </div>
+</div>
+
+<!-- A1.123 Ridge Regression -->
+<div class="section-block" id="a1-123">
+    <div class="section-heading"><span class="section-num-large">A1.123</span><h2 class="section-title-large">Ridge Regression (ℓ² Regularization)</h2></div>
+    <div class="section-body">
+        <p><strong>Ridge regression</strong> modifies the least‑squares objective by adding a penalty on the norm of <em>β</em>:</p>
+        <div class="equation-block">
+            β̂<sub>ridge</sub> = argmin<sub>β</sub> |Xβ − y|<sup>2</sup> + γ|β|<sup>2</sup>,  γ &gt; 0.
+        </div>
+        <p>Setting the gradient to zero gives <em>(X<sup>T</sup>X + γI)β = X<sup>T</sup>y</em>, so</p>
+        <div class="equation-block">
+            β̂<sub>ridge</sub> = (X<sup>T</sup>X + γI)<sup>−1</sup> X<sup>T</sup>y.
+        </div>
+        <p>Crucially, <em>X<sup>T</sup>X + γI ≻ 0</em> for any <em>γ &gt; 0</em>, regardless of the rank of <em>X</em> (since adding <em>γI</em> shifts every eigenvalue of the PSD matrix <em>X<sup>T</sup>X</em> up by <em>γ</em>, by A1.93) — so the ridge solution is <strong>always unique</strong>, even when ordinary least squares is not.</p>
+    </div>
+</div>
+
+<!-- A1.124 Effective Degrees of Freedom (Ridge) -->
+<div class="section-block" id="a1-124">
+    <div class="section-heading"><span class="section-num-large">A1.124</span><h2 class="section-title-large">Shrinkage in the Eigenbasis</h2></div>
+    <div class="section-body">
+        <p>Using the SVD <em>X = UΣV<sup>T</sup></em>, the ridge fitted values can be written</p>
+        <div class="equation-block">
+            Xβ̂<sub>ridge</sub> = ∑<sub>i=1</sub><sup>r</sup> u<sub>i</sub> ( σ<sub>i</sub><sup>2</sup> / (σ<sub>i</sub><sup>2</sup> + γ) ) (u<sub>i</sub><sup>T</sup>y).
+        </div>
+        <p>Each principal direction of <em>X</em> is shrunk by the factor <em>σ<sub>i</sub><sup>2</sup>/(σ<sub>i</sub><sup>2</sup>+γ) ∈ (0,1)</em> — directions with small singular values (i.e., noisy or poorly‑determined directions) are shrunk the most.</p>
+    </div>
+</div>
+
+<!-- A1.125 Gradient Descent on a Quadratic -->
+<div class="section-block" id="a1-125">
+    <div class="section-heading"><span class="section-num-large">A1.125</span><h2 class="section-title-large">Gradient Descent on a Quadratic Objective</h2></div>
+    <div class="section-body">
+        <p>For <em>f(x) = (1/2)x<sup>T</sup>Ax − b<sup>T</sup>x</em> with <em>A ≻ 0</em> (so <em>∇f(x) = Ax − b</em>), the gradient descent update with step size <em>η</em> is</p>
+        <div class="equation-block">
+            x<sub>k+1</sub> = x<sub>k</sub> − η(Ax<sub>k</sub> − b) = (I − ηA)x<sub>k</sub> + ηb.
+        </div>
+        <p>Writing the error <em>e<sub>k</sub> = x<sub>k</sub> − x⋆</em> in the eigenbasis of <em>A</em>, each coordinate evolves independently as <em>e<sub>k+1</sub><sup>(i)</sup> = (1 − ηλ<sub>i</sub>)e<sub>k</sub><sup>(i)</sup></em> — a direct application of A1.90.</p>
+    </div>
+</div>
+
+<!-- A1.126 Convergence Rate of Gradient Descent -->
+<div class="section-block" id="a1-126">
+    <div class="section-heading"><span class="section-num-large">A1.126</span><h2 class="section-title-large">Theorem — Convergence Rate of Gradient Descent on Quadratics</h2></div>
+    <div class="section-body">
+        <p>Gradient descent on the quadratic of A1.125 converges (<em>x<sub>k</sub> → x⋆</em>) if and only if <em>|1 − ηλ<sub>i</sub>| &lt; 1</em> for every eigenvalue <em>λ<sub>i</sub></em> of <em>A</em>, i.e., <em>0 &lt; η &lt; 2/λ<sub>max</sub></em>. The optimal step size <em>η⋆ = 2/(λ<sub>min</sub> + λ<sub>max</sub>)</em> gives an asymptotic convergence rate governed by</p>
+        <div class="equation-block">
+            (κ(A) − 1) / (κ(A) + 1),  κ(A) = λ<sub>max</sub>/λ<sub>min</sub> (the condition number, A1.103).
+        </div>
+        <div class="conceptual-note">ML relevance: this single formula explains why ill‑conditioned loss surfaces (e.g., from unnormalized or correlated features) cause slow, zig‑zagging gradient descent, motivating feature normalization, momentum, and adaptive optimizers.</div>
+    </div>
+</div>
+
+<!-- A1.127 Linear Discriminant Direction (Two-Class) -->
+<div class="section-block" id="a1-127">
+    <div class="section-heading"><span class="section-num-large">A1.127</span><h2 class="section-title-large">Fisher's Linear Discriminant Direction</h2></div>
+    <div class="section-body">
+        <p>Given two classes with means <em>μ<sub>1</sub>, μ<sub>2</sub></em> and a shared (pooled) within‑class covariance <em>Σ<sub>W</sub> ≻ 0</em>, Fisher's linear discriminant seeks the direction <em>w</em> maximizing the ratio of between‑class to within‑class variance:</p>
+        <div class="equation-block">
+            w⋆ = argmax<sub>w</sub> ( w<sup>T</sup>(μ<sub>1</sub>−μ<sub>2</sub>)(μ<sub>1</sub>−μ<sub>2</sub>)<sup>T</sup>w ) / ( w<sup>T</sup>Σ<sub>W</sub>w ) ∝ Σ<sub>W</sub><sup>−1</sup>(μ<sub>1</sub> − μ<sub>2</sub>).
+        </div>
+        <p>This is a <strong>generalized eigenvalue problem</strong>; the closed‑form solution follows from a whitening change of variables (A1.117) that reduces it to an ordinary Rayleigh quotient maximization (A1.94).</p>
+    </div>
+</div>
+
+<!-- A1.128 Generalized Eigenvalue Problem -->
+<div class="section-block" id="a1-128">
+    <div class="section-heading"><span class="section-num-large">A1.128</span><h2 class="section-title-large">Generalized Eigenvalue Problem</h2></div>
+    <div class="section-body">
+        <p>For symmetric <em>A</em> and symmetric PD <em>B</em>, the <strong>generalized eigenvalue problem</strong> seeks <em>(λ, v)</em> with <em>v ≠ 0</em> satisfying</p>
+        <div class="equation-block">
+            A v = λ B v.
+        </div>
+        <p>Substituting <em>v = B<sup>−1/2</sup>u</em> (A1.117) transforms this into the ordinary eigenvalue problem <em>(B<sup>−1/2</sup>AB<sup>−1/2</sup>)u = λu</em>, so all guarantees of the spectral theorem (A1.91) — real eigenvalues, orthogonal (in the B‑inner‑product) eigenvectors — carry over.</p>
+        <div class="conceptual-note">ML relevance: this single template covers Fisher discriminant analysis (A1.127), canonical correlation analysis, and generalized PCA under non‑Euclidean metrics.</div>
+    </div>
+</div>
+
+<!-- A1.129 Matrix Norm Inequalities Used in Generalization Bounds -->
+<div class="section-block" id="a1-129">
+    <div class="section-heading"><span class="section-num-large">A1.129</span><h2 class="section-title-large">Submultiplicativity of the Operator Norm</h2></div>
+    <div class="section-body">
+        <p>For compatible matrices <em>A, B</em> and a vector <em>x</em>:</p>
+        <div class="equation-block multiline">
+            |Ax| ≤ |A|<sub>op</sub> |x|,<br>
+            |AB|<sub>op</sub> ≤ |A|<sub>op</sub> |B|<sub>op</sub>.
+        </div>
+        <p><strong>Proof.</strong> The first is immediate from the definition of the operator norm (A1.17). For the second, <em>|ABx| ≤ |A|<sub>op</sub>|Bx| ≤ |A|<sub>op</sub>|B|<sub>op</sub>|x|</em>, and taking the max over unit <em>x</em> gives the claim. ∎</p>
+        <div class="conceptual-note">ML relevance: these inequalities are the basic tool for bounding how much error propagates through a composition of linear layers — a foundational ingredient in Lipschitz‑based generalization and robustness bounds for neural networks.</div>
+    </div>
+</div>
+
+<!-- A1.130 Summary Table -->
+<div class="section-block" id="a1-130">
+    <div class="section-heading"><span class="section-num-large">A1.130</span><h2 class="section-title-large">Closing Note — How These Pieces Fit Together</h2></div>
+    <div class="section-body">
+        <p>The chain of results above forms a single continuous argument: vector spaces and bases (A1.20–A1.41) give us coordinates; linear maps and matrices (A1.39–A1.58) give us the operations of models; determinants (A1.59–A1.67) certify when those operations are reversible; inner products and orthogonality (A1.68–A1.80) give us geometry — angle, distance, projection; eigenvalues and the spectral theorem (A1.81–A1.95) diagonalize symmetric structure wherever it appears (covariance, Hessians, kernels); the SVD (A1.96–A1.101) extends that diagonalization to arbitrary matrices and underlies optimal compression; and finally, quadratic forms, gradients, and Hessians (A1.102–A1.129) connect all of the above to the calculus of optimization — gradient descent, Newton's method, least squares, ridge regression, and PCA are, in the end, applications of the spectral theorem and the variational characterization of eigenvalues to specific quadratic objectives.</p>
+        <div class="conceptual-note">Every major linear‑algebraic concept used in machine learning traces back to one of three theorems: rank–nullity (A1.45), the spectral theorem (A1.91), and the SVD (A1.96–A1.99).</div>
+    </div>
+</div>
+
+
+        </main>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sb-section">
+                <div class="sb-heading">About This Reference</div>
+                <div class="sb-body">
+                    <p><strong>Introduction to Linear Algebra</strong> is a mathematical reference covering set‑theoretic preliminaries and notation, the foundational concepts of vector spaces, linear transformations, matrices, determinants, inner products and orthogonality, eigenvalues and the spectral theorem, the singular value decomposition, and the linear‑algebraic foundations of optimization and machine learning.</p>
+                    <p>Each section is presented as a formal <strong>definition</strong>, <strong>theorem</strong>, or <strong>lemma</strong>, with proofs or proof sketches for the key results. The numbering follows the appendix convention (A1.1–A1.130).</p>
+                    <p>Intended as a companion reference for machine learning practitioners and students of mathematics.</p>
+                </div>
+            </div>
+
+            <div class="sb-section">
+                <div class="sb-heading">Quick Navigation</div>
+                <ul class="sb-nav-list">
+                   <li><a href="#a1-1"><span class="sb-nav-num">A13.1</span> Power Set</a></li>
+<li><a href="#a1-2"><span class="sb-nav-num">A13.2</span> Set of Functions</a></li>
+<li><a href="#a1-3"><span class="sb-nav-num">A13.3</span> Real‑Valued Function Space</a></li>
+<li><a href="#a1-4"><span class="sb-nav-num">A13.4</span> Cardinality of a Finite Set</a></li>
+<li><a href="#a1-5"><span class="sb-nav-num">A13.5</span> Indicator Function</a></li>
+<li><a href="#a1-6"><span class="sb-nav-num">A13.6</span> Euclidean Space and Coordinate Notation</a></li>
+<li><a href="#a1-7"><span class="sb-nav-num">A13.7</span> Points, Vectors, and the Affine Viewpoint</a></li>
+<li><a href="#a1-8"><span class="sb-nav-num">A13.8</span> Zero Vector, Ones Vector, and Identity Matrix</a></li>
+<li><a href="#a1-9"><span class="sb-nav-num">A13.9</span> Canonical Basis</a></li>
+<li><a href="#a1-10"><span class="sb-nav-num">A13.10</span> Euclidean Norm (ℓ2Norm)</a></li>
+<li><a href="#a1-11"><span class="sb-nav-num">A13.11</span> ℓpNorm forp ≥ 1</a></li>
+<li><a href="#a1-12"><span class="sb-nav-num">A13.12</span> ℓpfor0 < p < 1and the ℓ0"Norm"</a></li>
+<li><a href="#a1-13"><span class="sb-nav-num">A13.13</span> Norm Notation Conventions</a></li>
+<li><a href="#a1-14"><span class="sb-nav-num">A13.14</span> Matrix Spaces</a></li>
+<li><a href="#a1-15"><span class="sb-nav-num">A13.15</span> Matrix Construction from Column Vectors</a></li>
+<li><a href="#a1-16"><span class="sb-nav-num">A13.16</span> Matrix Entries, Rows, and Columns Notation</a></li>
+<li><a href="#a1-17"><span class="sb-nav-num">A13.17</span> Operator Norm of a Matrix</a></li>
+<li><a href="#a1-18"><span class="sb-nav-num">A13.18</span> Symmetric, PSD, and PD Matrices</a></li>
+<li><a href="#a1-19"><span class="sb-nav-num">A13.19</span> Orthogonal and Rotation Matrices</a></li>
+<li><a href="#a1-20"><span class="sb-nav-num">A13.20</span> Vector Space (Definition)</a></li>
+<li><a href="#a1-21"><span class="sb-nav-num">A13.21</span> Subspace</a></li>
+<li><a href="#a1-22"><span class="sb-nav-num">A13.22</span> Sum of Subspaces</a></li>
+<li><a href="#a1-23"><span class="sb-nav-num">A13.23</span> Theorem — Intersection of Subspaces is a Subspace</a></li>
+<li><a href="#a1-24"><span class="sb-nav-num">A13.24</span> Direct Sum</a></li>
+<li><a href="#a1-25"><span class="sb-nav-num">A13.25</span> Linear Combination</a></li>
+<li><a href="#a1-26"><span class="sb-nav-num">A13.26</span> Span</a></li>
+<li><a href="#a1-27"><span class="sb-nav-num">A13.27</span> Theorem — Span is the Smallest Containing Subspace</a></li>
+<li><a href="#a1-28"><span class="sb-nav-num">A13.28</span> Linear Independence</a></li>
+<li><a href="#a1-29"><span class="sb-nav-num">A13.29</span> Lemma — Linear Dependence Characterization</a></li>
+<li><a href="#a1-30"><span class="sb-nav-num">A13.30</span> Steinitz Exchange Lemma</a></li>
+<li><a href="#a1-31"><span class="sb-nav-num">A13.31</span> Basis</a></li>
+<li><a href="#a1-32"><span class="sb-nav-num">A13.32</span> Theorem — Every Finitely Spanned Vector Space Has a Basis</a></li>
+<li><a href="#a1-33"><span class="sb-nav-num">A13.33</span> Theorem — All Bases of V Have the Same Cardinality</a></li>
+<li><a href="#a1-34"><span class="sb-nav-num">A13.34</span> Dimension</a></li>
+<li><a href="#a1-35"><span class="sb-nav-num">A13.35</span> Theorem — Dimension Formula</a></li>
+<li><a href="#a1-36"><span class="sb-nav-num">A13.36</span> Coordinate Vector</a></li>
+<li><a href="#a1-37"><span class="sb-nav-num">A13.37</span> Change‑of‑Basis Matrix</a></li>
+<li><a href="#a1-38"><span class="sb-nav-num">A13.38</span> Theorem — Dimension Bounds for Subspaces</a></li>
+<li><a href="#a1-39"><span class="sb-nav-num">A13.39</span> Linear Transformation (Linear Map)</a></li>
+<li><a href="#a1-40"><span class="sb-nav-num">A13.40</span> Lemma — Linear Maps Preserve the Zero Vector</a></li>
+<li><a href="#a1-41"><span class="sb-nav-num">A13.41</span> Theorem — A Linear Map is Determined by its Action on a Basis</a></li>
+<li><a href="#a1-42"><span class="sb-nav-num">A13.42</span> Kernel (Null Space)</a></li>
+<li><a href="#a1-43"><span class="sb-nav-num">A13.43</span> Image (Range)</a></li>
+<li><a href="#a1-44"><span class="sb-nav-num">A13.44</span> Theorem — Injectivity ⟺ Trivial Kernel</a></li>
+<li><a href="#a1-45"><span class="sb-nav-num">A13.45</span> Rank–Nullity Theorem</a></li>
+<li><a href="#a1-46"><span class="sb-nav-num">A13.46</span> Isomorphism</a></li>
+<li><a href="#a1-47"><span class="sb-nav-num">A13.47</span> Theorem — Classification of Finite‑Dimensional Vector Spaces</a></li>
+<li><a href="#a1-48"><span class="sb-nav-num">A13.48</span> Matrix Representation of a Linear Map</a></li>
+<li><a href="#a1-49"><span class="sb-nav-num">A13.49</span> Matrix–Vector Product</a></li>
+<li><a href="#a1-50"><span class="sb-nav-num">A13.50</span> Matrix Addition and Scalar Multiplication</a></li>
+<li><a href="#a1-51"><span class="sb-nav-num">A13.51</span> Matrix Multiplication</a></li>
+<li><a href="#a1-52"><span class="sb-nav-num">A13.52</span> Theorem — Composition of Linear Maps ⟺ Matrix Multiplication</a></li>
+<li><a href="#a1-53"><span class="sb-nav-num">A13.53</span> Properties of Matrix Multiplication</a></li>
+<li><a href="#a1-54"><span class="sb-nav-num">A13.54</span> Transpose</a></li>
+<li><a href="#a1-55"><span class="sb-nav-num">A13.55</span> Trace</a></li>
+<li><a href="#a1-56"><span class="sb-nav-num">A13.56</span> Trace Identity for Quadratic Forms</a></li>
+<li><a href="#a1-57"><span class="sb-nav-num">A13.57</span> Invertible Matrix</a></li>
+<li><a href="#a1-58"><span class="sb-nav-num">A13.58</span> Theorem — Equivalent Characterizations of Invertibility</a></li>
+<li><a href="#a1-59"><span class="sb-nav-num">A13.59</span> Determinant (Axiomatic Definition)</a></li>
+<li><a href="#a1-60"><span class="sb-nav-num">A13.60</span> Cofactor (Laplace) Expansion</a></li>
+<li><a href="#a1-61"><span class="sb-nav-num">A13.61</span> Theorem — Multiplicativity of the Determinant</a></li>
+<li><a href="#a1-62"><span class="sb-nav-num">A13.62</span> Determinant of the Transpose</a></li>
+<li><a href="#a1-63"><span class="sb-nav-num">A13.63</span> Determinant of a Triangular Matrix</a></li>
+<li><a href="#a1-64"><span class="sb-nav-num">A13.64</span> Geometric Interpretation — Signed Volume</a></li>
+<li><a href="#a1-65"><span class="sb-nav-num">A13.65</span> Theorem — det(A) ≠ 0 ⟺ A Invertible</a></li>
+<li><a href="#a1-66"><span class="sb-nav-num">A13.66</span> Determinant of Block‑Triangular Matrices</a></li>
+<li><a href="#a1-67"><span class="sb-nav-num">A13.67</span> Determinant of an Orthogonal Matrix</a></li>
+<li><a href="#a1-68"><span class="sb-nav-num">A13.68</span> Inner Product</a></li>
+<li><a href="#a1-69"><span class="sb-nav-num">A13.69</span> Cauchy–Schwarz Inequality</a></li>
+<li><a href="#a1-70"><span class="sb-nav-num">A13.70</span> Angle Between Two Vectors / Cosine Similarity</a></li>
+<li><a href="#a1-71"><span class="sb-nav-num">A13.71</span> Orthogonality</a></li>
+<li><a href="#a1-72"><span class="sb-nav-num">A13.72</span> Pythagorean Theorem (Vector Form)</a></li>
+<li><a href="#a1-73"><span class="sb-nav-num">A13.73</span> Theorem — Orthogonal Non‑zero Vectors are Linearly Independent</a></li>
+<li><a href="#a1-74"><span class="sb-nav-num">A13.74</span> Orthonormal Basis</a></li>
+<li><a href="#a1-75"><span class="sb-nav-num">A13.75</span> Theorem — Gram–Schmidt Orthogonalization</a></li>
+<li><a href="#a1-76"><span class="sb-nav-num">A13.76</span> Orthogonal Complement</a></li>
+<li><a href="#a1-77"><span class="sb-nav-num">A13.77</span> Orthogonal Projection Theorem</a></li>
+<li><a href="#a1-78"><span class="sb-nav-num">A13.78</span> Projection Matrix</a></li>
+<li><a href="#a1-79"><span class="sb-nav-num">A13.79</span> Bessel's Inequality</a></li>
+<li><a href="#a1-80"><span class="sb-nav-num">A13.80</span> Parseval's Identity</a></li>
+<li><a href="#a1-81"><span class="sb-nav-num">A13.81</span> Eigenvalue and Eigenvector</a></li>
+<li><a href="#a1-82"><span class="sb-nav-num">A13.82</span> Eigenspace</a></li>
+<li><a href="#a1-83"><span class="sb-nav-num">A13.83</span> Characteristic Polynomial</a></li>
+<li><a href="#a1-84"><span class="sb-nav-num">A13.84</span> Theorem — Existence of Eigenvalues (Fundamental Theorem of Algebra)</a></li>
+<li><a href="#a1-85"><span class="sb-nav-num">A13.85</span> Eigenvalues of a Triangular Matrix</a></li>
+<li><a href="#a1-86"><span class="sb-nav-num">A13.86</span> Theorem — Trace and Determinant via Eigenvalues</a></li>
+<li><a href="#a1-87"><span class="sb-nav-num">A13.87</span> Theorem — Eigenvectors of Distinct Eigenvalues are Linearly Independent</a></li>
+<li><a href="#a1-88"><span class="sb-nav-num">A13.88</span> Diagonalizable Matrix</a></li>
+<li><a href="#a1-89"><span class="sb-nav-num">A13.89</span> Theorem — Criterion for Diagonalizability</a></li>
+<li><a href="#a1-90"><span class="sb-nav-num">A13.90</span> Matrix Powers via Diagonalization</a></li>
+<li><a href="#a1-91"><span class="sb-nav-num">A13.91</span> Spectral Theorem for Symmetric Matrices</a></li>
+<li><a href="#a1-92"><span class="sb-nav-num">A13.92</span> Proof Sketch — Spectral Theorem</a></li>
+<li><a href="#a1-93"><span class="sb-nav-num">A13.93</span> Theorem — Eigenvalue Test for PSD / PD Matrices</a></li>
+<li><a href="#a1-94"><span class="sb-nav-num">A13.94</span> Rayleigh Quotient and the Variational Characterization of Eigenvalues</a></li>
+<li><a href="#a1-95"><span class="sb-nav-num">A13.95</span> Theorem — Operator Norm of a Symmetric Matrix</a></li>
+<li><a href="#a1-96"><span class="sb-nav-num">A13.96</span> Singular Value Decomposition (SVD)</a></li>
+<li><a href="#a1-97"><span class="sb-nav-num">A13.97</span> Theorem — Existence of the SVD and Its Connection to Eigendecomposition</a></li>
+<li><a href="#a1-98"><span class="sb-nav-num">A13.98</span> SVD and the Four Fundamental Subspaces</a></li>
+<li><a href="#a1-99"><span class="sb-nav-num">A13.99</span> Eckart–Young Theorem — Optimal Low‑Rank Approximation</a></li>
+<li><a href="#a1-100"><span class="sb-nav-num">A13.100</span> Frobenius Norm</a></li>
+<li><a href="#a1-101"><span class="sb-nav-num">A13.101</span> Moore–Penrose Pseudoinverse</a></li>
+<li><a href="#a1-102"><span class="sb-nav-num">A13.102</span> Quadratic Form (Recap and Diagonal Form)</a></li>
+<li><a href="#a1-103"><span class="sb-nav-num">A13.103</span> Condition Number</a></li>
+<li><a href="#a1-104"><span class="sb-nav-num">A13.104</span> Gradient of a Scalar Function</a></li>
+<li><a href="#a1-105"><span class="sb-nav-num">A13.105</span> Standard Gradient Identities</a></li>
+<li><a href="#a1-106"><span class="sb-nav-num">A13.106</span> Jacobian Matrix</a></li>
+<li><a href="#a1-107"><span class="sb-nav-num">A13.107</span> Chain Rule (Jacobian Form)</a></li>
+<li><a href="#a1-108"><span class="sb-nav-num">A13.108</span> Hessian Matrix</a></li>
+<li><a href="#a1-109"><span class="sb-nav-num">A13.109</span> Second‑Order Taylor Expansion</a></li>
+<li><a href="#a1-110"><span class="sb-nav-num">A13.110</span> Theorem — Second‑Order Optimality Conditions</a></li>
+<li><a href="#a1-111"><span class="sb-nav-num">A13.111</span> Convexity via the Hessian</a></li>
+<li><a href="#a1-112"><span class="sb-nav-num">A13.112</span> Covariance Matrix</a></li>
+<li><a href="#a1-113"><span class="sb-nav-num">A13.113</span> Principal Component Analysis — Variational Formulation</a></li>
+<li><a href="#a1-114"><span class="sb-nav-num">A13.114</span> Theorem — PCA Solves an Eigenvalue Problem</a></li>
+<li><a href="#a1-115"><span class="sb-nav-num">A13.115</span> PCA via the SVD of the Data Matrix</a></li>
+<li><a href="#a1-116"><span class="sb-nav-num">A13.116</span> Theorem — Reconstruction Error of PCA</a></li>
+<li><a href="#a1-117"><span class="sb-nav-num">A13.117</span> Whitening Transformation</a></li>
+<li><a href="#a1-118"><span class="sb-nav-num">A13.118</span> Mahalanobis Distance</a></li>
+<li><a href="#a1-119"><span class="sb-nav-num">A13.119</span> The A‑Norm Induced by a PD Matrix</a></li>
+<li><a href="#a1-120"><span class="sb-nav-num">A13.120</span> Linear Least Squares — Problem Statement</a></li>
+<li><a href="#a1-121"><span class="sb-nav-num">A13.121</span> Theorem — The Normal Equations</a></li>
+<li><a href="#a1-122"><span class="sb-nav-num">A13.122</span> Theorem — Uniqueness and the Closed‑Form Solution</a></li>
+<li><a href="#a1-123"><span class="sb-nav-num">A13.123</span> Ridge Regression (ℓ² Regularization)</a></li>
+<li><a href="#a1-124"><span class="sb-nav-num">A13.124</span> Shrinkage in the Eigenbasis</a></li>
+<li><a href="#a1-125"><span class="sb-nav-num">A13.125</span> Gradient Descent on a Quadratic Objective</a></li>
+<li><a href="#a1-126"><span class="sb-nav-num">A13.126</span> Theorem — Convergence Rate of Gradient Descent on Quadratics</a></li>
+<li><a href="#a1-127"><span class="sb-nav-num">A13.127</span> Fisher's Linear Discriminant Direction</a></li>
+<li><a href="#a1-128"><span class="sb-nav-num">A13.128</span> Generalized Eigenvalue Problem</a></li>
+<li><a href="#a1-129"><span class="sb-nav-num">A13.129</span> Submultiplicativity of the Operator Norm</a></li>
+<li><a href="#a1-130"><span class="sb-nav-num">A13.130</span> Closing Note — How These Pieces Fit Together</a></li>
+                </ul>
+            </div>
+
+            <div class="sb-section">
+                <div class="sb-heading">Notation</div>
+                <div class="sb-body">
+                    <p><strong>𝔽</strong> — an arbitrary field (typically ℝ or ℂ).</p>
+                    <p><strong>V, W, U</strong> — vector spaces over 𝔽.</p>
+                    <p><strong>ℒ(V, W)</strong> — the space of linear transformations from V to W.</p>
+                    <p><strong>ker T</strong> — kernel (null space) of T.</p>
+                    <p><strong>im T</strong> — image (range) of T.</p>
+                    <p><strong>span(S)</strong> — the set of all finite linear combinations of vectors from S.</p>
+                    <p><strong>S<sup>d</sup>, S<sub>+</sub><sup>d</sup>, S<sub>++</sub><sup>d</sup></strong> — symmetric, PSD, and PD d×d matrices.</p>
+                    <p><strong>λ<sub>i</sub>, σ<sub>i</sub></strong> — eigenvalues and singular values.</p>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        <div class="ft-inner">
+            <span class="ft-title">Linear Algebra Reference &nbsp;·&nbsp; Foundations for Machine Learning</span>
+            <span class="ft-right">Mathematics Reference Series &nbsp;·&nbsp; Open Reference</span>
+        </div>
+    </footer>
+
+    <!-- ── HAMBURGER BUTTON ── -->
+    <button id="hamburger-btn" aria-label="Open navigation menu">☰</button>
+
+    <!-- ── MOBILE NAV OVERLAY ── -->
+    <div id="nav-overlay"></div>
+
+    <!-- ── MOBILE NAVIGATION ── -->
+    <nav id="mobile-nav">
+        <h3>Navigation</h3>
+        <ul>
+            <li class="mnav-group">Notation &amp; Preliminaries</li>
+            <li><a href="#a1-1"><span class="sb-nav-num">A13.1</span> Power Set</a></li>
+<li><a href="#a1-2"><span class="sb-nav-num">A13.2</span> Set of Functions</a></li>
+<li><a href="#a1-3"><span class="sb-nav-num">A13.3</span> Real‑Valued Function Space</a></li>
+<li><a href="#a1-4"><span class="sb-nav-num">A13.4</span> Cardinality of a Finite Set</a></li>
+<li><a href="#a1-5"><span class="sb-nav-num">A13.5</span> Indicator Function</a></li>
+<li><a href="#a1-6"><span class="sb-nav-num">A13.6</span> Euclidean Space and Coordinate Notation</a></li>
+<li><a href="#a1-7"><span class="sb-nav-num">A13.7</span> Points, Vectors, and the Affine Viewpoint</a></li>
+<li><a href="#a1-8"><span class="sb-nav-num">A13.8</span> Zero Vector, Ones Vector, and Identity Matrix</a></li>
+<li><a href="#a1-9"><span class="sb-nav-num">A13.9</span> Canonical Basis</a></li>
+<li><a href="#a1-10"><span class="sb-nav-num">A13.10</span> Euclidean Norm (ℓ2Norm)</a></li>
+<li><a href="#a1-11"><span class="sb-nav-num">A13.11</span> ℓpNorm forp ≥ 1</a></li>
+<li><a href="#a1-12"><span class="sb-nav-num">A13.12</span> ℓpfor0 < p < 1and the ℓ0"Norm"</a></li>
+<li><a href="#a1-13"><span class="sb-nav-num">A13.13</span> Norm Notation Conventions</a></li>
+<li><a href="#a1-14"><span class="sb-nav-num">A13.14</span> Matrix Spaces</a></li>
+<li><a href="#a1-15"><span class="sb-nav-num">A13.15</span> Matrix Construction from Column Vectors</a></li>
+<li><a href="#a1-16"><span class="sb-nav-num">A13.16</span> Matrix Entries, Rows, and Columns Notation</a></li>
+<li><a href="#a1-17"><span class="sb-nav-num">A13.17</span> Operator Norm of a Matrix</a></li>
+<li><a href="#a1-18"><span class="sb-nav-num">A13.18</span> Symmetric, PSD, and PD Matrices</a></li>
+<li><a href="#a1-19"><span class="sb-nav-num">A13.19</span> Orthogonal and Rotation Matrices</a></li>
+<li><a href="#a1-20"><span class="sb-nav-num">A13.20</span> Vector Space (Definition)</a></li>
+<li><a href="#a1-21"><span class="sb-nav-num">A13.21</span> Subspace</a></li>
+<li><a href="#a1-22"><span class="sb-nav-num">A13.22</span> Sum of Subspaces</a></li>
+<li><a href="#a1-23"><span class="sb-nav-num">A13.23</span> Theorem — Intersection of Subspaces is a Subspace</a></li>
+<li><a href="#a1-24"><span class="sb-nav-num">A13.24</span> Direct Sum</a></li>
+<li><a href="#a1-25"><span class="sb-nav-num">A13.25</span> Linear Combination</a></li>
+<li><a href="#a1-26"><span class="sb-nav-num">A13.26</span> Span</a></li>
+<li><a href="#a1-27"><span class="sb-nav-num">A13.27</span> Theorem — Span is the Smallest Containing Subspace</a></li>
+<li><a href="#a1-28"><span class="sb-nav-num">A13.28</span> Linear Independence</a></li>
+<li><a href="#a1-29"><span class="sb-nav-num">A13.29</span> Lemma — Linear Dependence Characterization</a></li>
+<li><a href="#a1-30"><span class="sb-nav-num">A13.30</span> Steinitz Exchange Lemma</a></li>
+<li><a href="#a1-31"><span class="sb-nav-num">A13.31</span> Basis</a></li>
+<li><a href="#a1-32"><span class="sb-nav-num">A13.32</span> Theorem — Every Finitely Spanned Vector Space Has a Basis</a></li>
+<li><a href="#a1-33"><span class="sb-nav-num">A13.33</span> Theorem — All Bases of V Have the Same Cardinality</a></li>
+<li><a href="#a1-34"><span class="sb-nav-num">A13.34</span> Dimension</a></li>
+<li><a href="#a1-35"><span class="sb-nav-num">A13.35</span> Theorem — Dimension Formula</a></li>
+<li><a href="#a1-36"><span class="sb-nav-num">A13.36</span> Coordinate Vector</a></li>
+<li><a href="#a1-37"><span class="sb-nav-num">A13.37</span> Change‑of‑Basis Matrix</a></li>
+<li><a href="#a1-38"><span class="sb-nav-num">A13.38</span> Theorem — Dimension Bounds for Subspaces</a></li>
+<li><a href="#a1-39"><span class="sb-nav-num">A13.39</span> Linear Transformation (Linear Map)</a></li>
+<li><a href="#a1-40"><span class="sb-nav-num">A13.40</span> Lemma — Linear Maps Preserve the Zero Vector</a></li>
+<li><a href="#a1-41"><span class="sb-nav-num">A13.41</span> Theorem — A Linear Map is Determined by its Action on a Basis</a></li>
+<li><a href="#a1-42"><span class="sb-nav-num">A13.42</span> Kernel (Null Space)</a></li>
+<li><a href="#a1-43"><span class="sb-nav-num">A13.43</span> Image (Range)</a></li>
+<li><a href="#a1-44"><span class="sb-nav-num">A13.44</span> Theorem — Injectivity ⟺ Trivial Kernel</a></li>
+<li><a href="#a1-45"><span class="sb-nav-num">A13.45</span> Rank–Nullity Theorem</a></li>
+<li><a href="#a1-46"><span class="sb-nav-num">A13.46</span> Isomorphism</a></li>
+<li><a href="#a1-47"><span class="sb-nav-num">A13.47</span> Theorem — Classification of Finite‑Dimensional Vector Spaces</a></li>
+<li><a href="#a1-48"><span class="sb-nav-num">A13.48</span> Matrix Representation of a Linear Map</a></li>
+<li><a href="#a1-49"><span class="sb-nav-num">A13.49</span> Matrix–Vector Product</a></li>
+<li><a href="#a1-50"><span class="sb-nav-num">A13.50</span> Matrix Addition and Scalar Multiplication</a></li>
+<li><a href="#a1-51"><span class="sb-nav-num">A13.51</span> Matrix Multiplication</a></li>
+<li><a href="#a1-52"><span class="sb-nav-num">A13.52</span> Theorem — Composition of Linear Maps ⟺ Matrix Multiplication</a></li>
+<li><a href="#a1-53"><span class="sb-nav-num">A13.53</span> Properties of Matrix Multiplication</a></li>
+<li><a href="#a1-54"><span class="sb-nav-num">A13.54</span> Transpose</a></li>
+<li><a href="#a1-55"><span class="sb-nav-num">A13.55</span> Trace</a></li>
+<li><a href="#a1-56"><span class="sb-nav-num">A13.56</span> Trace Identity for Quadratic Forms</a></li>
+<li><a href="#a1-57"><span class="sb-nav-num">A13.57</span> Invertible Matrix</a></li>
+<li><a href="#a1-58"><span class="sb-nav-num">A13.58</span> Theorem — Equivalent Characterizations of Invertibility</a></li>
+<li><a href="#a1-59"><span class="sb-nav-num">A13.59</span> Determinant (Axiomatic Definition)</a></li>
+<li><a href="#a1-60"><span class="sb-nav-num">A13.60</span> Cofactor (Laplace) Expansion</a></li>
+<li><a href="#a1-61"><span class="sb-nav-num">A13.61</span> Theorem — Multiplicativity of the Determinant</a></li>
+<li><a href="#a1-62"><span class="sb-nav-num">A13.62</span> Determinant of the Transpose</a></li>
+<li><a href="#a1-63"><span class="sb-nav-num">A13.63</span> Determinant of a Triangular Matrix</a></li>
+<li><a href="#a1-64"><span class="sb-nav-num">A13.64</span> Geometric Interpretation — Signed Volume</a></li>
+<li><a href="#a1-65"><span class="sb-nav-num">A13.65</span> Theorem — det(A) ≠ 0 ⟺ A Invertible</a></li>
+<li><a href="#a1-66"><span class="sb-nav-num">A13.66</span> Determinant of Block‑Triangular Matrices</a></li>
+<li><a href="#a1-67"><span class="sb-nav-num">A13.67</span> Determinant of an Orthogonal Matrix</a></li>
+<li><a href="#a1-68"><span class="sb-nav-num">A13.68</span> Inner Product</a></li>
+<li><a href="#a1-69"><span class="sb-nav-num">A13.69</span> Cauchy–Schwarz Inequality</a></li>
+<li><a href="#a1-70"><span class="sb-nav-num">A13.70</span> Angle Between Two Vectors / Cosine Similarity</a></li>
+<li><a href="#a1-71"><span class="sb-nav-num">A13.71</span> Orthogonality</a></li>
+<li><a href="#a1-72"><span class="sb-nav-num">A13.72</span> Pythagorean Theorem (Vector Form)</a></li>
+<li><a href="#a1-73"><span class="sb-nav-num">A13.73</span> Theorem — Orthogonal Non‑zero Vectors are Linearly Independent</a></li>
+<li><a href="#a1-74"><span class="sb-nav-num">A13.74</span> Orthonormal Basis</a></li>
+<li><a href="#a1-75"><span class="sb-nav-num">A13.75</span> Theorem — Gram–Schmidt Orthogonalization</a></li>
+<li><a href="#a1-76"><span class="sb-nav-num">A13.76</span> Orthogonal Complement</a></li>
+<li><a href="#a1-77"><span class="sb-nav-num">A13.77</span> Orthogonal Projection Theorem</a></li>
+<li><a href="#a1-78"><span class="sb-nav-num">A13.78</span> Projection Matrix</a></li>
+<li><a href="#a1-79"><span class="sb-nav-num">A13.79</span> Bessel's Inequality</a></li>
+<li><a href="#a1-80"><span class="sb-nav-num">A13.80</span> Parseval's Identity</a></li>
+<li><a href="#a1-81"><span class="sb-nav-num">A13.81</span> Eigenvalue and Eigenvector</a></li>
+<li><a href="#a1-82"><span class="sb-nav-num">A13.82</span> Eigenspace</a></li>
+<li><a href="#a1-83"><span class="sb-nav-num">A13.83</span> Characteristic Polynomial</a></li>
+<li><a href="#a1-84"><span class="sb-nav-num">A13.84</span> Theorem — Existence of Eigenvalues (Fundamental Theorem of Algebra)</a></li>
+<li><a href="#a1-85"><span class="sb-nav-num">A13.85</span> Eigenvalues of a Triangular Matrix</a></li>
+<li><a href="#a1-86"><span class="sb-nav-num">A13.86</span> Theorem — Trace and Determinant via Eigenvalues</a></li>
+<li><a href="#a1-87"><span class="sb-nav-num">A13.87</span> Theorem — Eigenvectors of Distinct Eigenvalues are Linearly Independent</a></li>
+<li><a href="#a1-88"><span class="sb-nav-num">A13.88</span> Diagonalizable Matrix</a></li>
+<li><a href="#a1-89"><span class="sb-nav-num">A13.89</span> Theorem — Criterion for Diagonalizability</a></li>
+<li><a href="#a1-90"><span class="sb-nav-num">A13.90</span> Matrix Powers via Diagonalization</a></li>
+<li><a href="#a1-91"><span class="sb-nav-num">A13.91</span> Spectral Theorem for Symmetric Matrices</a></li>
+<li><a href="#a1-92"><span class="sb-nav-num">A13.92</span> Proof Sketch — Spectral Theorem</a></li>
+<li><a href="#a1-93"><span class="sb-nav-num">A13.93</span> Theorem — Eigenvalue Test for PSD / PD Matrices</a></li>
+<li><a href="#a1-94"><span class="sb-nav-num">A13.94</span> Rayleigh Quotient and the Variational Characterization of Eigenvalues</a></li>
+<li><a href="#a1-95"><span class="sb-nav-num">A13.95</span> Theorem — Operator Norm of a Symmetric Matrix</a></li>
+<li><a href="#a1-96"><span class="sb-nav-num">A13.96</span> Singular Value Decomposition (SVD)</a></li>
+<li><a href="#a1-97"><span class="sb-nav-num">A13.97</span> Theorem — Existence of the SVD and Its Connection to Eigendecomposition</a></li>
+<li><a href="#a1-98"><span class="sb-nav-num">A13.98</span> SVD and the Four Fundamental Subspaces</a></li>
+<li><a href="#a1-99"><span class="sb-nav-num">A13.99</span> Eckart–Young Theorem — Optimal Low‑Rank Approximation</a></li>
+<li><a href="#a1-100"><span class="sb-nav-num">A13.100</span> Frobenius Norm</a></li>
+<li><a href="#a1-101"><span class="sb-nav-num">A13.101</span> Moore–Penrose Pseudoinverse</a></li>
+<li><a href="#a1-102"><span class="sb-nav-num">A13.102</span> Quadratic Form (Recap and Diagonal Form)</a></li>
+<li><a href="#a1-103"><span class="sb-nav-num">A13.103</span> Condition Number</a></li>
+<li><a href="#a1-104"><span class="sb-nav-num">A13.104</span> Gradient of a Scalar Function</a></li>
+<li><a href="#a1-105"><span class="sb-nav-num">A13.105</span> Standard Gradient Identities</a></li>
+<li><a href="#a1-106"><span class="sb-nav-num">A13.106</span> Jacobian Matrix</a></li>
+<li><a href="#a1-107"><span class="sb-nav-num">A13.107</span> Chain Rule (Jacobian Form)</a></li>
+<li><a href="#a1-108"><span class="sb-nav-num">A13.108</span> Hessian Matrix</a></li>
+<li><a href="#a1-109"><span class="sb-nav-num">A13.109</span> Second‑Order Taylor Expansion</a></li>
+<li><a href="#a1-110"><span class="sb-nav-num">A13.110</span> Theorem — Second‑Order Optimality Conditions</a></li>
+<li><a href="#a1-111"><span class="sb-nav-num">A13.111</span> Convexity via the Hessian</a></li>
+<li><a href="#a1-112"><span class="sb-nav-num">A13.112</span> Covariance Matrix</a></li>
+<li><a href="#a1-113"><span class="sb-nav-num">A13.113</span> Principal Component Analysis — Variational Formulation</a></li>
+<li><a href="#a1-114"><span class="sb-nav-num">A13.114</span> Theorem — PCA Solves an Eigenvalue Problem</a></li>
+<li><a href="#a1-115"><span class="sb-nav-num">A13.115</span> PCA via the SVD of the Data Matrix</a></li>
+<li><a href="#a1-116"><span class="sb-nav-num">A13.116</span> Theorem — Reconstruction Error of PCA</a></li>
+<li><a href="#a1-117"><span class="sb-nav-num">A13.117</span> Whitening Transformation</a></li>
+<li><a href="#a1-118"><span class="sb-nav-num">A13.118</span> Mahalanobis Distance</a></li>
+<li><a href="#a1-119"><span class="sb-nav-num">A13.119</span> The A‑Norm Induced by a PD Matrix</a></li>
+<li><a href="#a1-120"><span class="sb-nav-num">A13.120</span> Linear Least Squares — Problem Statement</a></li>
+<li><a href="#a1-121"><span class="sb-nav-num">A13.121</span> Theorem — The Normal Equations</a></li>
+<li><a href="#a1-122"><span class="sb-nav-num">A13.122</span> Theorem — Uniqueness and the Closed‑Form Solution</a></li>
+<li><a href="#a1-123"><span class="sb-nav-num">A13.123</span> Ridge Regression (ℓ² Regularization)</a></li>
+<li><a href="#a1-124"><span class="sb-nav-num">A13.124</span> Shrinkage in the Eigenbasis</a></li>
+<li><a href="#a1-125"><span class="sb-nav-num">A13.125</span> Gradient Descent on a Quadratic Objective</a></li>
+<li><a href="#a1-126"><span class="sb-nav-num">A13.126</span> Theorem — Convergence Rate of Gradient Descent on Quadratics</a></li>
+<li><a href="#a1-127"><span class="sb-nav-num">A13.127</span> Fisher's Linear Discriminant Direction</a></li>
+<li><a href="#a1-128"><span class="sb-nav-num">A13.128</span> Generalized Eigenvalue Problem</a></li>
+<li><a href="#a1-129"><span class="sb-nav-num">A13.129</span> Submultiplicativity of the Operator Norm</a></li>
+<li><a href="#a1-130"><span class="sb-nav-num">A13.130</span> Closing Note — How These Pieces Fit Together</a></li>
+        </ul>
+    </nav>
+
+    <script>
+        const html = document.documentElement;
+        const btn = document.getElementById('themeToggle');
+        const lbl = document.getElementById('toggle-label-text');
+
+        const saved = localStorage.getItem('la-theme');
+        if (saved) { html.setAttribute('data-theme', saved);
+            syncUI(); }
+
+        btn.addEventListener('click', () => {
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('la-theme', next);
+            syncUI();
+        });
+
+        function syncUI() {
+            const isDark = html.getAttribute('data-theme') === 'dark';
+            lbl.textContent = isDark ? 'Dark' : 'Light';
+            btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+            btn.setAttribute('aria-checked', isDark ? 'true' : 'false');
+        }
+
+        // ── MOBILE NAV ──
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+        const navOverlay = document.getElementById('nav-overlay');
+
+        function openNav() {
+            mobileNav.classList.add('open');
+            navOverlay.style.display = 'block';
+            hamburgerBtn.style.display = 'none';
+        }
+
+        function closeNav() {
+            mobileNav.classList.remove('open');
+            navOverlay.style.display = 'none';
+            hamburgerBtn.style.display = 'block';
+        }
+
+        hamburgerBtn.addEventListener('click', openNav);
+        navOverlay.addEventListener('click', closeNav);
+
+        const mobileNavLinks = mobileNav.querySelectorAll('a');
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                closeNav();
+            });
+        });
+    </script>
+</body>
+</html>

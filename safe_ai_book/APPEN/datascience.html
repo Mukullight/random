@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appendix A7 · Introduction to Data Science</title>
+    <meta name="description" content="A structured reference covering kinds of data, sampling, cleaning, joins, summaries, plots, estimation, experiments, causal inference, validation, monitoring, privacy, fairness and reproducibility, with definitions, formulas and short tested listings.">
+    <meta name="claude:search" content="Appendix A7 of the book Building Safe Superintelligence: Introduction to Data Science. A structured reference covering kinds of data, sampling, cleaning, joins, summaries, plots, estimation, experiments, causal inference, validation, monitoring, privacy, fairness and reproducibility, with definitions, formulas and short tested listings.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Source+Sans+3:wght@300;400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true } };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+    <style>
+        [data-theme="light"] {
+            --paper: #f7f4ec;
+            --paper2: #eae6db;
+            --paper3: #dedad0;
+            --ink: #080706;
+            --ink2: #1c1a14;
+            --ink3: #3e3830;
+            --ink4: #736c62;
+            --ink5: #b0a99f;
+            --rule: rgba(8, 7, 6, 0.20);
+            --rule2: rgba(8, 7, 6, 0.11);
+            --rule3: rgba(8, 7, 6, 0.06);
+            --crimson: #7d5c00;
+            --crimson2: #594100;
+            --crimson-lo: rgba(125, 92, 0, 0.07);
+            --hover-lo: rgba(8, 7, 6, 0.05);
+            --gold: #513d08;
+            --gold-lo: rgba(81, 61, 8, 0.09);
+            --teal: #0a2d3d;
+            --fm-bg: #080706;
+            --fm-rule: #7d5c00;
+            --fm-accent: #c79a1c;
+            --fm-text: #ffffff;
+            --fm-muted: rgba(255, 255, 255, 0.45);
+            --fm-border: rgba(255, 255, 255, 0.11);
+            --toggle-bg: rgba(255, 255, 255, 0.10);
+            --toggle-ico: rgba(255, 255, 255, 0.60);
+            --section-bg: rgba(8, 7, 6, 0.04);
+            --section-border: rgba(8, 7, 6, 0.16);
+            --section-num: rgba(125, 92, 0, 0.65);
+            --callout-bg: rgba(125, 92, 0, 0.04);
+            --callout-border: rgba(125, 92, 0, 0.22);
+            --eq-bg: rgba(8, 7, 6, 0.025);
+            --eq-border: rgba(8, 7, 6, 0.13);
+            --tag-available-bg: rgba(125, 92, 0, 0.09);
+            --tag-available-border: rgba(125, 92, 0, 0.26);
+            --tag-available-color: #7d5c00;
+            --tag-draft-bg: rgba(81, 61, 8, 0.09);
+            --tag-draft-border: rgba(81, 61, 8, 0.24);
+            --tag-draft-color: #513d08;
+        }
+        [data-theme="dark"] {
+            --paper: #0a0c0a;
+            --paper2: #131512;
+            --paper3: #1c1f1a;
+            --ink: #ece8da;
+            --ink2: #d2cebe;
+            --ink3: #a8a394;
+            --ink4: #6e6a5e;
+            --ink5: #383530;
+            --rule: rgba(236, 232, 218, 0.18);
+            --rule2: rgba(236, 232, 218, 0.10);
+            --rule3: rgba(236, 232, 218, 0.05);
+            --crimson: #e0bd4a;
+            --crimson2: #ecd17c;
+            --crimson-lo: rgba(224, 189, 74, 0.12);
+            --hover-lo: rgba(236, 232, 218, 0.05);
+            --gold: #d4aa55;
+            --gold-lo: rgba(212, 170, 85, 0.11);
+            --teal: #5ab0cc;
+            --fm-bg: #060806;
+            --fm-rule: #80640f;
+            --fm-accent: #e0bd4a;
+            --fm-text: #ece8da;
+            --fm-muted: rgba(236, 232, 218, 0.42);
+            --fm-border: rgba(236, 232, 218, 0.10);
+            --toggle-bg: rgba(236, 232, 218, 0.10);
+            --toggle-ico: rgba(236, 232, 218, 0.60);
+            --section-bg: rgba(236, 232, 218, 0.04);
+            --section-border: rgba(236, 232, 218, 0.12);
+            --section-num: rgba(224, 189, 74, 0.70);
+            --callout-bg: rgba(224, 189, 74, 0.06);
+            --callout-border: rgba(224, 189, 74, 0.25);
+            --eq-bg: rgba(236, 232, 218, 0.025);
+            --eq-border: rgba(236, 232, 218, 0.11);
+            --tag-available-bg: rgba(224, 189, 74, 0.12);
+            --tag-available-border: rgba(224, 189, 74, 0.30);
+            --tag-available-color: #e0bd4a;
+            --tag-draft-bg: rgba(212, 170, 85, 0.11);
+            --tag-draft-border: rgba(212, 170, 85, 0.28);
+            --tag-draft-color: #d4aa55;
+        }
+        *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;font-size:16px}
+        body{background:var(--paper);color:var(--ink);font-family:'EB Garamond',Georgia,'Times New Roman',serif;overflow-x:hidden;line-height:1.6;transition:background .22s ease,color .22s ease;max-width:100vw}
+        ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--paper2)}::-webkit-scrollbar-thumb{background:var(--ink5)}
+        .frontmatter{background:var(--fm-bg);color:var(--fm-text);position:relative;overflow:hidden;max-width:100vw}
+        .frontmatter::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 6px,rgba(255,255,255,0.012) 6px,rgba(255,255,255,0.012) 7px);pointer-events:none}
+        .fm-rule-top{height:3px;background:var(--fm-rule)}
+        .fm-series-bar{border-bottom:1px solid var(--fm-border);padding:.55rem 3rem;display:flex;justify-content:space-between;align-items:center;font-family:'Source Sans 3',sans-serif;font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.58);flex-wrap:wrap;gap:.4rem}
+        .fm-body{max-width:1080px;margin:0 auto;padding:3.5rem 3rem 3rem;display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:end;position:relative}
+        .fm-eyebrow{font-family:'Source Sans 3',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--fm-accent);margin-bottom:1.1rem}
+        .fm-title{font-family:'EB Garamond',Georgia,serif;font-size:clamp(2.2rem,4.6vw,3.6rem);font-weight:500;font-style:italic;line-height:1.06;letter-spacing:-.015em;color:var(--fm-text);margin-bottom:.85rem;overflow-wrap:break-word;word-break:break-word}
+        .fm-title em{font-style:normal;font-weight:400;color:var(--fm-muted)}
+        .fm-subtitle{font-family:'Source Sans 3',sans-serif;font-size:.9rem;font-weight:300;color:rgba(255,255,255,.62);line-height:1.75;max-width:60ch}
+        .fm-meta{display:flex;flex-direction:column;gap:.85rem;font-family:'Source Code Pro',monospace;font-size:.62rem;min-width:200px;border-left:1px solid var(--fm-border);padding-left:2rem}
+        .fm-meta-row{display:flex;flex-direction:column;gap:.15rem}
+        .fm-meta-label{color:rgba(255,255,255,.40);letter-spacing:.16em;text-transform:uppercase;font-size:.52rem}
+        .fm-meta-value{color:rgba(255,255,255,.90);overflow-wrap:break-word}
+        .fm-rule-bot{height:1px;background:var(--fm-border);margin:0 3rem}
+        .fm-folio-bar{padding:.55rem 3rem;display:flex;justify-content:space-between;font-family:'Source Code Pro',monospace;font-size:.58rem;color:rgba(255,255,255,.38);letter-spacing:.08em;flex-wrap:wrap;gap:.4rem}
+        .theme-toggle{position:absolute;top:0;right:0;padding:.9rem 3rem 0 0;display:flex;align-items:center;gap:.55rem;z-index:10}
+        .toggle-label{font-family:'Source Sans 3',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--fm-muted);user-select:none}
+        .toggle-btn{width:40px;height:20px;background:var(--toggle-bg);border:1px solid rgba(255,255,255,.14);border-radius:10px;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+        .toggle-btn::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.7);transition:transform .22s cubic-bezier(.4,0,.2,1)}
+        [data-theme="dark"] .toggle-btn::after{transform:translateX(20px)}[data-theme="dark"] .toggle-btn{background:rgba(255,255,255,.12)}
+        .page{max-width:1080px;margin:0 auto;padding:0 3rem 6rem;display:grid;grid-template-columns:1fr 268px;gap:5rem;align-items:start}
+        .content{padding-top:3.5rem;max-width:100%;min-width:0}
+        .breadcrumb{display:flex;align-items:center;gap:.55rem;margin-bottom:2rem;font-family:'Source Sans 3',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink4);flex-wrap:wrap;overflow-wrap:break-word}
+        .breadcrumb a{color:var(--crimson);text-decoration:none}.breadcrumb a:hover{color:var(--crimson2);text-decoration:underline}
+        .breadcrumb .sep{color:var(--ink5);font-weight:400}.breadcrumb .current{color:var(--ink2)}
+        .ml-tag{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:.52rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(10,45,61,0.10);color:var(--teal);border:1px solid rgba(10,45,61,0.22);border-radius:3px;padding:.15rem .45rem;margin-left:.6rem;vertical-align:middle;flex-shrink:0}
+        [data-theme="dark"] .ml-tag{background:rgba(90,176,204,0.12);color:var(--teal);border-color:rgba(90,176,204,0.28)}
+        .mt-tag{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:.52rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--gold-lo);color:var(--gold);border:1px solid var(--tag-draft-border);border-radius:3px;padding:.15rem .45rem;margin-left:.6rem;vertical-align:middle;flex-shrink:0}
+        .section-block{margin-bottom:3rem;scroll-margin-top:2rem;max-width:100%}
+        .section-heading{display:flex;align-items:baseline;gap:1rem;margin-bottom:1rem;padding-bottom:.55rem;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+        .section-num-large{font-family:'Source Code Pro',monospace;font-size:1.05rem;font-weight:500;color:var(--crimson);letter-spacing:.04em;flex-shrink:0;min-width:3.6rem}
+        .section-title-large{font-family:'EB Garamond',Georgia,serif;font-size:1.6rem;font-weight:500;color:var(--ink);line-height:1.2;overflow-wrap:break-word}
+        .section-body{font-family:'Source Sans 3',sans-serif;font-size:.88rem;font-weight:400;color:var(--ink2);line-height:1.85;overflow-wrap:break-word;word-break:break-word}
+        .section-body p{margin-bottom:1rem}.section-body strong{color:var(--ink);font-weight:600}
+        .section-body ol,.section-body ul{margin:.6rem 0 1.2rem 1.5rem}.section-body ol li,.section-body ul li{margin-bottom:.45rem;padding-left:.3rem}
+        .intro-note{background:var(--callout-bg);border-left:3px solid var(--callout-border);padding:1.1rem 1.4rem;margin-bottom:2.6rem;font-family:'Source Sans 3',sans-serif;font-size:.84rem;color:var(--ink2);line-height:1.8;border-radius:0 6px 6px 0;overflow-wrap:break-word}
+        .intro-note strong{color:var(--crimson);font-weight:600}
+        .equation-block{background:var(--eq-bg);border:1px solid var(--eq-border);border-radius:5px;padding:1.1rem 1.3rem;margin:1rem 0 1.2rem;font-family:'STIX Two Math','Latin Modern Math','Cambria Math',serif;font-size:.94rem;font-weight:400;font-style:italic;color:var(--ink);overflow-x:auto;overflow-y:hidden;line-height:1.95;letter-spacing:.02em;max-width:100%}
+        .equation-block.multiline{white-space:normal;line-height:2.2;overflow-x:visible;word-break:break-word}
+        .var-def-list{list-style:none;margin:.6rem 0 1.4rem;border-top:1px solid var(--rule3);max-width:100%}
+        .var-def-item{display:flex;gap:.75rem;padding:.38rem 0;border-bottom:1px solid var(--rule3);font-family:'Source Sans 3',sans-serif;font-size:.78rem;font-weight:400;color:var(--ink3);line-height:1.55;align-items:baseline;flex-wrap:wrap}
+        .var-symbol{font-family:'STIX Two Math','Latin Modern Math','Cambria Math',serif;font-weight:500;font-style:italic;color:var(--crimson);min-width:4.6rem;flex-shrink:0;font-size:.82rem;letter-spacing:.03em;text-align:right;overflow-wrap:break-word}
+        .var-desc{flex:1;color:var(--ink2);min-width:0;overflow-wrap:break-word}
+        .conceptual-note{font-family:'Source Sans 3',sans-serif;font-size:.72rem;font-weight:400;color:var(--ink4);font-style:italic;margin-top:.5rem;padding:.4rem .6rem;background:var(--section-bg);border-radius:3px;display:inline-block;max-width:100%;overflow-wrap:break-word}
+        
+        .ml-divider {
+    margin: 1.5rem 0 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ml-divider-line {
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+    min-width: 0;               /* allows line to collapse to zero if label takes space */
+}
+
+.ml-divider-label {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    
+    /* --- Changes for fluid text --- */
+    white-space: normal;        /* remove nowrap → allows line breaks */
+    flex-shrink: 1;            /* allow label to shrink when space is tight */
+    overflow-wrap: break-word; /* break long words if necessary (safety) */
+}
+        
+        .sidebar{padding-top:3.5rem;overflow-y:auto;max-height:100vh;position:sticky;top:0}
+        .sb-section{margin-bottom:2.6rem;max-width:100%}
+        .sb-heading{font-family:'Source Sans 3',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin-bottom:.9rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule);overflow-wrap:break-word}
+        .sb-body{font-family:'Source Sans 3',sans-serif;font-size:.82rem;color:var(--ink3);line-height:1.75;overflow-wrap:break-word}
+        .sb-body p{margin-bottom:.65rem}.sb-body strong{color:var(--ink2);font-weight:600}
+        .sb-nav-list{list-style:none;display:flex;flex-direction:column;max-width:100%}
+        .sb-nav-list li{border-bottom:1px solid var(--rule3)}
+        .sb-nav-list a{display:block;padding:.55rem 0;font-family:'Source Sans 3',sans-serif;font-size:.78rem;font-weight:400;color:var(--ink3);text-decoration:none;transition:color .16s;overflow-wrap:break-word;word-break:break-word;line-height:1.5}
+        .sb-nav-list a:hover{color:var(--crimson)}
+        .sb-nav-list a.ml-nav{color:var(--teal)}
+        .sb-nav-list a.ml-nav:hover{opacity:.75}
+        .sb-nav-num{font-family:'Source Code Pro',monospace;font-size:.6rem;color:var(--crimson);margin-right:.4rem}
+        .sb-nav-num.ml{color:var(--teal)}
+        .sb-nav-sub{font-family:'Source Sans 3',sans-serif;font-size:.56rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);padding:.7rem 0 .2rem;border-bottom:1px solid var(--rule2)}
+        footer{background:var(--paper2);border-top:2px solid var(--ink);max-width:100vw}
+        .ft-inner{max-width:1080px;margin:0 auto;padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+        .ft-title{font-family:'EB Garamond',serif;font-style:italic;font-size:1rem;color:var(--ink2);overflow-wrap:break-word}
+        .ft-right{font-family:'Source Sans 3',sans-serif;font-size:.68rem;color:var(--ink4);letter-spacing:.04em;overflow-wrap:break-word}
+        #hamburger-btn{display:none;position:fixed;top:15px;left:15px;z-index:1001;background:#333;color:white;border:none;font-size:24px;padding:8px 12px;border-radius:5px;cursor:pointer}
+        #mobile-nav{display:none;position:fixed;top:0;left:0;height:100%;width:280px;max-width:80vw;background:#f5f5f5;box-shadow:2px 0 10px rgba(0,0,0,.3);z-index:1000;overflow-y:auto;padding:20px;transition:transform .3s ease;transform:translateX(-100%)}
+        [data-theme="dark"] #mobile-nav{background:#161814;color:#ece8da}[data-theme="dark"] #mobile-nav a{color:#e0bd4a}
+        #mobile-nav.open{transform:translateX(0)}
+        #mobile-nav h3{margin-top:0;color:#333;font-family:'Source Sans 3',sans-serif;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem}[data-theme="dark"] #mobile-nav h3{color:#ece8da}
+        #mobile-nav ul{list-style:none;padding:0;margin:0}#mobile-nav li{margin:5px 0}
+        #mobile-nav a{text-decoration:none;color:#7d5c00;font-size:15px;font-family:'Source Sans 3',sans-serif;display:block;padding:.35rem 0}#mobile-nav a:hover{text-decoration:underline}
+        #mobile-nav .mn-sub{font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0a2d3d;padding:.7rem 0 .1rem;display:block}
+        [data-theme="dark"] #mobile-nav .mn-sub{color:#5ab0cc}
+        #nav-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.4);z-index:999}
+        @media (max-width:768px){#hamburger-btn{display:block}#mobile-nav{display:block}}
+        @media(max-width:820px){.page{grid-template-columns:1fr;gap:0}.sidebar{border-top:2px solid var(--ink);padding-top:2.5rem;max-width:100%;max-height:none;position:static}.var-symbol{min-width:3.8rem;font-size:.74rem}.equation-block{font-size:.84rem;padding:.95rem 1rem}.sb-nav-list a{font-size:.82rem;padding:.6rem 0}}
+        @media(max-width:680px){.page{padding:0 1.5rem 4rem}.fm-body{grid-template-columns:1fr;gap:1.5rem;padding:2.5rem 1.5rem 2rem}.fm-meta{border-left:none;border-top:1px solid var(--fm-border);padding-left:0;padding-top:1.25rem;min-width:0}.fm-rule-bot{margin:0 1.5rem}.fm-folio-bar{padding:.55rem 1.5rem}.fm-series-bar{padding:.55rem 1.5rem;font-size:.58rem;letter-spacing:.14em}.ft-inner{padding:1.2rem 1.5rem;flex-direction:column;align-items:flex-start;gap:.4rem}.theme-toggle{padding:.7rem 1.5rem 0 0}.section-num-large{min-width:2.8rem;font-size:.9rem}.section-title-large{font-size:1.3rem}.equation-block{font-size:.78rem;padding:.8rem .75rem}.equation-block.multiline{white-space:normal}.var-symbol{min-width:3.2rem;font-size:.7rem;text-align:left}.var-def-item{gap:.4rem}.sb-nav-list a{font-size:.8rem;padding:.55rem 0;line-height:1.5}.sb-heading{font-size:.58rem;letter-spacing:.16em}.breadcrumb{font-size:.58rem;letter-spacing:.08em;gap:.35rem}}
+        @media(max-width:400px){.page{padding:0 1rem 3rem}.fm-body{padding:2rem 1rem 1.5rem}.fm-rule-bot{margin:0 1rem}.fm-folio-bar{padding:.45rem 1rem}.fm-series-bar{padding:.45rem 1rem;font-size:.52rem;letter-spacing:.1em}.theme-toggle{padding:.5rem 1rem 0 0}.ft-inner{padding:1rem 1rem}.section-num-large{min-width:2.2rem;font-size:.78rem}.section-title-large{font-size:1.15rem}.equation-block{font-size:.72rem;padding:.65rem .6rem;border-radius:3px}.var-symbol{min-width:2.6rem;font-size:.66rem;text-align:left}.var-desc{font-size:.72rem}.sb-nav-list a{font-size:.76rem;padding:.5rem 0}.breadcrumb{font-size:.54rem;letter-spacing:.04em}.intro-note{padding:.85rem 1rem;font-size:.76rem}}
+        @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+        .sb-nav-num,.section-num-large{font-variant-numeric:tabular-nums}
+        .section-body a,.intro-note a,.sb-body a{color:var(--crimson);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+        .section-body a:hover,.intro-note a:hover,.sb-body a:hover{color:var(--crimson2)}
+        .theorem-box{background:var(--callout-bg);border:1px solid var(--callout-border);border-radius:5px;padding:1rem 1.3rem .2rem;margin:1rem 0 1.2rem}
+        .section-body code{font-family:'Source Code Pro',monospace;font-size:.92em;color:var(--ink);overflow-wrap:anywhere}
+        pre.listing{background:var(--eq-bg);border:1px solid var(--eq-border);border-left:3px solid var(--crimson);border-radius:5px;padding:.95rem 1.1rem;margin:1rem 0 1.2rem;overflow-x:auto;max-width:100%;font-family:'Source Code Pro',monospace;font-size:.76rem;line-height:1.65;color:var(--ink);tab-size:4;white-space:pre;word-break:normal;overflow-wrap:normal}
+        pre.listing code{font-size:1em;overflow-wrap:normal}pre.listing .k{color:var(--crimson);font-weight:500}pre.listing .s{color:var(--teal)}pre.listing .c{color:var(--ink4);font-style:italic}
+        pre.listing.out{border-left-color:var(--ink5);margin-top:-.7rem;background:var(--section-bg);color:var(--ink2)}
+        .table-wrap{overflow-x:auto;max-width:100%;margin:1rem 0 1.3rem}
+        table.comparison-table{border-collapse:collapse;width:100%;font-family:'Source Sans 3',sans-serif;font-size:.8rem;line-height:1.55;word-break:normal}
+        .comparison-table th{text-align:left;font-weight:600;color:var(--ink);border-bottom:1.5px solid var(--rule);padding:.45rem .7rem .45rem 0;vertical-align:bottom}
+        .comparison-table td{color:var(--ink2);border-bottom:1px solid var(--rule3);padding:.45rem .7rem .45rem 0;vertical-align:top;min-width:6.5rem}
+        #mobile-nav a .sb-nav-num{font-size:.72rem}
+    </style>
+</head>
+<body>
+    <div class="frontmatter">
+        <div class="fm-rule-top"></div>
+        <div class="fm-series-bar"><span>Data and Evidence Reference Series</span><span>From Raw Records to Decisions</span></div>
+        <div class="fm-body">
+            <div class="fm-left">
+                <div class="fm-eyebrow">Appendix A7 · Reference</div>
+                <h1 class="fm-title">Introduction to<br><em>Data Science</em></h1>
+                <p class="fm-subtitle">A structured reference covering kinds of data, sampling, cleaning, joins, summaries, plots, estimation, experiments, causal inference, validation, monitoring, privacy, fairness and reproducibility, with definitions, formulas and short tested listings.</p>
+            </div>
+            <div class="fm-meta">
+                <div class="fm-meta-row"><span class="fm-meta-label">Status</span><span class="fm-meta-value">Open Reference</span></div>
+                <div class="fm-meta-row"><span class="fm-meta-label">Sections</span><span class="fm-meta-value">39 Sections in 10 Parts</span></div>
+                <div class="fm-meta-row"><span class="fm-meta-label">Numbering</span><span class="fm-meta-value">A7.1 — A7.39</span></div>
+                <div class="fm-meta-row"><span class="fm-meta-label">Domain</span><span class="fm-meta-value">Data Handling · Inference · Experiments · Causality · Ethics</span></div>
+                <div class="fm-meta-row"><span class="fm-meta-label">Prerequisites</span><span class="fm-meta-value">Probability and Statistics (A3) · Programming (A6)</span></div>
+            </div>
+            <div class="theme-toggle"><span class="toggle-label" id="toggle-label-text">Light</span><button class="toggle-btn" id="themeToggle" aria-label="Switch to dark mode"></button></div>
+        </div>
+        <div class="fm-rule-bot"></div>
+        <div class="fm-folio-bar"><span>Introduction to Data Science</span><span>Definitions · Methods · Listings</span></div>
+    </div>
+    <div class="page">
+        <main class="content">
+            <div class="breadcrumb"><a href="../index.html">Book index</a><span class="sep">›</span><span>Appendix</span><span class="sep">›</span><span class="current">A7 Introduction to Data Science</span></div>
+            <div class="intro-note"><strong>Data science</strong> turns records of the world into claims about it. Most of its errors are not errors of calculation. They come from who was left out, how things were measured, what was compared with what, and how many comparisons were tried. This reference defines the ideas that guard against those errors and shows them in code. Every listing was run with Python 3.14, NumPy 2.5 and pandas 3.1, and the output shown is the real one. Numbering follows the appendix convention <strong>A7</strong>.</div>
+
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 1 · Questions and Data · A7.1–A7.4</span><div class="ml-divider-line"></div></div>
+<!-- A7.1 -->
+<div class="section-block" id="a7-1">
+<div class="section-heading"><span class="section-num-large">A7.1</span><h2 class="section-title-large">Kinds of Question</h2></div>
+<div class="section-body">
+<p>The question decides the method, so settle it first.</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Kind</th><th>Example</th><th>What it needs</th></tr></thead><tbody><tr><td>Descriptive</td><td>How many incidents were reported last year?</td><td>complete records</td></tr><tr><td>Exploratory</td><td>Do incidents differ by region?</td><td>honest reporting of what was tried</td></tr><tr><td>Inferential</td><td>Does the pattern hold beyond this sample?</td><td>a known sampling scheme</td></tr><tr><td>Predictive</td><td>Which site will report one next month?</td><td>past data that resemble the future</td></tr><tr><td>Causal</td><td>Would training reduce incidents?</td><td>an experiment or strong assumptions</td></tr><tr><td>Mechanistic</td><td>Through which steps?</td><td>measurements of the steps</td></tr></tbody></table></div>
+<p>The most common mistake is to answer a predictive question and report it as a causal one. A model may predict fires from the number of fire engines present, and sending fewer engines will not help.</p>
+</div>
+</div>
+<!-- A7.2 -->
+<div class="section-block" id="a7-2">
+<div class="section-heading"><span class="section-num-large">A7.2</span><h2 class="section-title-large">Types of Variable</h2></div>
+<div class="section-body">
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Type</th><th>Example</th><th>Sensible summary</th><th>Sensible operations</th></tr></thead><tbody><tr><td>Nominal</td><td>country, blood group</td><td>counts, mode</td><td>equal or not</td></tr><tr><td>Ordinal</td><td>mild, moderate, severe</td><td>median, quantiles</td><td>order</td></tr><tr><td>Interval</td><td>temperature in °C, year</td><td>mean, variance</td><td>differences</td></tr><tr><td>Ratio</td><td>income, weight, duration</td><td>all, including the geometric mean</td><td>ratios</td></tr><tr><td>Text, image, sound</td><td>a complaint letter</td><td>none directly</td><td>first turn into features</td></tr><tr><td>Identifier</td><td>a case number</td><td>none</td><td>matching only</td></tr></tbody></table></div>
+<p>Storing a category as a number does not make it a number. The average of the codes $1$ = north, $2$ = south, $3$ = west has no meaning. Averaging an ordinal scale assumes that its steps are equal, and that needs an argument.</p>
+</div>
+</div>
+<!-- A7.3 -->
+<div class="section-block" id="a7-3">
+<div class="section-heading"><span class="section-num-large">A7.3</span><h2 class="section-title-large">Population, Sampling Frame and Sample</h2></div>
+<div class="section-body">
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">population</span><span class="var-desc">everyone or everything the claim is about, of size $N$.</span></li><li class="var-def-item"><span class="var-symbol">sampling frame</span><span class="var-desc">the list actually used to reach them.</span></li><li class="var-def-item"><span class="var-symbol">sample</span><span class="var-desc">the $n$ units chosen from the frame.</span></li><li class="var-def-item"><span class="var-symbol">respondents</span><span class="var-desc">the units that really gave data.</span></li></ul>
+<p>Each step loses people, and seldom at random. In a <strong>simple random sample</strong> all subsets of size $n$ are equally likely, and the sample mean has</p>
+<div class="equation-block">$$\mathbb E[\bar x]=\mu,\qquad \operatorname{Var}(\bar x)=\frac{\sigma^2}{n}\Big(1-\frac nN\Big),$$</div>
+<p>with $\sigma^2$ the population variance (divisor $N-1$). For large $N$ the precision depends on $n$ and hardly at all on $N$. That is why $1{,}000$ well-chosen people describe a town and a continent about equally well.</p>
+</div>
+</div>
+<!-- A7.4 -->
+<div class="section-block" id="a7-4">
+<div class="section-heading"><span class="section-num-large">A7.4</span><h2 class="section-title-large">Selection Bias <span class="ml-tag">Identity</span></h2></div>
+<div class="section-body">
+<p>Let $R_i=1$ if unit $i$ of the population ends up in the data and $0$ otherwise. The error of the sample mean can be written exactly (Meng 2018):</p>
+<div class="equation-block">$$\bar x_{\text{data}}-\mu=\rho_{R,x}\;\sqrt{\frac{1-f}{f}}\;\sigma_x$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$\rho_{R,x}$</span><span class="var-desc">correlation in the population between being recorded and the value itself.</span></li><li class="var-def-item"><span class="var-symbol">$f=n/N$</span><span class="var-desc">share of the population that was recorded.</span></li><li class="var-def-item"><span class="var-symbol">$\sigma_x$</span><span class="var-desc">population standard deviation (divisor $N$).</span></li></ul>
+<p><strong>Proof.</strong> $\bar x_{\text{data}}=\mathbb E_N[Rx]/\mathbb E_N[R]$, where $\mathbb E_N$ averages over the population. So $\bar x_{\text{data}}-\mu=\operatorname{Cov}_N(R,x)/f$. Substitute $\operatorname{Cov}_N(R,x)=\rho\,\sigma_R\,\sigma_x$ and $\sigma_R=\sqrt{f(1-f)}$. The size of the sample does not make the correlation disappear. With $\rho=0.05$, a data set covering half of a large population is off by $0.05\,\sigma_x$, about the same typical error as a random sample of $400$ people.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 2 · Getting Data Into Shape · A7.5–A7.11</span><div class="ml-divider-line"></div></div>
+<!-- A7.5 -->
+<div class="section-block" id="a7-5">
+<div class="section-heading"><span class="section-num-large">A7.5</span><h2 class="section-title-large">Tidy Data</h2></div>
+<div class="section-body">
+<p>A table is <strong>tidy</strong> if each variable is a column, each observation is a row, and each cell holds one value. Many published tables are “wide”, with years as column names. <code>melt</code> turns them round.</p>
+<pre class="listing"><code><span class="k">import</span> pandas <span class="k">as</span> pd
+
+wide = pd.DataFrame({<span class="s">"site"</span>: [<span class="s">"north"</span>, <span class="s">"south"</span>], <span class="s">"2024"</span>: [12, 7], <span class="s">"2025"</span>: [9, 11]})
+tidy = wide.melt(id_vars=<span class="s">"site"</span>, var_name=<span class="s">"year"</span>, value_name=<span class="s">"incidents"</span>)
+tidy[<span class="s">"year"</span>] = tidy[<span class="s">"year"</span>].astype(int)
+print(tidy)
+print(tidy.pivot(index=<span class="s">"site"</span>, columns=<span class="s">"year"</span>, values=<span class="s">"incidents"</span>))</code></pre>
+<pre class="listing out" aria-label="output"><code>    site  year  incidents
+0  north  2024         12
+1  south  2024          7
+2  north  2025          9
+3  south  2025         11
+year   2024  2025
+site             
+north    12     9
+south     7    11</code></pre>
+<p>Filtering, grouping, plotting and modelling all become one-line operations on tidy data. The reverse step, <code>pivot</code>, is for showing results to people.</p>
+</div>
+</div>
+<!-- A7.6 -->
+<div class="section-block" id="a7-6">
+<div class="section-heading"><span class="section-num-large">A7.6</span><h2 class="section-title-large">Split, Apply, Combine</h2></div>
+<div class="section-body">
+<p>Most summaries have the same shape: split the rows into groups, compute something for each, and join the results.</p>
+<pre class="listing"><code><span class="k">import</span> pandas <span class="k">as</span> pd
+
+df = pd.DataFrame({<span class="s">"model"</span>: [<span class="s">"A"</span>, <span class="s">"A"</span>, <span class="s">"B"</span>, <span class="s">"B"</span>, <span class="s">"B"</span>],
+                   <span class="s">"passed"</span>: [1, 0, 1, 1, 0],
+                   <span class="s">"seconds"</span>: [3.1, 4.0, 2.2, 2.6, 9.9]})
+out = df.groupby(<span class="s">"model"</span>).agg(tests=(<span class="s">"passed"</span>, <span class="s">"size"</span>),
+                              pass_rate=(<span class="s">"passed"</span>, <span class="s">"mean"</span>),
+                              median_s=(<span class="s">"seconds"</span>, <span class="s">"median"</span>))
+print(out.round(2))</code></pre>
+<pre class="listing out" aria-label="output"><code>       tests  pass_rate  median_s
+model                            
+A          2       0.50      3.55
+B          3       0.67      2.60</code></pre>
+<p>Always report the group size beside the rate. A pass rate of $100\%$ from two tests and one from two thousand are different statements.</p>
+</div>
+</div>
+<!-- A7.7 -->
+<div class="section-block" id="a7-7">
+<div class="section-heading"><span class="section-num-large">A7.7</span><h2 class="section-title-large">Joins</h2></div>
+<div class="section-body">
+<p>A <strong>join</strong> combines two tables on a shared key.</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Join</th><th>Rows kept</th></tr></thead><tbody><tr><td>inner</td><td>keys present in both tables</td></tr><tr><td>left</td><td>all keys of the left table, blanks where the right has none</td></tr><tr><td>outer</td><td>all keys of either table</td></tr><tr><td>anti</td><td>keys of the left table that have no partner</td></tr></tbody></table></div>
+<p>If a key occurs $a$ times on the left and $b$ times on the right, the result holds $ab$ rows for it. Unexpected duplicates multiply rows and inflate every total. State what you expect and let the software check it.</p>
+<pre class="listing"><code><span class="k">import</span> pandas <span class="k">as</span> pd
+
+people = pd.DataFrame({<span class="s">"id"</span>: [1, 2, 3], <span class="s">"team"</span>: [<span class="s">"x"</span>, <span class="s">"y"</span>, <span class="s">"y"</span>]})
+visits = pd.DataFrame({<span class="s">"id"</span>: [1, 1, 3], <span class="s">"hours"</span>: [2, 5, 1]})
+m = people.merge(visits, on=<span class="s">"id"</span>, how=<span class="s">"left"</span>, validate=<span class="s">"one_to_many"</span>, indicator=<span class="k">True</span>)
+print(m)
+print(<span class="s">"no visit:"</span>, m.loc[m[<span class="s">"_merge"</span>] == <span class="s">"left_only"</span>, <span class="s">"id"</span>].tolist())</code></pre>
+<pre class="listing out" aria-label="output"><code>   id team  hours     _merge
+0   1    x    2.0       both
+1   1    x    5.0       both
+2   2    y    NaN  left_only
+3   3    y    1.0       both
+no visit: [2]</code></pre>
+</div>
+</div>
+<!-- A7.8 -->
+<div class="section-block" id="a7-8">
+<div class="section-heading"><span class="section-num-large">A7.8</span><h2 class="section-title-large">Querying with SQL</h2></div>
+<div class="section-body">
+<p>Most organisations keep their data in relational databases. <strong>SQL</strong> describes the result wanted and leaves the method to the database.</p>
+<pre class="listing"><code><span class="k">import</span> sqlite3
+
+db = sqlite3.connect(<span class="s">":memory:"</span>)
+db.executescript(<span class="s">"""
+CREATE TABLE audit(site TEXT, year INT, findings INT);
+INSERT INTO audit VALUES ('north',2024,4),('north',2025,1),('south',2024,6),('south',2025,6),('west',2025,3);
+"""</span>)
+query = <span class="s">"""
+SELECT site, COUNT(*) AS audits, SUM(findings) AS total
+FROM audit
+WHERE year &gt;= ?
+GROUP BY site
+HAVING SUM(findings) &gt; 2
+ORDER BY total DESC;
+"""</span>
+<span class="k">for</span> row <span class="k">in</span> db.execute(query, (2024,)):
+    print(row)</code></pre>
+<pre class="listing out" aria-label="output"><code>('south', 2, 12)
+('north', 2, 5)
+('west', 1, 3)</code></pre>
+<p>The clauses are evaluated in the order FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY. Values are passed separately, through the <code>?</code>, and never pasted into the text. Pasting them in allows <strong>SQL injection</strong>, still a common security hole.</p>
+</div>
+</div>
+<!-- A7.9 -->
+<div class="section-block" id="a7-9">
+<div class="section-heading"><span class="section-num-large">A7.9</span><h2 class="section-title-large">Missing Data</h2></div>
+<div class="section-body">
+<p>Let $x$ be the full data and $R$ the indicator of which entries were observed. Rubin’s classes describe what the absence depends on.</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Class</th><th>Condition</th><th>Example</th><th>Dropping rows</th></tr></thead><tbody><tr><td>MCAR</td><td>$P(R\mid x)=P(R)$</td><td>a tube broke in transit</td><td>unbiased, loses precision</td></tr><tr><td>MAR</td><td>$P(R\mid x)=P(R\mid x_{\text{obs}})$</td><td>young men skip the form, and age and sex are known</td><td>often biased, can be corrected</td></tr><tr><td>MNAR</td><td>depends on $x_{\text{missing}}$</td><td>people with high debts leave the debt question blank</td><td>biased, needs outside information</td></tr></tbody></table></div>
+<p>The data alone cannot tell MAR from MNAR. Filling gaps with the column mean leaves the mean unchanged but shrinks the variance and weakens every correlation. <strong>Multiple imputation</strong> draws several plausible values for each gap, analyses each completed data set, and combines the results so that the extra uncertainty is counted.</p>
+</div>
+</div>
+<!-- A7.10 -->
+<div class="section-block" id="a7-10">
+<div class="section-heading"><span class="section-num-large">A7.10</span><h2 class="section-title-large">Data Cleaning and Validation</h2></div>
+<div class="section-body">
+<p>Cleaning is a set of decisions about what counts as an error. Write them as code that can be rerun, and keep the raw file unchanged. Then state the rules the clean data must obey and stop when one is broken.</p>
+<pre class="listing"><code><span class="k">import</span> pandas <span class="k">as</span> pd
+
+<span class="k">def</span> check(df):
+    problems = []
+    <span class="k">if</span> df[<span class="s">"id"</span>].duplicated().any(): problems.append(<span class="s">"duplicate id"</span>)
+    <span class="k">if</span> <span class="k">not</span> df[<span class="s">"age"</span>].dropna().between(0, 120).all(): problems.append(<span class="s">"age out of range"</span>)
+    <span class="k">if</span> df[<span class="s">"age"</span>].isna().mean() &gt; 0.05: problems.append(<span class="s">"more than 5% of ages missing"</span>)
+    <span class="k">return</span> problems
+
+raw = pd.DataFrame({<span class="s">"id"</span>: [1, 2, 2, 4], <span class="s">"age"</span>: [34, 210, <span class="k">None</span>, 51]})
+print(check(raw))</code></pre>
+<pre class="listing out" aria-label="output"><code>['duplicate id', 'age out of range', 'more than 5% of ages missing']</code></pre>
+<p>Placeholder values such as $999$ or $1900$-$01$-$01$ survive every type check and spoil every average, so test for them by name. Removing an outlier needs a reason connected with how it was measured, not with the result it spoils.</p>
+</div>
+</div>
+<!-- A7.11 -->
+<div class="section-block" id="a7-11">
+<div class="section-heading"><span class="section-num-large">A7.11</span><h2 class="section-title-large">Scaling and Encoding Features</h2></div>
+<div class="section-body">
+<p>Many methods compare or add features and therefore depend on their units.</p>
+<div class="equation-block">$$z=\frac{x-\bar x}{s}\qquad\text{or}\qquad z=\frac{x-x_{\min}}{x_{\max}-x_{\min}}$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$\bar x, s$</span><span class="var-desc">mean and standard deviation of the <strong>training</strong> data only.</span></li></ul>
+<p>Distances, penalties and gradient descent all need scaling. Trees do not. Heavily skewed positive quantities are often easier to handle after a logarithm. Categories become one-hot columns (<a href="supervised.html#b1-109">A11, B1.109</a>); replacing a category by its average outcome also works, but only when the average is computed on other rows (<a href="#a7-29">A7.29</a>). See <a href="supervised.html#b1-106">A11, B1.106</a>, <a href="supervised.html#b1-107">A11, B1.107</a> and <a href="supervised.html#b1-108">A11, B1.108</a>.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 3 · Describing Data · A7.12–A7.15</span><div class="ml-divider-line"></div></div>
+<!-- A7.12 -->
+<div class="section-block" id="a7-12">
+<div class="section-heading"><span class="section-num-large">A7.12</span><h2 class="section-title-large">Centre and Spread</h2></div>
+<div class="section-body">
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">mean</span><span class="var-desc">$\bar x=\frac1n\sum x_i$, the value that minimises $\sum(x_i-c)^2$.</span></li><li class="var-def-item"><span class="var-symbol">median</span><span class="var-desc">the middle value, which minimises $\sum\lvert x_i-c\rvert$.</span></li><li class="var-def-item"><span class="var-symbol">standard deviation</span><span class="var-desc">$s=\sqrt{\frac1{n-1}\sum(x_i-\bar x)^2}$.</span></li><li class="var-def-item"><span class="var-symbol">interquartile range</span><span class="var-desc">distance between the $25\%$ and $75\%$ quantiles.</span></li><li class="var-def-item"><span class="var-symbol">MAD</span><span class="var-desc">median of $\lvert x_i-\operatorname{med}(x)\rvert$. Times $1.4826$ it matches $s$ for normal data.</span></li></ul>
+<p>One wild value can move the mean and the standard deviation as far as it likes. The median holds until half of the data are corrupted: its <strong>breakdown point</strong> is $1/2$, and that of the mean is $0$. For skewed quantities such as income, report the median and some quantiles. For totals, such as the cost of all claims, the mean is the right number, because it can be multiplied by $n$.</p>
+</div>
+</div>
+<!-- A7.13 -->
+<div class="section-block" id="a7-13">
+<div class="section-heading"><span class="section-num-large">A7.13</span><h2 class="section-title-large">Correlation</h2></div>
+<div class="section-body">
+<p><strong>Pearson’s correlation</strong> measures how well a straight line describes the relation between two variables.</p>
+<div class="equation-block">$$r=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum(x_i-\bar x)^2}\sqrt{\sum(y_i-\bar y)^2}}\in[-1,1]$$</div>
+<p>$r^2$ is the share of variance explained by the best line. <strong>Spearman’s</strong> coefficient is Pearson’s applied to ranks, so it captures any steadily rising relation and resists outliers. Three warnings apply. A correlation of $0$ allows a strong curved relation. Selecting a narrow range of $x$ lowers $r$. Averages of groups correlate more strongly than individuals do, so a figure for countries says little about persons (the <strong>ecological fallacy</strong>). For the theory see <a href="stats.html#a3-28">A3.28</a>.</p>
+</div>
+</div>
+<!-- A7.14 -->
+<div class="section-block" id="a7-14">
+<div class="section-heading"><span class="section-num-large">A7.14</span><h2 class="section-title-large">Simpson’s Paradox</h2></div>
+<div class="section-body">
+<p>A comparison can point one way in every group and the other way in the total. The classic data compare two treatments for kidney stones (Charig et al. 1986).</p>
+<pre class="listing"><code><span class="k">import</span> pandas <span class="k">as</span> pd
+
+d = pd.DataFrame({<span class="s">"treatment"</span>: [<span class="s">"A"</span>, <span class="s">"A"</span>, <span class="s">"B"</span>, <span class="s">"B"</span>], <span class="s">"stone"</span>: [<span class="s">"small"</span>, <span class="s">"large"</span>] * 2,
+                  <span class="s">"cured"</span>: [81, 192, 234, 55], <span class="s">"n"</span>: [87, 263, 270, 80]})
+by_size = d.assign(rate=d.cured / d.n).pivot(index=<span class="s">"stone"</span>, columns=<span class="s">"treatment"</span>, values=<span class="s">"rate"</span>)
+total = d.groupby(<span class="s">"treatment"</span>)[[<span class="s">"cured"</span>, <span class="s">"n"</span>]].sum()
+print(by_size.round(3))
+print((total.cured / total.n).round(3))</code></pre>
+<pre class="listing out" aria-label="output"><code>treatment      A      B
+stone                  
+large      0.730  0.688
+small      0.931  0.867
+treatment
+A    0.780
+B    0.826
+dtype: float64</code></pre>
+<p>Treatment A is better for small stones and better for large ones, yet worse overall, because doctors gave A mostly to the hard cases. Which number to trust is a causal question. Stone size influenced the choice of treatment, so here the comparison within groups is the right one. If the grouping variable were a <em>result</em> of the treatment, the total would be right.</p>
+</div>
+</div>
+<!-- A7.15 -->
+<div class="section-block" id="a7-15">
+<div class="section-heading"><span class="section-num-large">A7.15</span><h2 class="section-title-large">Plots That Tell the Truth</h2></div>
+<div class="section-body">
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Question</th><th>Plot</th></tr></thead><tbody><tr><td>How is one variable distributed?</td><td>histogram, or empirical distribution function</td></tr><tr><td>How do two numbers relate?</td><td>scatter plot; for many points a density plot</td></tr><tr><td>How do groups compare?</td><td>dots with intervals, side by side on one scale</td></tr><tr><td>How does it change over time?</td><td>line</td></tr><tr><td>What are the parts of a whole?</td><td>sorted bars</td></tr></tbody></table></div>
+<p>People judge position along a common scale most accurately, then length, and angle, area and colour far less well (Cleveland and McGill 1984). Bars must start at zero, because their length is the message. Points and lines need not. Use a logarithmic axis for quantities that multiply. Show the data points when there are few, and always plot before computing: Anscombe’s four data sets share the same means, variances, correlation and regression line, and look nothing alike.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 4 · Estimation · A7.16–A7.18</span><div class="ml-divider-line"></div></div>
+<!-- A7.16 -->
+<div class="section-block" id="a7-16">
+<div class="section-heading"><span class="section-num-large">A7.16</span><h2 class="section-title-large">Standard Error and Confidence Interval</h2></div>
+<div class="section-body">
+<p>The <strong>standard error</strong> is the standard deviation of an estimate over imaginary repetitions of the study. For a mean and for a proportion:</p>
+<div class="equation-block">$$\operatorname{SE}(\bar x)=\frac{s}{\sqrt n}, \qquad \operatorname{SE}(\hat p)=\sqrt{\frac{\hat p(1-\hat p)}{n}}, \qquad \text{estimate}\pm1.96\,\operatorname{SE}$$</div>
+<p>The interval covers the true value in about $95\%$ of repetitions (<a href="stats.html#a3-106">A3.106</a>). It does not say that this particular interval has a $95\%$ chance of being right; that is a Bayesian statement and needs a prior (<a href="stats.html#a3-110">A3.110</a>). Halving the error takes four times the data. For small $n$ or for proportions near $0$ or $1$ the simple formula fails. <strong>Wilson’s interval</strong> does much better:</p>
+<div class="equation-block">$$\frac{\hat p+\frac{z^2}{2n}\pm z\sqrt{\frac{\hat p(1-\hat p)}{n}+\frac{z^2}{4n^2}}}{1+\frac{z^2}{n}}$$</div>
+</div>
+</div>
+<!-- A7.17 -->
+<div class="section-block" id="a7-17">
+<div class="section-heading"><span class="section-num-large">A7.17</span><h2 class="section-title-large">The Rule of Three <span class="ml-tag">Theorem</span></h2></div>
+<div class="section-body">
+<div class="theorem-box"><p><strong>Theorem.</strong> If $n$ independent trials give no failure, an upper $95\%$ confidence limit for the failure probability $p$ is $1-0.05^{1/n}\approx3/n$.</p></div>
+<p><strong>Proof.</strong> The largest $p$ still compatible with the data at the $5\%$ level satisfies $(1-p)^n=0.05$. So $p=1-0.05^{1/n}$. Since $0.05^{1/n}=e^{-\ln20/n}\approx1-\ln20/n$ and $\ln20\approx2.996$, the result follows. No failure in $300$ tests still allows a failure rate of $1\%$. To support a claim of “fewer than one in a million” by testing alone takes about three million clean, independent tests. <a href="../safeaiandevaluation.html">Chapter 5</a> relies on this whenever it asks what an evaluation can show.</p>
+</div>
+</div>
+<!-- A7.18 -->
+<div class="section-block" id="a7-18">
+<div class="section-heading"><span class="section-num-large">A7.18</span><h2 class="section-title-large">The Bootstrap</h2></div>
+<div class="section-body">
+<p>The <strong>bootstrap</strong> (Efron 1979) treats the sample as a stand-in for the population and draws new samples from it, with replacement. The spread of the statistic over these resamples estimates its standard error, even where no formula exists.</p>
+<pre class="listing"><code><span class="k">import</span> numpy <span class="k">as</span> np
+
+rng = np.random.default_rng(0)
+x = rng.lognormal(mean=3, sigma=1, size=80)          <span class="c"># a skewed sample</span>
+boot = np.array([np.median(rng.choice(x, size=x.size)) <span class="k">for</span> _ <span class="k">in</span> range(5000)])
+low, high = np.quantile(boot, [0.025, 0.975])
+print(<span class="s">f"</span><span class="s">median </span>{np.median(x):<span class="s">.1f</span>}<span class="s">, standard error </span>{boot.std(ddof=1):<span class="s">.1f</span>}<span class="s">, 95% interval </span>{low:<span class="s">.1f</span>}<span class="s"> to </span>{high:<span class="s">.1f</span>}<span class="s">"</span>)
+print(<span class="s">f"</span><span class="s">true median </span>{np.exp(3):<span class="s">.1f</span>}<span class="s">"</span>)</code></pre>
+<pre class="listing out" aria-label="output"><code>median 22.2, standard error 3.3, 95% interval 16.9 to 28.7
+true median 20.1</code></pre>
+<p>Resample whole units: if each person gave ten answers, draw persons and not answers. The bootstrap fails for extremes such as the maximum and for very small samples, and it cannot repair a biased sample.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 5 · Experiments · A7.19–A7.22</span><div class="ml-divider-line"></div></div>
+<!-- A7.19 -->
+<div class="section-block" id="a7-19">
+<div class="section-heading"><span class="section-num-large">A7.19</span><h2 class="section-title-large">Randomised Experiments</h2></div>
+<div class="section-body">
+<p>In a <strong>randomised experiment</strong>, chance decides who receives the treatment. Everything else, measured or not, is then the same in both groups on average, and a difference in outcome can be put down to the treatment. For two groups the estimate is</p>
+<div class="equation-block">$$\hat\tau=\bar y_1-\bar y_0, \qquad \operatorname{SE}(\hat\tau)=\sqrt{\frac{s_1^2}{n_1}+\frac{s_0^2}{n_0}}$$</div>
+<p>Three conditions have to hold. People must be compared in the groups to which they were <em>assigned</em>, even if they did not comply (<strong>intention to treat</strong>). One person’s treatment must not affect another’s outcome, which fails for vaccines, markets and social networks. And those who drop out must not differ between groups. Blocking similar units together before randomising reduces the error at no cost.</p>
+</div>
+</div>
+<!-- A7.20 -->
+<div class="section-block" id="a7-20">
+<div class="section-heading"><span class="section-num-large">A7.20</span><h2 class="section-title-large">Permutation Tests</h2></div>
+<div class="section-body">
+<p>If the treatment does nothing, the group labels are arbitrary. A <strong>permutation test</strong> shuffles them many times and asks how often chance alone gives a difference at least as large as the one seen.</p>
+<pre class="listing"><code><span class="k">import</span> numpy <span class="k">as</span> np
+
+rng = np.random.default_rng(1)
+a = np.array([12.1, 14.3, 11.8, 15.0, 13.9, 14.8])
+b = np.array([11.0, 12.2, 10.9, 12.8, 11.7, 12.0])
+observed = a.mean() - b.mean()
+pool = np.concatenate([a, b])
+diffs = np.empty(20_000)
+<span class="k">for</span> i <span class="k">in</span> range(diffs.size):
+    p = rng.permutation(pool)
+    diffs[i] = p[:6].mean() - p[6:].mean()
+p_value = (np.sum(np.abs(diffs) &gt;= abs(observed) - 1e-12) + 1) / (diffs.size + 1)
+print(<span class="s">f"</span><span class="s">difference </span>{observed:<span class="s">.2f</span>}<span class="s">, p = </span>{p_value:<span class="s">.3f</span>}<span class="s">"</span>)</code></pre>
+<pre class="listing out" aria-label="output"><code>difference 1.88, p = 0.023</code></pre>
+<p>A <strong>$p$-value</strong> is the probability of a result at least this extreme if the null hypothesis were true (<a href="stats.html#a3-105">A3.105</a>). It is not the probability that the null hypothesis is true, and a small $p$ does not mean a large effect.</p>
+</div>
+</div>
+<!-- A7.21 -->
+<div class="section-block" id="a7-21">
+<div class="section-heading"><span class="section-num-large">A7.21</span><h2 class="section-title-large">Power and Sample Size</h2></div>
+<div class="section-body">
+<p><strong>Power</strong> is the probability of detecting an effect that is really there. For comparing two means with $n$ units per group, two-sided level $\alpha$ and power $1-\beta$:</p>
+<div class="equation-block">$$n=\frac{2\sigma^2\,(z_{1-\alpha/2}+z_{1-\beta})^2}{\delta^2}\approx\frac{16\,\sigma^2}{\delta^2}\quad\text{for }\alpha=0.05,\;1-\beta=0.8$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$\delta$</span><span class="var-desc">smallest effect worth detecting.</span></li><li class="var-def-item"><span class="var-symbol">$\sigma$</span><span class="var-desc">standard deviation of the outcome.</span></li></ul>
+<p>The constant is $2(1.96+0.84)^2\approx15.7$. Half the effect needs four times the sample. An underpowered study usually finds nothing, and when it does find something, it exaggerates: only an overestimate could have passed the threshold. Fix $n$ before looking at the data.</p>
+</div>
+</div>
+<!-- A7.22 -->
+<div class="section-block" id="a7-22">
+<div class="section-heading"><span class="section-num-large">A7.22</span><h2 class="section-title-large">Many Comparisons and Peeking</h2></div>
+<div class="section-body">
+<p>Twenty independent tests of true null hypotheses at the $5\%$ level give at least one false alarm with probability $1-0.95^{20}=64\%$.</p>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">Bonferroni</span><span class="var-desc">test each of $m$ hypotheses at $\alpha/m$. Keeps the chance of <em>any</em> false alarm below $\alpha$.</span></li><li class="var-def-item"><span class="var-symbol">Benjamini–Hochberg</span><span class="var-desc">sort the $p$-values and reject all up to the largest $i$ with $p_{(i)}\le\frac im q$. Keeps the expected <em>share</em> of false discoveries below $q$.</span></li></ul>
+<p><strong>Peeking</strong> has the same effect. Testing after every batch and stopping at the first $p&lt;0.05$ gives far more than $5\%$ false alarms.</p>
+<pre class="listing"><code><span class="k">import</span> numpy <span class="k">as</span> np
+
+rng = np.random.default_rng(2)
+runs, looks, stopped = 4000, 20, 0
+<span class="k">for</span> _ <span class="k">in</span> range(runs):
+    x = rng.normal(size=(looks, 50)).ravel()          <span class="c"># no effect at all</span>
+    n = np.arange(50, 1001, 50)
+    z = np.cumsum(x)[n - 1] / np.sqrt(n)
+    stopped += np.any(np.abs(z) &gt; 1.96)
+print(<span class="s">f"</span><span class="s">false alarms when looking </span>{looks}<span class="s"> times: </span>{stopped / runs:<span class="s">.0%</span>}<span class="s">"</span>)</code></pre>
+<pre class="listing out" aria-label="output"><code>false alarms when looking 20 times: 24%</code></pre>
+<p>Either fix the sample size in advance or use a sequential method built for repeated looks.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 6 · Cause and Effect · A7.23–A7.26</span><div class="ml-divider-line"></div></div>
+<!-- A7.23 -->
+<div class="section-block" id="a7-23">
+<div class="section-heading"><span class="section-num-large">A7.23</span><h2 class="section-title-large">Potential Outcomes</h2></div>
+<div class="section-body">
+<p>For unit $i$ let $Y_i(1)$ be the outcome with treatment and $Y_i(0)$ the outcome without. The effect is $Y_i(1)-Y_i(0)$, and only one of the two can ever be seen. This is the <strong>fundamental problem of causal inference</strong>. Averages can still be studied:</p>
+<div class="equation-block">$$\underbrace{\mathbb E[Y\mid T{=}1]-\mathbb E[Y\mid T{=}0]}_{\text{observed difference}}=\underbrace{\mathbb E[Y(1)-Y(0)\mid T{=}1]}_{\text{effect on the treated}}+\underbrace{\mathbb E[Y(0)\mid T{=}1]-\mathbb E[Y(0)\mid T{=}0]}_{\text{selection bias}}$$</div>
+<p><strong>Proof.</strong> Add and subtract $\mathbb E[Y(0)\mid T=1]$. Randomisation makes $T$ independent of $(Y(0),Y(1))$, and then the last bracket is zero. Without it, the bracket says how different the treated would have been anyway.</p>
+</div>
+</div>
+<!-- A7.24 -->
+<div class="section-block" id="a7-24">
+<div class="section-heading"><span class="section-num-large">A7.24</span><h2 class="section-title-large">Confounders, Mediators and Colliders</h2></div>
+<div class="section-body">
+<p>A <strong>causal graph</strong> draws an arrow from each cause to its direct effects. A third variable $Z$ can stand in three relations to $X$ and $Y$.</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Role</th><th>Graph</th><th>Adjust for $Z$?</th><th>Example</th></tr></thead><tbody><tr><td>Confounder</td><td>$X\leftarrow Z\rightarrow Y$</td><td>yes</td><td>age affects both the drug given and survival</td></tr><tr><td>Mediator</td><td>$X\rightarrow Z\rightarrow Y$</td><td>not for the total effect</td><td>training improves skill, skill improves pay</td></tr><tr><td>Collider</td><td>$X\rightarrow Z\leftarrow Y$</td><td>no, it <em>creates</em> bias</td><td>talent and looks both lead to fame</td></tr></tbody></table></div>
+<p>The third case is the least known. Among famous actors, talent and looks are negatively related even if they are unrelated in the population, because either one is enough to get in. “Controlling for everything available” can therefore make an estimate worse.</p>
+</div>
+</div>
+<!-- A7.25 -->
+<div class="section-block" id="a7-25">
+<div class="section-heading"><span class="section-num-large">A7.25</span><h2 class="section-title-large">Adjustment and Inverse Weighting</h2></div>
+<div class="section-body">
+<p>If the measured variables $Z$ include all confounders and every type of unit has some chance of either treatment, the average effect can be recovered from observational data:</p>
+<div class="equation-block">$$\mathbb E[Y(t)]=\sum_z\mathbb E[Y\mid T=t,Z=z]\,P(Z=z)=\mathbb E\!\left[\frac{\mathbf 1_{\{T=t\}}\,Y}{P(T=t\mid Z)}\right]$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$e(z)=P(T=1\mid Z=z)$</span><span class="var-desc"><strong>propensity score</strong>, the chance of being treated.</span></li></ul>
+<p>The first form compares like with like and then averages over the whole population. The second gives more weight to units that received an unlikely treatment. Both rest on the assumption that nothing important was left out, which no test on the data can confirm. Report how strong an unmeasured confounder would have to be to explain the result away.</p>
+</div>
+</div>
+<!-- A7.26 -->
+<div class="section-block" id="a7-26">
+<div class="section-heading"><span class="section-num-large">A7.26</span><h2 class="section-title-large">Natural Experiments</h2></div>
+<div class="section-body">
+<p>When randomising is impossible, look for a place where chance or a rule did it for you.</p>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">Difference in differences</span><span class="var-desc">compare the change over time in a treated group with the change in an untreated one: $\hat\tau=(\bar y_{1,\text{after}}-\bar y_{1,\text{before}})-(\bar y_{0,\text{after}}-\bar y_{0,\text{before}})$. Assumes that both would have moved in parallel.</span></li><li class="var-def-item"><span class="var-symbol">Regression discontinuity</span><span class="var-desc">a rule treats everyone above a cut-off, so compare those just above with those just below. Assumes that nobody can steer precisely to one side.</span></li><li class="var-def-item"><span class="var-symbol">Instrumental variable</span><span class="var-desc">a source of variation $Z$ that moves the treatment $T$ and affects $Y$ only through it. The effect is $\operatorname{Cov}(Z,Y)/\operatorname{Cov}(Z,T)$.</span></li></ul>
+<p>Each gives the effect for a particular group, which need not be the group one cares about. <a href="../aieconomics.html">Chapter 7</a> uses such studies on wages and employment.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 7 · Predictive Modelling in Practice · A7.27–A7.30</span><div class="ml-divider-line"></div></div>
+<!-- A7.27 -->
+<div class="section-block" id="a7-27">
+<div class="section-heading"><span class="section-num-large">A7.27</span><h2 class="section-title-large">Baselines First</h2></div>
+<div class="section-body">
+<p>Before training anything, compute the score of a rule that needs no learning: the most frequent class, the last observed value, the average of the same weekday, or the rule that people use today.</p>
+<div class="equation-block">$$\text{skill}=1-\frac{\text{error of the model}}{\text{error of the baseline}}$$</div>
+<p>A model with $95\%$ accuracy is worthless where $95\%$ of cases belong to one class. For forecasts, “tomorrow will be like today” is hard to beat and embarrassing to lose to. Report the baseline beside the model every time, together with the cost of the kinds of error that matter to the user.</p>
+</div>
+</div>
+<!-- A7.28 -->
+<div class="section-block" id="a7-28">
+<div class="section-heading"><span class="section-num-large">A7.28</span><h2 class="section-title-large">Splitting Data</h2></div>
+<div class="section-body">
+<p>Separate the data <strong>before</strong> exploring them: a training part to fit, a validation part to choose, and a test part to be used once (<a href="supervised.html#b1-3">A11, B1.3</a>). How to split depends on how the model will be used.</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Situation</th><th>Split</th><th>Otherwise</th></tr></thead><tbody><tr><td>independent rows</td><td>at random, stratified by outcome</td><td>–</td></tr><tr><td>several rows per person</td><td>by person</td><td>the model recognises people</td></tr><tr><td>data over time</td><td>train on the past, test on the future</td><td>the model sees the future</td></tr><tr><td>several sites</td><td>leave whole sites out</td><td>it learns the habits of one site</td></tr><tr><td>near-duplicate documents</td><td>by group of duplicates</td><td>the test measures memory</td></tr></tbody></table></div>
+<p>If the test set is used repeatedly to choose between models, it becomes a second validation set, and its score is too good. The same happens to public benchmarks (<a href="../safeaiandevaluation.html">Chapter 5</a>).</p>
+</div>
+</div>
+<!-- A7.29 -->
+<div class="section-block" id="a7-29">
+<div class="section-heading"><span class="section-num-large">A7.29</span><h2 class="section-title-large">Data Leakage</h2></div>
+<div class="section-body">
+<p><strong>Leakage</strong> is information in the training data that will not be there when the prediction has to be made. A typical case is choosing features on the full data before cross-validating.</p>
+<pre class="listing"><code><span class="k">import</span> numpy <span class="k">as</span> np
+
+rng = np.random.default_rng(3)
+
+<span class="k">def</span> pick(X, y, k=20):                                  <span class="c"># the k features most related to y</span>
+    r = (X - X.mean(0)).T @ (y - y.mean())
+    <span class="k">return</span> np.argsort(-np.abs(r))[:k]
+
+<span class="k">def</span> score(X, y, leaky):                                <span class="c"># nearest-centre rule, 10-fold cross-validation</span>
+    hits, everything = 0, pick(X, y)
+    <span class="k">for</span> f <span class="k">in</span> np.array_split(rng.permutation(60), 10):
+        tr = np.setdiff1d(np.arange(60), f)
+        c = everything <span class="k">if</span> leaky <span class="k">else</span> pick(X[tr], y[tr])
+        A, b, B = X[tr][:, c], y[tr], X[f][:, c]
+        d0 = np.linalg.norm(B - A[b == 0].mean(0), axis=1)
+        d1 = np.linalg.norm(B - A[b == 1].mean(0), axis=1)
+        hits += np.sum((d1 &lt; d0) == y[f])
+    <span class="k">return</span> hits / 60
+
+sets = [(rng.normal(size=(60, 2000)), rng.permutation([0, 1] * 30)) <span class="k">for</span> _ <span class="k">in</span> range(40)]   <span class="c"># pure noise</span>
+<span class="k">for</span> leaky, name <span class="k">in</span> [(<span class="k">True</span>, <span class="s">"all data"</span>), (<span class="k">False</span>, <span class="s">"each training fold"</span>)]:
+    print(<span class="s">f"</span><span class="s">features chosen on </span>{name}<span class="s">: </span>{np.mean([score(X, y, leaky) <span class="k">for</span> X, y <span class="k">in</span> sets]):<span class="s">.0%</span>}<span class="s"> correct</span><span class="s">"</span>)</code></pre>
+<pre class="listing out" aria-label="output"><code>features chosen on all data: 94% correct
+features chosen on each training fold: 51% correct</code></pre>
+<p>The data contain nothing to learn, so the honest answer is about $50\%$. Every step that looks at the data, including scaling, filling gaps and choosing features, belongs inside the training part. Results that seem too good should be treated as leakage until shown otherwise.</p>
+</div>
+</div>
+<!-- A7.30 -->
+<div class="section-block" id="a7-30">
+<div class="section-heading"><span class="section-num-large">A7.30</span><h2 class="section-title-large">Choosing a Metric</h2></div>
+<div class="section-body">
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Situation</th><th>Metric</th><th>Why</th></tr></thead><tbody><tr><td>Classes about equal</td><td>accuracy</td><td>easy to read</td></tr><tr><td>Rare class</td><td>precision and recall (<a href="supervised.html#b1-89">A11, B1.89</a>)</td><td>accuracy hides the misses</td></tr><tr><td>A ranking is needed</td><td>AUC (<a href="supervised.html#b1-92">A11, B1.92</a>), or precision among the first $k$</td><td>no threshold has to be fixed</td></tr><tr><td>Probabilities are used</td><td>Brier score or log loss</td><td>rewards honest confidence</td></tr><tr><td>Large errors are costly</td><td>RMSE</td><td>squares the errors</td></tr><tr><td>Large errors may be bad data</td><td>MAE</td><td>grows only linearly</td></tr><tr><td>Errors have known costs</td><td>expected cost</td><td>it is what one really cares about</td></tr></tbody></table></div>
+<p>For a false alarm costing $c_{FP}$ and a miss costing $c_{FN}$, act when $\hat p\ge c_{FP}/(c_{FP}+c_{FN})$, provided $\hat p$ is calibrated (<a href="deeplearning.html#a5-48">A5.48</a>). Any single number becomes a target once people are rewarded for it. That is Goodhart’s law, the subject of <a href="../aiasathreat.html">Chapter 1</a>.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 8 · Data Over Time · A7.31–A7.32</span><div class="ml-divider-line"></div></div>
+<!-- A7.31 -->
+<div class="section-block" id="a7-31">
+<div class="section-heading"><span class="section-num-large">A7.31</span><h2 class="section-title-large">Time Series Basics</h2></div>
+<div class="section-body">
+<p>Observations close in time resemble each other, so they carry less information than their number suggests. The <strong>autocorrelation</strong> at lag $k$ is $\rho_k=\operatorname{Corr}(x_t,x_{t-k})$. For a stationary series in which $\rho_k=\phi^k$,</p>
+<div class="equation-block">$$n_{\text{eff}}\approx n\,\frac{1-\phi}{1+\phi}.$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$n_{\text{eff}}$</span><span class="var-desc">number of independent observations that would give the same precision for the mean.</span></li></ul>
+<p>With $\phi=0.9$, a year of daily values is worth about $19$ independent ones. Two unrelated series that both drift will correlate strongly (<strong>spurious correlation</strong>). Compare changes instead of levels, and remove trend and season before testing anything.</p>
+</div>
+</div>
+<!-- A7.32 -->
+<div class="section-block" id="a7-32">
+<div class="section-heading"><span class="section-num-large">A7.32</span><h2 class="section-title-large">Monitoring for Drift</h2></div>
+<div class="section-body">
+<p>A model in use needs watching, because the world moves (<a href="deeplearning.html#a5-49">A5.49</a>). Compare the distribution of each input now with that at training time. The <strong>population stability index</strong> does it with $B$ bins:</p>
+<div class="equation-block">$$\mathrm{PSI}=\sum_{b=1}^{B}(p_b-q_b)\ln\frac{p_b}{q_b}$$</div>
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$p_b,q_b$</span><span class="var-desc">shares of the current and the reference data in bin $b$.</span></li></ul>
+<p>It is the sum of the two Kullback–Leibler divergences between the binned distributions (<a href="stats.html#a3-100">A3.100</a>). Common rules of thumb call values below $0.1$ stable and values above $0.25$ a large change, but the threshold should be set by how much the <em>error</em> moves. Inputs can shift without harm, and the relation between input and outcome can break with no shift in the inputs. So true outcomes must also be collected, even when they arrive late.</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 9 · People in the Data · A7.33–A7.36</span><div class="ml-divider-line"></div></div>
+<!-- A7.33 -->
+<div class="section-block" id="a7-33">
+<div class="section-heading"><span class="section-num-large">A7.33</span><h2 class="section-title-large">Personal Data and Re-identification</h2></div>
+<div class="section-body">
+<p>Removing names does not make data anonymous. A few ordinary facts together single out most people, and other data sets supply the name. A table is <strong>$k$-anonymous</strong> if every combination of the identifying attributes occurs at least $k$ times. This prevents singling out, but it does not protect a group whose members all share the same secret, and several releases can be combined. Three habits help more than any later treatment: collect only what the purpose needs, keep it only as long as needed, and record who may see it. In the European Union these are legal duties under the GDPR, covered in <a href="../aigovernance.html">Chapter 6</a>.</p>
+</div>
+</div>
+<!-- A7.34 -->
+<div class="section-block" id="a7-34">
+<div class="section-heading"><span class="section-num-large">A7.34</span><h2 class="section-title-large">Differential Privacy <span class="ml-tag">Theorem</span></h2></div>
+<div class="section-body">
+<p>A randomised procedure $M$ is <strong>$\varepsilon$-differentially private</strong> if for all data sets $D,D'$ that differ in one person, and all sets of outputs $S$,</p>
+<div class="equation-block">$$P(M(D)\in S)\le e^{\varepsilon}\,P(M(D')\in S).$$</div>
+<div class="theorem-box"><p><strong>Theorem (Laplace mechanism).</strong> Let $f$ be a real-valued query with sensitivity $\Delta=\max_{D,D'}\lvert f(D)-f(D')\rvert$. Then $M(D)=f(D)+\text{Laplace}(\Delta/\varepsilon)$ is $\varepsilon$-differentially private.</p></div>
+<p><strong>Proof.</strong> The densities of the two outputs at a point $s$ have the ratio $\exp\!\big(\tfrac{\varepsilon}{\Delta}(\lvert s-f(D')\rvert-\lvert s-f(D)\rvert)\big)\le\exp\!\big(\tfrac\varepsilon\Delta\lvert f(D)-f(D')\rvert\big)\le e^\varepsilon$ by the triangle inequality. Integrate over $S$. A count has $\Delta=1$. Answers to several questions add up: $k$ of them cost $\sum\varepsilon_i$. The promise is precise: whatever is published would have been nearly as likely without you in the data.</p>
+</div>
+</div>
+<!-- A7.35 -->
+<div class="section-block" id="a7-35">
+<div class="section-heading"><span class="section-num-large">A7.35</span><h2 class="section-title-large">Fairness Measures and Their Conflict <span class="ml-tag">Theorem</span></h2></div>
+<div class="section-body">
+<p>For groups $A\in\{a,b\}$, true outcome $Y$ and decision $\hat Y$, common criteria are equal <strong>selection rates</strong>, equal <strong>error rates</strong> (false positive and false negative), and equal <strong>precision</strong>.</p>
+<div class="theorem-box"><p><strong>Theorem (Chouldechova 2017).</strong> For each group let $p$ be the base rate, $\mathrm{PPV}$ the precision and $\mathrm{FPR},\mathrm{FNR}$ the error rates. Then</p>
+<div class="equation-block">$$\mathrm{FPR}=\frac{p}{1-p}\cdot\frac{1-\mathrm{PPV}}{\mathrm{PPV}}\cdot(1-\mathrm{FNR}).$$</div>
+<p>If two groups have different base rates and the prediction is not perfect, they cannot have equal precision and equal error rates at the same time.</p></div>
+<p><strong>Proof.</strong> In a group of size $n$ there are $\mathrm{TP}=np(1-\mathrm{FNR})$ true positives. By definition of precision, $\mathrm{FP}=\mathrm{TP}(1-\mathrm{PPV})/\mathrm{PPV}$. Divide by the number of negatives, $n(1-p)$. If $\mathrm{PPV}$ and $\mathrm{FNR}$ agree but $p$ differs, then $\mathrm{FPR}$ must differ. Choosing between the criteria is a decision about whose errors matter, and mathematics does not settle it. See <a href="../aieconomics.html">Chapter 7</a>.</p>
+</div>
+</div>
+<!-- A7.36 -->
+<div class="section-block" id="a7-36">
+<div class="section-heading"><span class="section-num-large">A7.36</span><h2 class="section-title-large">Documenting Data</h2></div>
+<div class="section-body">
+<p>A data set needs a description that travels with it. A <strong>datasheet</strong> (Gebru et al. 2018) answers:</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Topic</th><th>Questions</th></tr></thead><tbody><tr><td>Purpose</td><td>Why was it made, by whom, and who paid?</td></tr><tr><td>Contents</td><td>What is one row? How many? What is missing?</td></tr><tr><td>Collection</td><td>How, when, and did people know and agree?</td></tr><tr><td>Processing</td><td>What was removed or changed, and is the raw version kept?</td></tr><tr><td>Uses</td><td>What is it fit for, and what is it unfit for?</td></tr><tr><td>Sharing</td><td>Under what licence, and with which limits?</td></tr><tr><td>Upkeep</td><td>Who corrects errors, and until when?</td></tr></tbody></table></div>
+<p><strong>Lineage</strong> records which steps turned which files into which. Without it nobody can say whether a deleted record is still inside a trained model. Regulators increasingly ask for such documents (<a href="../aigovernance.html">Chapter 6</a>).</p>
+</div>
+</div>
+<div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 10 · Trustworthy Work · A7.37–A7.39</span><div class="ml-divider-line"></div></div>
+<!-- A7.37 -->
+<div class="section-block" id="a7-37">
+<div class="section-heading"><span class="section-num-large">A7.37</span><h2 class="section-title-large">Reproducibility</h2></div>
+<div class="section-body">
+<ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">Reproducible</span><span class="var-desc">the same data and code give the same numbers.</span></li><li class="var-def-item"><span class="var-symbol">Replicable</span><span class="var-desc">new data collected in the same way give a consistent answer.</span></li><li class="var-def-item"><span class="var-symbol">Robust</span><span class="var-desc">other reasonable analyses of the same data give a similar answer.</span></li></ul>
+<p>The first is a matter of craft: keep raw data unchanged, put every step in a script, fix the random seed, record versions, keep it all under version control (<a href="programming.html#a6-32">A6.32</a>). A notebook that runs only in the order its author remembers is not reproducible. Restart it and run everything before sharing. The second and third depend on honest design and are what gives a result its weight.</p>
+</div>
+</div>
+<!-- A7.38 -->
+<div class="section-block" id="a7-38">
+<div class="section-heading"><span class="section-num-large">A7.38</span><h2 class="section-title-large">Forking Paths and Preregistration</h2></div>
+<div class="section-body">
+<p>Every analysis contains choices: which cases to exclude, which outcome to use, which variables to adjust for. With $k$ yes-or-no choices there are $2^k$ analyses, and some will look good by chance even if only one was ever run, because the data influenced which one. This is the <strong>garden of forking paths</strong> (Gelman and Loken). Two remedies exist. <strong>Preregistration</strong> writes down the question, the sample size and the analysis before the data are seen, and labels everything else as exploratory. A <strong>multiverse analysis</strong> runs all reasonable variants and shows the whole distribution of results. Exploration is valuable, as long as it is not presented as confirmation.</p>
+</div>
+</div>
+<!-- A7.39 -->
+<div class="section-block" id="a7-39">
+<div class="section-heading"><span class="section-num-large">A7.39</span><h2 class="section-title-large">Reporting Results</h2></div>
+<div class="section-body">
+<p>A result is complete when a reader can answer these questions from the text.</p>
+<ol><li>What was the question, and what kind of question was it (<a href="#a7-1">A7.1</a>)?</li><li>Who is in the data, and who is not?</li><li>How many units, and how many were excluded and why?</li><li>What is the estimate, in units a reader understands, with an interval?</li><li>What does it mean in absolute terms? “Twice the risk” may be two in a million instead of one.</li><li>What was tried that did not work?</li><li>What would change the conclusion?</li></ol>
+<p>Give numbers with as many digits as the uncertainty justifies. An estimate of $37.284\%\pm5\%$ should be $37\%\pm5\%$.</p>
+</div>
+</div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="sb-section">
+                <div class="sb-heading">About This Reference</div>
+                <div class="sb-body">
+                    <p><strong>Introduction to Data Science</strong> follows a data set from collection to decision: sampling, cleaning, summary, inference, causality, validation and care for the people in the data.</p>
+                    <p>Listings are short enough to retype. Each is complete unless it says that it continues the one before.</p>
+                </div>
+            </div>
+            <div class="sb-section">
+                <div class="sb-heading">Quick Navigation</div>
+                <ul class="sb-nav-list">
+<li class="sb-nav-sub">Questions and Data</li>
+<li><a href="#a7-1"><span class="sb-nav-num">A7.1</span> Kinds of Question</a></li>
+<li><a href="#a7-2"><span class="sb-nav-num">A7.2</span> Types of Variable</a></li>
+<li><a href="#a7-3"><span class="sb-nav-num">A7.3</span> Population, Sampling Frame and Sample</a></li>
+<li><a href="#a7-4"><span class="sb-nav-num">A7.4</span> Selection Bias</a></li>
+<li class="sb-nav-sub">Getting Data Into Shape</li>
+<li><a href="#a7-5"><span class="sb-nav-num">A7.5</span> Tidy Data</a></li>
+<li><a href="#a7-6"><span class="sb-nav-num">A7.6</span> Split, Apply, Combine</a></li>
+<li><a href="#a7-7"><span class="sb-nav-num">A7.7</span> Joins</a></li>
+<li><a href="#a7-8"><span class="sb-nav-num">A7.8</span> Querying with SQL</a></li>
+<li><a href="#a7-9"><span class="sb-nav-num">A7.9</span> Missing Data</a></li>
+<li><a href="#a7-10"><span class="sb-nav-num">A7.10</span> Data Cleaning and Validation</a></li>
+<li><a href="#a7-11"><span class="sb-nav-num">A7.11</span> Scaling and Encoding Features</a></li>
+<li class="sb-nav-sub">Describing Data</li>
+<li><a href="#a7-12"><span class="sb-nav-num">A7.12</span> Centre and Spread</a></li>
+<li><a href="#a7-13"><span class="sb-nav-num">A7.13</span> Correlation</a></li>
+<li><a href="#a7-14"><span class="sb-nav-num">A7.14</span> Simpson’s Paradox</a></li>
+<li><a href="#a7-15"><span class="sb-nav-num">A7.15</span> Plots That Tell the Truth</a></li>
+<li class="sb-nav-sub">Estimation</li>
+<li><a href="#a7-16"><span class="sb-nav-num">A7.16</span> Standard Error and Confidence Interval</a></li>
+<li><a href="#a7-17"><span class="sb-nav-num">A7.17</span> The Rule of Three</a></li>
+<li><a href="#a7-18"><span class="sb-nav-num">A7.18</span> The Bootstrap</a></li>
+<li class="sb-nav-sub">Experiments</li>
+<li><a href="#a7-19"><span class="sb-nav-num">A7.19</span> Randomised Experiments</a></li>
+<li><a href="#a7-20"><span class="sb-nav-num">A7.20</span> Permutation Tests</a></li>
+<li><a href="#a7-21"><span class="sb-nav-num">A7.21</span> Power and Sample Size</a></li>
+<li><a href="#a7-22"><span class="sb-nav-num">A7.22</span> Many Comparisons and Peeking</a></li>
+<li class="sb-nav-sub">Cause and Effect</li>
+<li><a href="#a7-23"><span class="sb-nav-num">A7.23</span> Potential Outcomes</a></li>
+<li><a href="#a7-24"><span class="sb-nav-num">A7.24</span> Confounders, Mediators and Colliders</a></li>
+<li><a href="#a7-25"><span class="sb-nav-num">A7.25</span> Adjustment and Inverse Weighting</a></li>
+<li><a href="#a7-26"><span class="sb-nav-num">A7.26</span> Natural Experiments</a></li>
+<li class="sb-nav-sub">Predictive Modelling in Practice</li>
+<li><a href="#a7-27"><span class="sb-nav-num">A7.27</span> Baselines First</a></li>
+<li><a href="#a7-28"><span class="sb-nav-num">A7.28</span> Splitting Data</a></li>
+<li><a href="#a7-29"><span class="sb-nav-num">A7.29</span> Data Leakage</a></li>
+<li><a href="#a7-30"><span class="sb-nav-num">A7.30</span> Choosing a Metric</a></li>
+<li class="sb-nav-sub">Data Over Time</li>
+<li><a href="#a7-31"><span class="sb-nav-num">A7.31</span> Time Series Basics</a></li>
+<li><a href="#a7-32"><span class="sb-nav-num">A7.32</span> Monitoring for Drift</a></li>
+<li class="sb-nav-sub">People in the Data</li>
+<li><a href="#a7-33"><span class="sb-nav-num">A7.33</span> Personal Data and Re-identification</a></li>
+<li><a href="#a7-34"><span class="sb-nav-num">A7.34</span> Differential Privacy</a></li>
+<li><a href="#a7-35"><span class="sb-nav-num">A7.35</span> Fairness Measures and Their Conflict</a></li>
+<li><a href="#a7-36"><span class="sb-nav-num">A7.36</span> Documenting Data</a></li>
+<li class="sb-nav-sub">Trustworthy Work</li>
+<li><a href="#a7-37"><span class="sb-nav-num">A7.37</span> Reproducibility</a></li>
+<li><a href="#a7-38"><span class="sb-nav-num">A7.38</span> Forking Paths and Preregistration</a></li>
+<li><a href="#a7-39"><span class="sb-nav-num">A7.39</span> Reporting Results</a></li>
+                </ul>
+            </div>
+            <div class="sb-section">
+                <div class="sb-heading">Used in the Book</div>
+                <div class="sb-body"><p><a href="../humanmisery.html">Chapter 2</a> uses false alarms and base rates. <a href="../safeaiandevaluation.html">Chapter 5</a> uses test design and leakage. <a href="../aigovernance.html">Chapter 6</a> uses documentation and audits. <a href="../aieconomics.html">Chapter 7</a> uses causal claims about jobs and wages.</p></div>
+            </div>
+        </aside>
+    </div>
+
+    <footer><div class="ft-inner"><span class="ft-title">Introduction to Data Science · Reference</span><span class="ft-right">Appendix A7.1–A7.39 · Open Reference</span></div></footer>
+
+    <button id="hamburger-btn" aria-label="Open navigation menu">☰</button>
+    <div id="nav-overlay"></div>
+    <nav id="mobile-nav">
+        <h3>Navigation</h3>
+        <ul>
+<li><a href="../index.html">Book index</a></li>
+<li><span class="mn-sub">Questions and Data</span></li>
+<li><a href="#a7-1"><span class="sb-nav-num">A7.1</span> Kinds of Question</a></li>
+<li><a href="#a7-2"><span class="sb-nav-num">A7.2</span> Types of Variable</a></li>
+<li><a href="#a7-3"><span class="sb-nav-num">A7.3</span> Population, Sampling Frame and Sample</a></li>
+<li><a href="#a7-4"><span class="sb-nav-num">A7.4</span> Selection Bias</a></li>
+<li><span class="mn-sub">Getting Data Into Shape</span></li>
+<li><a href="#a7-5"><span class="sb-nav-num">A7.5</span> Tidy Data</a></li>
+<li><a href="#a7-6"><span class="sb-nav-num">A7.6</span> Split, Apply, Combine</a></li>
+<li><a href="#a7-7"><span class="sb-nav-num">A7.7</span> Joins</a></li>
+<li><a href="#a7-8"><span class="sb-nav-num">A7.8</span> Querying with SQL</a></li>
+<li><a href="#a7-9"><span class="sb-nav-num">A7.9</span> Missing Data</a></li>
+<li><a href="#a7-10"><span class="sb-nav-num">A7.10</span> Data Cleaning and Validation</a></li>
+<li><a href="#a7-11"><span class="sb-nav-num">A7.11</span> Scaling and Encoding Features</a></li>
+<li><span class="mn-sub">Describing Data</span></li>
+<li><a href="#a7-12"><span class="sb-nav-num">A7.12</span> Centre and Spread</a></li>
+<li><a href="#a7-13"><span class="sb-nav-num">A7.13</span> Correlation</a></li>
+<li><a href="#a7-14"><span class="sb-nav-num">A7.14</span> Simpson’s Paradox</a></li>
+<li><a href="#a7-15"><span class="sb-nav-num">A7.15</span> Plots That Tell the Truth</a></li>
+<li><span class="mn-sub">Estimation</span></li>
+<li><a href="#a7-16"><span class="sb-nav-num">A7.16</span> Standard Error and Confidence Interval</a></li>
+<li><a href="#a7-17"><span class="sb-nav-num">A7.17</span> The Rule of Three</a></li>
+<li><a href="#a7-18"><span class="sb-nav-num">A7.18</span> The Bootstrap</a></li>
+<li><span class="mn-sub">Experiments</span></li>
+<li><a href="#a7-19"><span class="sb-nav-num">A7.19</span> Randomised Experiments</a></li>
+<li><a href="#a7-20"><span class="sb-nav-num">A7.20</span> Permutation Tests</a></li>
+<li><a href="#a7-21"><span class="sb-nav-num">A7.21</span> Power and Sample Size</a></li>
+<li><a href="#a7-22"><span class="sb-nav-num">A7.22</span> Many Comparisons and Peeking</a></li>
+<li><span class="mn-sub">Cause and Effect</span></li>
+<li><a href="#a7-23"><span class="sb-nav-num">A7.23</span> Potential Outcomes</a></li>
+<li><a href="#a7-24"><span class="sb-nav-num">A7.24</span> Confounders, Mediators and Colliders</a></li>
+<li><a href="#a7-25"><span class="sb-nav-num">A7.25</span> Adjustment and Inverse Weighting</a></li>
+<li><a href="#a7-26"><span class="sb-nav-num">A7.26</span> Natural Experiments</a></li>
+<li><span class="mn-sub">Predictive Modelling in Practice</span></li>
+<li><a href="#a7-27"><span class="sb-nav-num">A7.27</span> Baselines First</a></li>
+<li><a href="#a7-28"><span class="sb-nav-num">A7.28</span> Splitting Data</a></li>
+<li><a href="#a7-29"><span class="sb-nav-num">A7.29</span> Data Leakage</a></li>
+<li><a href="#a7-30"><span class="sb-nav-num">A7.30</span> Choosing a Metric</a></li>
+<li><span class="mn-sub">Data Over Time</span></li>
+<li><a href="#a7-31"><span class="sb-nav-num">A7.31</span> Time Series Basics</a></li>
+<li><a href="#a7-32"><span class="sb-nav-num">A7.32</span> Monitoring for Drift</a></li>
+<li><span class="mn-sub">People in the Data</span></li>
+<li><a href="#a7-33"><span class="sb-nav-num">A7.33</span> Personal Data and Re-identification</a></li>
+<li><a href="#a7-34"><span class="sb-nav-num">A7.34</span> Differential Privacy</a></li>
+<li><a href="#a7-35"><span class="sb-nav-num">A7.35</span> Fairness Measures and Their Conflict</a></li>
+<li><a href="#a7-36"><span class="sb-nav-num">A7.36</span> Documenting Data</a></li>
+<li><span class="mn-sub">Trustworthy Work</span></li>
+<li><a href="#a7-37"><span class="sb-nav-num">A7.37</span> Reproducibility</a></li>
+<li><a href="#a7-38"><span class="sb-nav-num">A7.38</span> Forking Paths and Preregistration</a></li>
+<li><a href="#a7-39"><span class="sb-nav-num">A7.39</span> Reporting Results</a></li>
+        </ul>
+    </nav>
+
+    <script>
+        const html = document.documentElement;
+        const btn = document.getElementById('themeToggle');
+        const lbl = document.getElementById('toggle-label-text');
+        const saved = localStorage.getItem('ns-theme');
+        if (saved) { html.setAttribute('data-theme', saved); }
+        syncUI();
+        btn.addEventListener('click', () => {
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('ns-theme', next);
+            syncUI();
+        });
+        function syncUI() {
+            const isDark = html.getAttribute('data-theme') === 'dark';
+            lbl.textContent = isDark ? 'Dark' : 'Light';
+            btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        }
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+        const navOverlay = document.getElementById('nav-overlay');
+        function openNav(){ mobileNav.classList.add('open'); navOverlay.style.display='block'; hamburgerBtn.style.display='none'; }
+        function closeNav(){ mobileNav.classList.remove('open'); navOverlay.style.display='none'; hamburgerBtn.style.display=''; }
+        hamburgerBtn.addEventListener('click', openNav);
+        navOverlay.addEventListener('click', closeNav);
+        mobileNav.querySelectorAll('a[href]').forEach(link => { link.addEventListener('click', closeNav); });
+    </script>
+</body>
+</html>

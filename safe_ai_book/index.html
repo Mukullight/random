@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building Safe Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ── THEME TOKENS ── */
+[data-theme="light"] {
+  --paper:      #f7f4ec;
+  --paper2:     #eae6db;
+  --paper3:     #dedad0;
+  --ink:        #080706;
+  --ink2:       #1c1a14;
+  --ink3:       #3e3830;
+  --ink4:       #736c62;
+  --ink5:       #b0a99f;
+  --rule:       rgba(8,7,6,0.20);
+  --rule2:      rgba(8,7,6,0.11);
+  --rule3:      rgba(8,7,6,0.06);
+  --crimson:    #5c0a0a;
+  --crimson2:   #7a1010;
+  --crimson-lo: rgba(92,10,10,0.07);
+  --hover-lo:   rgba(8,7,6,0.05);
+  --gold:       #513d08;
+  --gold-lo:    rgba(81,61,8,0.09);
+  --teal:       #0a2d3d;
+  --fm-bg:      #080705;
+  --fm-rule:    #5c0a0a;
+  --fm-accent:  #a02020;
+  --fm-text:    #ffffff;
+  --fm-muted:   rgba(255,255,255,0.45);
+  --fm-border:  rgba(255,255,255,0.11);
+  --toggle-bg:  rgba(255,255,255,0.10);
+  --toggle-ico: rgba(255,255,255,0.60);
+  --section-bg: rgba(8,7,6,0.04);
+  --section-border: rgba(8,7,6,0.16);
+  --section-num: rgba(92,10,10,0.60);
+  --tag-available-bg: rgba(92,10,10,0.09);
+  --tag-available-border: rgba(92,10,10,0.26);
+  --tag-available-color: #5c0a0a;
+  --tag-draft-bg: rgba(81,61,8,0.09);
+  --tag-draft-border: rgba(81,61,8,0.24);
+  --tag-draft-color: #513d08;
+}
+
+[data-theme="dark"] {
+  --paper:      #0c0b08;
+  --paper2:     #141310;
+  --paper3:     #1d1c18;
+  --ink:        #f2ede2;
+  --ink2:       #d8d2c4;
+  --ink3:       #b0a898;
+  --ink4:       #766e62;
+  --ink5:       #3a3730;
+  --rule:       rgba(242,237,226,0.18);
+  --rule2:      rgba(242,237,226,0.10);
+  --rule3:      rgba(242,237,226,0.05);
+  --crimson:    #e07070;
+  --crimson2:   #f08080;
+  --crimson-lo: rgba(224,112,112,0.12);
+  --hover-lo:   rgba(242,237,226,0.05);
+  --gold:       #d4aa55;
+  --gold-lo:    rgba(212,170,85,0.11);
+  --teal:       #5ab0cc;
+  --fm-bg:      #080706;
+  --fm-rule:    #8b2020;
+  --fm-accent:  #e07070;
+  --fm-text:    #f2ede2;
+  --fm-muted:   rgba(242,237,226,0.42);
+  --fm-border:  rgba(242,237,226,0.10);
+  --toggle-bg:  rgba(242,237,226,0.10);
+  --toggle-ico: rgba(242,237,226,0.60);
+  --section-bg: rgba(242,237,226,0.04);
+  --section-border: rgba(242,237,226,0.12);
+  --section-num: rgba(224,112,112,0.65);
+  --tag-available-bg: rgba(224,112,112,0.12);
+  --tag-available-border: rgba(224,112,112,0.30);
+  --tag-available-color: #e07070;
+  --tag-draft-bg: rgba(212,170,85,0.11);
+  --tag-draft-border: rgba(212,170,85,0.28);
+  --tag-draft-color: #d4aa55;
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+  transition: background 0.22s ease, color 0.22s ease;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--paper2); }
+::-webkit-scrollbar-thumb { background: var(--ink5); }
+
+/* ── FRONTMATTER ── */
+.frontmatter {
+  background: var(--fm-bg);
+  color: var(--fm-text);
+  position: relative;
+  overflow: hidden;
+}
+.frontmatter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 6px,
+    rgba(255,255,255,0.012) 6px, rgba(255,255,255,0.012) 7px
+  );
+  pointer-events: none;
+}
+
+.fm-rule-top { height: 3px; background: var(--fm-rule); }
+
+.fm-series-bar {
+  border-bottom: 1px solid var(--fm-border);
+  padding: .55rem 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-size: .65rem; font-weight: 600;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(255,255,255,0.58);
+}
+
+.fm-body {
+  max-width: 1080px; margin: 0 auto;
+  padding: 3.5rem 3rem 3rem;
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 3rem; align-items: end;
+  position: relative;
+}
+
+.fm-eyebrow {
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-size: .65rem; font-weight: 700;
+  letter-spacing: .26em; text-transform: uppercase;
+  color: var(--fm-accent); margin-bottom: 1.1rem;
+}
+.fm-title {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(2.8rem, 5.5vw, 4.4rem);
+  font-weight: 500; font-style: italic;
+  line-height: 1.04; letter-spacing: -.015em;
+  color: var(--fm-text); margin-bottom: .85rem;
+}
+.fm-title em { font-style: normal; font-weight: 400; color: var(--fm-muted); }
+.fm-subtitle {
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-size: .9rem; font-weight: 300;
+  color: rgba(255,255,255,.62); line-height: 1.75; max-width: 58ch;
+}
+
+.fm-meta {
+  display: flex; flex-direction: column; gap: .85rem;
+  font-family: 'Source Code Pro', monospace; font-size: .62rem;
+  min-width: 200px;
+  border-left: 1px solid var(--fm-border);
+  padding-left: 2rem;
+  position: relative;
+}
+.fm-meta-row { display: flex; flex-direction: column; gap: .15rem; }
+.fm-meta-label {
+  color: rgba(255,255,255,.40); letter-spacing: .16em;
+  text-transform: uppercase; font-size: .52rem;
+}
+.fm-meta-value { color: rgba(255,255,255,.90); }
+
+.fm-rule-bot { height: 1px; background: var(--fm-border); margin: 0 3rem; }
+
+.fm-folio-bar {
+  padding: .55rem 3rem;
+  display: flex; justify-content: space-between;
+  font-family: 'Source Code Pro', monospace; font-size: .58rem;
+  color: rgba(255,255,255,.38); letter-spacing: .08em;
+}
+
+/* ── DARK / LIGHT TOGGLE ── */
+.theme-toggle {
+  position: absolute;
+  top: 0; right: 0;
+  padding: .9rem 3rem 0 0;
+  display: flex; align-items: center; gap: .55rem;
+  z-index: 10;
+}
+.toggle-label {
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-size: .6rem; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--fm-muted);
+  user-select: none;
+}
+.toggle-btn {
+  width: 40px; height: 20px;
+  background: var(--toggle-bg);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 10px;
+  cursor: pointer;
+  position: relative;
+  transition: background .2s;
+  flex-shrink: 0;
+}
+.toggle-btn::after {
+  content: '';
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.7);
+  transition: transform .22s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"] .toggle-btn::after { transform: translateX(20px); }
+[data-theme="dark"] .toggle-btn { background: rgba(255,255,255,0.12); }
+
+/* ── PAGE BODY ── */
+.page {
+  max-width: 1080px; margin: 0 auto;
+  padding: 0 3rem 6rem;
+  display: grid;
+  grid-template-columns: 1fr 268px;
+  gap: 5rem;
+  align-items: start;
+}
+
+/* ── CHAPTERS COLUMN ── */
+.chapters { padding-top: 3.5rem; }
+
+.toc-header {
+  display: flex; align-items: baseline; gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: .75rem;
+  border-bottom: 2px solid var(--ink);
+}
+.toc-title {
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-size: .65rem; font-weight: 700;
+  letter-spacing: .24em; text-transform: uppercase; color: var(--ink);
+}
+.toc-rule-fill { flex: 1; height: 1px; background: var(--rule2); }
+.toc-count {
+  font-family: 'Source Code Pro', monospace; font-size: .58rem; color: var(--ink4);
+}
+
+/* ── CHAPTER ENTRY ── */
+.chapter-entry {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  border-bottom: 1px solid var(--rule2);
+  text-decoration: none; color: inherit;
+  position: relative;
+  transition: background .14s;
+}
+.chapter-entry:first-of-type { border-top: 1px solid var(--rule2); }
+/* Hover works on ALL chapters */
+.chapter-entry:hover { background: var(--hover-lo); }
+.chapter-entry.available:hover { background: var(--crimson-lo); }
+
+/* Unavailable: show default cursor but still allow hover; no pointer-events block */
+.chapter-entry.unavailable { cursor: default; }
+
+/* Left margin */
+.ce-margin {
+  padding: 1.5rem .5rem 1.5rem 0;
+  display: flex; flex-direction: column;
+  align-items: flex-end;
+  border-right: 1px solid var(--rule);
+  gap: .5rem;
+}
+.ce-num {
+  font-family: 'Source Code Pro', monospace; font-size: .55rem;
+  color: var(--ink4); line-height: 1; text-align: right;
+}
+.ce-pips { display: flex; flex-direction: column; gap: 3px; align-items: flex-end; }
+.ce-pip { width: 6px; height: 1px; background: var(--ink5); }
+.ce-pip.filled { background: var(--crimson); }
+
+/* Right body */
+.ce-body {
+  padding: 1.5rem 0 1.5rem 1.4rem;
+}
+.ce-head {
+  display: flex; align-items: center; gap: .75rem;
+  margin-bottom: .4rem; flex-wrap: wrap;
+}
+.ce-category {
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-size: .58rem; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--ink4); flex-shrink: 0;
+}
+.ce-title {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 1.28rem; font-weight: 500;
+  line-height: 1.2; margin-bottom: .4rem;
+}
+.chapter-entry.available .ce-title { color: var(--crimson); }
+.chapter-entry.unavailable .ce-title { color: var(--ink2); }
+.chapter-entry.unavailable .ce-body { opacity: .82; }
+
+.ce-desc {
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-size: .83rem; font-weight: 400;
+  color: var(--ink2); line-height: 1.68; margin-bottom: .8rem;
+}
+
+/* ── SUBSECTIONS — pronounced, bordered blocks ── */
+.ce-sections-wrapper {
+  margin-bottom: .9rem;
+}
+.ce-sections-label {
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-size: .52rem; font-weight: 700;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--ink4); margin-bottom: .45rem;
+}
+.ce-sections-grid {
+  display: flex; flex-direction: column; gap: 1px;
+  border: 1px solid var(--section-border);
+  background: var(--section-border);
+}
+.ce-section-item {
+  display: flex; align-items: baseline; gap: .65rem;
+  background: var(--section-bg);
+  padding: .35rem .7rem;
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-size: .75rem; font-weight: 400;
+  color: var(--ink2); line-height: 1.4;
+}
+.ce-section-num {
+  font-family: 'Source Code Pro', monospace;
+  font-size: .58rem; font-weight: 500;
+  color: var(--section-num);
+  min-width: 2.2rem; flex-shrink: 0;
+  letter-spacing: .04em;
+}
+.ce-section-text {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.ce-tags { display: flex; gap: .3rem; flex-wrap: wrap; }
+.ce-tag {
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-size: .56rem; font-weight: 600;
+  padding: 2px 8px;
+  border: 1px solid var(--rule);
+  color: var(--ink4);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.ce-tag.available-tag {
+  background: var(--tag-available-bg);
+  color: var(--tag-available-color);
+  border-color: var(--tag-available-border);
+}
+.ce-tag.draft-tag {
+  background: var(--tag-draft-bg);
+  color: var(--tag-draft-color);
+  border-color: var(--tag-draft-border);
+}
+
+/* Status badge */
+.ce-status-badge {
+  font-family: 'Source Code Pro', monospace;
+  font-size: .5rem; letter-spacing: .12em; text-transform: uppercase;
+  padding: 2px 6px; border: 1px solid; line-height: 1.5;
+}
+.ce-status-badge.done  { color: var(--crimson);  border-color: var(--tag-available-border); background: var(--tag-available-bg); }
+.ce-status-badge.draft { color: var(--gold);     border-color: var(--tag-draft-border);     background: var(--tag-draft-bg); }
+.ce-status-badge.soon  { color: var(--ink4);     border-color: var(--rule); }
+
+/* ── LINKED ENTRIES: the title's link covers the whole card, section links sit above it ── */
+.ce-title a { color: inherit; text-decoration: none; }
+.ce-title a::after { content: ''; position: absolute; inset: 0; }
+a.ce-section-item { position: relative; z-index: 1; text-decoration: none; transition: background .14s; }
+a.ce-section-item:hover { background: var(--crimson-lo); }
+a.ce-section-item:hover .ce-section-text { color: var(--crimson); }
+.chapter-entry a:focus-visible { outline: 2px solid var(--crimson); outline-offset: 2px; }
+
+/* ── PART LABEL ── */
+.toc-part-label {
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-size: .58rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--ink4); padding: 1.1rem 0 .45rem;
+  display: flex; align-items: center; gap: .75rem;
+}
+.toc-part-label::after { content: ''; flex:1; height:1px; background: var(--rule2); }
+
+/* ── SIDEBAR ── */
+.sidebar { padding-top: 3.5rem; }
+
+.sb-section { margin-bottom: 2.6rem; }
+.sb-heading {
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-size: .6rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--ink);
+  margin-bottom: .9rem; padding-bottom: .4rem;
+  border-bottom: 1px solid var(--rule);
+}
+.sb-body {
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-size: .82rem; font-weight: 400; color: var(--ink3); line-height: 1.75;
+}
+.sb-body p { margin-bottom: .65rem; }
+.sb-body p:last-child { margin-bottom: 0; }
+.sb-body strong { color: var(--ink2); font-weight: 600; }
+
+.legend { list-style: none; }
+.legend li {
+  display: flex; align-items: center; gap: .65rem;
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-size: .79rem; font-weight: 300; color: var(--ink3);
+  padding: .4rem 0; border-bottom: 1px solid var(--rule3);
+}
+.leg-mark {
+  width: 13px; height: 13px;
+  border: 1px solid var(--rule); flex-shrink: 0;
+}
+.leg-mark.done  { background: var(--crimson);  border-color: var(--crimson); }
+.leg-mark.draft { background: var(--gold);     border-color: var(--gold); }
+.leg-mark.soon  { background: transparent; }
+
+.themes-list { display: flex; flex-direction: column; }
+.theme-item {
+  padding: .65rem 0; border-bottom: 1px solid var(--rule2);
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-size: .79rem; font-weight: 300; color: var(--ink3); line-height: 1.6;
+}
+.theme-item:last-child { border-bottom: none; }
+.theme-item strong {
+  display: block; color: var(--ink2); font-weight: 600;
+  font-size: .77rem; margin-bottom: .18rem; letter-spacing: .01em;
+}
+
+/* ── FOOTER ── */
+footer { background: var(--paper2); border-top: 2px solid var(--ink); }
+.ft-inner {
+  max-width: 1080px; margin: 0 auto;
+  padding: 1.2rem 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: .5rem;
+}
+.ft-title { font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 1rem; color: var(--ink2); }
+.ft-right { font-family: 'Source Sans 3', system-ui, sans-serif; font-size: .68rem; font-weight: 300; color: var(--ink4); letter-spacing: .04em; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:820px){
+  .page { grid-template-columns: 1fr; gap: 0; }
+  .sidebar { border-top: 2px solid var(--ink); padding-top: 2.5rem; }
+}
+@media(max-width:680px){
+  .page { padding: 0 1.5rem 4rem; }
+  .fm-body { grid-template-columns: 1fr; gap: 1.5rem; padding: 2.5rem 1.5rem 2rem; }
+  .fm-meta { border-left: none; border-top: 1px solid var(--fm-border); padding-left: 0; padding-top: 1.25rem; }
+  .fm-rule-bot { margin: 0 1.5rem; }
+  .fm-folio-bar { padding: .55rem 1.5rem; }
+  .fm-series-bar { padding: .55rem 1.5rem; }
+  .ft-inner { padding: 1.2rem 1.5rem; flex-direction: column; align-items: flex-start; gap: .4rem; }
+  .theme-toggle { padding: .7rem 1.5rem 0 0; }
+}
+@media(prefers-reduced-motion:reduce){ *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- FRONTMATTER / TITLE PAGE -->
+<div class="frontmatter">
+  <div class="fm-rule-top"></div>
+  <div class="fm-series-bar">
+    <span>AI safety &amp; Governance Series</span>
+    <span>A Better Future for Humanity</span>
+  </div>
+  <div class="fm-body">
+    <div class="fm-left">
+      <div class="fm-eyebrow">Guide</div>
+      <h1 class="fm-title">Building<br><em>Safe Superintelligence</em></h1>
+      <p class="fm-subtitle">A structured inquiry into artificial intelligence risk, governance, and the institutional responses required to navigate a civilizational transition — across  analytical horizon.</p>
+    </div>
+    <div class="fm-meta">
+      <div class="fm-meta-row">
+        <span class="fm-meta-label">Status</span>
+        <span class="fm-meta-value">Open Draft</span>
+      </div>
+      <div class="fm-meta-row">
+        <span class="fm-meta-label">Chapters</span>
+        <span class="fm-meta-value">8 Chapters + Appendix</span>
+      </div>
+      <div class="fm-meta-row">
+        <span class="fm-meta-label">Available</span>
+        <span class="fm-meta-value">7 of 8 + Appendix</span>
+      </div>
+      <div class="fm-meta-row">
+        <span class="fm-meta-label">Horizon</span>
+        <span class="fm-meta-value">~100-300 Years</span>
+      </div>
+      <div class="fm-meta-row">
+        <span class="fm-meta-label">Domain</span>
+        <span class="fm-meta-value">Alignment · Governance</span>
+      </div>
+            <div class="fm-meta-row">
+        <span class="fm-meta-label">Author</span>
+        <span class="fm-meta-value">Mukul Namagiri</span>
+      </div>
+    </div>
+    <!-- THEME TOGGLE inside fm-body for absolute positioning relative to it -->
+    <div class="theme-toggle" aria-label="Toggle colour theme">
+      <span class="toggle-label" id="toggle-label-text">Light</span>
+      <button class="toggle-btn" id="themeToggle" aria-label="Switch to dark mode" role="switch" aria-checked="false"></button>
+    </div>
+  </div>
+  <div class="fm-rule-bot"></div>
+  <div class="fm-folio-bar">
+    <span>Safe ai</span>
+    <span>Navigating Superintelligence — Index</span>
+  </div>
+</div>
+
+<!-- PAGE BODY -->
+<div class="page">
+
+  <!-- CHAPTER LIST -->
+  <main class="chapters">
+
+    <div class="toc-header">
+      <span class="toc-title">Table of Contents</span>
+      <div class="toc-rule-fill"></div>
+      <span class="toc-count">9 entries</span>
+    </div>
+
+    <!-- Chapter 1 — AVAILABLE -->
+    <a class="chapter-entry available" href="aiasathreat.html">
+      <div class="ce-margin">
+        <span class="ce-num">Ch.&thinsp;1</span>
+        <div class="ce-pips">
+          <div class="ce-pip filled"></div>
+          <div class="ce-pip filled"></div>
+          <div class="ce-pip filled"></div>
+        </div>
+      </div>
+      <div class="ce-body">
+        <div class="ce-head">
+          <div class="ce-category">Alignment &amp; Safety</div>
+          <span class="ce-status-badge done">Available</span>
+        </div>
+        <div class="ce-title">AI as a Threat</div>
+        <div class="ce-desc">Lays the foundation by examining whether and how advanced AI could become an existential or catastrophic threat. Dissects common misconceptions (anthropomorphism), explores convergent instrumental goals like power-seeking, and analyses failure modes such as proxy gaming, goal drift, and deceptive alignment.</div>
+        <div class="ce-sections-wrapper">
+          <div class="ce-sections-label">Sections</div>
+          <div class="ce-sections-grid">
+            <div class="ce-section-item"><span class="ce-section-num">1.1</span><span class="ce-section-text">Introduction</span></div>
+            <div class="ce-section-item"><span class="ce-section-num">1.2</span><span class="ce-section-text">The Anthropomorphic Argument</span></div>
+            <div class="ce-section-item"><span class="ce-section-num">1.3</span><span class="ce-section-text">Power Seeking</span></div>
+            <div class="ce-section-item"><span class="ce-section-num">1.4</span><span class="ce-section-text">Proxy Gaming</span></div>
+            <div class="ce-section-item"><span class="ce-section-num">1.5</span><span class="ce-section-text">Goal Drift</span></div>
+            <div class="ce-section-item"><span class="ce-section-num">1.6</span><span class="ce-section-text">Deception</span></div>
+            <div class="ce-section-item"><span class="ce-section-num">1.7</span><span class="ce-section-text">Agency</span></div>
+          </div>
+        </div>
+        <div class="ce-tags">
+          <span class="ce-tag available-tag">↗ Read now</span>
+          <span class="ce-tag">Latent Risk</span>
+          <span class="ce-tag">Agency</span>
+          <span class="ce-tag">Optimization</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Chapter 2 -->
+    <div class="chapter-entry available">
+      <div class="ce-margin">
+        <span class="ce-num">Ch.&thinsp;2</span>
+        <div class="ce-pips">
+          <div class="ce-pip filled"></div>
+          <div class="ce-pip filled"></div>
+          <div class="ce-pip filled"></div>
+        </div>
+      </div>
+      <div class="ce-body">
+        <div class="ce-head">
+          <div class="ce-category">Sociological Impact</div>
+          <span class="ce-status-badge done">Available</span>
+        </div>
+        <div class="ce-title"><a href="humanmisery.html">Human Misery</a></div>
+        <div class="ce-desc">Shifts focus from AI itself to the ways its misuse or unintended consequences could amplify human suffering. Draws on historical parallels, investigates the nexus of AI with nuclear, cyber, and biological risks, and warns about the erosion of institutions and dangerous concentrations of power.</div>
+        <div class="ce-sections-wrapper">
+          <div class="ce-sections-label">Sections</div>
+          <div class="ce-sections-grid">
+            <a class="ce-section-item" href="humanmisery.html#s-2-1"><span class="ce-section-num">2.1</span><span class="ce-section-text">Introduction</span></a>
+            <a class="ce-section-item" href="humanmisery.html#s-2-2"><span class="ce-section-num">2.2</span><span class="ce-section-text">Lessons from the Past</span></a>
+            <a class="ce-section-item" href="humanmisery.html#s-2-3"><span class="ce-section-num">2.3</span><span class="ce-section-text">Nuclear, Cyber and Biological Threat</span></a>
+            <a class="ce-section-item" href="humanmisery.html#s-2-4"><span class="ce-section-num">2.4</span><span class="ce-section-text">Institutional Destabilization</span></a>
+            <a class="ce-section-item" href="humanmisery.html#s-2-5"><span class="ce-section-num">2.5</span><span class="ce-section-text">Concentration of Power</span></a>
+          </div>
+        </div>
+        <div class="ce-tags">
+          <span class="ce-tag available-tag">↗ Read now</span>
+          <span class="ce-tag">Sociology</span>
+          <span class="ce-tag">Labour</span>
+          <span class="ce-tag">Wellbeing</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 3 -->
+    <div class="chapter-entry available">
+      <div class="ce-margin">
+        <span class="ce-num">Ch.&thinsp;3</span>
+        <div class="ce-pips">
+          <div class="ce-pip filled"></div>
+          <div class="ce-pip filled"></div>
+          <div class="ce-pip filled"></div>
+        </div>
+      </div>
+      <div class="ce-body">
+        <div class="ce-head">
+          <div class="ce-category">Capability Trajectories</div>
+          <span class="ce-status-badge done">Available</span>
+        </div>
+        <div class="ce-title"><a href="scalinglaws.html">Scaling Laws and Singularity</a></div>
+        <div class="ce-desc">Explores the trajectory towards artificial general intelligence (AGI) and beyond. Discusses scaling laws, the possibility of machine sentience, the concept of a technological singularity, and the dramatically different futures that might follow — from radical abundance to irreversible catastrophe.</div>
+        <div class="ce-sections-wrapper">
+          <div class="ce-sections-label">Sections</div>
+          <div class="ce-sections-grid">
+            <a class="ce-section-item" href="scalinglaws.html#s-3-1"><span class="ce-section-num">3.1</span><span class="ce-section-text">Introduction to AGI</span></a>
+            <a class="ce-section-item" href="scalinglaws.html#s-3-2"><span class="ce-section-num">3.2</span><span class="ce-section-text">Development of AGI</span></a>
+            <a class="ce-section-item" href="scalinglaws.html#s-3-3"><span class="ce-section-num">3.3</span><span class="ce-section-text">Sentience</span></a>
+            <a class="ce-section-item" href="scalinglaws.html#s-3-4"><span class="ce-section-num">3.4</span><span class="ce-section-text">Pre and Post Singularity</span></a>
+            <a class="ce-section-item" href="scalinglaws.html#s-3-5"><span class="ce-section-num">3.5</span><span class="ce-section-text">Scaling Laws and Ultra Futuristic Take</span></a>
+            <a class="ce-section-item" href="scalinglaws.html#s-3-6"><span class="ce-section-num">3.6</span><span class="ce-section-text">A Utopia or Dystopia</span></a>
+          </div>
+        </div>
+        <div class="ce-tags">
+          <span class="ce-tag available-tag">↗ Read now</span>
+          <span class="ce-tag">Scaling</span>
+          <span class="ce-tag">Compute</span>
+          <span class="ce-tag">Forecasting</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 4 -->
+    <div class="chapter-entry available">
+      <div class="ce-margin">
+        <span class="ce-num">Ch.&thinsp;4</span>
+        <div class="ce-pips">
+          <div class="ce-pip filled"></div>
+          <div class="ce-pip filled"></div>
+          <div class="ce-pip filled"></div>
+        </div>
+      </div>
+      <div class="ce-body">
+        <div class="ce-head">
+          <div class="ce-category">Systems &amp; Architecture</div>
+          <span class="ce-status-badge done">Available</span>
+        </div>
+        <div class="ce-title"><a href="agenticai.html">Agentic AI Systems</a></div>
+        <div class="ce-desc">Focuses on AI systems that can act autonomously in the world, analysing multi-agent dynamics: collective action problems, collusion, and the challenges of monitoring. Covers how red teaming reveals destabilising dynamics and how governance and ethics must adapt.</div>
+        <div class="ce-sections-wrapper">
+          <div class="ce-sections-label">Sections</div>
+          <div class="ce-sections-grid">
+            <a class="ce-section-item" href="agenticai.html#s-4-1"><span class="ce-section-num">4.1</span><span class="ce-section-text">Introduction to Agentic AI Systems</span></a>
+            <a class="ce-section-item" href="agenticai.html#s-4-2"><span class="ce-section-num">4.2</span><span class="ce-section-text">Collective Action Problem</span></a>
+            <a class="ce-section-item" href="agenticai.html#s-4-3"><span class="ce-section-num">4.3</span><span class="ce-section-text">Cooperation, Coordination, Communication and Collusion</span></a>
+            <a class="ce-section-item" href="agenticai.html#s-4-4"><span class="ce-section-num">4.4</span><span class="ce-section-text">Evaluation and Monitoring</span></a>
+            <a class="ce-section-item" href="agenticai.html#s-4-5"><span class="ce-section-num">4.5</span><span class="ce-section-text">Red Teaming and Destabilising Dynamics</span></a>
+            <a class="ce-section-item" href="agenticai.html#s-4-6"><span class="ce-section-num">4.6</span><span class="ce-section-text">Governance and Ethics</span></a>
+          </div>
+        </div>
+        <div class="ce-tags">
+          <span class="ce-tag available-tag">↗ Read now</span>
+          <span class="ce-tag">Agents</span>
+          <span class="ce-tag">Autonomy</span>
+          <span class="ce-tag">Infrastructure</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 5 -->
+    <div class="chapter-entry available">
+      <div class="ce-margin">
+        <span class="ce-num">Ch.&thinsp;5</span>
+        <div class="ce-pips">
+          <div class="ce-pip filled"></div>
+          <div class="ce-pip filled"></div>
+          <div class="ce-pip filled"></div>
+        </div>
+      </div>
+      <div class="ce-body">
+        <div class="ce-head">
+          <div class="ce-category">Alignment Methods</div>
+          <span class="ce-status-badge done">Available</span>
+        </div>
+        <div class="ce-title"><a href="safeaiandevaluation.html">Safe AI and Evaluation</a></div>
+        <div class="ce-desc">A deep dive into the technical and procedural aspects of building safe AI. Covers alignment strategies, rigorous evaluation, red teaming, interpretability tools, continuous oversight, and mechanisms for maintaining control and intervening when necessary.</div>
+        <div class="ce-sections-wrapper">
+          <div class="ce-sections-label">Sections</div>
+          <div class="ce-sections-grid">
+            <a class="ce-section-item" href="safeaiandevaluation.html#s-5-1"><span class="ce-section-num">5.1</span><span class="ce-section-text">Alignment</span></a>
+            <a class="ce-section-item" href="safeaiandevaluation.html#s-5-2"><span class="ce-section-num">5.2</span><span class="ce-section-text">Evaluation</span></a>
+            <a class="ce-section-item" href="safeaiandevaluation.html#s-5-3"><span class="ce-section-num">5.3</span><span class="ce-section-text">Red Teaming</span></a>
+            <a class="ce-section-item" href="safeaiandevaluation.html#s-5-4"><span class="ce-section-num">5.4</span><span class="ce-section-text">Interpretability and Explainability</span></a>
+            <a class="ce-section-item" href="safeaiandevaluation.html#s-5-5"><span class="ce-section-num">5.5</span><span class="ce-section-text">Monitoring and Oversight</span></a>
+            <a class="ce-section-item" href="safeaiandevaluation.html#s-5-6"><span class="ce-section-num">5.6</span><span class="ce-section-text">Robustness and Reliability</span></a>
+            <a class="ce-section-item" href="safeaiandevaluation.html#s-5-7"><span class="ce-section-num">5.7</span><span class="ce-section-text">Control and Interventions</span></a>
+          </div>
+        </div>
+        <div class="ce-tags">
+          <span class="ce-tag available-tag">↗ Read now</span>
+          <span class="ce-tag">Interpretability</span>
+          <span class="ce-tag">RLHF</span>
+          <span class="ce-tag">Red-Teaming</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 6 -->
+    <div class="chapter-entry available">
+      <div class="ce-margin">
+        <span class="ce-num">Ch.&thinsp;6</span>
+        <div class="ce-pips">
+          <div class="ce-pip filled"></div>
+          <div class="ce-pip filled"></div>
+          <div class="ce-pip filled"></div>
+        </div>
+      </div>
+      <div class="ce-body">
+        <div class="ce-head">
+          <div class="ce-category">Policy &amp; Institutions</div>
+          <span class="ce-status-badge done">Available</span>
+        </div>
+        <div class="ce-title"><a href="aigovernance.html">AI Governance</a></div>
+        <div class="ce-desc">Maps the institutional landscape — comparing governance frameworks, examining the role of corporate self-regulation, discussing national and international policy, and introducing the increasingly critical lever of compute governance: controlling access to the hardware that fuels frontier AI.</div>
+        <div class="ce-sections-wrapper">
+          <div class="ce-sections-label">Sections</div>
+          <div class="ce-sections-grid">
+            <a class="ce-section-item" href="aigovernance.html#s-6-1"><span class="ce-section-num">6.1</span><span class="ce-section-text">Introduction to AI Governance</span></a>
+            <a class="ce-section-item" href="aigovernance.html#s-6-2"><span class="ce-section-num">6.2</span><span class="ce-section-text">Frameworks for AI Governance</span></a>
+            <a class="ce-section-item" href="aigovernance.html#s-6-3"><span class="ce-section-num">6.3</span><span class="ce-section-text">Corporate Governance</span></a>
+            <a class="ce-section-item" href="aigovernance.html#s-6-4"><span class="ce-section-num">6.4</span><span class="ce-section-text">Cross-Border and National Governance</span></a>
+            <a class="ce-section-item" href="aigovernance.html#s-6-5"><span class="ce-section-num">6.5</span><span class="ce-section-text">Compute Governance</span></a>
+          </div>
+        </div>
+        <div class="ce-tags">
+          <span class="ce-tag available-tag">↗ Read now</span>
+          <span class="ce-tag">Regulation</span>
+          <span class="ce-tag">Policy</span>
+          <span class="ce-tag">Standards</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 7 -->
+    <div class="chapter-entry available">
+      <div class="ce-margin">
+        <span class="ce-num">Ch.&thinsp;7</span>
+        <div class="ce-pips">
+          <div class="ce-pip filled"></div>
+          <div class="ce-pip filled"></div>
+          <div class="ce-pip filled"></div>
+        </div>
+      </div>
+      <div class="ce-body">
+        <div class="ce-head">
+          <div class="ce-category">Economics &amp; Jurisprudence</div>
+          <span class="ce-status-badge done">Available</span>
+        </div>
+        <div class="ce-title"><a href="aieconomics.html">AI Economics, Law and Ethics</a></div>
+        <div class="ce-desc">Addresses the socio-economic and philosophical dimensions of AI — ethical principles, legal personhood and liability, human augmentation, labour market disruption, the moral status of AI, wealth inequality, and the reshaping of global trade.</div>
+        <div class="ce-sections-wrapper">
+          <div class="ce-sections-label">Sections</div>
+          <div class="ce-sections-grid">
+            <a class="ce-section-item" href="aieconomics.html#s-7-1"><span class="ce-section-num">7.1</span><span class="ce-section-text">AI Ethics</span></a>
+            <a class="ce-section-item" href="aieconomics.html#s-7-2"><span class="ce-section-num">7.2</span><span class="ce-section-text">Laws for Robots</span></a>
+            <a class="ce-section-item" href="aieconomics.html#s-7-3"><span class="ce-section-num">7.3</span><span class="ce-section-text">Human-AI Augmentation</span></a>
+            <a class="ce-section-item" href="aieconomics.html#s-7-4"><span class="ce-section-num">7.4</span><span class="ce-section-text">Labour Displacement and Future Economy</span></a>
+            <a class="ce-section-item" href="aieconomics.html#s-7-5"><span class="ce-section-num">7.5</span><span class="ce-section-text">Morality and Life</span></a>
+            <a class="ce-section-item" href="aieconomics.html#s-7-6"><span class="ce-section-num">7.6</span><span class="ce-section-text">Distribution of Wealth</span></a>
+            <a class="ce-section-item" href="aieconomics.html#s-7-7"><span class="ce-section-num">7.7</span><span class="ce-section-text">Trade in the AI Era</span></a>
+          </div>
+        </div>
+        <div class="ce-tags">
+          <span class="ce-tag available-tag">↗ Read now</span>
+          <span class="ce-tag">Liability</span>
+          <span class="ce-tag">Antitrust</span>
+          <span class="ce-tag">IP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 8 -->
+    <div class="chapter-entry available">
+      <div class="ce-margin">
+        <span class="ce-num">Ch.&thinsp;8</span>
+        <div class="ce-pips">
+          <div class="ce-pip filled"></div>
+          <div class="ce-pip filled"></div>
+          <div class="ce-pip filled"></div>
+        </div>
+      </div>
+      <div class="ce-body">
+        <div class="ce-head">
+          <div class="ce-category">Geopolitics &amp; Democracy</div>
+          <span class="ce-status-badge done">Available</span>
+        </div>
+        <div class="ce-title"><a href="aidiplomacy.html">AI Diplomacy and Democracy</a></div>
+        <div class="ce-desc">Looks outward, considering how AI transforms international relations, democratic processes, and humanity's cosmic future. Analyses AI-enabled persuasion, the geopolitics of hardware supply chains, and the role AI could play in space exploration and the evolution of the scientific method.</div>
+        <div class="ce-sections-wrapper">
+          <div class="ce-sections-label">Sections</div>
+          <div class="ce-sections-grid">
+            <a class="ce-section-item" href="aidiplomacy.html#s-8-1"><span class="ce-section-num">8.1</span><span class="ce-section-text">Introduction</span></a>
+            <a class="ce-section-item" href="aidiplomacy.html#s-8-2"><span class="ce-section-num">8.2</span><span class="ce-section-text">Democratic Values in the Age of AI</span></a>
+            <a class="ce-section-item" href="aidiplomacy.html#s-8-3"><span class="ce-section-num">8.3</span><span class="ce-section-text">Power and Persuasion</span></a>
+            <a class="ce-section-item" href="aidiplomacy.html#s-8-4"><span class="ce-section-num">8.4</span><span class="ce-section-text">AI Supply Chains</span></a>
+            <a class="ce-section-item" href="aidiplomacy.html#s-8-5"><span class="ce-section-num">8.5</span><span class="ce-section-text">Space Exploration and Scientific Method</span></a>
+          </div>
+        </div>
+        <div class="ce-tags">
+          <span class="ce-tag available-tag">↗ Read now</span>
+          <span class="ce-tag">Geopolitics</span>
+          <span class="ce-tag">Democracy</span>
+          <span class="ce-tag">Sovereignty</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appendix -->
+    <div class="toc-part-label">Appendix</div>
+    <div class="chapter-entry available">
+      <div class="ce-margin">
+        <span class="ce-num">App.</span>
+        <div class="ce-pips">
+          <div class="ce-pip filled"></div>
+          <div class="ce-pip filled"></div>
+          <div class="ce-pip filled"></div>
+        </div>
+      </div>
+      <div class="ce-body">
+        <div class="ce-head">
+          <div class="ce-category">Foundations &amp; Reference</div>
+          <span class="ce-status-badge done">Available</span>
+        </div>
+        <div class="ce-title">AI Fundamentals</div>
+        <div class="ce-desc">A comprehensive technical reference covering the mathematical, computational, and engineering foundations underpinning modern AI — from linear algebra and probability through to supervised, unsupervised, and reinforcement learning.</div>
+        <div class="ce-sections-wrapper">
+          <div class="ce-sections-label">Sections</div>
+          <div class="ce-sections-grid">
+            <a class="ce-section-item" href="APPEN/Linearalgebra.html"><span class="ce-section-num">A1</span><span class="ce-section-text">Linear Algebra</span></a>
+            <a class="ce-section-item" href="APPEN/%20Calculus.html"><span class="ce-section-num">A2</span><span class="ce-section-text">Calculus</span></a>
+            <a class="ce-section-item" href="APPEN/stats.html"><span class="ce-section-num">A3</span><span class="ce-section-text">Probability and Statistics</span></a>
+            <a class="ce-section-item" href="APPEN/ml.html"><span class="ce-section-num">A4</span><span class="ce-section-text">Machine Learning</span></a>
+            <a class="ce-section-item" href="APPEN/deeplearning.html"><span class="ce-section-num">A5</span><span class="ce-section-text">Deep Learning</span></a>
+            <a class="ce-section-item" href="APPEN/programming.html"><span class="ce-section-num">A6</span><span class="ce-section-text">Programming</span></a>
+            <a class="ce-section-item" href="APPEN/datascience.html"><span class="ce-section-num">A7</span><span class="ce-section-text">Data Science</span></a>
+            <a class="ce-section-item" href="APPEN/projectmanagement.html"><span class="ce-section-num">A8</span><span class="ce-section-text">Project Management Principles</span></a>
+            <a class="ce-section-item" href="APPEN/sdlc.html"><span class="ce-section-num">A9</span><span class="ce-section-text">SDLC</span></a>
+            <a class="ce-section-item" href="APPEN/mlpython.html"><span class="ce-section-num">A10</span><span class="ce-section-text">ML with Python</span></a>
+            <a class="ce-section-item" href="APPEN/supervised.html"><span class="ce-section-num">A11</span><span class="ce-section-text">Supervised Learning</span></a>
+            <a class="ce-section-item" href="APPEN/unsupervised.html"><span class="ce-section-num">A12</span><span class="ce-section-text">Unsupervised Learning</span></a>
+            <a class="ce-section-item" href="APPEN/REINFORCMENT.html"><span class="ce-section-num">A13</span><span class="ce-section-text">Reinforcement Learning</span></a>
+          </div>
+        </div>
+        <div class="ce-tags">
+          <span class="ce-tag available-tag">↗ Choose a section</span>
+          <span class="ce-tag">Mathematics</span>
+          <span class="ce-tag">ML</span>
+          <span class="ce-tag">Reference</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="sb-section">
+      <div class="sb-heading">About This Book</div>
+      <div class="sb-body">
+        <p><strong>Building Safe intelligence</strong> is an analytical monograph examining the structural risks, governance challenges, and institutional responses associated with advanced AI systems.</p>
+        <p>Grounded in a realistic horizon of 3 life times, it is intended for informed generalist readers, policy practitioners, and researchers approaching AI risks.</p>
+        <p>Chapters are released as drafts and revised iteratively. Feedback is incorporated into published revisions.</p>
+      </div>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-heading">Chapter Status</div>
+      <ul class="legend">
+        <li><div class="leg-mark done"></div> Published — available to read</li>
+        <li><div class="leg-mark draft"></div> In draft — under active revision</li>
+        <li><div class="leg-mark soon"></div> Forthcoming — outline complete</li>
+      </ul>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-heading">Core Themes</div>
+      <div class="themes-list">
+        <div class="theme-item">
+          <strong>Latent Risk</strong>
+          Harms that accrue through structural drift rather than acute events.
+        </div>
+        <div class="theme-item">
+          <strong>Optimization Dynamics</strong>
+          How capable optimizers behave under consistent objectives at scale.
+        </div>
+        <div class="theme-item">
+          <strong>Institutional Lag</strong>
+          The gap between AI capability trajectories and governance response times.
+        </div>
+        <div class="theme-item">
+          <strong>The Agency Question</strong>
+          What changes when AI systems act in the world, not just advise on it.
+        </div>
+      </div>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-heading">Analytical Scope</div>
+      <div class="sb-body">
+        <p>This series is non restrictive and expanded with subsequent iterations</p>
+      </div>
+    </div>
+
+  </aside>
+
+</div>
+
+<footer>
+  <div class="ft-inner">
+    <span class="ft-title">Author- Mukul Namagiri | Dedicated to ilya, hinton, my mom and all the people working hard to make ai systems safe </span>
+    <span class="ft-right">Email &nbsp;·&nbsp; mukul.namagiri.pm@gmail.com &nbsp;·&nbsp; please do not hesitate to reach out &amp; Safety Series</span>
+  </div>
+</footer>
+
+<script>
+  const html = document.documentElement;
+  const btn  = document.getElementById('themeToggle');
+  const lbl  = document.getElementById('toggle-label-text');
+
+  // Persist preference
+  const saved = localStorage.getItem('ns-theme');
+  if (saved) { html.setAttribute('data-theme', saved); syncUI(); }
+
+  btn.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('ns-theme', next);
+    syncUI();
+  });
+
+  function syncUI() {
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    lbl.textContent = isDark ? 'Dark' : 'Light';
+    btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.setAttribute('aria-checked', isDark ? 'true' : 'false');
+  }
+</script>
+</body>
+</html>
