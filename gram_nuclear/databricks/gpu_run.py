@@ -103,8 +103,10 @@ def syncer():
 
 
 def run(args, data):
-    cmd = [sys.executable, "-m", "torch.distributed.run", "--standalone", f"--nproc_per_node={n}",
-           f"{code}/gram.py", *args, "--data", data]
+    # One GPU: plain process (torchrun's local rendezvous socket is blocked on serverless GPU).
+    launch = [sys.executable] if n == 1 else [sys.executable, "-m", "torch.distributed.run", "--standalone",
+                                              f"--nproc_per_node={n}"]
+    cmd = [*launch, f"{code}/gram.py", *args, "--data", data]
     env = dict(os.environ, OMP_NUM_THREADS="4", TOKENIZERS_PARALLELISM="false")
     with open(LOG, "a") as fh:
         p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env, bufsize=1)

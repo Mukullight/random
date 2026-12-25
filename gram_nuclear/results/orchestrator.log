@@ -10,3 +10,5 @@
 2026-12-25 09:22:38 switched to Databricks (orchestrate_dbx.py); Kaggle scheduler stopped
 2026-12-25 09:22:40 probe: RUNNING 
 2026-12-25 09:22:41 data: submitted run 162546202831972
+2026-12-25 09:30:47 data: RUNNING 
+2026-12-25 09:30:48 probe: submitted run 448663971179402

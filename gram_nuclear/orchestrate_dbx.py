@@ -46,8 +46,15 @@ def now(dt=None):
     return (dt or datetime.datetime.now()).strftime("%Y-%m-%d %H:%M:%S")
 
 
+def redact(text):
+    """This folder is pushed to a public repo: no workspace URLs or e-mail addresses."""
+    text = re.sub(r"https?://\S+", "<url>", str(text))
+    text = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", "<user>", text)
+    return re.sub(r"dbc-[0-9a-f-]+(\.cloud\.databricks\.com)?", "<workspace>", text)
+
+
 def log(msg):
-    line = f"{now()} {msg}"
+    line = f"{now()} {redact(msg)}"
     print(line, flush=True)
     with open(os.path.join(RES, "orchestrator.log"), "a") as f:
         f.write(line + "\n")
@@ -103,7 +110,7 @@ def submit(stage, st):
         run_id = json.loads(out)["run_id"]
     except (ValueError, KeyError):
         s.update(status="waiting", next_try=now(datetime.datetime.now() + datetime.timedelta(minutes=WAIT_MIN)),
-                 note=(out + err)[-300:])
+                 note=redact((out + err)[-300:]))
         s["infra"] = s.get("infra", 0) + 1
         log(f"{stage}: Databricks refused the run, retry in {WAIT_MIN} min: {(out + err)[-200:]}")
         return
@@ -167,7 +174,7 @@ def handle_running(stage, st):
         s["status"] = "complete"
         log(f"{stage}: complete" + (f" {s.get('speed')}" if stage == "probe" else ""))
         return
-    s["last_error"] = f"{life} {result} {msg[:300]} | {tail[-1200:]}"
+    s["last_error"] = redact(f"{life} {result} {msg[:300]} | {tail[-1200:]}")
     code_crash = "Traceback" in tail or "CODE_FAILED" in msg
     if code_crash:
         s["attempts"] = s.get("attempts", 0) + 1
