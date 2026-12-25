@@ -116,7 +116,7 @@ class Fig {
 }
 window.FigClass = Fig;
 let raf = 0, last = 0;
-const loop = now => { raf = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; let any = false; for (const f of inst) if (f.on && f.play && !f.sp.still) { f.tick(dt); f.paint(); any = true; } if (any && !document.hidden) raf = requestAnimationFrame(loop); };
+const loop = now => { raf = 0; const dt = Math.min(.05, Math.max(0, now - last) / 1000 || .016); last = now; let any = false; for (const f of inst) if (f.on && f.play && !f.sp.still) { f.tick(dt); f.paint(); any = true; } if (any && !document.hidden) raf = requestAnimationFrame(loop); };
 const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
 window.mountFigs = (root = document, manual = false) => { const io = manual ? null : new IntersectionObserver(es => { es.forEach(e => { const f = e.target._fig; f.on = e.isIntersecting; if (f.on) f.start(); }); kick(); }, { rootMargin: '120px 0px' }); root.querySelectorAll('figure.fig[data-fig]').forEach(el => { const sp = REG[el.dataset.fig]; if (!sp) { el.classList.add('fig-missing'); return; } const f = new Fig(el, el.dataset.fig, sp); el._fig = f; inst.push(f); if (io) io.observe(el); }); let to; addEventListener('resize', () => { clearTimeout(to); to = setTimeout(() => inst.forEach(f => { if (f.seen) { f.fit(); if (f.sp.refit !== false && f.sp.init && f.sp.px) f.reset(); f.paint(); } }), 120); }); return inst; };

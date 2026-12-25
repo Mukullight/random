@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>Figure check</title>
 <!-- ?ch=2 checks every figure in a chapter at two widths; add &show=2.1.,2.2.&t=5&n=3&w=700 for a contact sheet -->
-<link rel="stylesheet" href="../assets/book.css"><style>body{background:var(--bg);background-image:none!important}#g{display:grid;gap:8px;grid-template-columns:repeat(var(--n,3),1fr);padding:8px}#g .fig{margin:0}pre{font:13px monospace;padding:1rem;white-space:pre-wrap}</style>
+<link rel="stylesheet" href="../assets/book.css"><link rel="stylesheet" href="../assets/ch1.css"><style>body{background:var(--bg);background-image:none!important}#g{display:grid;gap:8px;grid-template-columns:repeat(var(--n,3),1fr);padding:8px}#g .fig{margin:0}pre{font:13px monospace;padding:1rem;white-space:pre-wrap}</style>
 <body><pre id="out"></pre><div id="g"></div>
 <script src="../assets/fig.js"></script><script>
 const q = new URLSearchParams(location.search), ch = q.get('ch'); document.body.className = 'ch' + ch; document.documentElement.dataset.theme = q.get('theme') || { 4: 'dark', 5: 'dark', 8: 'dark', 1: 'dark' }[ch] || 'light';
