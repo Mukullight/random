@@ -317,7 +317,7 @@ Here $r$ is the cost of the machine, $\gamma$ its output compared with a person'
 
 They have a good name for what lies past that point: **so-so automation**. The machine is only a little better than the person, or not better at all, and it is adopted for the tax saving. Workers are displaced and hardly anything is gained. Think of the telephone menu that replaced a receptionist. Whether AI extends us is settled less in the laboratory than in the tax code.
 
-!fig 7.3.2 The same hundred tasks | Each square is a task, ordered by how good the machine is at it. The firm automates whatever is cheaper after tax. Red squares are so-so automation, adopted although the machine is really the dearer of the two. Change the two taxes and watch the boundary move.
+!fig 7.3.2 The same hundred tasks | Each bar is a task, ordered by how good the machine is at it. The firm automates whatever is cheaper after tax. Red bars are so-so automation, adopted although the machine is really the dearer of the two. Change the two taxes and watch the boundary move.
 
 ## 7.3.3 What the studies show
 

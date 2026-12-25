@@ -213,6 +213,11 @@ def main():
     if st.get("finished"):
         remove_cron()
         return
+    try:  # network down or login expired: change nothing, try again next tick
+        workspace_dir()
+    except Exception as e:
+        log(f"cannot reach Databricks this tick: {str(e)[-200:]}")
+        return
 
     for stage in STAGES:
         st["stages"].setdefault(stage, {"status": "pending"})

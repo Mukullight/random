@@ -7,3 +7,6 @@
 2026-12-25 08:25:05 env: pushed (attempt 4)
 2026-12-25 08:27:20 env: still no GPU / internet; Kaggle phone verification needed; next check in 30 min
 2026-12-25 09:04:03 env: pushed (attempt 5)
+2026-12-25 09:22:38 switched to Databricks (orchestrate_dbx.py); Kaggle scheduler stopped
+2026-12-25 09:22:40 probe: RUNNING 
+2026-12-25 09:22:41 data: submitted run 162546202831972

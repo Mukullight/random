@@ -6,13 +6,21 @@ corpus collected in Databricks, using only free compute.
 
 ## What runs where
 
+Everything runs on Databricks Free Edition. The Kaggle route below was the first
+plan; it stalled because Kaggle gives no GPU or internet to accounts that are not
+phone-verified, and is kept only as an alternative.
+
 | Step | Where | What |
 |---|---|---|
-| 1. Clean corpus | Databricks Free Edition (serverless CPU) | `databricks/prepare_nuclear_corpus.py`: reads the 432 `processed_batches` CSVs, drops failed parses, de-duplicates, splits by paper into train / val / elicit |
-| 2. Tokenize | Kaggle CPU kernel `gram-nuclear-data` | `kaggle/kernels/data/prepare_tokens.py`: nuclear splits + 505M tokens of FineWeb-Edu, GPT-Neo and SmolLM2 tokenizers |
-| 3. Train + evaluate | Kaggle GPU kernels (free T4 quota) | `kaggle/code/gram.py`, one kernel per method |
-| 4. Schedule | this computer, cron every 15 min | `orchestrate.py` |
+| 1. Clean corpus | Databricks serverless CPU | `databricks/prepare_nuclear_corpus.py`: reads the 432 `processed_batches` CSVs, drops failed parses, de-duplicates, splits by paper into train / val / elicit |
+| 2. Tokenize | Databricks serverless CPU job | `kaggle/kernels/data/prepare_tokens.py`: nuclear splits + 505M tokens of FineWeb-Edu, GPT-Neo and SmolLM2 tokenizers, written to the volume's `gram_nuclear/tokens/` |
+| 3. Train + evaluate | Databricks serverless GPU (1x A10G), one-time notebook jobs | `databricks/gpu_run.py` runs `kaggle/code/gram.py`; output goes to the volume's `gram_nuclear/runs/<method>/` |
+| 4. Schedule | this computer, cron every 15 min | `orchestrate_dbx.py` |
 | 5. Report | this computer | `aggregate.py` writes `results/REPORT.md` |
+
+Free Edition has a daily fair-use quota. A run stopped by it (or by missing GPU
+capacity) is restarted an hour later, so the work picks up again by itself when
+the quota comes back the next day.
 
 ## Experiments
 
@@ -37,20 +45,21 @@ cat gram_nuclear/results/state.json            # status of each stage
 cat gram_nuclear/results/REPORT.md             # appears when everything has finished
 ```
 
-Kaggle pages: https://www.kaggle.com/code/mukulnamagiripm/gram-nuclear-gram (and -baseline, -filter, -retrofit, -data).
+Runs appear in the Databricks workspace under Jobs & Pipelines → Runs, named
+`gram-nuclear-<stage>`.
 
-The scheduler retries a crashed kernel once. If Kaggle refuses a run because the
-weekly GPU quota is used up, it keeps trying every 15 minutes and resumes by
-itself when the quota resets. When every stage has finished it writes the report
-and removes its own crontab line. It does nothing while this computer is asleep.
+The scheduler retries a run that crashed in our code once. A run stopped by
+Databricks (quota, capacity, platform error) is retried after an hour, up to 12
+times. When every stage has finished it writes the report and removes its own
+crontab line. It does nothing while this computer is asleep or offline.
 
 ## Stopping it
 
 ```bash
-crontab -l | grep -v gram_nuclear/orchestrate.py | crontab -     # stop scheduling
+crontab -l | grep -v gram_nuclear/orchestrate_dbx.py | crontab -     # stop scheduling
 ```
 
-Running Kaggle kernels can be stopped from their Kaggle pages.
+A running job can be cancelled from its run page in Databricks.
 
 ## Setting it up again
 
@@ -63,9 +72,13 @@ cp /tmp/mp/analysis/logprob/nuclear_curated_mcq.json /tmp/mp/analysis/logprob/nu
 ```
 
 In `databricks/submit_prepare.json`, replace `<your-databricks-user>` with your workspace user.
+For the GPU runs, upload to the workspace folder `gram_nuclear/`: `prepare_tokens.py`,
+`gpu_run.py` (as a notebook named `gpu_run`) and a `code/` folder holding `gram.py`
+and the two `nuclear_curated` files. The scheduler uses the databricks CLI profile `newproject`.
 
 ## Credentials
 
-The Kaggle key the scheduler uses is in `~/.config/gram-nuclear/kaggle_token`
-(mode 600). Delete that file when the run is over. No Hugging Face token is
+The Databricks scheduler uses the CLI's own login (OAuth, profile `newproject`).
+The Kaggle key for the old route is in `~/.config/gram-nuclear/kaggle_token`
+(mode 600); delete that file when the run is over. No Hugging Face token is
 needed: every model and dataset used is public.

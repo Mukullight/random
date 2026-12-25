@@ -580,11 +580,11 @@ The first is the least troublesome and rests on good physics. A server at a know
 
 $$d \le \frac{v\,t}{2}$$
 
-or a hundred kilometres for each millisecond. A cheat can add delay and seem farther than it is. It can never seem nearer. With several servers around the world, a chip that claims to be in Singapore and is not will give itself away. Nvidia has built optional software along these lines, and a bill that would require location checks had been introduced and not passed in the American Congress by December 2026.
+or a hundred kilometres for each millisecond. A cheat can add delay and seem farther than it is. It can never seem nearer. A quick answer to a server in Tokyo therefore disproves a claim to be in Singapore. A quick answer to a server in Jakarta supports it, and no chip outside the region can give one. A chip whose every answer is slow has proved nothing, and that is itself a reason to look. Nvidia has built optional software along these lines, and a bill that would require location checks had been introduced and not passed in the American Congress by December 2026.
 
 The other two are more dangerous. A chip that reports on its user is a spy in the machine room, and a chip that can be told to stop is a switch in somebody else's hand. Any such door will be tried by others. In 2025 Chinese authorities questioned Nvidia about whether its chips contained one, and the company denied it. Whoever buys critical equipment will ask the same question. A mechanism worth having would show its design openly, do one thing only, and leave no key with a single party.
 
-!fig 6.5.6 The speed of light as a witness | Five servers time a reply from a chip that claims to be in Singapore. Each measured time draws a circle that the chip must lie inside. Move the chip elsewhere and the circles stop agreeing with the claim. Add a false delay and the circles only grow, so a far-away chip cannot pretend to be near.
+!fig 6.5.6 The speed of light as a witness | Five servers time a reply from a chip that claims to be in Singapore. Each measured time draws a circle that the chip must lie inside. Move the chip elsewhere and a circle may exclude the claim, or every reply may simply be too slow to support it. Add a false delay and the circles only grow, so a far-away chip cannot pretend to be near.
 
 ## 6.5.7 Compute as a public good
 

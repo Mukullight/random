@@ -29,10 +29,25 @@ import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
 from transformers import AutoTokenizer
 
+def writable(d):
+    try:
+        os.makedirs(d, exist_ok=True)
+        open(f"{d}/.w", "w").close()
+        os.remove(f"{d}/.w")
+        return True
+    except OSError:
+        return False
+
+
+import tempfile  # noqa: E402
+
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/kaggle/working"
+if not writable(OUT):  # e.g. /local_disk0 exists but is read-only on Databricks serverless
+    OUT = os.path.join(tempfile.gettempdir(), "gram_tokens")
 NUC_GLOB = f"{sys.argv[2]}/train/*.json*" if len(sys.argv) > 2 else "/kaggle/input/**/train/*.json*"
 COPY_TO = sys.argv[3] if len(sys.argv) > 3 else None
-HF_CACHE = "/local_disk0/hf" if os.path.isdir("/local_disk0") else "/tmp/hf"
+HF_CACHE = os.path.join(tempfile.gettempdir(), "hf")
+print("output", OUT, "| hf cache", HF_CACHE, "|", f"{shutil.disk_usage(os.path.dirname(OUT)).free / 2**30:.0f} GiB free", flush=True)
 TOKS = {"neo": "EleutherAI/gpt-neo-125M", "smol": "HuggingFaceTB/SmolLM2-360M"}
 CORE = {"neo": {"core_val": 4_000_000, "core_train": 505_000_000},
         "smol": {"core_val": 2_000_000, "core_train": 45_000_000}}

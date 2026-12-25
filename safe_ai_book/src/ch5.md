@@ -803,7 +803,7 @@ The best defence known is unglamorous: attack your own model during training and
 
 The history of the cleverer defences is a warning. In 2018 Athalye, Carlini and Wagner examined defences published at one leading conference. Seven relied on making the gradient hard to follow. They broke six completely and one in part. The authors had tested against attacks that did not know about the defence. A safeguard has only been tested when it has been attacked by someone who knows how it works.
 
-!fig 5.6.3 Many whispers | A classifier trained live tells crosses from rings. Each pixel is pushed by the same small amount in the worst direction. The middle panel shows the push, enlarged. Increase the number of pixels and the step needed to flip the answer shrinks.
+!fig 5.6.3 Many whispers | A classifier trained live tells crosses from rings. Each pixel is pushed by the same small amount in the worst direction. The middle panel shows the push, enlarged. Increase the number of pixels, with the drawing fainter but just as easy for the classifier to read, and the step needed to flip the answer shrinks.
 
 ## 5.6.4 Guarantees
 

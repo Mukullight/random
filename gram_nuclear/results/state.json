@@ -1,17 +1,19 @@
 {
+ "platform": "databricks",
+ "note": "Moved from Kaggle (account not phone-verified) to Databricks Free Edition serverless GPU on 2026-12-25.",
  "stages": {
-  "env": {
-   "status": "running",
-   "pushed_at": "2026-12-25 09:04:03",
-   "attempts": 5,
-   "remote": "complete",
-   "next_try": "2026-12-25 08:57:20"
-  },
   "data": {
-   "status": "pending"
+   "status": "running",
+   "run_id": 162546202831972,
+   "submitted_at": "2026-12-25 09:22:41",
+   "attempts": 0
   },
   "probe": {
-   "status": "pending"
+   "status": "running",
+   "run_id": 111635153616052,
+   "attempts": 0,
+   "submitted_at": "2026-12-25 09:15:00",
+   "remote": "RUNNING"
   },
   "gram": {
    "status": "pending"
@@ -26,6 +28,5 @@
    "status": "pending"
   }
  },
- "updated": "2026-12-25 09:04:03",
- "note": "first data/probe attempts failed only because the Kaggle account had no GPU or internet"
+ "updated": "2026-12-25 09:22:41"
 }
