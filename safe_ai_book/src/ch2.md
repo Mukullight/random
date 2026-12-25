@@ -619,7 +619,7 @@ Mathematics cannot choose the $n$ people. If they all work for the same man the 
 - Garfinkel, B. and Dafoe, A. (2019). How does the offense-defense balance scale? *Journal of Strategic Studies* 42(6).
 - Bostrom, N. (2011). Information hazards: a typology of potential harms from knowledge. *Review of Contemporary Philosophy* 10.
 - Chesney, R. and Citron, D. (2019). Deep fakes: a looming challenge for privacy, democracy, and national security. *California Law Review* 107.
-- Royal Commission into the Robodebt Scheme (2023). [Report](https://robodebt.royalcommission.gov.au/publications/report).
+- Royal Commission into the Robodebt Scheme (2023). [Report](https://robodebt.royalcommission.gov.au/publications/report), and the [government response](https://www.pmc.gov.au/resources/government-response-royal-commission-robodebt-scheme).
 - Bainbridge, L. (1983). Ironies of automation. *Automatica* 19(6).
 - Budzyń, K. and others (2025). Endoscopist deskilling risk after exposure to artificial intelligence in colonoscopy. *Lancet Gastroenterology and Hepatology*.
 - Arthur, W. B. (1989). Competing technologies, increasing returns, and lock-in by historical events. *Economic Journal* 99.
