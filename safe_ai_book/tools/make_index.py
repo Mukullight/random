@@ -4,7 +4,7 @@
 usage: tools/make_index.py path/to/original/index.html
 Design and wording of the original are kept; only links, status marks and the
 "Available" count change. A chapter is linked only if its page file exists, and
-a section only if its page holds the anchor.
+a section leads to its own page if there is one, else to its place in the chapter.
 """
 import html, os, re, sys
 from urllib.parse import quote
@@ -31,7 +31,7 @@ def anchors(p): return set(re.findall(r'\bid="([^"]+)"', open(os.path.join(ROOT,
 def main(src):
     t = open(src, encoding='utf-8').read()
     t = t.replace('/* ── PART LABEL ── */', CSS.strip('\n') + '\n\n/* ── PART LABEL ── */', 1)
-    t = t.replace('</title>', '</title>\n<meta name="claude:search" content="Index of an online textbook on AI safety, Building Safe Intelligence. It lists eight chapters and thirteen reference appendices, and every entry and section links to its page. Chapters are long illustrated essays with interactive animated figures. Appendices are collections of definitions, theorems and short proofs.">', 1)
+    t = t.replace('</title>', '</title>\n<meta name="claude:search" content="Index of an online textbook on AI safety, Building Safe Intelligence. It lists eight chapters and thirteen reference appendices, and every entry and section links to its page. Each section is a long illustrated essay with worked examples and interactive figures. Appendices are collections of definitions, theorems and short proofs.">', 1)
     live = []
 
     def entry(m):
@@ -60,7 +60,9 @@ def main(src):
             sec = k.group(1)
             if n:
                 a = 's-' + sec.replace('.', '-')
-                if a not in ids: print(f'{page}: no anchor {a}'); href = page
+                own = sec.replace('.', '-') + '.html'
+                if exists(own): href = own
+                elif a not in ids: print(f'{page}: no anchor {a}'); href = page
                 else: href = f'{page}#{a}'
             else:
                 f = f'APPEN/{APP[sec]}.html'
