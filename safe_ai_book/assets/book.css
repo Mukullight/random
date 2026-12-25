@@ -65,6 +65,31 @@ th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:.5
 @media(max-width:600px){body{font-size:1.04rem}.bar-time{display:none}.bar{gap:.9rem}.fig{margin-left:-.5rem;margin-right:-.5rem}.hero-fig{margin:0}.fig-stage{padding:0 .25rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+/* Section pages: a compact opening, then the parts */
+.sec-hero{border-bottom:1px solid var(--rule);background:var(--secherobg,var(--bg2))}
+.sec-hero-in{max-width:1240px;margin:0 auto;padding:clamp(1.6rem,4vw,3.2rem) clamp(1rem,3vw,2.5rem) clamp(1.2rem,2.4vw,2rem)}
+.crumb{margin:0;font-family:var(--ui);font-size:.86rem}.crumb a{color:var(--ink2);text-decoration:none}.crumb a:hover{text-decoration:underline}
+.sec-top.sec{margin:0;padding:.9rem 0 0;border:0}.sec-top .sec-head{margin-bottom:0}.sec-top h1{font-family:var(--head);font-size:clamp(2.2rem,5.4vw,3.9rem);line-height:1.06;margin:.2rem 0 .4rem;text-wrap:balance}
+.sec-meta{margin:1rem 0 0;font-family:var(--ui);font-size:.86rem;color:var(--mute)}
+.secpage .opening{padding-top:2.2rem}
+.sub h4{font-family:var(--head);font-size:clamp(1.12rem,1.9vw,1.3rem);line-height:1.3;margin:2.1rem 0 .6rem;color:var(--ink);text-wrap:balance}
+.toc-no{font-family:var(--mono);font-size:.92em;color:var(--mute);margin-right:.3em}.toc-sibs{margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--rule)}.toc-sibs a[aria-current]{color:var(--acc);border-left-color:var(--acc)}
+sup.cite{font-family:var(--ui);font-size:.68em;line-height:0;margin-left:.1em}sup.cite a{text-decoration:none;padding:0 .08em}
+.refs{border-top:1px solid var(--rule);margin-top:4rem;padding-top:2rem}.refs h2{font-family:var(--head);font-size:1.7rem;margin:0 0 1rem}.refs h3{font-family:var(--head);font-size:1.2rem;margin:1.8rem 0 .6rem}.refs li{overflow-wrap:anywhere;margin:.35rem 0}.refs li:target{background:var(--bg2);outline:.4rem solid var(--bg2)}
+.box-def{border-left:3px solid var(--acc)}.box pre{background:none;padding:0;margin:.2rem 0 1rem}
+pre{overflow-x:auto;padding:1rem 1.2rem;background:var(--bg2);font-family:var(--mono);font-size:.84rem;line-height:1.55;tab-size:2}
+/* Chapter pages: one entry per section */
+.hub .sec-head h2 a{color:inherit;text-decoration:none}.hub .sec-head h2 a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.hub-list{list-style:none;margin:1.4rem 0 1.2rem;padding:0;columns:2;column-gap:2.4rem;font-family:var(--ui);font-size:.92rem;line-height:1.4}.hub-list li{break-inside:avoid;margin:0 0 .15rem}.hub-list a{display:flex;gap:.7rem;padding:.38rem 0;text-decoration:none;color:var(--ink2)}.hub-list a:hover{color:var(--acc)}.hub-list span{font-family:var(--mono);color:var(--acc);flex:0 0 3.2em}
+.hub-go{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:baseline;font-family:var(--ui);margin:0}.hub-go a{font-weight:600;background:var(--acc);color:var(--onacc,var(--bg));padding:.6rem 1.15rem;text-decoration:none;border-radius:3px}.hub-go a:hover{filter:brightness(1.1)}.hub-go span{color:var(--mute);font-size:.86rem}
+@media(max-width:600px){.hub-list{columns:1}}
+
+/* 1. AI as a Threat: the section pages, in the colours of the black and green typewriter page */
+.ch1{--head:'Special Elite','Courier New',monospace;--body:'Inter',system-ui,sans-serif;--ui:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--quote:'Special Elite','Courier New',monospace;--f-font:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',monospace;
+--bg:#fdf6e3;--bg2:#f3e8c8;--ink:#1a1814;--ink2:#3d392f;--mute:#6b6557;--rule:#d8c99c;--acc:#1a3a5c;--onacc:#fff;--f-bg:#fdf4dc;--f-panel:#f3e6c1;--f-ink:#1a1814;--f-mute:#6b6557;--f-grid:#e6d9b5;--f-a:#1a3a5c;--f-b:#a85c08;--f-c:#2b7f95;--f-d:#7a4a9c;--f-bad:#a32015;--f-ok:#2c7a3d}
+[data-theme=dark] .ch1{--bg:#0e0f0e;--bg2:#151716;--ink:#f0f0ee;--ink2:#c8cac4;--mute:#8d9088;--rule:#2b2e2b;--acc:#3ecf5a;--onacc:#0e0f0e;--f-bg:#111311;--f-panel:#1c1f1c;--f-ink:#f0f0ee;--f-mute:#9da097;--f-grid:#262926;--f-a:#3ecf5a;--f-b:#e8891a;--f-c:#7ec8e3;--f-d:#b79cf2;--f-bad:#ff6b52;--f-ok:#5ddf76}
+.ch1 main{font-size:1.02rem;color:var(--ink2)}.ch1 main strong{color:var(--ink)}.ch1 .sub h3,.ch1 .sub h4,.ch1 .sec-top h1{font-weight:400;color:var(--ink)}.ch1 .sec-no::before{content:'§'}.ch1 .box-def{border-left-color:var(--f-b)}
+
 /* 2. Human Misery: an old newspaper archive */
 .ch2{--head:'Playfair Display',Georgia,serif;--body:'Source Serif 4',Georgia,serif;--ui:'Libre Franklin',system-ui,sans-serif;--mono:'Libre Franklin',system-ui,sans-serif;--cap:'Source Serif 4',Georgia,serif;--f-font:'Libre Franklin',system-ui,sans-serif;--f-mono:'Libre Franklin',system-ui,sans-serif;
 --bg:#e6e4df;--bg2:#d9d6cf;--ink:#131211;--ink2:#33302d;--mute:#5d5852;--rule:#a9a49b;--acc:#9c1c13;--onacc:#fff;--f-bg:#dedbd4;--f-panel:#ece9e3;--f-ink:#131211;--f-mute:#5a554f;--f-grid:#c6c2b9;--f-a:#9c1c13;--f-b:#27485a;--f-c:#b07a14;--f-d:#6d665d;--f-bad:#c2281b;--f-ok:#3f6b46}
@@ -73,7 +98,7 @@ th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:.5
 .ch2 .hero h1{font-weight:900;font-size:clamp(3.4rem,12vw,9rem);line-height:.92;margin:0;order:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:.12em 0 .16em}.ch2 .hero .hero-sub{margin:0 auto;font-size:1.3rem;max-width:46rem}
 .ch2 .hero-fig{order:4}.ch2 .hero-meta{order:5;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;text-align:left}
 .ch2 .opening>p:first-child::first-letter{font-family:var(--head);font-weight:900;font-size:4.6em;line-height:.8;float:left;margin:.06em .08em 0 0;color:var(--acc)}
-.ch2 .sec{border-top:6px double var(--ink);padding-top:1.2rem}.ch2 .sec-head{text-align:center;border-bottom:1px solid var(--ink);margin-bottom:1.5rem}.ch2 .sec-head h2{font-weight:900;font-size:clamp(2.2rem,5vw,3.5rem)}
+.ch2 .hub{border-top:6px double var(--ink);padding-top:1.2rem}.ch2 .sec-head{text-align:center;border-bottom:1px solid var(--ink);margin-bottom:1.5rem}.ch2 .crumb,.ch2 .sec-meta{text-align:center}.ch2 .sec-hero{border-bottom:6px double var(--ink);background:none}.ch2 .sec-top h1{font-weight:900}.ch2 .sec-head h2{font-weight:900;font-size:clamp(2.2rem,5vw,3.5rem)}
 .ch2 .sub{border-top:1px solid var(--rule)}.ch2 .sub h3{font-weight:700;font-size:clamp(1.45rem,2.6vw,1.85rem)}.ch2 .fig{border:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}.ch2 .fig figcaption{font-style:italic;font-size:.95rem}.ch2 .box{border-left:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
 @media(max-width:600px){.ch2 .hero-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 

@@ -1,8 +1,34 @@
 #!/usr/bin/env python3
-"""Builds the chapter pages from src/chN.md. Run: python3 build.py [chapter numbers]"""
+"""Builds the pages: src/chN-intro.md opens a chapter, src/N.M.md is one section. Run: python3 build.py [5 | 5.4 ...]"""
 import re, html, json, sys, pathlib
 R = pathlib.Path(__file__).parent
 CH = json.loads((R / 'src/chapters.json').read_text())
+
+def slug(n): return 's-' + n.replace('.', '-')
+def file_of(sec): return sec.replace('.', '-') + '.html'
+
+CITE = {}      # reference key -> number, filled while a page is built
+KNOWN = {}     # section or part number -> its address
+HERE = [None]  # the page being built
+SUB = ['', 0]  # part being built, sub-headings so far
+
+def cites(s):
+    def one(m):
+        ks = [k.strip().lstrip('^') for k in m.group(1).split(',')]
+        for k in ks: CITE.setdefault(k, len(CITE) + 1)
+        return '<sup class="cite">' + ','.join(f'<a href="#r-{k}">{CITE[k]}</a>' for k in ks) + '</sup>'
+    return re.sub(r'\[(\^[\w-]+(?:\s*,\s*\^[\w-]+)*)\](?!:)', one, s)
+
+def crosslink(s):
+    """'section 5.4.2' in running text becomes a link to it."""
+    def num(m):
+        u = KNOWN.get(m.group(0))
+        if not u: return m.group(0)
+        if HERE[0] and u.startswith(HERE[0] + '#'): u = u[len(HERE[0]):]
+        return f'<a href="{u}">{m.group(0)}</a>'
+    def run(m): return m.group(1) + re.sub(r'\d\.\d{1,2}(?:\.\d{1,2})?', num, m.group(2))
+    parts = re.split(r'(<a .*?</a>|<[^>]+>)', s)
+    return ''.join(x if i % 2 else re.sub(r'\b([Ss]ections? )(\d\.\d{1,2}(?:\.\d{1,2})?(?:(?:, | and |, and | to )\d\.\d{1,2}(?:\.\d{1,2})?)*)', run, x) for i, x in enumerate(parts))
 
 def inline(s):
     keep = []
@@ -10,13 +36,14 @@ def inline(s):
     s = re.sub(r'\\\$', '&#36;', s)
     s = re.sub(r'\$[^$\n]+\$', hold, s)
     s = re.sub(r'`([^`]+)`', lambda m: (keep.append('<code>' + html.escape(m.group(1)) + '</code>'), f'\x00{len(keep)-1}\x00')[1], s)
+    s = cites(s)
     s = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', r'<a href="\2">\1</a>', s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s); s = re.sub(r'(?<![\w*])\*([^*\n]+)\*(?!\w)', r'<em>\1</em>', s)
     s = s.replace("'", '’'); s = re.sub(r'(^|[\s(\[>—])"', r'\1“', s).replace('"', '”') if '<a ' not in s else re.sub(r'(<[^>]+>)|"', lambda m: m.group(1) or '\x01', s)
     if '\x01' in s: s = re.sub(r'(^|[\s(\[>—])\x01', r'\1“', s).replace('\x01', '”')
+    s = crosslink(s)
     return re.sub(r'\x00(\d+)\x00', lambda m: keep[int(m.group(1))].replace('<', '\\lt ') if keep[int(m.group(1))][0] == '$' else keep[int(m.group(1))], s)
 
-def slug(n): return 's-' + n.replace('.', '-')
 
 def fig(line):
     fid, rest = line[5:].strip().split(None, 1)
@@ -31,6 +58,7 @@ def blocks(lines):
     while i < n:
         l = lines[i]
         if not l.strip(): i += 1; continue
+        if l.startswith('### '): SUB[1] += 1; out.append(f'<h4 id="{SUB[0]}-{SUB[1]}">{inline(l[4:])}</h4>'); i += 1; continue
         if l.startswith('!fig '): out.append(fig(l)); i += 1; continue
         if l.startswith(':::'):
             kind, _, lab = l[3:].strip().partition(' '); j = i + 1
@@ -68,67 +96,137 @@ def blocks(lines):
     return '\n'.join(out)
 
 def parse(text):
-    secs, cur = [], None; intro = []; tail = None; buf = intro
+    """One section file: '# 5.4 Title', lead, '## 5.4.1 Title' parts, '# References'."""
+    sec = None; refs = []; buf = None
     for l in text.split('\n'):
-        if l.startswith('# '):
-            num, _, t = l[2:].partition(' ')
-            if num == 'References': tail = []; buf = tail; continue
-            cur = dict(id=num, t=t, lead=[], subs=[]); secs.append(cur); buf = cur['lead']
-        elif l.startswith('## '):
-            num, _, t = l[3:].partition(' '); s = dict(id=num, t=t, body=[]); cur['subs'].append(s); buf = s['body']
-        else: buf.append(l)
-    return intro, secs, tail
+        if l.startswith('# References'): buf = refs; continue
+        if l.startswith('# ') and sec is None: num, _, t = l[2:].partition(' '); sec = dict(id=num, t=t, lead=[], subs=[]); buf = sec['lead']
+        elif l.startswith('## '): num, _, t = l[3:].partition(' '); s = dict(id=num, t=t, body=[]); sec['subs'].append(s); buf = s['body']
+        elif buf is not None: buf.append(l)
+    sec['refs'] = refs; return sec
 
-def page(c):
-    intro, secs, tail = parse((R / f'src/ch{c["n"]}.md').read_text())
-    toc = ''.join(f'<li><a href="#{slug(s["id"])}">{s["id"]} {inline(s["t"])}</a><ol>' + ''.join(f'<li><a href="#{slug(u["id"])}">{inline(u["t"])}</a></li>' for u in s['subs']) + '</ol></li>' for s in secs)
-    body = f'<section class="opening">{blocks(intro)}</section>'
-    for s in secs:
-        body += f'\n<section class="sec" id="{slug(s["id"])}"><header class="sec-head"><span class="sec-no">{s["id"]}</span><h2>{inline(s["t"])}</h2></header><div class="sec-lead">{blocks(s["lead"])}</div>'
-        for u in s['subs']: body += f'\n<article class="sub" id="{slug(u["id"])}"><h3><span class="sub-no">{u["id"]}</span> {inline(u["t"])}</h3>\n{blocks(u["body"])}</article>'
-        body += '</section>'
-    if tail is not None: body += f'<section class="sec refs" id="references"><header class="sec-head"><span class="sec-no">{c["n"]}</span><h2>References and further reading</h2></header>{blocks(tail)}</section>'
-    words = len(re.sub('<[^>]+>', ' ', body).split()); mins = round(words / 230)
-    nf = sum(len(re.findall(r'data-fig=', x)) for x in [body])
-    nav = lambda k, d: f'<a class="pg {d}" href="{CH[k]["file"]}"><small>{"Previous" if d == "prev" else "Next"} chapter</small>{CH[k]["n"]}. {CH[k]["title"]}</a>' if 0 <= k < len(CH) else '<span></span>'
-    k = c['n'] - 1
+def references(lines):
+    keyed, plain = {}, []
+    for l in lines:
+        m = re.match(r'\[\^([\w-]+)\]:\s*(.*)', l)
+        if m: keyed[m.group(1)] = m.group(2)
+        elif l.startswith('- '): plain.append(l[2:])
+    for k in CITE:
+        if k not in keyed: print('   citation without a reference:', k)
+    cited = sorted((k for k in keyed if k in CITE), key=CITE.get); rest = [keyed[k] for k in keyed if k not in CITE] + plain
+    h = '<ol class="cited">' + ''.join(f'<li id="r-{k}">{inline(keyed[k])}</li>' for k in cited) + '</ol>' if cited else ''
+    return h + (('<h3>Further reading</h3>' if cited else '') + '<ul>' + ''.join(f'<li>{inline(x)}</li>' for x in rest) + '</ul>' if rest else '')
+
+def count(h):
+    h = re.sub(r'<pre.*?</pre>', ' ', h, flags=re.S); return len(re.sub('<[^>]+>', ' ', h).split())
+
+def shell(c, title, desc, search, bar, head, body, figs=(), extra=''):
     return f'''<!DOCTYPE html>
 <html lang="en" data-theme="{c["default"]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{c["n"]}. {c["title"]} · Building Safe Superintelligence</title>
-<meta name="description" content="{html.escape(c["sub"])}">
-<meta name="claude:search" content="Chapter {c["n"]} of the book Building Safe Superintelligence: {html.escape(c["title"])}. {html.escape(c["sub"])} A long illustrated chapter with {nf} live simulations, equations and references.">
+<title>{title} · Building Safe Superintelligence</title>
+<meta name="description" content="{html.escape(desc)}">
+<meta name="claude:search" content="{html.escape(search)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{c["fonts"]}&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <link rel="stylesheet" href="assets/book.css">
-<script>try{{const t=localStorage.getItem('safeai-theme-{c["n"]}');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<script>{extra}try{{const t=localStorage.getItem('safeai-theme-{c["n"]}');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head>
-<body class="ch{c["n"]}">
-<a class="skip" href="#main">Skip to the chapter</a>
+<body class="ch{c["n"]}{'' if extra else ' secpage'}">
+<a class="skip" href="#main">Skip to the text</a>
 <div id="prog"></div>
-<nav class="bar"><a class="bar-back" href="index.html">← Book index</a><span class="bar-title">{c["n"]}. {c["title"]}</span><span class="bar-time">{mins} min read</span><button type="button" id="theme">{"light" if c["default"] == "dark" else "dark"}</button></nav>
-<header class="hero"><div class="hero-in"><div class="hero-text"><p class="hero-series">{c["series"]}</p><p class="hero-ch">Chapter {c["word"]}</p><h1>{c["h1"]}</h1><p class="hero-sub">{c["sub"]}</p>
-<dl class="hero-meta">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in c["meta"])}</dl></div>
-<figure class="fig hero-fig" data-fig="{c["n"]}.0"><div class="fig-stage"><canvas role="img" aria-label="{html.escape(c["heroalt"])}"></canvas></div><div class="fig-ctl"></div><div class="fig-read"></div></figure></div></header>
-<div class="layout"><aside class="toc"><details open><summary>Chapter contents</summary><ol>{toc}<li><a href="#references">References</a></li></ol></details></aside>
-<main id="main">{body}
-<nav class="pager">{nav(k - 1, "prev")}{nav(k + 1, "next")}</nav></main></div>
+<nav class="bar">{bar}<button type="button" id="theme">{"light" if c["default"] == "dark" else "dark"}</button></nav>
+{head}
+{body}
 <footer class="foot"><span>Building Safe Superintelligence</span><span>Mukul Namagiri · Open draft</span></footer>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script src="assets/hold.js"></script>
 <script src="assets/fig.js"></script>
-<script src="figs/ch{c["n"]}.js"></script>
+{"".join(f'<script src="{f}"></script>' for f in figs)}
 <script src="assets/book.js"></script>
 </body>
 </html>
-''', words, nf
+'''
+
+def load(n):
+    return [parse(p.read_text()) for p in sorted((R / 'src').glob(f'{n}.*.md'), key=lambda p: int(p.stem.split('.')[1]))]
+
+def plain(s): return html.unescape(re.sub(r'<sup class="cite">.*?</sup>|<[^>]+>', '', s)).strip()
+
+def section_page(c, sec, secs, prev, nxt):
+    CITE.clear(); HERE[0] = file_of(sec['id']); toc, parts = '', ''; SUB[:] = [slug(sec['id']) + '-0', 0]
+    lead = blocks(sec['lead'])
+    for u in sec['subs']:
+        SUB[:] = [slug(u['id']), 0]; b = blocks(u['body']); u['words'] = count(b)
+        hs = re.findall(r'<h4 id="([^"]+)">(.*?)</h4>', b)
+        toc += f'<li><a href="#{slug(u["id"])}"><span class="toc-no">{u["id"]}</span> {inline(u["t"])}</a>' + ('<ol>' + ''.join(f'<li><a href="#{i}">{re.sub("<[^>]+>", "", t)}</a></li>' for i, t in hs) + '</ol>' if hs else '') + '</li>'
+        parts += f'\n<article class="sub" id="{slug(u["id"])}"><h3><span class="sub-no">{u["id"]}</span> {inline(u["t"])}</h3>\n{b}</article>'
+    refs = references(sec['refs']); w = count(lead + parts); nf = parts.count('data-fig='); mins = max(1, round(w / 230))
+    sibs = ''.join(f'<li><a href="{file_of(x["id"])}"{" aria-current=page" if x["id"] == sec["id"] else ""}>{x["id"]} {inline(x["t"])}</a></li>' for x in secs)
+    nav = lambda x, d: f'<a class="pg {d}" href="{x[0]}"><small>{"Previous" if d == "prev" else "Next"} section</small>{x[1]}</a>' if x else '<span></span>'
+    t = plain(inline(sec['t'])); first = plain(blocks(sec['lead'])).split('\n')[0]
+    head = f'''<header class="sec-hero"><div class="sec-hero-in"><p class="crumb"><a href="{c["file"]}">Chapter {c["n"]}: {c["title"]}</a></p>
+<div class="sec sec-top" id="{slug(sec["id"])}"><header class="sec-head"><span class="sec-no">{sec["id"]}</span><h1>{inline(sec["t"])}</h1></header></div>
+<p class="sec-meta">{len(sec["subs"])} parts · {nf} live figures · {mins} min read</p></div></header>'''
+    body = f'''<div class="layout"><aside class="toc"><details open><summary>In this section</summary><ol>{toc}<li><a href="#references">References</a></li></ol></details>
+<details class="toc-sibs"><summary>All of chapter {c["n"]}</summary><ol>{sibs}</ol></details></aside>
+<main id="main"><div class="opening sec-lead">{lead}</div>{parts}
+<section class="refs" id="references"><h2>References</h2>{refs}</section>
+<nav class="pager">{nav(prev, "prev")}{nav(nxt, "next")}</nav></main></div>'''
+    own = f'figs/{sec["id"].replace(".", "-")}.js'
+    figs = [f'figs/ch{c["n"]}.js'] + ([own] if (R / own).exists() else [])
+    bar = f'<a class="bar-back" href="{c["file"]}">← Chapter {c["n"]}</a><span class="bar-title">{sec["id"]} {t}</span><span class="bar-time">{mins} min read</span>'
+    return shell(c, f'{sec["id"]} {t}', first[:300], f'Section {sec["id"]} of the book Building Safe Superintelligence: {t}. {first[:220]} An in-depth section with {nf} live simulations, worked examples, equations and references.', bar, head, body, figs), w, nf
+
+def chapter_page(c, secs, stats):
+    CITE.clear(); HERE[0] = None
+    intro = blocks((R / f'src/ch{c["n"]}-intro.md').read_text().split('\n')); toc = cards = ''
+    for s in secs:
+        w, nf = stats[s['id']]; f = file_of(s['id']); title = inline(s['t'])
+        toc += f'<li><a href="#{slug(s["id"])}">{s["id"]} {title}</a></li>'
+        pick = next((l for u in s['subs'] for l in u['body'] if l.startswith('!fig ')), None)
+        # the chapter page shows the first two paragraphs of the section's opening
+        lead = '\n'.join(re.findall(r'<p>.*?</p>', re.sub(r'<sup class="cite">.*?</sup>', '', blocks(s['lead'])), re.S)[:2])
+        cards += f'''\n<section class="sec hub" id="{slug(s["id"])}"><header class="sec-head"><span class="sec-no">{s["id"]}</span><h2><a href="{f}">{title}</a></h2></header><div class="sec-lead">{lead}</div>
+{fig(pick) if pick else ""}
+<ol class="hub-list">{"".join(f'<li><a href="{f}#{slug(u["id"])}"><span>{u["id"]}</span> {inline(u["t"])}</a></li>' for u in s["subs"])}</ol>
+<p class="hub-go"><a href="{f}">Read section {s["id"]}</a> <span>{len(s["subs"])} parts · {nf} figures · {round(w / 230)} min</span></p></section>'''
+    k = c['n'] - 1; tw = sum(stats[s['id']][0] for s in secs); tf = sum(stats[s['id']][1] for s in secs)
+    nav = lambda k, d: f'<a class="pg {d}" href="{CH[k]["file"]}"><small>{"Previous" if d == "prev" else "Next"} chapter</small>{CH[k]["n"]}. {CH[k]["title"]}</a>' if 0 <= k < len(CH) else '<span></span>'
+    head = f'''<header class="hero"><div class="hero-in"><div class="hero-text"><p class="hero-series">{c["series"]}</p><p class="hero-ch">Chapter {c["word"]}</p><h1>{c["h1"]}</h1><p class="hero-sub">{c["sub"]}</p>
+<dl class="hero-meta">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in c["meta"])}</dl></div>
+<figure class="fig hero-fig" data-fig="{c["n"]}.0"><div class="fig-stage"><canvas role="img" aria-label="{html.escape(c["heroalt"])}"></canvas></div><div class="fig-ctl"></div><div class="fig-read"></div></figure></div></header>'''
+    body = f'''<div class="layout"><aside class="toc"><details open><summary>Sections</summary><ol>{toc}</ol></details></aside>
+<main id="main"><section class="opening">{intro}</section>{cards}
+<nav class="pager">{nav(k - 1, "prev")}{nav(k + 1, "next")}</nav></main></div>'''
+    bar = f'<a class="bar-back" href="index.html">← Book index</a><span class="bar-title">{c["n"]}. {c["title"]}</span><span class="bar-time">{len(secs)} sections, about {max(1, round(tw / 230 / 60))} hours</span>'
+    # a link to a part (…#s-5-4-10) made before sections had their own pages is forwarded
+    go = "{const h=location.hash.match(/^#(?:s|fig)-(\\d+)-(\\d+)-\\d+/);if(h)location.replace(h[1]+'-'+h[2]+'.html'+location.hash)}"
+    return shell(c, f'{c["n"]}. {c["title"]}', c['sub'], f'Chapter {c["n"]} of the book Building Safe Superintelligence: {c["title"]}. {c["sub"]} Opens {len(secs)} in-depth sections with {tf} live simulations, equations and references.', bar, head, body, [f'figs/ch{c["n"]}.js'], go), tw, tf
 
 if __name__ == '__main__':
-    want = [int(a) for a in sys.argv[1:]] or [c['n'] for c in CH if (R / f'src/ch{c["n"]}.md').exists()]
+    # python3 build.py      -> every page
+    # python3 build.py 5    -> chapter 5: its opening page and all its sections
+    # python3 build.py 5.4  -> that section, and the opening page of its chapter
+    want = sys.argv[1:] or [str(c['n']) for c in CH]
+    ALL = {c['n']: load(c['n']) for c in CH}
+    for a in re.findall(r'id="s-(1-\d(?:-\d+)?)"', (R / CH[0]['file']).read_text()): KNOWN[a.replace('-', '.')] = CH[0]['file'] + '#s-' + a
+    for ss in ALL.values():
+        for s in ss:
+            KNOWN[s['id']] = file_of(s['id'])
+            for u in s['subs']: KNOWN[u['id']] = file_of(s['id']) + '#' + slug(u['id'])
+    flat = [(file_of(s['id']), f'{s["id"]} {inline(s["t"])}', s['id']) for c in CH for s in ALL[c['n']]]
     for c in CH:
-        if c['n'] in want and (R / f'src/ch{c["n"]}.md').exists():
-            h, w, nf = page(c); (R / c['file']).write_text(h); print(c['file'], w, 'words', nf, 'figures')
+        secs = ALL[c['n']]
+        if not secs or not any(w.split('.')[0] == str(c['n']) for w in want): continue
+        stats = {}
+        for s in secs:
+            i = next(k for k, x in enumerate(flat) if x[2] == s['id'])
+            h, w, nf = section_page(c, s, secs, flat[i - 1] if i else None, flat[i + 1] if i + 1 < len(flat) else None); stats[s['id']] = (w, nf)
+            if str(c['n']) in want or s['id'] in want:
+                (R / file_of(s['id'])).write_text(h); print(file_of(s['id']), w, 'words', nf, 'figures |', ' '.join(f'{u["id"].split(".")[2]}:{u["words"]}' for u in s['subs']))
+        if c['n'] > 1: h, w, nf = chapter_page(c, secs, stats); (R / c['file']).write_text(h); print(c['file'], w, 'words', nf, 'figures')

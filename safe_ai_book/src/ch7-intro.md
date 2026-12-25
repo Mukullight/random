@@ -1,0 +1,3 @@
+Suppose it works. Suppose the systems described in this book do what their makers hope, and nobody is harmed on purpose. Three questions are still open, and they are much older than computers. What do we owe one another? Who answers for the damage? Who gets the money?
+
+This chapter takes them in that order: ethics, law, then work and wealth. In the middle it stops to ask what follows if the machines themselves turn out to matter. A few of the figures below use measured data, and the text beside them names the source. All the others are textbook models or simulations, with numbers chosen to show a mechanism and not to forecast anything.

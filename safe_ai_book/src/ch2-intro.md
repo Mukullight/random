@@ -1,0 +1,3 @@
+Chapter 1 asked what a machine might do on its own account. This chapter asks something older and, for now, more urgent: what will people do to each other with machines this capable? Every tool that extended human reach has also extended human cruelty, carelessness and greed. Writing did, printing did, radio did. There is no reason to expect the exception to be the tool that writes, listens, plans and never sleeps.
+
+The argument runs in five steps. We first settle on a way to measure harm. We then read the past for patterns that repeat. The third section compares the three threats that keep security planners awake. The last two leave the dramatic cases behind and look at slower ones: institutions that stop working, and power that gathers in too few hands.
