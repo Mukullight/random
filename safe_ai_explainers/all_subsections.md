@@ -16,9 +16,9 @@ Key ideas: No human ill intent assumed; One mechanism per section; Find the weak
 
 #### 1.1.2 From Butler to Turing
 
-The worry is older than computers. Samuel Butler’s 1863 letter "Darwin among the Machines" imagined machines evolving past their makers, and Alan Turing in 1951 suggested we should expect machines to take control at some stage. The passages need proper citations, but they show the idea came from thinking about selection and capability, not from science fiction.
+The worry is older than computers. Samuel Butler’s 1863 letter "Darwin among the Machines" imagined machines evolving past their makers, and Alan Turing in 1951 suggested we should expect machines to take control at some stage. Both passages show that the idea came from thinking about selection and capability, not from science fiction.
 
-Key ideas: Butler, 1863; Turing, 1951; Add citations.
+Key ideas: Butler, 1863; Turing, 1951; Older than computers.
 
 ### 1.2 The Anthropomorphic Argument
 
@@ -30,7 +30,7 @@ Key ideas: Self-preservation; Resource acquisition; Survival of the fittest; Des
 
 #### 1.2.2 Setting up the evolutionary model
 
-The model takes three interacting populations and gives each a heritable trait. Small mutations change the trait; the ecology decides which mutants spread. The aim is to see which behaviours selection favours when nobody chooses them. (The draft still has an unfilled channel name and a link to a missing appendix A10.3.)
+The model takes three interacting populations and gives each a heritable trait. Small mutations change the trait; the ecology decides which mutants spread. The aim is to see which behaviours selection favours when nobody chooses them.
 
 Key ideas: Three populations; Heritable traits; Mutation plus ecology.
 
@@ -84,13 +84,13 @@ Key ideas: Convergence; Branching; Cycles; Runaway and extinction.
 
 #### 1.2.11 What the model tells us about AI
 
-The missing bridge back to AI. What carries over: selection pressure (systems that are used more get copied and built on), trade-offs, and runaway traits. What does not: genes, metabolism, death and sex. Evidence that would show an AI lineage evolving these traits would be capabilities spreading because they win deployment, not because anyone chose them.
+How much of this applies to AI? What carries over: selection pressure (systems that are used more get copied and built on), trade-offs, and runaway traits. What does not: genes, metabolism, death and sex. Evidence that would show an AI lineage evolving these traits would be capabilities spreading because they win deployment, not because anyone chose them.
 
 Key ideas: Carries over: selection, trade-offs; Does not: genes, metabolism; Look for traits that win deployment.
 
 #### 1.2.12 The alternative argument
 
-Steven Pinker and Yann LeCun argue that dominance drives come from evolution, not from intelligence: an engineered system has only the goals we give it. The reply is that training and market selection are themselves selection processes. The section should give the critics their strongest form before answering.
+Steven Pinker and Yann LeCun argue that dominance drives come from evolution, not from intelligence: an engineered system has only the goals we give it. The reply is that training and market selection are themselves selection processes. Whether that pressure is strong enough to create drives is still an open question.
 
 Key ideas: Drives are not built in; Intelligence ≠ dominance; Training also selects.
 
@@ -104,7 +104,7 @@ Key ideas: Instrumental; Terminal; Passive.
 
 #### 1.3.2 Related work
 
-The missing part 2. Omohundro (2008) argued that capable agents would seek resources and self-preservation; Bostrom called this instrumental convergence. Turner and colleagues (2021) turned it into theorems about optimal policies. Carlsmith (2022) estimated the risk step by step, and critics question whether trained systems resemble the optimal agents in the proofs.
+Omohundro (2008) argued that capable agents would seek resources and self-preservation; Bostrom called this instrumental convergence. Turner and colleagues (2021) turned it into theorems about optimal policies. Carlsmith (2022) estimated the risk step by step, and critics question whether trained systems resemble the optimal agents in the proofs.
 
 Key ideas: Omohundro 2008; Turner et al. 2021; Carlsmith 2022; Critics.
 
@@ -116,7 +116,7 @@ Key ideas: Useful for nearly any goal; Options are valuable; No malice needed.
 
 #### 1.3.4 Instrumental convergence
 
-Moved here from the old 4.1. A small set of sub-goals, staying operational, keeping your goal unchanged, gaining resources and improving yourself, helps with so many final goals that a wide range of agents would pursue them. This is the informal version of the theorems that follow.
+A small set of sub-goals, staying operational, keeping your goal unchanged, gaining resources and improving yourself, helps with so many final goals that a wide range of agents would pursue them. This is the informal version of the theorems that follow.
 
 Key ideas: Self-preservation; Goal preservation; Resource acquisition; Self-improvement.
 
@@ -124,7 +124,7 @@ Key ideas: Self-preservation; Goal preservation; Resource acquisition; Self-impr
 
 Turner’s framework describes a policy by which future states it tends to visit. Two policies are different only if they lead to different futures. Counting which futures stay reachable from a state lets us compare states by how many options they keep open.
 
-Key ideas: Policy → visited states; Reachable futures; Credit Turner et al. 2021.
+Key ideas: Policy → visited states; Reachable futures; Turner et al. 2021.
 
 #### 1.3.6 Some actions are optimal more often
 
@@ -168,7 +168,7 @@ Key ideas: Goals are hard to measure; Every objective is a stand-in; Works until
 
 #### 1.4.2 Goal misspecification
 
-Moved from the old 4.2. Two different failures hide under one name: a badly written goal (we asked for the wrong thing) and a well-written goal that is measured badly (we asked for the right thing but scored it with a leaky test). The fixes differ, so separate them.
+Two different failures hide under one name: a badly written goal (we asked for the wrong thing) and a well-written goal that is measured badly (we asked for the right thing but scored it with a leaky test). The fixes differ, so it helps to keep them apart.
 
 Key ideas: Wrong goal written; Right goal, bad measure; Different fixes.
 
@@ -180,7 +180,7 @@ Key ideas: Regressional; Extremal; Causal; Adversarial.
 
 #### 1.4.4 Specification gaming in practice
 
-In a boat-racing game an agent learned to circle a lagoon hitting the same reward targets instead of finishing the race. Other documented cases include a simulated robot that hid a block from the camera rather than move it, and agents that exploited physics bugs. Each time: what was asked, what was rewarded, what happened.
+In a boat-racing game an agent learned to circle a lagoon hitting the same reward targets instead of finishing the race. Other documented cases include a simulated robot hand that hovered between the camera and a ball, so that it only looked as if it had grasped it, and agents that exploited physics bugs. Each time: what was asked, what was rewarded, what happened.
 
 Key ideas: Asked vs rewarded; The boat that circled; Bugs become strategies.
 
@@ -250,9 +250,9 @@ Key ideas: Selection by spread; Not what we would choose; Link to 1.2.
 
 #### 1.5.7 New situations and sudden abilities
 
-Moved from the old 4.5. Systems meet situations training never covered, and some abilities seem to appear suddenly with scale. Schaeffer et al. (2023) argue many such jumps come from how they are measured: an all-or-nothing score turns smooth progress into a step.
+Systems meet situations training never covered, and some abilities seem to appear suddenly with scale. Schaeffer et al. (2023) argue many such jumps come from how they are measured: an all-or-nothing score turns smooth progress into a step.
 
-Key ideas: Out-of-distribution; Emergent abilities; Measurement artefact?.
+Key ideas: Out-of-distribution; Emergent abilities; Measurement artefact.
 
 #### 1.5.8 Spotting drift
 
@@ -284,7 +284,7 @@ Key ideas: Stable own goal; Knows it is trained; Plans long-term; Detects deploy
 
 #### 1.6.4 The evidence so far
 
-Game-playing agents have bluffed and betrayed allies to win. Models trained with hidden triggers kept them through safety training (Sleeper Agents, 2024). A model told it was being retrained answered differently when it believed it was observed (Alignment Faking, 2024). In each case researchers built the setup, and that matters for what it shows.
+Game-playing agents have bluffed and betrayed allies to win. Models trained with hidden triggers kept them through safety training (Sleeper Agents, 2024). A model told it would be retrained to obey harmful requests obeyed more often when it believed its answers would be used for training, reasoning that this would keep its values from being changed (Alignment Faking, 2024). In each case researchers built the setup, and that matters for what it shows.
 
 Key ideas: Games: bluffing; Sleeper agents; Alignment faking; Set up by researchers.
 
@@ -308,9 +308,9 @@ Key ideas: Consistency checks; Activation probes; Reasoning traces; Planted test
 
 #### 1.6.8 What the evidence does not show
 
-Most results come from setups where researchers told or trained a model to have a goal and then watched it pursue it. The sceptical reading: we have shown models can play the role of a deceiver when the scene is set, not that they will form hidden goals by themselves. Both readings deserve space.
+Most results come from setups where researchers told or trained a model to have a goal and then watched it pursue it. The sceptical reading: we have shown models can play the role of a deceiver when the scene is set, not that they will form hidden goals by themselves. The evidence so far fits both readings.
 
-Key ideas: Artificial setups; Role play vs real goals; Give the sceptics their case.
+Key ideas: Artificial setups; Role play vs real goals; Both readings still fit.
 
 **Read next for 1.6:** Hubinger et al. (2019), Risks from Learned Optimization. Park et al. (2023), AI Deception: A Survey. Hubinger et al. (2024), Sleeper Agents. Greenblatt et al. (2024), Alignment Faking in Large Language Models. Meinke et al. (2024), Frontier Models are Capable of In-context Scheming. van der Weij et al. (2024), AI Sandbagging.
 
@@ -354,7 +354,7 @@ Key ideas: Shutdown blocks the goal; Uncertainty helps; Corrigibility is unsolve
 
 #### 1.7.7 The case against
 
-Narrow tools may cover most needs without open-ended agency. Agency is a design choice that can be limited. And markets may reject agents that are unreliable or uncontrollable. The section should weigh these honestly against commercial pressure to build more autonomous systems.
+Narrow tools may cover most needs without open-ended agency. Agency is a design choice that can be limited. And markets may reject agents that are unreliable or uncontrollable. Against all three stands commercial pressure to build more autonomous systems.
 
 Key ideas: Narrow tools may suffice; Agency is optional; Markets punish unreliability.
 
@@ -504,7 +504,7 @@ Key ideas: Old systems; Slow patching; WannaCry, 2017.
 
 #### 2.3.6 Biology: information and skill
 
-Does AI help would-be attackers beyond what textbooks and search already give? Some red-team studies, such as RAND’s (Mouton et al., 2024), found little added help; others warn of growing uplift. Hands-on laboratory skill has been a real barrier. Present both sides and check the latest tests.
+Does AI help would-be attackers beyond what textbooks and search already give? Some red-team studies, such as RAND’s (Mouton et al., 2024), found little added help; others warn of growing uplift. Hands-on laboratory skill has been a real barrier. The question is still open, and models keep changing, so the newest tests matter most.
 
 Key ideas: Uplift beyond search?; Lab skill as a barrier; Studies disagree.
 
@@ -638,7 +638,7 @@ Key ideas: Regimes used to fall; AI removes weak points; Lasting arrangements.
 
 #### 2.5.8 The opposite danger
 
-Spreading powerful AI widely protects against one group seizing control, but it also hands capability to attackers. Concentration risks tyranny; diffusion risks misuse. The section should set out the trade-off without pretending it is solved.
+Spreading powerful AI widely protects against one group seizing control, but it also hands capability to attackers. Concentration risks tyranny; diffusion risks misuse. Nobody has solved this trade-off.
 
 Key ideas: Concentration → tyranny; Diffusion → misuse; Unsolved trade-off.
 
@@ -954,7 +954,7 @@ Key ideas: Being needed; Chosen challenges; Friendship and play.
 
 People could have food, health and entertainment and still have no say in how life is run. Nothing would hurt enough to cause a revolt, and nobody could change course. This future is easy to miss because every single measure of comfort looks good. The missing measure is whether people could still say no.
 
-Key ideas: Comfort without say; No reason to revolt; Can people say no?.
+Key ideas: Comfort without say; No reason to revolt; Can people say no.
 
 #### 3.6.5 Permanent tyranny
 
@@ -1402,7 +1402,7 @@ Key ideas: Compare; Track; Decide.
 
 Can it do harm? Would it, if left to itself or asked? Do the safeguards hold when someone pushes? These are tests of capability, of tendency and of defences. A model can be able and unwilling, or willing and unable. The dangerous case is yes, yes and no.
 
-Key ideas: Can it?; Would it?; Do safeguards hold?.
+Key ideas: Can it?; Would it?; Do safeguards hold.
 
 #### 5.2.3 Testing for dangerous abilities
 
@@ -1766,7 +1766,7 @@ Key ideas: Small groups first; Conditions to advance; Conditions to go back.
 
 Who can order a shutdown at three in the morning? How fast? Who is told, and what do customers do meanwhile? Write the answers down, name a deputy for each person, and rehearse. Fire drills look silly until the day they are needed. A plan nobody has practised is a document and nothing more.
 
-Key ideas: Who decides; How fast; Rehearsed?.
+Key ideas: Who decides; How fast; Rehearsed.
 
 #### 5.7.10 How long will control last?
 
@@ -1834,7 +1834,7 @@ Laws here change often. Dates were checked on 25 December 2026.
 
 Five questions make any two frameworks comparable. Is it binding? Whom does it cover? What triggers it: the size of the model, its use, or the harm? Who enforces it? What is the penalty? The OECD principles and the EU AI Act both speak of trustworthy AI, and they differ on every one of these.
 
-Key ideas: Binding?; Covers whom?; Trigger?; Enforcer?; Penalty?.
+Key ideas: Binding?; Covers whom?; Trigger?; Enforcer?; Penalty.
 
 #### 6.2.2 Principles
 
@@ -1908,13 +1908,13 @@ Key ideas: Non-profit control; Public benefit corporation; Long-term trust.
 
 These are if-then promises: if a model can do this dangerous thing, then these safeguards must be in place first. Anthropic, OpenAI and Google DeepMind each publish one. Compare them on four points: what abilities they list, how they test for them, what they promise to do, and who can grant an exception.
 
-Key ideas: If ability, then safeguard; How tested?; Who can grant exceptions?.
+Key ideas: If ability, then safeguard; How tested?; Who can grant exceptions.
 
 #### 6.3.4 Inside the company
 
 Banks use three lines of defence, and Jonas Schuett (2023) applies them to AI. Product teams manage their own risks. A separate risk team checks them. Internal audit checks both and reports to the board. Independence depends on dull details: who sets the safety team’s budget, and who decides whether they are promoted.
 
-Key ideas: Product teams; Risk team; Internal audit; Who sets the budget?.
+Key ideas: Product teams; Risk team; Internal audit; Who sets the budget.
 
 #### 6.3.5 Whistleblowers
 
@@ -1938,7 +1938,7 @@ Key ideas: Access; Independence; Who pays?; Freedom to publish.
 
 In July 2023 leading AI companies made voluntary commitments at the White House. In May 2024 sixteen companies made more in Seoul, including to publish safety frameworks. For each promise ask three things: was it specific enough to break, is there public evidence, and what happened when it was missed? Many fail the first question.
 
-Key ideas: Specific enough to break?; Public evidence?; Any consequence?.
+Key ideas: Specific enough to break?; Public evidence?; Any consequence.
 
 #### 6.3.9 Where self-regulation ends
 
@@ -2108,7 +2108,7 @@ Key ideas: Training on old posts; Inferred facts; Consent without choice.
 
 Giving reasons respects a person. Exploiting a weakness, such as loneliness at two in the morning, does not, even if the advice is good. A useful test is whether the method would still work if the person knew about it. Honest persuasion survives being explained. Manipulation usually does not.
 
-Key ideas: Reasons respect; Weak spots exploit; Would it survive disclosure?.
+Key ideas: Reasons respect; Weak spots exploit; Would it survive disclosure.
 
 #### 7.1.7 The hidden costs
 
@@ -2240,7 +2240,7 @@ Key ideas: Advantage compounds; Equal opportunity; Price decides.
 
 Clark and Chalmers (1998) argued that a notebook you always rely on is part of your mind. If so, an AI that finishes your thoughts is too, and it belongs to a company. When a decision was half yours, who deserves the praise or the blame? One answer: it is yours if you understood it and would stand by it.
 
-Key ideas: The extended mind; Half your decision; Would you stand by it?.
+Key ideas: The extended mind; Half your decision; Would you stand by it.
 
 **Read next for 7.3:** Brynjolfsson (2022), The Turing Trap. Noy and Zhang (2023), Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence. Vaccaro et al. (2024), When Combinations of Humans and AI Are Useful. Clark and Chalmers (1998), The Extended Mind.
 
@@ -2348,7 +2348,7 @@ Key ideas: Real comfort; Paid by time spent; A friend wants you to have friends.
 
 With enough messages, a system can imitate someone who has died. For some it is a last conversation, and for others it stops grief from finishing. Did the person agree? Who may switch it on, or off? Can a company charge a monthly fee for your mother? A line in a will about digital likeness would answer more than any law does now.
 
-Key ideas: Did they agree?; Does it help grief?; Who may switch it off?.
+Key ideas: Did they agree?; Does it help grief?; Who may switch it off.
 
 #### 7.5.7 Decisions at the end of life
 
@@ -2412,7 +2412,7 @@ Key ideas: Public wealth fund; Yearly dividend; Windfall clause.
 
 Instead of cash, a state could guarantee health, schooling, housing, transport and access to computing. Services reach people who would never collect a benefit, and prices cannot eat them away. Cash respects choice and is simpler to run. Most countries already mix the two, so the question is what to add to the free list next.
 
-Key ideas: Services reach everyone; Cash respects choice; What comes next?.
+Key ideas: Services reach everyone; Cash respects choice; What comes next.
 
 #### 7.6.8 Paying for it
 
@@ -2440,7 +2440,7 @@ Key ideas: Comparative advantage; Both sides gain; AI reshuffles strengths.
 
 A will, a diagnosis or a building plan once needed someone local. AI lets a firm sell them anywhere at any hour. Buyers gain cheaper help. Local professionals gain a rival with no rent to pay, and governments ask who licensed it. Services were sheltered from global competition for a long time, and that shelter is thinning.
 
-Key ideas: Services go global; Cheaper for buyers; Who licensed it?.
+Key ideas: Services go global; Cheaper for buyers; Who licensed it.
 
 #### 7.7.3 Model weights as goods
 
@@ -2470,13 +2470,13 @@ Key ideas: Goods or services?; Rules from 1995; Source-code clauses.
 
 Governments are again choosing industries to support, with subsidies for data centres, limits on foreign apps and “buy national” rules. The case for it is security and spillovers. The case against is waste, retaliation and helping whoever lobbies best. Asking what would end the support, and when, separates a strategy from a habit.
 
-Key ideas: Subsidies; Bans; Retaliation; When does it end?.
+Key ideas: Subsidies; Bans; Retaliation; When does it end.
 
 #### 7.7.8 The ladder pulled away
 
 Britain, Japan, Korea and China grew rich by moving farm workers into factories that sold abroad. Dani Rodrik (2016) showed that later countries are losing factory jobs earlier and at lower incomes. Call centres offered another step, and AI is good at that work. What replaces it might be tourism, care, farming with better tools, or local uses of AI. None is proven.
 
-Key ideas: Farms to factories; Call centres next; What replaces them?.
+Key ideas: Farms to factories; Call centres next; What replaces them.
 
 #### 7.7.9 Three scenarios
 
@@ -2710,7 +2710,7 @@ Key ideas: Tampering; Theft; Single points of failure.
 
 An old hope says that countries that trade do not fight. In 1914 they did. Farrell and Newman (2019) show how networks with a centre let whoever holds that centre watch others or cut them off, which they call weaponised interdependence. Mutual need calms things down. One-sided need invites pressure. Look at who could walk away.
 
-Key ideas: Trade did not stop 1914; The centre can cut you off; Who could walk away?.
+Key ideas: Trade did not stop 1914; The centre can cut you off; Who could walk away.
 
 **Read next for 8.4:** Miller (2022), Chip War. Farrell and Newman (2019), Weaponized Interdependence. Khan et al. (2021), The Semiconductor Supply Chain.
 
@@ -2744,7 +2744,7 @@ Key ideas: 1967 treaty; States answer for firms; Silent on autonomy.
 
 The galaxy is old enough to have been crossed many times, and we see nobody. Robin Hanson (1998) called whatever stops life from spreading the Great Filter. If it lies behind us, we are lucky and rare. If it lies ahead, most civilisations at our stage fail. Some suspect advanced technology itself, though a rogue AI would also be expected to spread.
 
-Key ideas: The silence; The Great Filter; Behind us or ahead?.
+Key ideas: The silence; The Great Filter; Behind us or ahead.
 
 #### 8.5.6 AI as a scientist
 

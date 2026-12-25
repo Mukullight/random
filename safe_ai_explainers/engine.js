@@ -105,7 +105,7 @@ K.bars = (g, o) => {
   const fmt = v => (Math.abs(v) >= 10 ? Math.round(v) : Math.round(v * 10) / 10) + (o.u || '');
   return { P: 6, still: o.from ? 4 : 3, f(t) {
     const grow = ease(ph(t, 0, 1.4)), sw = o.from ? ease(ph(t, 2.2, 3.6)) - ease(ph(t, 5, 5.9)) : 0, out = o.from ? 1 : 1 - ease(ph(t, 5, 5.9));
-    if (head) put(head, sw > .5 ? o.to : o.from);
+    if (head) put(head, sw > .5 && o.to ? o.to : o.from);
     rows.forEach(({ b, v, r }) => { const val = (r[2] != null ? lerp(r[1], r[2], sw) : r[1]) * grow * out, w = Math.max(0, val / mx * bw);
       set(b, { width: w }); put(v, fmt(val), lw + w + 6); });
   } };
@@ -148,7 +148,7 @@ K.net = (g, o) => {
   const lines = E.map(([a, b]) => S('line', { x1: pos[a][0], y1: pos[a][1], x2: pos[b][0], y2: pos[b][1], stroke: MU, 'stroke-width': 1.6, opacity: .7 }, g));
   const pair = [1 % n, (Math.floor(n / 2) + 1) % n];
   const secret = mode === 'collude' ? S('path', { d: `M${pos[pair[0]][0]} ${pos[pair[0]][1]}Q${cx} ${cy - 10} ${pos[pair[1]][0]} ${pos[pair[1]][1]}`, fill: 'none', stroke: BAD, 'stroke-width': 3, 'stroke-dasharray': '6 6' }, g) : null;
-  const rad = labels.length ? 25 : 12;
+  const rad = labels.length ? 28 : 12;
   const names = [], nodes = pos.map((p, i) => { const c = S('circle', { cx: p[0], cy: p[1], r: mode === 'hub' && i === 0 ? rad + 8 : rad, fill: CARD, stroke: A, 'stroke-width': 2.5 }, g); names[i] = labels[i] ? T(g, p[0], p[1], labels[i], 11, 9) : null; return c; });
   if (o.note) T(g, cx, mode === 'collude' ? cy + 30 : cy, o.note, 13, 18, { fill: mode === 'collude' ? BAD : MU, 'font-weight': 600 });
   const pk = Array.from({ length: mode === 'spread' || mode === 'cascade' ? 0 : 7 }, () => S('circle', { r: 5.5, fill: C }, g));
@@ -156,7 +156,7 @@ K.net = (g, o) => {
   return { P, still: P - 1, f(t) {
     if (mode === 'spread' || mode === 'cascade') {
       const col = mode === 'cascade' ? BAD : C;
-      nodes.forEach((c, i) => { const on = t > dist[i] * .9 + .3; set(c, { fill: on ? col : CARD, stroke: on ? col : A }); if (names[i]) set(names[i], { fill: on ? CARD : INK, 'font-weight': on ? 700 : 400 }); });
+      nodes.forEach((c, i) => { const on = t > dist[i] * .9 + .3; set(c, { fill: on ? col : CARD, stroke: on ? col : A }); if (names[i]) set(names[i], { fill: on ? CARD : INK, 'font-weight': on ? 600 : 400 }); });
       lines.forEach((l, j) => { const [a, b] = E[j], on = t > Math.max(dist[a], dist[b]) * .9 + .3; set(l, { stroke: on ? col : MU, 'stroke-width': on ? 2.6 : 1.6 }); });
       return; }
     pk.forEach((p, j) => { let e = E[(j * 5 + Math.floor(t / 1.5)) % E.length], k = (t / 1.5 + j * .37) % 1; if (mode === 'collude' && j < 2) { const a = pos[pair[0]], b = pos[pair[1]], kk = j ? 1 - k : k; set(p, { cx: (1 - kk) ** 2 * a[0] + 2 * (1 - kk) * kk * cx + kk * kk * b[0], cy: (1 - kk) ** 2 * a[1] + 2 * (1 - kk) * kk * (cy - 10) + kk * kk * b[1], fill: BAD }); return; }
