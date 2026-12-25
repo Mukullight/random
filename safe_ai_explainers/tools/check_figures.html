@@ -23,6 +23,7 @@ for (const u of list) {
   const times = [r.anim.still ?? P * .75]; for (let i = 0; i < 14; i++) times.push(P * i / 14);
   times.forEach((t, ti) => {
     try { r.anim.f(t); } catch (e) { const s = `${u.id} ${u.a[0]} THROWS at ${t.toFixed(1)}: ${e.message}`; if (!seen.has(s)) { seen.add(s); out.push(s); } return; }
+    if (u.a[0] === 'matrix' && !seen.has('cells')) { seen.add('cells'); const o = u.a[1]; if (o.cells.length !== o.rows.length || o.cells.some(r => r.length !== o.cols.length || r.some(c => !c))) out.push(`${u.id} matrix has an empty or missing cell`); }
     if (/NaN|undefined/.test(svg.innerHTML) && !seen.has('nan')) { seen.add('nan'); out.push(`${u.id} ${u.a[0]} NaN or undefined in the drawing`); }
     const op = e => { let o = 1; while (e && e !== svg) { const v = e.getAttribute('opacity'); if (v != null) o *= +v; e = e.parentNode; } return o; };
     const ts = [...svg.querySelectorAll('text')].filter(e => e.textContent.trim() && op(e) > .5).map(e => { const b = e.getBoundingClientRect(); return { s: e.textContent, x: (b.left - m.left) * k, y: (b.top - m.top) * k, w: b.width * k, h: b.height * k }; });
