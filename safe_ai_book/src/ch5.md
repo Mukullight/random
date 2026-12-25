@@ -567,7 +567,7 @@ $$\mathrm{effect}(a) = \frac{y(\text{corrupt},\, a \leftarrow \text{clean}) - y(
 
 with 0 for no effect and 1 for complete recovery.
 
-On the sentence about Mary and John this kind of work found a circuit of 26 heads in GPT-2 small, a few per cent of the network, with recognisable jobs: heads that notice the repeated name, heads that suppress it, heads that copy the one left over. It took several skilled people some months. Automatic tools have since made the third step quick. The fourth still takes a person.
+On the sentence about Mary and John this kind of work found a circuit of 26 heads in GPT-2 small, a few per cent of the network, with recognisable jobs: heads that notice the repeated name, heads that suppress it, heads that copy the one left over. It was slow work, done largely by hand. Automatic tools have since made the third step quick. The fourth still takes a person.
 
 !fig 5.4.10 Swap one part and see | A small network, computed exactly, that must name the person not mentioned twice. The sweep replaces one part at a time with its value from the clean run. Bright parts restore the right answer. Notice that a part can be active and irrelevant.
 
@@ -785,7 +785,7 @@ It is useful to name the kinds of change. Write the world as $P(x, y) = P(y \mid
 
 Only the last requires learning a new rule, and it is the hardest to notice, because the inputs look the same as ever.
 
-Test for shift by *splitting on purpose*. Hold out a whole hospital, a whole year or a whole country, and not a random tenth of everything. A random tenth contains the same hospital twice. When researchers rebuilt the most famous image test in the field with new photographs, following the original recipe, accuracy fell by 11 to 14 points, and nothing had changed except which photographs.
+Test for shift by *splitting on purpose*. Hold out a whole hospital, a whole year or a whole country, and not a random tenth of everything. A random tenth contains the same hospital twice. When researchers rebuilt the most famous image test in the field with new photographs, following the original recipe, accuracy fell by 11 to 14 points. The authors' explanation was only that the new photographs were slightly harder.
 
 !fig 5.6.2 The rule stays and the world moves | A classifier learned its boundary on the first day and never changes it. Choose a kind of shift and turn it up. Points in the wrong region are errors. In the third case the cloud of points looks exactly as it did before.
 
@@ -1003,7 +1003,7 @@ The alternative is never to teach it. In a 2025 study, models whose training dat
 
 Everything in this section, from filters to off switches, sits *around* the model. Someone who copies the weights to their own machine has the model without any of it. And there is no recall. A stolen key can be replaced by changing the lock. A stolen mind is simply in two places.
 
-The RAND report *Securing AI Model Weights* lists 38 distinct ways to take them, from bribery to hidden devices, and defines five levels of security, the highest meant to withstand the most capable states. Its authors judged that no laboratory was near that top level in 2024.
+The RAND report *Securing AI Model Weights* lists 38 distinct ways to take them, from bribery to hidden devices, and defines five levels of security, the highest meant to withstand the most capable states. Its authors wrote in 2024 that defending against such opponents would take much more investment over the coming years.
 
 One defence uses the only thing that is unusual about this secret, which is its *size*. A password is twenty bytes. The weights of a large model run to a terabyte or more. If all traffic out of the secure zone is limited to a rate $r$, then a theft needs at least
 
