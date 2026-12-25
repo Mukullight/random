@@ -1013,7 +1013,7 @@ seconds for a file of $S$ bytes. A terabyte at one megabit per second takes thre
 
 Compression works against us, since a rougher copy may be a quarter of the size and nearly as good. So does ambition: the plan that sends weights to a dozen data centres in several countries multiplies the doors. Every copy is a place to be robbed.
 
-!fig 5.7.7 A secret too big to carry | The time needed to smuggle out the weights through a limited connection. Both axes are logarithmic. Set the size of the file, how far a thief can compress it, and the speed limit on the way out. The bands show how long it usually takes someone to notice.
+!fig 5.7.7 A secret too big to carry | The time needed to smuggle out the weights through a limited connection. Both axes are logarithmic. Set the size of the file, how far a thief can compress it, and the speed limit on the way out. The bands mark a day, a month and a year. Somebody has to notice before the line is crossed.
 
 ## 5.7.8 Release in stages
 

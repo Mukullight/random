@@ -553,7 +553,7 @@ Who should receive it? The deployer and the developer, naturally. Then a body th
 
 Firms do not share by nature. A report can embarrass them, help a rival or start a lawsuit. That is a collective action problem of exactly the kind we met in 4.2, and it has the same solutions: a neutral collector, protection for those who report, and a duty for the serious cases. The draft of NIST's new framework, open for comment until February 2027, asks for traceable logs of what agents do. Logs are the raw material. A lesson is what somebody makes of them.
 
-!fig 4.4.8 Paying once for each lesson | Twelve firms and thirty ways to fail, some common and some rare. A square lights up when a failure happens and goes dark when it has been repaired there. Compare firms that keep their accidents to themselves with firms that share the report.
+!fig 4.4.8 Paying once for each lesson | Twelve firms and thirty ways to fail, some common and some rare. A square turns red when a failure happens and stays filled once that way of failing has been repaired there. Compare firms that keep their accidents to themselves with firms that share the report.
 
 # 4.5 Red Teaming and Destabilising Dynamics
 

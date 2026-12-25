@@ -303,7 +303,7 @@
 <p>Starting from some centres, repeat two steps until nothing changes: <strong>assign</strong> each point to its nearest centre, then <strong>move</strong> each centre to the mean of its points.</p>
 <div class="theorem-box"><p><strong>Theorem.</strong> Neither step increases $J$, and the algorithm stops after a finite number of iterations.</p></div>
 <p><strong>Proof.</strong></p>
-<ol class="proof-steps"><li>For fixed centres, $J$ is a sum of separate terms, one per point, and choosing the nearest centre minimises each term.</li><li>For a fixed cluster with $m$ points, $\sum_i\|\mathbf x_i-\mathbf c\|^2=\sum_i\|\mathbf x_i-\bar{\mathbf x}\|^2+m\|\bar{\mathbf x}-\mathbf c\|^2$, because the cross term $2(\bar{\mathbf x}-\mathbf c)^\top\sum_i(\mathbf x_i-\bar{\mathbf x})$ is zero. The minimum is at $\mathbf c=\bar{\mathbf x}$.</li><li>There are finitely many ways to assign $n$ points to $k$ clusters. $J$ falls strictly whenever the assignment changes (with ties broken by a fixed rule), so no assignment repeats and the process must stop.</li></ol>
+<ol class="proof-steps"><li>For fixed centres, $J$ is a sum of separate terms, one per point, and choosing the nearest centre minimises each term.</li><li>For a fixed cluster with $m$ points, $\sum_i\|\mathbf x_i-\mathbf c\|^2$ $=\sum_i\|\mathbf x_i-\bar{\mathbf x}\|^2+m\|\bar{\mathbf x}-\mathbf c\|^2$, because the cross term $2(\bar{\mathbf x}-\mathbf c)^\top\sum_i(\mathbf x_i-\bar{\mathbf x})$ is zero. The minimum is at $\mathbf c=\bar{\mathbf x}$.</li><li>There are finitely many ways to assign $n$ points to $k$ clusters. $J$ falls strictly whenever the assignment changes (with ties broken by a fixed rule), so no assignment repeats and the process must stop.</li></ol>
 <p>The result is a local minimum only. Run it from several starting points and keep the lowest $J$. One iteration costs $O(nkd)$.</p>
 </div>
 </div>
@@ -313,7 +313,7 @@
 <div class="section-body">
 <p>Bad starting centres give bad clusters. <strong>k-means++</strong> (Arthur and Vassilvitskii 2007) spreads them out.</p>
 <ol><li>Choose the first centre uniformly at random from the data.</li><li>For every point compute $D(\mathbf x)$, its distance to the nearest centre chosen so far.</li><li>Choose the next centre at random with probability $D(\mathbf x)^2/\sum_{\mathbf x'}D(\mathbf x')^2$.</li><li>Repeat steps 2 and 3 until there are $k$ centres, then run Lloyd’s algorithm.</li></ol>
-<p>The expected cost of the seeding alone satisfies $\mathbb E[J]\le8(\ln k+2)\,J_{\text{opt}}$. It is the default in scikit-learn; see A10~Clustering.</p>
+<p>The expected cost of the seeding alone satisfies $\mathbb E[J]\le8(\ln k+2)\,J_{\text{opt}}$. It is the default in scikit-learn; see <a href="mlpython.html#a10-20">A10.20</a>.</p>
 </div>
 </div>
 <!-- A12.8 -->
@@ -344,7 +344,7 @@
 <div class="equation-block">$$\textbf{E:}\quad Q(\theta\mid\theta^{(t)})=\sum_{i}\mathbb E_{z\sim p(z\mid\mathbf x_i,\theta^{(t)})}\big[\log p_\theta(\mathbf x_i,z)\big] \qquad \textbf{M:}\quad \theta^{(t+1)}=\arg\max_\theta Q(\theta\mid\theta^{(t)})$$</div>
 <p>For Gaussian mixtures, with $N_j=\sum_i\gamma_{ij}$, the M-step is a set of weighted averages:</p>
 <div class="equation-block">$$\pi_j=\frac{N_j}{n},\qquad \boldsymbol\mu_j=\frac1{N_j}\sum_i\gamma_{ij}\mathbf x_i,\qquad \boldsymbol\Sigma_j=\frac1{N_j}\sum_i\gamma_{ij}(\mathbf x_i-\boldsymbol\mu_j)(\mathbf x_i-\boldsymbol\mu_j)^\top$$</div>
-<p>The same scheme fits hidden Markov models, factor analysis and data with missing entries. A listing that fits a two-component mixture from scratch is in A10~The EM Algorithm.</p>
+<p>The same scheme fits hidden Markov models, factor analysis and data with missing entries. A listing that fits a two-component mixture from scratch is in <a href="mlpython.html#a10-22">A10.22</a>.</p>
 </div>
 </div>
 <!-- A12.11 -->
@@ -353,7 +353,7 @@
 <div class="section-body">
 <div class="theorem-box"><p><strong>Theorem.</strong> Let $\ell(\theta)=\sum_i\log p_\theta(\mathbf x_i)$. The EM iterates satisfy $\ell(\theta^{(t+1)})\ge\ell(\theta^{(t)})$.</p></div>
 <p><strong>Proof.</strong></p>
-<ol class="proof-steps"><li>For any distribution $q_i$ over $z$, Jensen’s inequality (<a href="ml.html#a4-43">A4.43</a>) gives $\log p_\theta(\mathbf x_i)=\log\sum_zq_i(z)\frac{p_\theta(\mathbf x_i,z)}{q_i(z)}\ge\sum_zq_i(z)\log\frac{p_\theta(\mathbf x_i,z)}{q_i(z)}$. Call the sum over $i$ of the right side $\mathcal F(q,\theta)$.</li><li>Equality holds when the ratio is constant in $z$, that is for $q_i(z)=p_\theta(z\mid\mathbf x_i)$. After the E-step, therefore, $\mathcal F(q^{(t)},\theta^{(t)})=\ell(\theta^{(t)})$.</li><li>The M-step maximises $\mathcal F(q^{(t)},\theta)$ over $\theta$, since it differs from $Q$ only by the entropy of $q$, which does not contain $\theta$.</li><li>So $\ell(\theta^{(t+1)})\ge\mathcal F(q^{(t)},\theta^{(t+1)})\ge\mathcal F(q^{(t)},\theta^{(t)})=\ell(\theta^{(t)})$.</li></ol>
+<ol class="proof-steps"><li>For any distribution $q_i$ over $z$, Jensen’s inequality (<a href="ml.html#a4-43">A4.43</a>) gives $\log p_\theta(\mathbf x_i)$ $=\log\sum_zq_i(z)\frac{p_\theta(\mathbf x_i,z)}{q_i(z)}$ $\ge\sum_zq_i(z)\log\frac{p_\theta(\mathbf x_i,z)}{q_i(z)}$. Call the sum over $i$ of the right side $\mathcal F(q,\theta)$.</li><li>Equality holds when the ratio is constant in $z$, that is for $q_i(z)=p_\theta(z\mid\mathbf x_i)$. After the E-step, therefore, $\mathcal F(q^{(t)},\theta^{(t)})=\ell(\theta^{(t)})$.</li><li>The M-step maximises $\mathcal F(q^{(t)},\theta)$ over $\theta$, since it differs from $Q$ only by the entropy of $q$, which does not contain $\theta$.</li><li>So $\ell(\theta^{(t+1)})$ $\ge\mathcal F(q^{(t)},\theta^{(t+1)})$ $\ge\mathcal F(q^{(t)},\theta^{(t)})$ $=\ell(\theta^{(t)})$.</li></ol>
 <p>The limit is a stationary point, usually a local maximum. $\mathcal F$ is the same evidence lower bound that variational autoencoders optimise (<a href="deeplearning.html#a5-44">A5.44</a>).</p>
 </div>
 </div>
@@ -402,7 +402,7 @@
 <p>Build a graph whose edge weights $w_{ij}\ge0$ measure similarity, and let $\mathbf D$ be the diagonal matrix of row sums. The <strong>graph Laplacian</strong> is $\mathbf L=\mathbf D-\mathbf W$.</p>
 <div class="theorem-box"><p><strong>Theorem.</strong> For every $\mathbf f\in\mathbb R^n$, $\mathbf f^\top\mathbf L\mathbf f=\tfrac12\sum_{i,j}w_{ij}(f_i-f_j)^2\ge0$. The number of zero eigenvalues of $\mathbf L$ equals the number of connected components of the graph.</p></div>
 <p><strong>Proof.</strong></p>
-<ol class="proof-steps"><li>$\mathbf f^\top\mathbf D\mathbf f-\mathbf f^\top\mathbf W\mathbf f=\sum_id_if_i^2-\sum_{ij}w_{ij}f_if_j=\tfrac12\sum_{ij}w_{ij}(f_i^2-2f_if_j+f_j^2)$.</li><li>The sum is zero exactly when $f_i=f_j$ across every edge, which means that $\mathbf f$ is constant on each connected component. Such vectors form a space whose dimension is the number of components.</li></ol>
+<ol class="proof-steps"><li>$\mathbf f^\top\mathbf D\mathbf f-\mathbf f^\top\mathbf W\mathbf f$ $=\sum_id_if_i^2-\sum_{ij}w_{ij}f_if_j$ $=\tfrac12\sum_{ij}w_{ij}(f_i^2-2f_if_j+f_j^2)$.</li><li>The sum is zero exactly when $f_i=f_j$ across every edge, which means that $\mathbf f$ is constant on each connected component. Such vectors form a space whose dimension is the number of components.</li></ol>
 <p><strong>Spectral clustering</strong> takes the $k$ eigenvectors with the smallest eigenvalues, reads row $i$ as new coordinates for point $i$, and runs $k$-means on them. It is an approximation to cutting the graph where few edges cross, and it separates shapes that no flat boundary could.</p>
 </div>
 </div>
@@ -568,7 +568,7 @@
 <p>A <strong>kernel density estimate</strong> places a small bump on every data point and adds them up.</p>
 <div class="equation-block">$$\hat p_h(\mathbf x)=\frac1{nh^d}\sum_{i=1}^{n}K\Big(\frac{\mathbf x-\mathbf x_i}{h}\Big)$$</div>
 <ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$K$</span><span class="var-desc">kernel, a density such as the standard Gaussian.</span></li><li class="var-def-item"><span class="var-symbol">$h$</span><span class="var-desc">bandwidth, the width of the bumps.</span></li></ul>
-<p>In one dimension the bias is of order $h^2$ and the variance of order $1/(nh)$, so the best bandwidth is of order $n^{-1/5}$ and the mean squared error of order $n^{-4/5}$. In $d$ dimensions the error falls only like $n^{-4/(4+d)}$: to match what $1{,}000$ points achieve in one dimension, ten dimensions need roughly $10^{8}$ points. Density estimation in high dimension requires a model with stronger assumptions.</p>
+<p>In one dimension the bias is of order $h^2$ and the variance of order $1/(nh)$, so the best bandwidth is of order $n^{-1/5}$ and the mean squared error of order $n^{-4/5}$. In $d$ dimensions the error falls only like $n^{-4/(4+d)}$: to match what $1{,}000$ points achieve in one dimension, ten dimensions need on the order of $10^{8}$ points, constants aside. Density estimation in high dimension requires a model with stronger assumptions.</p>
 </div>
 </div>
 <!-- A12.34 -->
@@ -587,7 +587,7 @@
 <p>An <strong>isolation forest</strong> (Liu, Ting and Zhou 2008) builds trees by choosing a random feature and a random split value until points stand alone. Unusual points are separated after few splits.</p>
 <div class="equation-block">$$s(\mathbf x)=2^{-\,\mathbb E[h(\mathbf x)]/c(n)}, \qquad c(n)=2H_{n-1}-\frac{2(n-1)}{n}$$</div>
 <ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$h(\mathbf x)$</span><span class="var-desc">number of splits needed to isolate $\mathbf x$, averaged over the trees.</span></li><li class="var-def-item"><span class="var-symbol">$H_m$</span><span class="var-desc">harmonic number $\sum_{i\le m}1/i\approx\ln m+0.5772$.</span></li><li class="var-def-item"><span class="var-symbol">$c(n)$</span><span class="var-desc">average path length in a random tree with $n$ points.</span></li></ul>
-<p>A score near $1$ marks an anomaly, and one near $0.5$ or below an ordinary point. Trees are grown on small random subsamples (256 points is the usual size), which keeps the method fast. A listing is in A10~Detecting Anomalies.</p>
+<p>A score near $1$ marks an anomaly, and one near $0.5$ or below an ordinary point. Trees are grown on small random subsamples (256 points is the usual size), which keeps the method fast. A listing is in <a href="mlpython.html#a10-23">A10.23</a>.</p>
 </div>
 </div>
 <div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 10 · Representation Learning · A12.36–A12.38</span><div class="ml-divider-line"></div></div>
@@ -624,7 +624,7 @@
 <div class="section-block" id="a12-39">
 <div class="section-heading"><span class="section-num-large">A12.39</span><h2 class="section-title-large">A Workflow for Unlabelled Data</h2></div>
 <div class="section-body">
-<ol><li>Write down what decision the structure will support. If none, stop here.</li><li>Clean the data, choose features, and scale them (A7~Scaling).</li><li>Look at the variance explained by the first principal components.</li><li>Choose a distance that means something for the subject.</li><li>Run two methods with different assumptions.</li><li>Vary the seed, the sample and the settings, and record how much changes (<a href="#a12-20">A12.20</a>).</li><li>Run the same steps on shuffled data as a control.</li><li>Describe each group with variables that were <em>not</em> used to form it.</li><li>Report how many choices were tried. Unsupervised analysis has more hidden choices than any other kind.</li></ol>
+<ol><li>Write down what decision the structure will support. If none, stop here.</li><li>Clean the data, choose features, and scale them (<a href="datascience.html#a7-11">A7.11</a>).</li><li>Look at the variance explained by the first principal components.</li><li>Choose a distance that means something for the subject.</li><li>Run two methods with different assumptions.</li><li>Vary the seed, the sample and the settings, and record how much changes (<a href="#a12-20">A12.20</a>).</li><li>Run the same steps on shuffled data as a control.</li><li>Describe each group with variables that were <em>not</em> used to form it.</li><li>Report how many choices were tried. Unsupervised analysis has more hidden choices than any other kind.</li></ol>
 </div>
 </div>
 <!-- A12.40 -->

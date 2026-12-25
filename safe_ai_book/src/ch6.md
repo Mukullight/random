@@ -155,13 +155,21 @@ Still, principles are not useless. They supply words that later laws borrow: the
 
 ## 6.2.3 Risk management standards
 
-In January 2023 the American National Institute of Standards and Technology published the **AI Risk Management Framework**. It is voluntary, about forty pages long, and has become the common language of the field. It divides the work into four functions. **Govern** settles who is responsible and what risk is acceptable. **Map** asks what the system is for, whom it touches and what could go wrong. **Measure** tests it. **Manage** decides what to do about the results, including whether to stop. Under these stand 72 subcategories: 19, 18, 22 and 13.
+In January 2023 the American National Institute of Standards and Technology published the **AI Risk Management Framework**. It is voluntary, under fifty pages long, and has become the common language of the field. It divides the work into four functions. **Govern** settles who is responsible and what risk is acceptable. **Map** asks what the system is for, whom it touches and what could go wrong. **Measure** tests it. **Manage** decides what to do about the results, including whether to stop. Under these stand 72 subcategories: 19, 18, 22 and 13.
 
 An example is better than a diagram. A hospital wants an assistant that sorts patients' messages by urgency. *Govern 1.6* puts it on the inventory, so that someone knows it exists. *Govern 2.3* makes a named executive answer for it. *Map 1.1* writes down its purpose, which is to sort and never to diagnose. *Map 5.1* asks how likely and how bad each failure is, and a missed heart attack goes to the top. *Measure 2.3* tests it on messages like the real ones. *Measure 2.11* finds that it misses more urgent cases when the patient writes in a second language. *Manage 1.1* is the question that matters most, whether it should go ahead at all, and today the answer is no. *Manage 2.4* says who can switch it off at three in the morning. Then one goes round again.
 
 On 9 December 2026 NIST published a **draft** of version 2.0, open for comment until 8 February 2027. Since an executive order of September 2026 told federal agencies to write "super intelligence" where they used to write "artificial intelligence", the draft is called the Super Intelligence Risk Management Framework. The definition is the same and so is the structure of four functions and 72 subcategories. The changes lie underneath: testing the tests themselves, tracking how often people override the system, keeping a registry of controls, and limits, logs and permissions for agents. A companion profile, NIST AI 600-1, has listed twelve risks peculiar to generative AI since 2024.
 
 **ISO/IEC 42001**, from December 2023, does something different. It is a *management system* standard, a cousin of the ones for quality and information security. It says little about how good your AI must be. It says that you must plan, do, check and act, keep records, and let an outside auditor see them. Its attraction is the certificate. NIST tells you how to think, and ISO lets you prove to a customer that you do.
+
+:::scene Manage 2.4, at three in the morning (an invented hospital)
+The screen puts a message in forty-first place. *Pressure in the chest, probably something I ate.* The nurse reads it twice, then rings the patient. After that the nurse opens a drawer, takes out a sheet with one paragraph on it, and switches the assistant off. Nobody has to be woken to give permission. The sheet is there because somebody, on a quiet afternoon in spring, had asked who would be allowed to do this and had written down the answer.
+:::
+
+:::note Two meanings of "super intelligence"
+Since Executive Order 14434 American federal documents use "super intelligence", or SI, for what everybody else calls artificial intelligence. A spam filter counts. In the rest of this book *superintelligence* keeps its older meaning, a system that far exceeds people at nearly everything. When you read a federal text from late 2026 or after, translate SI as AI.
+:::
 
 !fig 6.2.3 Seventy-two dots and one hospital | Every dot is a subcategory of the NIST framework, in its function. The path steps through the triage assistant, lighting the subcategory in use, with ISO's plan, do, check and act turning round the outside. Choose a single function to stay in one quarter. The numbering is that of version 1.0, which the draft keeps.
 
@@ -170,6 +178,10 @@ On 9 December 2026 NIST published a **draft** of version 2.0, open for comment u
 Regulation (EU) 2024/1689 is the first broad law on AI by a major power, and its logic is that of product safety. The higher the risk, the heavier the duty. **Prohibited** practices come first: social scoring, manipulation that causes serious harm, scraping faces to build recognition databases, inferring emotions at work or in school, and several more. **High-risk** uses are allowed with obligations. They cover eight areas, among them employment, education, credit, policing and justice, together with AI inside regulated products such as medical devices. **Transparency** duties come next: people must be told when they are talking to a machine, and synthetic media must be marked. All the rest is left alone.
 
 A second part was added late and concerns **general-purpose models**. Every provider must document its model, respect copyright and publish a summary of the training content. A model trained with more than $10^{25}$ operations is presumed to carry **systemic risk**, and its provider must evaluate it, reduce the risks, report serious incidents and secure it.
+
+:::def Systemic risk, in the words of Article 3(65)
+"a risk that is specific to the high-impact capabilities of general-purpose AI models, having a significant impact on the Union market due to their reach, or due to actual or reasonably foreseeable negative effects on public health, safety, public security, fundamental rights, or the society as a whole, that can be propagated at scale across the value chain"
+:::
 
 The dates have moved. The Digital Omnibus, Regulation (EU) 2026/1744, in force since 27 July 2026, postponed the high-risk rules because the technical standards were late.
 
@@ -227,6 +239,10 @@ $$p < \frac{3}{n}$$
 Statisticians call it the **rule of three**. A drug trial with three thousand patients can exclude a side effect that strikes one in a thousand. It cannot exclude one in a million. Aviation wants catastrophic failures rarer than one in a billion flight hours, which no flight test could show. So engineers argue from the structure of the machine, part by part, with parts whose behaviour they understand.
 
 This is where the comparison breaks. We cannot yet argue from the structure of a neural network, and so we fall back on testing, and testing alone cannot buy the assurance that aviation has. Section 5.4 describes the attempt to change that.
+
+:::note Where the three comes from
+If each trial fails with probability $p$, the chance that $n$ trials all succeed is $(1-p)^n$. We rule out any $p$ for which such a clean run would be rarer than one in twenty. Setting $(1-p)^n = 0.05$ and taking logarithms gives $n\,p \approx -\ln 0.05 = 2.996$, and statisticians are not proud about the last four thousandths.
+:::
 
 !fig 6.2.8 How much testing buys how much trust | The line is the rule of three on logarithmic scales: trials needed against the failure rate they can exclude. The marks show what each field asks for. Move the size of an AI evaluation along the line and see which fields it could satisfy.
 
@@ -406,6 +422,10 @@ There is a fact about queues that helps. Suppose cases arrive at random and spec
 
 Many countries have therefore ended with a mixture: a central body holding scarce technical skill and lending it to the sector regulators, who keep the final word. Whatever the form, look for three things. Can it hire at salaries that are not absurd? Can it demand documents? And can a minister telephone it and make a case disappear?
 
+:::note The twenty times, worked out
+Let a case take one unit of time on average and let the load be $\rho = 0.8$. An expert working alone has an average wait of $\rho/(1-\rho) = 4$ units. With ten experts and one queue, a new case has to wait at all only 41% of the time (Erlang's formula of 1917), and then for half a unit on average, since ten people working at 80% have two people's worth of time to spare. That is about 0.2 units, and $4/0.2$ is twenty. The model assumes random arrivals and cases of varying length.
+:::
+
 !fig 6.4.2 One office or ten | Cases arrive at random. On the left ten experts share one queue. On the right the same ten sit in separate agencies, each with its own. Raise the load and compare the waits. Then make sector knowledge matter more, which slows the central office, and find where the advantage turns.
 
 ## 6.4.3 Safety and security institutes
@@ -426,7 +446,7 @@ If two teams each find thirty flaws and twenty-seven are the same, there are few
 
 At **Bletchley Park** in November 2023 twenty-eight countries, China and the United States among them, agreed that frontier AI could cause serious, even catastrophic harm. At **Seoul** in May 2024 sixteen companies promised to publish safety frameworks. At **Paris** in February 2025 the emphasis moved to investment and inclusion. Sixty-three countries signed the final statement, with the African Union and the European Union, and the United States and the United Kingdom did not. At **New Delhi** in February 2026 the theme was impact and access. The declaration was endorsed by 88 countries and organisations at the close and by 92 on the Indian government's list, this time including the United States. The next is in **Geneva** on 21 and 22 June 2027, and the United Arab Emirates follow in 2028.
 
-Look at the two trends. The number of signatures has grown at each meeting, and the subject has become softer. This is section 6.2.2 again, on a larger stage. A summit has a deadline and a photograph, and both reward a text that everyone can sign.
+Look at the two trends. The number of signatures has risen from about thirty to more than ninety, and the subject has become softer. This is section 6.2.2 again, on a larger stage. A summit has a deadline and a photograph, and both reward a text that everyone can sign.
 
 It would be a mistake to conclude that they achieved nothing. The institutes of the last section came out of Bletchley, and so did an international scientific report led by Yoshua Bengio, which gave later meetings something to argue about. The frameworks of 6.3.3 were produced to meet the deadline set in Seoul. Summits do their best work when they set a date for somebody else.
 
@@ -546,7 +566,15 @@ A threshold is therefore a filter and nothing more. It should start a closer loo
 
 ## 6.5.4 Reporting and customer checks
 
-Banks must know their customers, and must report large or strange transactions. The reason is practical: money has to pass through banks, so banks are where to look. Large-scale computing passes through a small number of cloud providers in much the same way. They could be asked to verify who their biggest customers are, to notice a run of a certain size, and to notify an authority. The United States proposed a general rule of this kind in January 2024, and we found no final version of it. A narrower one took effect on 19 November 2026, as an interim rule still open for comment. It works through the export licence. Whoever ships advanced chips to a foreign data centre needs a licence if they know that it will rent more than a fixed amount of computing to companies based in China, or in the other countries under an American arms embargo. The amount is 12 million units of what the rule calls total processing performance, which by our arithmetic is about 760 of Nvidia's H100 chips. The clever part is the word *know*. To say that they did not know, exporters are expected to show how the data centre checks its customers and their owners. A data centre that will not answer is treated as an answer.
+Banks must know their customers, and must report large or strange transactions. The reason is practical: money has to pass through banks, so banks are where to look. Large-scale computing passes through a small number of cloud providers in much the same way. They could be asked to verify who their biggest customers are, to notice a run of a certain size, and to notify an authority. The United States proposed a general rule of this kind in January 2024, and we found no final version of it. A narrower one took effect on 19 November 2026, as an interim rule still open for comment. It works through the export licence. Whoever ships advanced chips to a foreign data centre needs a licence if they know that it will rent more than a fixed amount of computing to companies based in China, or in the other countries under an American arms embargo. The amount is 12 million units of what the rule calls total processing performance, or about 760 of Nvidia's H100 chips. The clever part is the word *know*. To say that they did not know, exporters are expected to show how the data centre checks its customers and their owners. A data centre that will not answer is treated as an answer.
+
+:::def Total processing performance (TPP)
+The American rules measure a chip by its speed times the size of the numbers it handles: trillions of operations a second, multiplied by the bits in each. An H100 performs about 1,979 trillion eight-bit operations a second on ordinary dense data, so its TPP is $1979 \times 8 \approx 15{,}800$. Then $12{,}000{,}000 / 15{,}800 \approx 760$ chips. Note that this counts machines *rented at one time*. The thresholds of 6.5.3 count the work *done* by them, however long it took.
+:::
+
+:::scene An export office, some weeks after the rule (invented)
+The order is for two thousand accelerators. The form has a new line: *how does the data centre check its customers?* The reply comes back within the hour. "Our customers' affairs are confidential." A year ago that letter would have gone into a folder and the crates onto a ship. Now it has made the exporter somebody who knows. The order stays on the desk until a better letter comes.
+:::
 
 Banks have also taught criminals the answer. It is called **structuring**: split the sum into parts too small to report. A customer who wants $F$ operations and knows that providers report above $R$ will use
 
@@ -670,5 +698,5 @@ To that add narrow purposes written into law, a public record of each use, an ap
 - Sastry, G. and others (2024). [Computing power and the governance of artificial intelligence](https://arxiv.org/abs/2402.08797). Heim, L. and Koessler, L. (2024). [Training compute thresholds](https://arxiv.org/abs/2405.10799). Pilz, K. and others (2023). [Increased compute efficiency and the diffusion of AI capabilities](https://arxiv.org/abs/2311.15377).
 - Epoch AI: [algorithmic progress in language models](https://epoch.ai/blog/algorithmic-progress-in-language-models), [model counts above compute thresholds](https://epoch.ai/publications/model-counts-compute-thresholds), and [China's chip arrivals by source](https://epoch.ai/data-insights/china-chip-smuggling-shrinking-share) (data used under CC BY).
 - Bureau of Industry and Security (January 2026). [Revised licence review policy for semiconductors exported to China](https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm).
-- Bureau of Industry and Security (19 November 2026). [Addressing remote access to advanced semiconductors](https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors), interim final rule, comments open to 19 January 2027. Its forerunner on [customer identification](https://www.mofo.com/resources/insights/240213-bis-proposes-rule-to-address-challenges) was proposed in January 2024.
+- Bureau of Industry and Security (19 November 2026). [Addressing remote access to advanced semiconductors](https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors), interim final rule, comments open to 19 January 2027. The speed of the H100 is from [Nvidia's specifications](https://www.nvidia.com/en-us/data-center/h100/), and the conversion is ours. A forerunner on [customer identification](https://www.mofo.com/resources/insights/240213-bis-proposes-rule-to-address-challenges) was proposed in January 2024.
 - Reuters, via Yahoo Finance (December 2025). [Nvidia develops location verification](https://finance.yahoo.com/news/nvidia-develops-location-verification-tech-161339976.html). Government of India. [IndiaAI compute](https://www.digitalindia.gov.in/press_release/indiaai-mission-expands-ai-ecosystem-with-affordable-compute-and-startup-support/).

@@ -441,7 +441,7 @@ Now automate some of the steps nearly perfectly. The value of doing the *remaini
 
 So partial automation can raise wages and full automation can end them, and the two look alike for most of the way. This is why a count of tasks that AI can do says so little about a job, and why the last tasks in the bundle deserve the closest attention.
 
-!fig 7.4.1 The last human step | A job with ten steps that all have to go right. Automate them one at a time. The bar shows what it is worth to do one of the remaining steps better. It climbs, and climbs, and then there is no step left.
+!fig 7.4.1 The last human step | A job with ten steps that all have to go right. They are automated one at a time. The bar shows what it is worth to do one of the remaining steps better. It climbs, and climbs, and then there is no step left.
 
 ## 7.4.2 Two opposite effects
 
@@ -690,7 +690,7 @@ Discussions of AI ethics tend to draw on a few philosophers from northern Europe
 
 They do not agree, and it would be disrespectful to pretend that they do. But nearly all of them ask first about *relations* and *character*. The guidelines in 7.1.2 hardly mention either.
 
-!fig 7.5.8 What each asks first | Traditions on the left, concerns on the right. A thick line marks a concern that the cited writers put at the centre. This is one reader's summary of the sources listed below, and people inside each tradition would draw it differently.
+!fig 7.5.8 What each asks first | Traditions on the left, concerns on the right. A thick line marks a concern that the cited writers put at the centre. The last row is the usual guidelines of 7.1.2, for comparison. This is one reader's summary of the sources listed below, and people inside each tradition would draw it differently.
 
 ## 7.5.9 Worth without usefulness
 

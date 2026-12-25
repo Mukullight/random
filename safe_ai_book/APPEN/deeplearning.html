@@ -314,7 +314,7 @@
 <div class="section-body">
 <p>The last layer is chosen to produce the parameters of a probability distribution, and the <strong>loss</strong> is the negative log-likelihood of the data under it (<a href="stats.html#a3-96">A3.96</a>).</p>
 <div class="table-wrap"><table class="comparison-table"><thead><tr><th>Task</th><th>Output layer</th><th>Loss for one example</th></tr></thead><tbody><tr><td>Regression</td><td>identity, $\hat y = z$</td><td>$\tfrac12(\hat y-y)^2$</td></tr><tr><td>Binary classification</td><td>sigmoid, $\hat p=\sigma(z)$</td><td>$-y\log\hat p-(1-y)\log(1-\hat p)$</td></tr><tr><td>One of $K$ classes</td><td>softmax, $\hat{\mathbf p}$</td><td>$-\log\hat p_y$</td></tr><tr><td>Several labels at once</td><td>$K$ sigmoids</td><td>sum of $K$ binary losses</td></tr><tr><td>Counts</td><td>exponential, $\hat\lambda=e^z$</td><td>$\hat\lambda-y\log\hat\lambda$</td></tr></tbody></table></div>
-<p>The training objective averages the loss over the data and usually adds a penalty: $J(\theta)=\frac1n\sum_{i}\ell(f_\theta(\mathbf{x}_i),y_i)+\lambda\,\Omega(\theta)$.</p>
+<p>The training objective averages the loss over the data and usually adds a penalty: $J(\theta)$ $=\frac1n\sum_{i}\ell(f_\theta(\mathbf{x}_i),y_i)+\lambda\,\Omega(\theta)$.</p>
 </div>
 </div>
 <!-- A5.8 -->
@@ -333,7 +333,7 @@
 <div class="section-body">
 <div class="theorem-box"><p><strong>Theorem.</strong> Let $\ell(\mathbf{z},\mathbf{y}) = -\sum_k y_k\log\hat p_k$ with $\hat{\mathbf p}=\operatorname{softmax}(\mathbf z)$ and $\sum_k y_k=1$. Then $\nabla_{\mathbf z}\,\ell = \hat{\mathbf p}-\mathbf y$.</p></div>
 <p><strong>Proof.</strong></p>
-<ol class="proof-steps"><li>Write $\log\hat p_k = z_k - \log\sum_j e^{z_j}$.</li><li>Then $\partial\log\hat p_k/\partial z_m = \mathbf{1}_{k=m} - e^{z_m}/\sum_j e^{z_j} = \mathbf{1}_{k=m}-\hat p_m$.</li><li>So $\partial\ell/\partial z_m = -\sum_k y_k(\mathbf{1}_{k=m}-\hat p_m) = -y_m + \hat p_m\sum_k y_k = \hat p_m-y_m$.</li></ol>
+<ol class="proof-steps"><li>Write $\log\hat p_k = z_k - \log\sum_j e^{z_j}$.</li><li>Then $\partial\log\hat p_k/\partial z_m$ $= \mathbf{1}_{k=m} - e^{z_m}/\sum_j e^{z_j}$ $= \mathbf{1}_{k=m}-\hat p_m$.</li><li>So $\partial\ell/\partial z_m$ $= -\sum_k y_k(\mathbf{1}_{k=m}-\hat p_m)$ $= -y_m + \hat p_m\sum_k y_k$ $= \hat p_m-y_m$.</li></ol>
 <p>The error signal is simply prediction minus target. It does not vanish when the network is confidently wrong, which is why this pair of output and loss trains much better than a sigmoid with squared error.</p>
 </div>
 </div>
@@ -356,7 +356,7 @@
 <div class="equation-block">$$\boldsymbol\delta^{(L)} = \nabla_{\mathbf a^{(L)}}\ell\odot\phi_L'(\mathbf z^{(L)}), \qquad \boldsymbol\delta^{(\ell)} = \big(\mathbf W^{(\ell+1)\top}\boldsymbol\delta^{(\ell+1)}\big)\odot\phi_\ell'(\mathbf z^{(\ell)})$$</div>
 <div class="equation-block">$$\nabla_{\mathbf W^{(\ell)}}\ell = \boldsymbol\delta^{(\ell)}\,\mathbf a^{(\ell-1)\top}, \qquad \nabla_{\mathbf b^{(\ell)}}\ell = \boldsymbol\delta^{(\ell)}$$</div></div>
 <p><strong>Proof.</strong></p>
-<ol class="proof-steps"><li>Elementwise activations give $\partial\ell/\partial z^{(L)}_i = (\partial\ell/\partial a^{(L)}_i)\,\phi_L'(z^{(L)}_i)$, the first equation. For softmax with cross-entropy use <a href="#a5-9">A5.9</a> instead.</li><li>The score $z^{(\ell+1)}_k=\sum_i W^{(\ell+1)}_{ki}\phi_\ell(z^{(\ell)}_i)+b^{(\ell+1)}_k$ depends on $z^{(\ell)}_i$ with derivative $W^{(\ell+1)}_{ki}\phi_\ell'(z^{(\ell)}_i)$. Summing over $k$ by the chain rule gives the second.</li><li>Since $z^{(\ell)}_i=\sum_j W^{(\ell)}_{ij}a^{(\ell-1)}_j+b^{(\ell)}_i$, we have $\partial\ell/\partial W^{(\ell)}_{ij}=\delta^{(\ell)}_i a^{(\ell-1)}_j$ and $\partial\ell/\partial b^{(\ell)}_i=\delta^{(\ell)}_i$.</li></ol>
+<ol class="proof-steps"><li>Elementwise activations give $\partial\ell/\partial z^{(L)}_i$ $= (\partial\ell/\partial a^{(L)}_i)\,\phi_L'(z^{(L)}_i)$, the first equation. For softmax with cross-entropy use <a href="#a5-9">A5.9</a> instead.</li><li>The score $z^{(\ell+1)}_k$ $=\sum_i W^{(\ell+1)}_{ki}\phi_\ell(z^{(\ell)}_i)+b^{(\ell+1)}_k$ depends on $z^{(\ell)}_i$ with derivative $W^{(\ell+1)}_{ki}\phi_\ell'(z^{(\ell)}_i)$. Summing over $k$ by the chain rule gives the second.</li><li>Since $z^{(\ell)}_i$ $=\sum_j W^{(\ell)}_{ij}a^{(\ell-1)}_j+b^{(\ell)}_i$, we have $\partial\ell/\partial W^{(\ell)}_{ij}=\delta^{(\ell)}_i a^{(\ell-1)}_j$ and $\partial\ell/\partial b^{(\ell)}_i=\delta^{(\ell)}_i$.</li></ol>
 <p>The symbol $\odot$ is the elementwise product.</p>
 </div>
 </div>
@@ -414,7 +414,7 @@
 <div class="equation-block">$$\mathbf m_t=\beta_1\mathbf m_{t-1}+(1-\beta_1)\mathbf g_t, \qquad \mathbf s_t=\beta_2\mathbf s_{t-1}+(1-\beta_2)\mathbf g_t^2$$</div>
 <div class="equation-block">$$\hat{\mathbf m}_t=\frac{\mathbf m_t}{1-\beta_1^t}, \qquad \hat{\mathbf s}_t=\frac{\mathbf s_t}{1-\beta_2^t}, \qquad \theta_t=\theta_{t-1}-\eta\,\frac{\hat{\mathbf m}_t}{\sqrt{\hat{\mathbf s}_t}+\epsilon}$$</div>
 <ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$\beta_1,\beta_2$</span><span class="var-desc">decay rates, usually $0.9$ and $0.999$.</span></li><li class="var-def-item"><span class="var-symbol">$\epsilon$</span><span class="var-desc">small constant against division by zero, usually $10^{-8}$.</span></li></ul>
-<p><strong>Why the correction.</strong> If the gradients have constant mean, $\mathbb E[\mathbf m_t]=(1-\beta_1)\sum_{k=1}^{t}\beta_1^{t-k}\,\mathbb E[\mathbf g]=(1-\beta_1^t)\,\mathbb E[\mathbf g]$, so dividing by $1-\beta_1^t$ removes the bias. <strong>AdamW</strong> subtracts the weight decay term $\eta\lambda\theta$ directly from the weights and leaves it out of $\mathbf m_t$ and $\mathbf s_t$. It is the usual choice for transformers.</p>
+<p><strong>Why the correction.</strong> If the gradients have constant mean, $\mathbb E[\mathbf m_t]$ $=(1-\beta_1)\sum_{k=1}^{t}\beta_1^{t-k}\,\mathbb E[\mathbf g]$ $=(1-\beta_1^t)\,\mathbb E[\mathbf g]$, so dividing by $1-\beta_1^t$ removes the bias. <strong>AdamW</strong> subtracts the weight decay term $\eta\lambda\theta$ directly from the weights and leaves it out of $\mathbf m_t$ and $\mathbf s_t$. It is the usual choice for transformers.</p>
 </div>
 </div>
 <!-- A5.18 -->
@@ -453,7 +453,7 @@
 <div class="section-body">
 <div class="theorem-box"><p><strong>Theorem (variance propagation).</strong> Let $z=\sum_{j=1}^{n}w_j a_j$ with $w_j$ independent of each other and of the $a_j$, $\mathbb E[w_j]=0$ and $\operatorname{Var}(w_j)=\sigma_w^2$. Then $\operatorname{Var}(z)=n\,\sigma_w^2\,\mathbb E[a^2]$, where $\mathbb E[a^2]$ is the average second moment of the inputs.</p></div>
 <p><strong>Proof.</strong></p>
-<ol class="proof-steps"><li>$\mathbb E[z]=\sum_j\mathbb E[w_j]\mathbb E[a_j]=0$.</li><li>$\mathbb E[z^2]=\sum_{j,k}\mathbb E[w_jw_k]\,\mathbb E[a_ja_k]=\sum_j\sigma_w^2\,\mathbb E[a_j^2]$, because the cross terms have $\mathbb E[w_jw_k]=0$.</li></ol>
+<ol class="proof-steps"><li>$\mathbb E[z]=\sum_j\mathbb E[w_j]\mathbb E[a_j]=0$.</li><li>$\mathbb E[z^2]$ $=\sum_{j,k}\mathbb E[w_jw_k]\,\mathbb E[a_ja_k]$ $=\sum_j\sigma_w^2\,\mathbb E[a_j^2]$, because the cross terms have $\mathbb E[w_jw_k]=0$.</li></ol>
 <p>Keeping the scale constant from layer to layer therefore fixes $\sigma_w^2$. For $\tanh$ near zero, $\mathbb E[a^2]\approx\operatorname{Var}(z)$, and balancing the forward and backward passes gives the <strong>Xavier</strong> rule $\sigma_w^2=2/(n_{\text{in}}+n_{\text{out}})$. For ReLU, half of a symmetric distribution is cut off, so $\mathbb E[a^2]=\tfrac12\operatorname{Var}(z)$, and the <strong>He</strong> rule is $\sigma_w^2=2/n_{\text{in}}$.</p>
 </div>
 </div>
@@ -543,7 +543,7 @@
 <div class="section-heading"><span class="section-num-large">A5.31</span><h2 class="section-title-large">Translation Equivariance <span class="ml-tag">Theorem</span></h2></div>
 <div class="section-body">
 <div class="theorem-box"><p><strong>Theorem.</strong> Let $(T_a x)(i)=x(i-a)$ be a shift and $(K\star x)(i)=\sum_u K(u)\,x(i+u)$. Then $K\star(T_a x)=T_a(K\star x)$ for every $a$.</p></div>
-<p><strong>Proof.</strong> $(K\star T_ax)(i)=\sum_uK(u)\,x(i+u-a)=(K\star x)(i-a)=(T_a(K\star x))(i)$. In words, if the picture moves, the feature map moves with it. The converse also holds: every linear map on sequences that commutes with all shifts is a convolution. Convolution is therefore the general answer to a specific demand, namely that a detector should not care where it looks. Boundaries and strides break the property slightly.</p>
+<p><strong>Proof.</strong> $(K\star T_ax)(i)$ $=\sum_uK(u)\,x(i+u-a)$ $=(K\star x)(i-a)$ $=(T_a(K\star x))(i)$. In words, if the picture moves, the feature map moves with it. The converse also holds: every linear map on sequences that commutes with all shifts is a convolution. Convolution is therefore the general answer to a specific demand, namely that a detector should not care where it looks. Boundaries and strides break the property slightly.</p>
 </div>
 </div>
 <div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 8 · Sequences and Attention · A5.32–A5.37</span><div class="ml-divider-line"></div></div>
@@ -675,7 +675,7 @@
 <div class="theorem-box"><p><strong>Theorem (evidence lower bound).</strong> For every $q_\phi$,</p>
 <div class="equation-block">$$\log p_\theta(\mathbf x)=\underbrace{\mathbb E_{q_\phi}\big[\log p_\theta(\mathbf x\mid\mathbf z)\big]-\mathrm{KL}\big(q_\phi(\mathbf z\mid\mathbf x)\,\|\,p(\mathbf z)\big)}_{\text{ELBO}}+\mathrm{KL}\big(q_\phi(\mathbf z\mid\mathbf x)\,\|\,p_\theta(\mathbf z\mid\mathbf x)\big).$$</div></div>
 <p><strong>Proof.</strong></p>
-<ol class="proof-steps"><li>Bayes’ rule gives $\log p_\theta(\mathbf x)=\log p_\theta(\mathbf x\mid\mathbf z)+\log p(\mathbf z)-\log p_\theta(\mathbf z\mid\mathbf x)$ for every $\mathbf z$.</li><li>Add and subtract $\log q_\phi(\mathbf z\mid\mathbf x)$ and take the expectation under $q_\phi$. The left side does not depend on $\mathbf z$. Group the terms.</li><li>The last divergence is non-negative (<a href="stats.html#a3-100">A3.100</a>), so the ELBO is a lower bound, tight when $q_\phi$ is the true posterior.</li></ol>
+<ol class="proof-steps"><li>Bayes’ rule gives $\log p_\theta(\mathbf x)$ $=\log p_\theta(\mathbf x\mid\mathbf z)+\log p(\mathbf z)-\log p_\theta(\mathbf z\mid\mathbf x)$ for every $\mathbf z$.</li><li>Add and subtract $\log q_\phi(\mathbf z\mid\mathbf x)$ and take the expectation under $q_\phi$. The left side does not depend on $\mathbf z$. Group the terms.</li><li>The last divergence is non-negative (<a href="stats.html#a3-100">A3.100</a>), so the ELBO is a lower bound, tight when $q_\phi$ is the true posterior.</li></ol>
 <p>Gradients pass through the sampling step by writing $\mathbf z=\boldsymbol\mu_\phi+\boldsymbol\sigma_\phi\odot\boldsymbol\epsilon$ with $\boldsymbol\epsilon\sim\mathcal N(0,\mathbf I)$ (<a href="stats.html#a3-112">A3.112</a>).</p>
 </div>
 </div>

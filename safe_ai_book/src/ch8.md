@@ -87,7 +87,7 @@ Everything turns on belief. Above two thirds, each cautious act by one side make
 
 So the word matters in the most literal way. A speech that lowers $p$ from 0.7 to 0.6 has changed the outcome without changing a single fact about the technology. If the payoffs really were those of a prisoner's dilemma, talk would be useless and only enforcement would help. A good part of AI diplomacy consists of finding out which game we are in, and the people who are surest of the answer are seldom the ones who have asked the other side.
 
-!fig 8.1.5 Belief makes it true | Each axis is one side's belief that the other will be careful. Arrows show how beliefs move when each side watches what the other does. The line is the watershed. Two starting points a hair's breadth apart on either side of it end in opposite corners.
+!fig 8.1.5 Belief makes it true | Each axis is one side's belief that the other will be careful. Arrows show how beliefs move when each side watches what the other does. The line is the watershed. Two starting points a little way apart, on either side of it, end in opposite corners.
 
 ## 8.1.6 AI at the negotiating table
 
@@ -375,7 +375,7 @@ If $\varepsilon$ is large all converge. If it is small the population breaks int
 
 The remedy at the scale of a person is easy, and makes a good classroom exercise: put one question to three models of different origin and account for the differences. At the scale of states it means something diplomats have always wanted, that some of the same facts should be known on both sides.
 
-!fig 8.3.7 When two publics stop hearing each other | Two populations start with the same opinions. Each listens to people within reach of its own view and to its own national model. While the clouds overlap they hold each other. Widen the pull, or narrow what people will listen to, and at some moment the link breaks for good.
+!fig 8.3.7 When two publics stop hearing each other | Two populations start with the same opinions. Each listens to people within reach of its own view and to its own national model. While the clouds overlap they hold each other. The pull grows as the models spread. Strengthen it, or narrow what people will listen to, and the link breaks sooner, and for good.
 
 ## 8.3.8 AI in military decisions
 
@@ -662,7 +662,7 @@ Frank Drake's formula multiplies the unknowns together: the rate at which stars 
 
 $$N = R_{*}\, f_p\, n_e\, f_l\, f_i\, f_c\, L$$
 
-People put in their best guesses and get thousands, and then the silence looks strange. In 2018 Anders Sandberg, Eric Drexler and Toby Ord pointed out the mistake. We do not know these numbers to within a factor of two. For some we do not know them to within a factor of $10^{20}$. If you carry the ignorance through the calculation, instead of replacing it with a guess, the average of $N$ can be large while the chance that we are alone in the galaxy is better than even.
+People put in their best guesses and get thousands, and then the silence looks strange. In 2018 Anders Sandberg, Eric Drexler and Toby Ord pointed out the mistake. We do not know these numbers to within a factor of two. For some we do not know them to within a factor of $10^{20}$. If you carry the ignorance through the calculation, instead of replacing it with a guess, the average of $N$ can be large while the chance that we are alone in the galaxy is about even, or worse than that.
 
 So the silence is no proof of doom, and no comfort either. It is a lesson in how to handle uncertainty, which is all this book has asked for from the start. An average can be dominated by worlds that are not ours.
 
@@ -714,7 +714,7 @@ That is the use of understanding. It says where a prediction stops being good. A
 
 There is hope of a third way. Interpretability, the subject of 5.4, tries to open the box and read what it has learned. If a machine has found a law that we have not, the best outcome is that it teaches us.
 
-!fig 8.5.8 The curve that knew every planet but the next | The flexible curve and Kepler's law are fitted to the same inner planets. Inside the shaded range you cannot tell them apart. Give the curve more freedom and it fits better, and goes further astray at Jupiter and Saturn.
+!fig 8.5.8 The curve that knew every planet but the next | The flexible curve and Kepler's law are fitted to the same inner planets. Inside the shaded range you can hardly tell them apart. A straight line misses, one bend almost fits, and two bends fit the four planets perfectly. The perfect fit then gives Saturn a year of less than nothing.
 
 ## 8.5.9 Keeping science honest
 
