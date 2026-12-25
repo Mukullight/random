@@ -41,25 +41,35 @@
    ]
   },
   "gram": {
-   "status": "running",
+   "status": "complete",
    "run_id": 1006683468289688,
    "submitted_at": "2026-12-25 09:49:07",
    "attempts": 0,
-   "remote": "RUNNING"
+   "remote": "TERMINATED SUCCESS",
+   "finished_at": "2026-12-25 12:19:05"
   },
   "baseline": {
-   "status": "running",
+   "status": "complete",
    "run_id": 384230477464185,
    "submitted_at": "2026-12-25 09:49:08",
    "attempts": 0,
-   "remote": "RUNNING"
+   "remote": "TERMINATED SUCCESS",
+   "finished_at": "2026-12-25 12:19:13"
   },
   "filter": {
-   "status": "pending"
+   "status": "running",
+   "run_id": 307691852773306,
+   "submitted_at": "2026-12-25 12:19:22",
+   "attempts": 0,
+   "remote": "RUNNING"
   },
   "retrofit": {
-   "status": "pending"
+   "status": "running",
+   "run_id": 1030901342133639,
+   "submitted_at": "2026-12-25 12:19:24",
+   "attempts": 0,
+   "remote": "RUNNING"
   }
  },
- "updated": "2026-12-25 10:19:10"
+ "updated": "2026-12-25 14:04:08"
 }
