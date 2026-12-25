@@ -107,6 +107,8 @@ class Fig {
   lab() { if (this.btn) { this.btn.textContent = this.play ? 'pause' : 'play'; this.btn.setAttribute('aria-pressed', !this.play); } }
   controls() { const box = this.el.querySelector('.fig-ctl'), ctl = this.sp.ctl; if (!ctl) { box.remove(); return; } for (const [k, d] of Object.entries(ctl)) { if (Array.isArray(d[1])) { this.P[k] = d[2] ?? 0; const w = document.createElement('div'); w.className = 'ctl-set'; w.innerHTML = `<span>${d[0]}</span>`; d[1].forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.setAttribute('aria-pressed', i === this.P[k]); b.onclick = () => { this.P[k] = i; [...w.querySelectorAll('button')].forEach((q, j) => q.setAttribute('aria-pressed', j === i)); this.change(); }; w.append(b); }); box.append(w); } else { const [s, a, b, st, v, f] = d; this.P[k] = v; const l = document.createElement('label'), o = document.createElement('output'), r = document.createElement('input'), show = () => { o.textContent = f ? f(this.P[k]) : fmt(this.P[k]); }; r.type = 'range'; r.min = a; r.max = b; r.step = st; r.value = v; l.append(Object.assign(document.createElement('span'), { textContent: s }), o, r); r.oninput = () => { this.P[k] = +r.value; show(); this.change(); }; show(); box.append(l); } } }
   change() { if (!this.sp.keep) this.reset(); if (still.matches && !this.sp.keep) this.warm(); this.paint(); if (this.play) kick(); }
+  /* keep the figure's place on the page before it is drawn, without allocating its canvas */
+  room() { const h = this.sp.h || 300; this.cv.style.height = Math.round(typeof h === 'function' ? h(Math.max(240, this.cv.parentNode.clientWidth)) : h) + 'px'; }
   start() { if (this.seen) return; this.seen = true; this.g.theme(); this.fit(); this.reset(); if (still.matches) { this.play = false; this.lab(); this.warm(); } this.paint(); }
   warm() { const T = this.sp.at ?? 6; for (let i = 0; i < T * 30; i++) this.tick(1 / 30); }
   fit() { const h = this.sp.h || 300; this.g.size(typeof h === 'function' ? h(Math.max(240, this.cv.parentNode.clientWidth)) : h); }
@@ -119,6 +121,20 @@ let raf = 0, last = 0;
 const loop = now => { raf = 0; const dt = Math.min(.05, Math.max(0, now - last) / 1000 || .016); last = now; let any = false; for (const f of inst) if (f.on && f.play && !f.sp.still) { f.tick(dt); f.paint(); any = true; } if (any && !document.hidden) raf = requestAnimationFrame(loop); };
 const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
-window.mountFigs = (root = document, manual = false) => { const io = manual ? null : new IntersectionObserver(es => { es.forEach(e => { const f = e.target._fig; f.on = e.isIntersecting; if (f.on) f.start(); }); kick(); }, { rootMargin: '120px 0px' }); root.querySelectorAll('figure.fig[data-fig]').forEach(el => { const sp = REG[el.dataset.fig]; if (!sp) { el.classList.add('fig-missing'); return; } const f = new Fig(el, el.dataset.fig, sp); el._fig = f; inst.push(f); if (io) io.observe(el); }); let to; addEventListener('resize', () => { clearTimeout(to); to = setTimeout(() => inst.forEach(f => { if (f.seen) { f.fit(); if (f.sp.refit !== false && f.sp.init && f.sp.px) f.reset(); f.paint(); } }), 120); }); return inst; };
+window.mountFigs = (root = document, manual = false) => { const io = manual ? null : new IntersectionObserver(es => { es.forEach(e => { const f = e.target._fig; f.on = e.isIntersecting; if (f.on) f.start(); }); kick(); }, { rootMargin: '120px 0px' }); root.querySelectorAll('figure.fig[data-fig]').forEach(el => { const sp = REG[el.dataset.fig]; if (!sp) { el.classList.add('fig-missing'); return; } const f = new Fig(el, el.dataset.fig, sp); el._fig = f; inst.push(f); if (io) { f.room(); io.observe(el); } }); let to; addEventListener('resize', () => { clearTimeout(to); to = setTimeout(() => inst.forEach(f => { if (f.seen) { f.fit(); if (f.sp.refit !== false && f.sp.init && f.sp.px) f.reset(); f.paint(); } else f.room(); }), 120); }); return inst; };
+/* A link to a section jumps before formulas and figures have their final height. Hold the section in place until the page settles or the reader moves. */
+(() => { let el = null, moving = false, off = 0;
+  const target = () => { try { return document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return null; } };
+  const line = () => Math.max(parseFloat(getComputedStyle(el).scrollMarginTop) || 0, 0) + (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
+  const align = () => { if (!el || moving) return; const d = el.getBoundingClientRect().top - line(); if (Math.abs(d) > 2) scrollTo({ top: scrollY + d, behavior: 'instant' }); };
+  const hold = (ms, glide) => { el = location.hash.length > 1 ? target() : null; clearTimeout(off); own(!!el); if (!el) return; moving = glide; if (glide) setTimeout(() => { moving = false; align(); }, 'onscrollend' in window ? 4000 : 1500); else align(); off = setTimeout(free, ms); };
+  const own = on => { document.documentElement.style.overflowAnchor = on ? 'none' : ''; };  // the browser's own correction would be added to this one
+  const free = () => { if (el) { el = null; own(false); } };
+  for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, free, { passive: true, capture: true });
+  addEventListener('scrollend', () => { moving = false; align(); });
+  addEventListener('hashchange', () => hold(8000, true));
+  if (window.ResizeObserver) new ResizeObserver(align).observe(document.body);
+  const nav = performance.getEntriesByType('navigation')[0]; if (!nav || nav.type === 'navigate') hold(15000, false);
+})();
 window.rethemeFigs = () => inst.forEach(f => { if (f.seen) { f.g.ic = {}; f.g.theme(); f.paint(); } });
 })();

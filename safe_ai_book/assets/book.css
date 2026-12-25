@@ -130,3 +130,4 @@ th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:.5
 .ch8 .fig{border:1px solid var(--acc);outline:1px solid var(--rule);outline-offset:4px}.ch8 .box{border:1px solid var(--rule)}
 @media(max-width:760px){.ch8 .hero-text{display:block}.ch8 .hero-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1023px){.ch3 .hero-in,.ch4 .hero-in,.ch7 .hero-in{grid-template-columns:minmax(0,1fr)}}
+.katex{position:relative}/* keeps its hidden MathML copy inside the scrolling box */
