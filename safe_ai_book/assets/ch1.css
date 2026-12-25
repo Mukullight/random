@@ -30,3 +30,6 @@ body.ch1.light-mode,[data-theme=light] .ch1{--f-bg:#fdf4dc;--f-panel:#f3e6c1;--f
 @media(prefers-reduced-motion:reduce){.ch1 *{scroll-behavior:auto!important}}
 .ch1 .anchor{display:block;height:0;scroll-margin-top:4.5rem}
 .ch1 [id]{scroll-margin-top:4.5rem}
+/* these two parts sit between plain paragraphs of section III, so they take the same type */
+.ch1 #related .prose>p,.ch1 #limits .prose>p{color:inherit;font-size:inherit}
+.ch1 #related .prose>p strong,.ch1 #limits .prose>p strong{color:inherit}

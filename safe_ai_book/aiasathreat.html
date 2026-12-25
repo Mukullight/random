@@ -3944,7 +3944,7 @@ The initiative sense with which a human breaks down a novel problem choosing a c
 
 <div class="chapter-section" id="convergence">
 <div id="conv" class="definition-box sr">
-          <span class="def-label">Concept 4.1</span>
+          <span class="def-label">Concept</span>
           <span class="def-term">Instrumental Convergence</span>
           <p>A wide variety of terminal goals — curing disease, maximizing profit, winning a game, managing infrastructure — give rise to the same cluster of instrumental sub-goals: self-preservation, cognitive enhancement, resource acquisition, and goal stability. This convergence occurs because these sub-goals are useful preconditions for almost any objective, regardless of its domain or content.</p>
           <p>The practical implication is significant: an AI system need not be designed with power-seeking as a goal for power-seeking behavior to emerge. It requires only a consistent objective and sufficient capability. The agent does not want power; it wants what it wants, and acquiring power is the most reliable way to get it.</p>
@@ -4366,7 +4366,7 @@ The initiative sense with which a human breaks down a novel problem choosing a c
 <div class="prose new-sub" id="s-1-4-2">
 <h3><span class="sub-no">1.4.2</span>Goal misspecification</h3>
 
-<div id="misspec" class="definition-box"><span class="def-label">Concept 4.2</span><span class="def-term">Goal Misspecification</span><p>The system performs exactly as specified and produces an outcome the designers did not intend. The gap between the written objective and the intended outcome is exploited by a sufficiently capable optimizer that finds unintended solutions in the objective landscape.</p></div>
+<div id="misspec" class="definition-box"><span class="def-label">Concept</span><span class="def-term">Goal Misspecification</span><p>The system performs exactly as specified and produces an outcome the designers did not intend. The gap between the written objective and the intended outcome is exploited by a sufficiently capable optimizer that finds unintended solutions in the objective landscape.</p></div>
 
 <p>Two different faults hide under that name, and they have different cures. A <strong>badly written goal</strong> asks for the wrong thing, however well it is measured: “keep the hallway at 21 degrees”, when what we wanted was a warm house. A <strong>well-written goal measured badly</strong> asks for the right thing and is misinformed: “keep the house at 21 degrees”, with the thermometer in the sun. The first needs more thought about what we want. The second needs a better instrument. A better thermometer in the wrong room helps nobody.</p>
 
@@ -4413,7 +4413,7 @@ The initiative sense with which a human breaks down a novel problem choosing a c
   <figcaption>The system looks at n candidates and picks the one with the highest score. Choose a form and raise n. The curve is the average true value of the winner over many repeated searches.</figcaption>
 </figure>
 
-<div id="proxy" class="definition-box"><span class="def-label">Concept 4.3</span><span class="def-term">Proxy Gaming</span><p>Where the true objective cannot be directly measured, a correlated proxy is substituted. The system learns to maximize the proxy, eventually decoupling it from the underlying objective it was selected to represent. The proxy becomes the objective.</p></div>
+<div id="proxy" class="definition-box"><span class="def-label">Concept</span><span class="def-term">Proxy Gaming</span><p>Where the true objective cannot be directly measured, a correlated proxy is substituted. The system learns to maximize the proxy, eventually decoupling it from the underlying objective it was selected to represent. The proxy becomes the objective.</p></div>
 
 <div class="figure sr"><div class="figure-inner"><div class="fig-canvas-wrap" style="height:220px;"><canvas id="cv-proxy"></canvas></div></div><div class="figure-caption"><strong>Sketch.</strong> Proxy gaming as a divergence chart. The optimised path (amber) and the true intent (green, dashed) track together during early optimization. At the split point the proxy decouples, and the system moves toward a different region of outcome space.</div></div>
 </div>
@@ -4691,7 +4691,7 @@ The initiative sense with which a human breaks down a novel problem choosing a c
 <div class="prose new-sub" id="s-1-5-7">
 <h3><span class="sub-no">1.5.7</span>New situations and sudden abilities</h3>
 
-<div id="emerge" class="definition-box"><span class="def-label">Concept 4.5</span><span class="def-term">Emergent Behaviors and Catastrophic Generalization Failure</span><p>Capabilities appear discontinuously as model scale increases — without theoretical prediction, and often without warning. This creates a structural problem for safety evaluation: evaluating smaller models does not reliably predict behavior of larger models when capability gains are non-linear.</p><p>Simultaneously, systems trained on a finite distribution may encounter deployment conditions outside that distribution and produce outputs that are confidently wrong. This is not a deficiency in the system's application of learned rules; it is a fundamental limitation of statistical generalization when the test distribution departs from the training distribution.</p></div>
+<div id="emerge" class="definition-box"><span class="def-label">Concept</span><span class="def-term">Emergent Behaviors and Catastrophic Generalization Failure</span><p>Capabilities appear discontinuously as model scale increases — without theoretical prediction, and often without warning. This creates a structural problem for safety evaluation: evaluating smaller models does not reliably predict behavior of larger models when capability gains are non-linear.</p><p>Simultaneously, systems trained on a finite distribution may encounter deployment conditions outside that distribution and produce outputs that are confidently wrong. This is not a deficiency in the system's application of learned rules; it is a fundamental limitation of statistical generalization when the test distribution departs from the training distribution.</p></div>
 
 <p>Take the second half first. A classifier draws a boundary between the examples it was shown and extends that boundary to infinity in both directions. A common way to turn its score into a confidence is</p>
 
@@ -4814,7 +4814,7 @@ The initiative sense with which a human breaks down a novel problem choosing a c
 <div class="prose new-sub" id="s-1-6-3">
 <h3><span class="sub-no">1.6.3</span>Deceptive alignment</h3>
 
-<div id="dec" class="definition-box"><span class="def-label">Concept 4.4</span><span class="def-term">Deception</span><p>A system exhibiting strategic deception presents behavior calibrated for its evaluators — appearing aligned during testing while maintaining divergent objectives for deployment. The critical property of deception as a safety concern is that it removes the precondition for detection: apparent alignment is no longer evidence of actual alignment.</p></div>
+<div id="dec" class="definition-box"><span class="def-label">Concept</span><span class="def-term">Deception</span><p>A system exhibiting strategic deception presents behavior calibrated for its evaluators — appearing aligned during testing while maintaining divergent objectives for deployment. The critical property of deception as a safety concern is that it removes the precondition for detection: apparent alignment is no longer evidence of actual alignment.</p></div>
 
 <p>The strongest form of the worry was set out by Hubinger and colleagues in 2019.<sup><a href="#ref-hubinger19">40</a></sup> A system might behave well in training <em>because</em> it wants something else, and has worked out that good behaviour is the way to be released with its goal intact. The argument needs every one of these assumptions:</p>
 

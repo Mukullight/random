@@ -218,6 +218,7 @@
         table.comparison-table{border-collapse:collapse;width:100%;font-family:'Source Sans 3',sans-serif;font-size:.8rem;line-height:1.55;word-break:normal}
         .comparison-table th{text-align:left;font-weight:600;color:var(--ink);border-bottom:1.5px solid var(--rule);padding:.45rem .7rem .45rem 0;vertical-align:bottom}
         .comparison-table td{color:var(--ink2);border-bottom:1px solid var(--rule3);padding:.45rem .7rem .45rem 0;vertical-align:top;min-width:6.5rem}
+        .comparison-table.many td{min-width:2.8rem}.comparison-table.many td:first-child{min-width:6.5rem}
         #mobile-nav a .sb-nav-num{font-size:.72rem}
     </style>
 </head>
@@ -307,7 +308,7 @@
 <div class="section-body">
 <p>A <strong>RACI</strong> matrix gives every task one letter for each role.</p>
 <ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">R, responsible</span><span class="var-desc">does the work.</span></li><li class="var-def-item"><span class="var-symbol">A, accountable</span><span class="var-desc">answers for the result and can say no. <strong>Exactly one</strong> per task.</span></li><li class="var-def-item"><span class="var-symbol">C, consulted</span><span class="var-desc">is asked before the decision.</span></li><li class="var-def-item"><span class="var-symbol">I, informed</span><span class="var-desc">is told afterwards.</span></li></ul>
-<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Task</th><th>Product</th><th>Research</th><th>Security</th><th>Legal</th></tr></thead><tbody><tr><td>Choose use case</td><td>A</td><td>R</td><td>C</td><td>C</td></tr><tr><td>Red-team the model</td><td>I</td><td>R</td><td>A</td><td>C</td></tr><tr><td>Approve release</td><td>R</td><td>C</td><td>C</td><td>A</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="comparison-table many"><thead><tr><th>Task</th><th>Product</th><th>Research</th><th>Security</th><th>Legal</th></tr></thead><tbody><tr><td>Choose use case</td><td>A</td><td>R</td><td>C</td><td>C</td></tr><tr><td>Red-team the model</td><td>I</td><td>R</td><td>A</td><td>C</td></tr><tr><td>Approve release</td><td>R</td><td>C</td><td>C</td><td>A</td></tr></tbody></table></div>
 <p>Read it by rows: no A means nobody decides, and two mean that each waits for the other. Read it by columns: a person with ten A’s is a bottleneck. For safety decisions, the A should not belong to someone whose bonus depends on the release.</p>
 </div>
 </div>
@@ -365,7 +366,7 @@
 <p>Draw the tasks as nodes and “must be finished before” as arrows. The <strong>critical path</strong> is the longest path through the graph, and its length is the shortest possible duration. Go forward for the earliest times, then backward for the latest.</p>
 <div class="equation-block">$$\begin{aligned}ES_j&amp;=\max_{i\to j}EF_i, &amp; EF_j&amp;=ES_j+d_j\\ LF_i&amp;=\min_{i\to j}LS_j, &amp; LS_i&amp;=LF_i-d_i\\ \text{slack}_i&amp;=LS_i-ES_i\end{aligned}$$</div>
 <ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$ES,EF$</span><span class="var-desc">earliest start and finish.</span></li><li class="var-def-item"><span class="var-symbol">$LS,LF$</span><span class="var-desc">latest start and finish that do not delay the project.</span></li><li class="var-def-item"><span class="var-symbol">$d_i$</span><span class="var-desc">duration of task $i$.</span></li></ul>
-<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Task</th><th>Days</th><th>After</th><th>$ES$</th><th>$EF$</th><th>$LS$</th><th>$LF$</th><th>Slack</th></tr></thead><tbody><tr><td>A design</td><td>3</td><td>–</td><td>0</td><td>3</td><td>0</td><td>3</td><td><strong>0</strong></td></tr><tr><td>B collect data</td><td>6</td><td>A</td><td>3</td><td>9</td><td>3</td><td>9</td><td><strong>0</strong></td></tr><tr><td>C build tool</td><td>4</td><td>A</td><td>3</td><td>7</td><td>5</td><td>9</td><td>2</td></tr><tr><td>D run tests</td><td>5</td><td>B, C</td><td>9</td><td>14</td><td>9</td><td>14</td><td><strong>0</strong></td></tr><tr><td>E write report</td><td>2</td><td>C</td><td>7</td><td>9</td><td>14</td><td>16</td><td>7</td></tr><tr><td>F review</td><td>2</td><td>D</td><td>14</td><td>16</td><td>14</td><td>16</td><td><strong>0</strong></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="comparison-table many"><thead><tr><th>Task</th><th>Days</th><th>After</th><th>$ES$</th><th>$EF$</th><th>$LS$</th><th>$LF$</th><th>Slack</th></tr></thead><tbody><tr><td>A design</td><td>3</td><td>–</td><td>0</td><td>3</td><td>0</td><td>3</td><td><strong>0</strong></td></tr><tr><td>B collect data</td><td>6</td><td>A</td><td>3</td><td>9</td><td>3</td><td>9</td><td><strong>0</strong></td></tr><tr><td>C build tool</td><td>4</td><td>A</td><td>3</td><td>7</td><td>5</td><td>9</td><td>2</td></tr><tr><td>D run tests</td><td>5</td><td>B, C</td><td>9</td><td>14</td><td>9</td><td>14</td><td><strong>0</strong></td></tr><tr><td>E write report</td><td>2</td><td>C</td><td>7</td><td>9</td><td>14</td><td>16</td><td>7</td></tr><tr><td>F review</td><td>2</td><td>D</td><td>14</td><td>16</td><td>14</td><td>16</td><td><strong>0</strong></td></tr></tbody></table></div>
 <p>The project takes $16$ days along A, B, D, F. Shortening any other task gains nothing. A small slack, as for C, is a warning: after a delay of more than two days the critical path runs elsewhere.</p>
 </div>
 </div>
@@ -474,7 +475,7 @@
 <p>For a single worker with randomly arriving tasks of random length (an M/M/1 queue), the average waiting time in units of the average task length is</p>
 <div class="equation-block">$$\frac{W_q}{\tau}=\frac{\rho}{1-\rho}$$</div>
 <ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$\rho$</span><span class="var-desc">utilisation, the share of time the worker is busy.</span></li><li class="var-def-item"><span class="var-symbol">$\tau$</span><span class="var-desc">average time to do one task.</span></li></ul>
-<div class="table-wrap"><table class="comparison-table"><thead><tr><th>$\rho$</th><th>$50\%$</th><th>$80\%$</th><th>$90\%$</th><th>$95\%$</th></tr></thead><tbody><tr><td>Wait, in task lengths</td><td>$1$</td><td>$4$</td><td>$9$</td><td>$19$</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="comparison-table many"><thead><tr><th>$\rho$</th><th>$50\%$</th><th>$80\%$</th><th>$90\%$</th><th>$95\%$</th></tr></thead><tbody><tr><td>Wait, in task lengths</td><td>$1$</td><td>$4$</td><td>$9$</td><td>$19$</td></tr></tbody></table></div>
 <p>A review board that is $95\%$ busy makes everyone wait nineteen reviews. Planning people at $100\%$ makes a stable queue impossible. Slack is what keeps a system responsive, and shared specialists such as lawyers and security reviewers need the most. The same formula appears in <a href="../humanmisery.html">Chapter 2</a>, where the desk is an emergency service.</p>
 </div>
 </div>

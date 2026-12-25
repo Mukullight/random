@@ -218,6 +218,7 @@
         table.comparison-table{border-collapse:collapse;width:100%;font-family:'Source Sans 3',sans-serif;font-size:.8rem;line-height:1.55;word-break:normal}
         .comparison-table th{text-align:left;font-weight:600;color:var(--ink);border-bottom:1.5px solid var(--rule);padding:.45rem .7rem .45rem 0;vertical-align:bottom}
         .comparison-table td{color:var(--ink2);border-bottom:1px solid var(--rule3);padding:.45rem .7rem .45rem 0;vertical-align:top;min-width:6.5rem}
+        .comparison-table.many td{min-width:2.8rem}.comparison-table.many td:first-child{min-width:6.5rem}
         #mobile-nav a .sb-nav-num{font-size:.72rem}
     </style>
 </head>
@@ -386,7 +387,7 @@ print(power(3, 13), power(3, 13) == 3 ** 13)</code></pre>
 <div class="section-block" id="a6-9">
 <div class="section-heading"><span class="section-num-large">A6.9</span><h2 class="section-title-large">Lists, Tuples, Sets and Dictionaries</h2></div>
 <div class="section-body">
-<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Structure</th><th>Ordered</th><th>Mutable</th><th>Typical use</th><th>Find an item</th></tr></thead><tbody><tr><td><code>list</code></td><td>yes</td><td>yes</td><td>a sequence of similar things</td><td>$O(n)$</td></tr><tr><td><code>tuple</code></td><td>yes</td><td>no</td><td>a fixed record</td><td>$O(n)$</td></tr><tr><td><code>set</code></td><td>no</td><td>yes</td><td>membership, removing duplicates</td><td>$O(1)$ on average</td></tr><tr><td><code>dict</code></td><td>by insertion</td><td>yes</td><td>look-up by key</td><td>$O(1)$ on average</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="comparison-table many"><thead><tr><th>Structure</th><th>Ordered</th><th>Mutable</th><th>Typical use</th><th>Find an item</th></tr></thead><tbody><tr><td><code>list</code></td><td>yes</td><td>yes</td><td>a sequence of similar things</td><td>$O(n)$</td></tr><tr><td><code>tuple</code></td><td>yes</td><td>no</td><td>a fixed record</td><td>$O(n)$</td></tr><tr><td><code>set</code></td><td>no</td><td>yes</td><td>membership, removing duplicates</td><td>$O(1)$ on average</td></tr><tr><td><code>dict</code></td><td>by insertion</td><td>yes</td><td>look-up by key</td><td>$O(1)$ on average</td></tr></tbody></table></div>
 <pre class="listing"><code>words = <span class="s">"the cat and the dog and the bird"</span>.split()
 count = {}
 <span class="k">for</span> w <span class="k">in</span> words:
@@ -644,7 +645,7 @@ print(
 <div class="section-heading"><span class="section-num-large">A6.23</span><h2 class="section-title-large">Floating-Point Numbers</h2></div>
 <div class="section-body">
 <p>A <strong>floating-point number</strong> stores a sign, an exponent and a fixed number of binary digits: $x=\pm1.b_1b_2\dots b_p\times2^e$.</p>
-<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Format</th><th>Bits</th><th>Binary digits $p$</th><th>$\epsilon=2^{-p}$</th><th>Largest value</th></tr></thead><tbody><tr><td>double, <code>float64</code></td><td>$64$</td><td>$52$</td><td>$2.2\times10^{-16}$</td><td>$1.8\times10^{308}$</td></tr><tr><td>single, <code>float32</code></td><td>$32$</td><td>$23$</td><td>$1.2\times10^{-7}$</td><td>$3.4\times10^{38}$</td></tr><tr><td>half, <code>float16</code></td><td>$16$</td><td>$10$</td><td>$9.8\times10^{-4}$</td><td>$65{,}504$</td></tr><tr><td><code>bfloat16</code></td><td>$16$</td><td>$7$</td><td>$7.8\times10^{-3}$</td><td>$3.4\times10^{38}$</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="comparison-table many"><thead><tr><th>Format</th><th>Bits</th><th>Binary digits $p$</th><th>$\epsilon=2^{-p}$</th><th>Largest value</th></tr></thead><tbody><tr><td>double, <code>float64</code></td><td>$64$</td><td>$52$</td><td>$2.2\times10^{-16}$</td><td>$1.8\times10^{308}$</td></tr><tr><td>single, <code>float32</code></td><td>$32$</td><td>$23$</td><td>$1.2\times10^{-7}$</td><td>$3.4\times10^{38}$</td></tr><tr><td>half, <code>float16</code></td><td>$16$</td><td>$10$</td><td>$9.8\times10^{-4}$</td><td>$65{,}504$</td></tr><tr><td><code>bfloat16</code></td><td>$16$</td><td>$7$</td><td>$7.8\times10^{-3}$</td><td>$3.4\times10^{38}$</td></tr></tbody></table></div>
 <pre class="listing"><code><span class="k">import</span> math
 
 print(0.1 + 0.2 == 0.3, 0.1 + 0.2)

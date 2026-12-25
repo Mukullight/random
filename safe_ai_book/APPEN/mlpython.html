@@ -218,6 +218,7 @@
         table.comparison-table{border-collapse:collapse;width:100%;font-family:'Source Sans 3',sans-serif;font-size:.8rem;line-height:1.55;word-break:normal}
         .comparison-table th{text-align:left;font-weight:600;color:var(--ink);border-bottom:1.5px solid var(--rule);padding:.45rem .7rem .45rem 0;vertical-align:bottom}
         .comparison-table td{color:var(--ink2);border-bottom:1px solid var(--rule3);padding:.45rem .7rem .45rem 0;vertical-align:top;min-width:6.5rem}
+        .comparison-table.many td{min-width:2.8rem}.comparison-table.many td:first-child{min-width:6.5rem}
         #mobile-nav a .sb-nav-num{font-size:.72rem}
     </style>
 </head>
@@ -282,7 +283,9 @@ sklearn 1.10</code></pre>
 <span class="k">from</span> sklearn.preprocessing <span class="k">import</span> StandardScaler
 
 X, y = load_breast_cancer(return_X_y=<span class="k">True</span>)
-Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.3, stratify=y, random_state=0)
+Xtr, Xte, ytr, yte = train_test_split(
+    X, y, test_size=0.3, stratify=y, random_state=0
+)
 base = DummyClassifier().fit(Xtr, ytr)
 model = make_pipeline(StandardScaler(), LogisticRegression()).fit(Xtr, ytr)
 print(<span class="s">"rows, features:"</span>, X.shape)
@@ -323,7 +326,9 @@ r, K, N0 = 0.8, 100.0, 5.0
 logistic = <span class="k">lambda</span> N, t: r * N * (1 - N / K)
 exact = K / (1 + (K - N0) / N0 * np.exp(-r * 6))
 <span class="k">for</span> h <span class="k">in</span> (0.5, 0.25, 0.125):
-    e, k = (abs(solve(logistic, N0, 6, h, m)[-1] - exact) <span class="k">for</span> m <span class="k">in</span> (<span class="s">"euler"</span>, <span class="s">"rk4"</span>))
+    e, k = (
+        abs(solve(logistic, N0, 6, h, m)[-1] - exact) <span class="k">for</span> m <span class="k">in</span> (<span class="s">"euler"</span>, <span class="s">"rk4"</span>)
+    )
     print(<span class="s">f"</span><span class="s">h = </span>{h:<span class="s">&lt;5</span>}<span class="s">  Euler error </span>{e:<span class="s">.4f</span>}<span class="s">   RK4 error </span>{k:<span class="s">.2e</span>}<span class="s">"</span>)</code></pre>
 <pre class="listing out" aria-label="output"><code>h = 0.5    Euler error 2.6918   RK4 error 3.36e-03
 h = 0.25   Euler error 1.1826   RK4 error 2.22e-04
@@ -336,7 +341,7 @@ h = 0.125  Euler error 0.5572   RK4 error 1.43e-05</code></pre>
 <div class="section-heading"><span class="section-num-large">A10.4</span><h2 class="section-title-large">Predator, Prey and Resource</h2></div>
 <div class="section-body">
 <p>The three-level system behind <a href="../aiasathreat.html">Chapter 1</a> has a resource $R$, prey $N$ that eat it, and predators $P$ that eat the prey. A standard form with <strong>saturating</strong> feeding (Holling type II) is</p>
-<div class="equation-block">$$\dot R=rR\Big(1-\frac RK\Big)-\frac{aRN}{1+ahR},\qquad \dot N=e\,\frac{aRN}{1+ahR}-mN-\frac{bNP}{1+bjN},\qquad \dot P=c\,\frac{bNP}{1+bjN}-m_PP$$</div>
+<div class="equation-block">$$\begin{aligned}\dot R&amp;=rR\Big(1-\frac RK\Big)-\frac{aRN}{1+ahR}\\ \dot N&amp;=e\,\frac{aRN}{1+ahR}-mN-\frac{bNP}{1+bjN}\\ \dot P&amp;=c\,\frac{bNP}{1+bjN}-m_PP\end{aligned}$$</div>
 <ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$r,K$</span><span class="var-desc">growth rate and carrying capacity of the resource.</span></li><li class="var-def-item"><span class="var-symbol">$a,h$</span><span class="var-desc">prey’s search rate and handling time per unit of food.</span></li><li class="var-def-item"><span class="var-symbol">$e,c$</span><span class="var-desc">share of food turned into offspring, for prey and for predators.</span></li><li class="var-def-item"><span class="var-symbol">$m,m_P$</span><span class="var-desc">death rates.</span></li><li class="var-def-item"><span class="var-symbol">$b,j$</span><span class="var-desc">predator’s search rate and handling time per prey.</span></li></ul>
 <pre class="listing"><code><span class="k">import</span> numpy <span class="k">as</span> np
 <span class="k">from</span> scipy.integrate <span class="k">import</span> solve_ivp
@@ -351,7 +356,10 @@ r, K, a, h, e, m, b, j, c, mP = 1.0, 10.0, 0.5, 0.2, 0.6, 0.3, 0.4, 0.2, 0.5, 0.
 s = solve_ivp(ecosystem, (0, 400), [5.0, 1.0, 0.5], rtol=1e-9, atol=1e-9)
 print(<span class="s">"state at t = 400:   "</span>, s.y[:, -1].round(3))
 print(<span class="s">"prey level from dP/dt = 0:"</span>, round(mP / (b * (c - mP * j)), 3))
-print(<span class="s">"no predators:       "</span>, solve_ivp(ecosystem, (0, 400), [5.0, 1.0, 0.0], rtol=1e-9).y[:, -1].round(3))</code></pre>
+print(
+    <span class="s">"no predators:       "</span>,
+    solve_ivp(ecosystem, (0, 400), [5.0, 1.0, 0.0], rtol=1e-9).y[:, -1].round(3),
+)</code></pre>
 <pre class="listing out" aria-label="output"><code>state at t = 400:    [6.757 1.087 2.472]
 prey level from dP/dt = 0: 1.087
 no predators:        [1.095 1.965 0.   ]</code></pre>
@@ -370,8 +378,10 @@ no predators:        [1.095 1.965 0.   ]</code></pre>
 <pre class="listing"><code><span class="k">from</span> scipy.optimize <span class="k">import</span> brentq
 
 g, alpha = 2.0, 0.25
-selection = <span class="k">lambda</span> u, beta: g / (1 + u) - 2 * alpha * u - beta             <span class="c"># slope seen by a mutant</span>
-for_all = <span class="k">lambda</span> u, beta: g / (1 + u) ** 2 - 2 * alpha * u - beta          <span class="c"># slope of w(u, u)</span>
+<span class="c"># slope seen by a mutant</span>
+selection = <span class="k">lambda</span> u, beta: g / (1 + u) - 2 * alpha * u - beta
+<span class="c"># slope of w(u, u)</span>
+for_all = <span class="k">lambda</span> u, beta: g / (1 + u) ** 2 - 2 * alpha * u - beta
 
 <span class="k">def</span> evolve(u, beta, mu=0.1, steps=3000, dt=0.1):
     <span class="k">for</span> _ <span class="k">in</span> range(steps):
@@ -379,8 +389,11 @@ for_all = <span class="k">lambda</span> u, beta: g / (1 + u) ** 2 - 2 * alpha * 
     <span class="k">return</span> u
 
 <span class="k">for</span> beta <span class="k">in</span> (0.0, 0.4, 0.8):
-    print(<span class="s">f"</span><span class="s">danger </span>{beta}<span class="s">: from 0.1 -&gt; </span>{evolve(0.1, beta):<span class="s">.3f</span>}<span class="s">, from 5 -&gt; </span>{evolve(5.0, beta):<span class="s">.3f</span>}<span class="s">, </span><span class="s">"</span>
-          <span class="s">f"</span><span class="s">best for the group </span>{brentq(for_all, 0, 10, args=(beta,)):<span class="s">.3f</span>}<span class="s">"</span>)</code></pre>
+    print(
+        <span class="s">f"</span><span class="s">danger </span>{beta}<span class="s">: from 0.1 -&gt; </span>{evolve(0.1, beta):<span class="s">.3f</span>}<span class="s">, </span><span class="s">"</span>
+        <span class="s">f"</span><span class="s">from 5 -&gt; </span>{evolve(5.0, beta):<span class="s">.3f</span>}<span class="s">, </span><span class="s">"</span>
+        <span class="s">f"</span><span class="s">best for the group </span>{brentq(for_all, 0, 10, args=(beta,)):<span class="s">.3f</span>}<span class="s">"</span>
+    )</code></pre>
 <pre class="listing out" aria-label="output"><code>danger 0.0: from 0.1 -&gt; 1.562, from 5 -&gt; 1.562, best for the group 1.000
 danger 0.4: from 0.1 -&gt; 1.102, from 5 -&gt; 1.102, best for the group 0.657
 danger 0.8: from 0.1 -&gt; 0.722, from 5 -&gt; 0.722, best for the group 0.411</code></pre>
@@ -424,19 +437,26 @@ predicted share of hawks V/C = 0.4</code></pre>
 <pre class="listing"><code><span class="k">import</span> numpy <span class="k">as</span> np
 
 rng = np.random.default_rng(0)
-f = <span class="k">lambda</span> X: 10 * X.shape[1] + np.sum(X ** 2 - 10 * np.cos(2 * np.pi * X), axis=1)   <span class="c"># Rastrigin, minimum 0</span>
+<span class="c"># Rastrigin, minimum 0</span>
+f = <span class="k">lambda</span> X: 10 * X.shape[1] + np.sum(X**2 - 10 * np.cos(2 * np.pi * X), axis=1)
 
 pop = rng.uniform(-5.12, 5.12, size=(200, 5))
 <span class="k">for</span> g <span class="k">in</span> range(151):
     cost = f(pop)
     <span class="k">if</span> g % 50 == 0:
-        print(<span class="s">f"</span><span class="s">generation </span>{g:<span class="s">3d</span>}<span class="s">: best </span>{cost.min():<span class="s">.4f</span>}<span class="s">, average </span>{cost.mean():<span class="s">.2f</span>}<span class="s">"</span>)
+        print(
+            <span class="s">f"</span><span class="s">generation </span>{g:<span class="s">3d</span>}<span class="s">: best </span>{cost.min():<span class="s">.4f</span>}<span class="s">, average </span>{cost.mean():<span class="s">.2f</span>}<span class="s">"</span>
+        )
     i, j = rng.integers(200, size=(2, 400))
-    parents = pop[np.where(cost[i] &lt; cost[j], i, j)]             <span class="c"># tournaments of two</span>
+    <span class="c"># tournaments of two</span>
+    parents = pop[np.where(cost[i] &lt; cost[j], i, j)]
     mask = rng.random((200, 5)) &lt; 0.5
-    kids = np.where(mask, parents[:200], parents[200:])          <span class="c"># each gene from one parent</span>
-    kids += rng.normal(size=kids.shape) * 0.3 * 0.97 ** g        <span class="c"># mutation that gets smaller</span>
-    kids[0] = pop[cost.argmin()]                                 <span class="c"># keep the best one</span>
+    <span class="c"># each gene from one parent</span>
+    kids = np.where(mask, parents[:200], parents[200:])
+    <span class="c"># mutation that gets smaller</span>
+    kids += rng.normal(size=kids.shape) * 0.3 * 0.97**g
+    <span class="c"># keep the best one</span>
+    kids[0] = pop[cost.argmin()]
     pop = kids</code></pre>
 <pre class="listing out" aria-label="output"><code>generation   0: best 40.7996, average 91.01
 generation  50: best 1.6113, average 14.30
@@ -480,11 +500,26 @@ wrong shapes broadcast silently: (1000, 1000)</code></pre>
 <span class="k">from</span> sklearn.pipeline <span class="k">import</span> make_pipeline
 <span class="k">from</span> sklearn.preprocessing <span class="k">import</span> OneHotEncoder, StandardScaler
 
-df = pd.DataFrame({<span class="s">"age"</span>: [25, np.nan, 47, 51], <span class="s">"hours"</span>: [40, 38, 45, 20],
-                   <span class="s">"sector"</span>: [<span class="s">"care"</span>, <span class="s">"bank"</span>, <span class="s">"care"</span>, <span class="s">"farm"</span>]})
-prep = ColumnTransformer([
-    (<span class="s">"num"</span>, make_pipeline(SimpleImputer(strategy=<span class="s">"median"</span>, add_indicator=<span class="k">True</span>), StandardScaler()), [<span class="s">"age"</span>, <span class="s">"hours"</span>]),
-    (<span class="s">"cat"</span>, OneHotEncoder(handle_unknown=<span class="s">"ignore"</span>), [<span class="s">"sector"</span>])])
+df = pd.DataFrame(
+    {
+        <span class="s">"age"</span>: [25, np.nan, 47, 51],
+        <span class="s">"hours"</span>: [40, 38, 45, 20],
+        <span class="s">"sector"</span>: [<span class="s">"care"</span>, <span class="s">"bank"</span>, <span class="s">"care"</span>, <span class="s">"farm"</span>],
+    }
+)
+prep = ColumnTransformer(
+    [
+        (
+            <span class="s">"num"</span>,
+            make_pipeline(
+                SimpleImputer(strategy=<span class="s">"median"</span>, add_indicator=<span class="k">True</span>),
+                StandardScaler(),
+            ),
+            [<span class="s">"age"</span>, <span class="s">"hours"</span>],
+        ),
+        (<span class="s">"cat"</span>, OneHotEncoder(handle_unknown=<span class="s">"ignore"</span>), [<span class="s">"sector"</span>]),
+    ]
+)
 Z = prep.fit_transform(df)
 print(prep.get_feature_names_out())
 print(np.round(np.asarray(Z), 2))</code></pre>
@@ -507,7 +542,8 @@ print(np.round(np.asarray(Z), 2))</code></pre>
 <pre class="listing"><code><span class="k">import</span> numpy <span class="k">as</span> np
 
 rng = np.random.default_rng(0)
-X = np.c_[np.ones(200), rng.normal(size=(200, 2))]           <span class="c"># first column is the intercept</span>
+<span class="c"># first column is the intercept</span>
+X = np.c_[np.ones(200), rng.normal(size=(200, 2))]
 y = X @ [1.0, 3.0, -2.0] + rng.normal(scale=0.5, size=200)
 
 exact, *_ = np.linalg.lstsq(X, y, rcond=<span class="k">None</span>)
@@ -529,7 +565,7 @@ largest safe step size: 1.84</code></pre>
 <div class="section-heading"><span class="section-num-large">A10.11</span><h2 class="section-title-large">Logistic Regression</h2></div>
 <div class="section-body">
 <p>Replace the squared error by the cross-entropy and pass the score through a sigmoid (<a href="supervised.html#b1-28">A11, B1.28</a>). The gradient keeps the same form.</p>
-<div class="equation-block">$$\hat p=\sigma(\mathbf X\mathbf w),\qquad J=-\tfrac1n\sum_i\big[y_i\log\hat p_i+(1-y_i)\log(1-\hat p_i)\big]+\tfrac\lambda2\|\mathbf w\|^2,\qquad \nabla J=\tfrac1n\mathbf X^\top(\hat{\mathbf p}-\mathbf y)+\lambda\mathbf w$$</div>
+<div class="equation-block">$$\begin{aligned}\hat{\mathbf p}&amp;=\sigma(\mathbf X\mathbf w)\\ J&amp;=-\tfrac1n\sum_i\big[y_i\log\hat p_i+(1-y_i)\log(1-\hat p_i)\big]+\tfrac\lambda2\|\mathbf w\|^2\\ \nabla J&amp;=\tfrac1n\mathbf X^\top(\hat{\mathbf p}-\mathbf y)+\lambda\mathbf w\end{aligned}$$</div>
 <pre class="listing"><code><span class="k">import</span> numpy <span class="k">as</span> np
 
 rng = np.random.default_rng(1)
@@ -539,13 +575,17 @@ y = (rng.random(500) &lt; 1 / (1 + np.exp(-X @ true))).astype(float)
 
 <span class="k">def</span> loss(w):
     z = X @ w
-    <span class="k">return</span> np.mean(np.logaddexp(0, z) - y * z)            <span class="c"># stable form of the cross-entropy</span>
+    <span class="c"># stable form of the cross-entropy</span>
+    <span class="k">return</span> np.mean(np.logaddexp(0, z) - y * z)
 
 w = np.zeros(3)
 <span class="k">for</span> step <span class="k">in</span> range(3000):
     w -= 0.5 * X.T @ (1 / (1 + np.exp(-X @ w)) - y) / len(y)
 print(<span class="s">"weights"</span>, w.round(2), <span class="s">" true"</span>, true)
-print(<span class="s">f"</span><span class="s">loss </span>{loss(np.zeros(3)):<span class="s">.3f</span>}<span class="s"> -&gt; </span>{loss(w):<span class="s">.3f</span>}<span class="s">, accuracy </span>{np.mean((X @ w &gt; 0) == y):<span class="s">.3f</span>}<span class="s">"</span>)</code></pre>
+print(
+    <span class="s">f"</span><span class="s">loss </span>{loss(np.zeros(3)):<span class="s">.3f</span>}<span class="s"> -&gt; </span>{loss(w):<span class="s">.3f</span>}<span class="s">, </span><span class="s">"</span>
+    <span class="s">f"</span><span class="s">accuracy </span>{np.mean((X @ w &gt; 0) == y):<span class="s">.3f</span>}<span class="s">"</span>
+)</code></pre>
 <pre class="listing out" aria-label="output"><code>weights [-0.48  2.19 -1.06]  true [-0.5  2.  -1. ]
 loss 0.693 -&gt; 0.407, accuracy 0.824</code></pre>
 <p><code>logaddexp(0, z)</code> computes $\log(1+e^z)$ without overflow. If the classes can be separated perfectly, the weights grow for ever, and only the penalty $\lambda$ stops them.</p>
@@ -560,25 +600,39 @@ loss 0.693 -&gt; 0.407, accuracy 0.824</code></pre>
 
 rng = np.random.default_rng(0)
 n = 300
-t = np.repeat(np.arange(3), n // 3)                                   <span class="c"># three spiral arms</span>
+<span class="c"># three spiral arms</span>
+t = np.repeat(np.arange(3), n // 3)
 r = np.tile(np.linspace(0.05, 1, n // 3), 3)
 ang = 4 * r + t * 2 * np.pi / 3 + rng.normal(scale=0.12, size=n)
 X, Y = np.c_[r * np.cos(ang), r * np.sin(ang)], np.eye(3)[t]
 
 H = 32
-W1, b1 = rng.normal(size=(2, H)) * np.sqrt(2 / 2), np.zeros(H)        <span class="c"># He initialisation</span>
+<span class="c"># He initialisation</span>
+W1, b1 = rng.normal(size=(2, H)) * np.sqrt(2 / 2), np.zeros(H)
 W2, b2 = rng.normal(size=(H, 3)) * np.sqrt(1 / H), np.zeros(3)
 
 <span class="k">for</span> step <span class="k">in</span> range(4001):
-    A = np.maximum(0, X @ W1 + b1)                                    <span class="c"># forward, (n, H)</span>
-    Z = A @ W2 + b2                                                   <span class="c"># (n, 3)</span>
-    P = np.exp(Z - Z.max(1, keepdims=<span class="k">True</span>)); P /= P.sum(1, keepdims=<span class="k">True</span>)
+    <span class="c"># forward, (n, H)</span>
+    A = np.maximum(0, X @ W1 + b1)
+    Z = A @ W2 + b2  <span class="c"># (n, 3)</span>
+    P = np.exp(Z - Z.max(1, keepdims=<span class="k">True</span>))
+    P /= P.sum(1, keepdims=<span class="k">True</span>)
     <span class="k">if</span> step % 1000 == 0:
         ll = -np.mean(np.log(P[np.arange(n), t]))
-        print(<span class="s">f"</span><span class="s">step </span>{step:<span class="s">4d</span>}<span class="s">  loss </span>{ll:<span class="s">.3f</span>}<span class="s">  accuracy </span>{np.mean(P.argmax(1) == t):<span class="s">.2f</span>}<span class="s">"</span>)
-    D2 = (P - Y) / n                                                  <span class="c"># error at the output</span>
-    D1 = (D2 @ W2.T) * (A &gt; 0)                                        <span class="c"># error at the hidden layer</span>
-    <span class="k">for</span> p, g <span class="k">in</span> ((W2, A.T @ D2), (b2, D2.sum(0)), (W1, X.T @ D1), (b1, D1.sum(0))):
+        print(
+            <span class="s">f"</span><span class="s">step </span>{step:<span class="s">4d</span>}<span class="s">  loss </span>{ll:<span class="s">.3f</span>}<span class="s">  </span><span class="s">"</span>
+            <span class="s">f"</span><span class="s">accuracy </span>{np.mean(P.argmax(1) == t):<span class="s">.2f</span>}<span class="s">"</span>
+        )
+    <span class="c"># error at the output</span>
+    D2 = (P - Y) / n
+    <span class="c"># error at the hidden layer</span>
+    D1 = (D2 @ W2.T) * (A &gt; 0)
+    <span class="k">for</span> p, g <span class="k">in</span> (
+        (W2, A.T @ D2),
+        (b2, D2.sum(0)),
+        (W1, X.T @ D1),
+        (b1, D1.sum(0)),
+    ):
         p -= 1.0 * g</code></pre>
 <pre class="listing out" aria-label="output"><code>step    0  loss 1.086  accuracy 0.34
 step 1000  loss 0.016  accuracy 1.00
@@ -602,16 +656,25 @@ X, y = rng.normal(size=(20, 4)), rng.integers(0, 2, 20)
     z = X @ w
     p = 1 / (1 + np.exp(-z))
     g = X.T @ (p - y) / len(y) + 0.1 * w
-    <span class="k">if</span> bug: g = g - 0.1 * w                              <span class="c"># forgot the penalty</span>
+    <span class="k">if</span> bug:
+        g = g - 0.1 * w  <span class="c"># forgot the penalty</span>
     <span class="k">return</span> np.mean(np.logaddexp(0, z) - y * z) + 0.05 * w @ w, g
 
 <span class="k">def</span> relative_error(w, h=1e-5, **kw):
     g = loss_grad(w, **kw)[1]
-    num = np.array([(loss_grad(w + h * e)[0] - loss_grad(w - h * e)[0]) / (2 * h) <span class="k">for</span> e <span class="k">in</span> np.eye(len(w))])
+    num = np.array(
+        [
+            (loss_grad(w + h * e)[0] - loss_grad(w - h * e)[0]) / (2 * h)
+            <span class="k">for</span> e <span class="k">in</span> np.eye(len(w))
+        ]
+    )
     <span class="k">return</span> np.linalg.norm(g - num) / (np.linalg.norm(g) + np.linalg.norm(num))
 
 w = rng.normal(size=4)
-print(<span class="s">f"</span><span class="s">correct gradient </span>{relative_error(w):<span class="s">.1e</span>}<span class="s">   with a bug </span>{relative_error(w, bug=<span class="k">True</span>):<span class="s">.1e</span>}<span class="s">"</span>)</code></pre>
+print(
+    <span class="s">f"</span><span class="s">correct gradient </span>{relative_error(w):<span class="s">.1e</span>}<span class="s">   </span><span class="s">"</span>
+    <span class="s">f"</span><span class="s">with a bug </span>{relative_error(w, bug=<span class="k">True</span>):<span class="s">.1e</span>}<span class="s">"</span>
+)</code></pre>
 <pre class="listing out" aria-label="output"><code>correct gradient 6.9e-12   with a bug 1.2e-01</code></pre>
 <p>A wrong gradient often still lowers the loss, only more slowly, so watching the training curve is not enough.</p>
 </div>
@@ -630,7 +693,7 @@ print(<span class="s">f"</span><span class="s">correct gradient </span>{relative
 <span class="k">def</span> attention(X, Wq, Wk, Wv):
     Q, K, V = X @ Wq, X @ Wk, X @ Wv
     S = Q @ K.T / np.sqrt(K.shape[1])
-    S[np.triu_indices(len(X), 1)] = -np.inf              <span class="c"># no looking ahead</span>
+    S[np.triu_indices(len(X), 1)] = -np.inf  <span class="c"># no looking ahead</span>
     A = softmax(S)
     <span class="k">return</span> A @ V, A
 
@@ -638,14 +701,18 @@ rng = np.random.default_rng(0)
 X, W = rng.normal(size=(4, 8)), rng.normal(size=(3, 8, 5))
 out, A = attention(X, *W)
 print(A.round(2))
-X2 = X.copy(); X2[3] += 10                               <span class="c"># change the last token only</span>
-print(<span class="s">"earlier outputs unchanged:"</span>, np.allclose(attention(X2, *W)[0][:3], out[:3]))</code></pre>
+<span class="c"># change the last token only</span>
+X2 = X.copy()
+X2[3] += 10
+print(
+    <span class="s">"earlier outputs unchanged:"</span>, np.allclose(attention(X2, *W)[0][:3], out[:3])
+)</code></pre>
 <pre class="listing out" aria-label="output"><code>[[1.   0.   0.   0.  ]
  [1.   0.   0.   0.  ]
  [0.25 0.75 0.   0.  ]
  [0.96 0.   0.01 0.03]]
 earlier outputs unchanged: True</code></pre>
-<p>Each row of weights sums to $1$, and the upper triangle is zero. The last line tests the property that matters: a future token has no influence on earlier outputs. A mask that leaks gives wonderful training scores and a useless model.</p>
+<p>Each row of weights sums to $1$, and the upper triangle is zero. The last statement tests the property that matters: a future token has no influence on earlier outputs. A mask that leaks gives wonderful training scores and a useless model.</p>
 </div>
 </div>
 <div class="ml-divider"><div class="ml-divider-line" style="background:linear-gradient(90deg,transparent,var(--crimson))"></div><span class="ml-divider-label">Part 5 · Classical Models With scikit-learn · A10.15–A10.19</span><div class="ml-divider-line"></div></div>
@@ -655,14 +722,19 @@ earlier outputs unchanged: True</code></pre>
 <div class="section-body">
 <p>Decision trees (<a href="supervised.html#b1-46">A11, B1.46</a>) split on one feature at a time. <strong>Forests</strong> average many trees grown on resampled data (<a href="supervised.html#b1-53">A11, B1.53</a>). <strong>Boosting</strong> adds small trees, each correcting the errors that remain (<a href="supervised.html#b1-57">A11, B1.57</a>).</p>
 <pre class="listing"><code><span class="k">from</span> sklearn.datasets <span class="k">import</span> load_breast_cancer
-<span class="k">from</span> sklearn.ensemble <span class="k">import</span> HistGradientBoostingClassifier, RandomForestClassifier
+<span class="k">from</span> sklearn.ensemble <span class="k">import</span> (
+    HistGradientBoostingClassifier,
+    RandomForestClassifier,
+)
 <span class="k">from</span> sklearn.model_selection <span class="k">import</span> cross_val_score
 <span class="k">from</span> sklearn.tree <span class="k">import</span> DecisionTreeClassifier
 
 X, y = load_breast_cancer(return_X_y=<span class="k">True</span>)
-<span class="k">for</span> name, m <span class="k">in</span> [(<span class="s">"tree"</span>, DecisionTreeClassifier(random_state=0)),
-                (<span class="s">"forest"</span>, RandomForestClassifier(200, random_state=0)),
-                (<span class="s">"boosting"</span>, HistGradientBoostingClassifier(random_state=0))]:
+<span class="k">for</span> name, m <span class="k">in</span> [
+    (<span class="s">"tree"</span>, DecisionTreeClassifier(random_state=0)),
+    (<span class="s">"forest"</span>, RandomForestClassifier(200, random_state=0)),
+    (<span class="s">"boosting"</span>, HistGradientBoostingClassifier(random_state=0)),
+]:
     s = cross_val_score(m, X, y, cv=5)
     print(<span class="s">f"</span>{name:<span class="s">9s</span>}<span class="s"> </span>{s.mean():<span class="s">.3f</span>}<span class="s">  (folds </span>{s.min():<span class="s">.3f</span>}<span class="s"> to </span>{s.max():<span class="s">.3f</span>}<span class="s">)</span><span class="s">"</span>)</code></pre>
 <pre class="listing out" aria-label="output"><code>tree      0.917  (folds 0.903 to 0.947)
@@ -683,12 +755,17 @@ boosting  0.965  (folds 0.939 to 0.991)</code></pre>
 <span class="k">from</span> sklearn.svm <span class="k">import</span> SVC
 
 X, y = load_digits(return_X_y=<span class="k">True</span>)
-grid = GridSearchCV(make_pipeline(StandardScaler(), SVC()),
-                    {<span class="s">"svc__C"</span>: [1, 10], <span class="s">"svc__gamma"</span>: [0.001, 0.01, 0.1]}, cv=3)
+grid = GridSearchCV(
+    make_pipeline(StandardScaler(), SVC()),
+    {<span class="s">"svc__C"</span>: [1, 10], <span class="s">"svc__gamma"</span>: [0.001, 0.01, 0.1]},
+    cv=3,
+)
 outer = cross_val_score(grid, X, y, cv=3)
 grid.fit(X, y)
 print(<span class="s">"best settings:"</span>, grid.best_params_)
-print(<span class="s">f"</span><span class="s">inner score </span>{grid.best_score_:<span class="s">.4f</span>}<span class="s">, honest outer score </span>{outer.mean():<span class="s">.4f</span>}<span class="s">"</span>)</code></pre>
+print(
+    <span class="s">f"</span><span class="s">inner score </span>{grid.best_score_:<span class="s">.4f</span>}<span class="s">, honest outer score </span>{outer.mean():<span class="s">.4f</span>}<span class="s">"</span>
+)</code></pre>
 <pre class="listing out" aria-label="output"><code>best settings: {'svc__C': 10, 'svc__gamma': 0.01}
 inner score 0.9572, honest outer score 0.9572</code></pre>
 <p>Here the two scores agree, because only six combinations were compared. The inner score is the best of several noisy ones, so with thousands of combinations it becomes clearly too good. For more than three or four settings a random search covers the space better than a grid (<a href="supervised.html#b1-99">A11, B1.99</a>).</p>
@@ -701,17 +778,34 @@ inner score 0.9572, honest outer score 0.9572</code></pre>
 <pre class="listing"><code><span class="k">import</span> numpy <span class="k">as</span> np
 <span class="k">from</span> sklearn.datasets <span class="k">import</span> make_classification
 <span class="k">from</span> sklearn.linear_model <span class="k">import</span> LogisticRegression
-<span class="k">from</span> sklearn.metrics <span class="k">import</span> average_precision_score, confusion_matrix, precision_score, recall_score, roc_auc_score
+<span class="k">from</span> sklearn.metrics <span class="k">import</span> (
+    average_precision_score,
+    confusion_matrix,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+)
 <span class="k">from</span> sklearn.model_selection <span class="k">import</span> train_test_split
 
-X, y = make_classification(20_000, n_features=10, weights=[0.98], class_sep=1.0, random_state=0)
+X, y = make_classification(
+    20_000, n_features=10, weights=[0.98], class_sep=1.0, random_state=0
+)
 Xtr, Xte, ytr, yte = train_test_split(X, y, stratify=y, random_state=0)
 p = LogisticRegression().fit(Xtr, ytr).predict_proba(Xte)[:, 1]
 print(confusion_matrix(yte, p &gt; 0.5))
-print(<span class="s">f"</span><span class="s">accuracy </span>{np.mean((p &gt; 0.5) == yte):<span class="s">.3f</span>}<span class="s">, always 'no' </span>{np.mean(yte == 0):<span class="s">.3f</span>}<span class="s">"</span>)
-print(<span class="s">f"</span><span class="s">AUC </span>{roc_auc_score(yte, p):<span class="s">.3f</span>}<span class="s">, average precision </span>{average_precision_score(yte, p):<span class="s">.3f</span>}<span class="s">"</span>)
+print(
+    <span class="s">f"</span><span class="s">accuracy </span>{np.mean((p &gt; 0.5) == yte):<span class="s">.3f</span>}<span class="s">, </span><span class="s">"</span>
+    <span class="s">f"</span><span class="s">always 'no' </span>{np.mean(yte == 0):<span class="s">.3f</span>}<span class="s">"</span>
+)
+print(
+    <span class="s">f"</span><span class="s">AUC </span>{roc_auc_score(yte, p):<span class="s">.3f</span>}<span class="s">, average </span><span class="s">"</span>
+    <span class="s">f"</span><span class="s">precision </span>{average_precision_score(yte, p):<span class="s">.3f</span>}<span class="s">"</span>
+)
 <span class="k">for</span> t <span class="k">in</span> (0.5, 0.2, 0.05):
-    print(<span class="s">f"</span><span class="s">threshold </span>{t}<span class="s">: precision </span>{precision_score(yte, p &gt; t):<span class="s">.2f</span>}<span class="s">, recall </span>{recall_score(yte, p &gt; t):<span class="s">.2f</span>}<span class="s">"</span>)</code></pre>
+    print(
+        <span class="s">f"</span><span class="s">threshold </span>{t}<span class="s">: precision </span>{precision_score(yte, p &gt; t):<span class="s">.2f</span>}<span class="s">, </span><span class="s">"</span>
+        <span class="s">f"</span><span class="s">recall </span>{recall_score(yte, p &gt; t):<span class="s">.2f</span>}<span class="s">"</span>
+    )</code></pre>
 <pre class="listing out" aria-label="output"><code>[[4872    1]
  [ 109   18]]
 accuracy 0.978, always 'no' 0.975
@@ -734,16 +828,28 @@ threshold 0.05: precision 0.13, recall 0.60</code></pre>
 <span class="k">from</span> sklearn.model_selection <span class="k">import</span> train_test_split
 <span class="k">from</span> sklearn.naive_bayes <span class="k">import</span> GaussianNB
 
-X, y = make_classification(12_000, n_features=20, n_informative=4, n_redundant=12, random_state=1)
+X, y = make_classification(
+    12_000, n_features=20, n_informative=4, n_redundant=12, random_state=1
+)
 Xtr, Xte, ytr, yte = train_test_split(X, y, random_state=0)
 
 <span class="k">def</span> ece(y, p, bins=10):
     b = np.minimum((p * bins).astype(int), bins - 1)
-    <span class="k">return</span> sum(np.mean(b == k) * abs(y[b == k].mean() - p[b == k].mean()) <span class="k">for</span> k <span class="k">in</span> range(bins) <span class="k">if</span> np.any(b == k))
+    <span class="k">return</span> sum(
+        np.mean(b == k) * abs(y[b == k].mean() - p[b == k].mean())
+        <span class="k">for</span> k <span class="k">in</span> range(bins)
+        <span class="k">if</span> np.any(b == k)
+    )
 
-<span class="k">for</span> name, m <span class="k">in</span> [(<span class="s">"raw"</span>, GaussianNB()), (<span class="s">"calibrated"</span>, CalibratedClassifierCV(GaussianNB(), method=<span class="s">"isotonic"</span>, cv=5))]:
+<span class="k">for</span> name, m <span class="k">in</span> [
+    (<span class="s">"raw"</span>, GaussianNB()),
+    (<span class="s">"calibrated"</span>, CalibratedClassifierCV(GaussianNB(), method=<span class="s">"isotonic"</span>, cv=5)),
+]:
     p = m.fit(Xtr, ytr).predict_proba(Xte)[:, 1]
-    print(<span class="s">f"</span>{name:<span class="s">10s</span>}<span class="s">  calibration error </span>{ece(yte, p):<span class="s">.3f</span>}<span class="s">   Brier score </span>{brier_score_loss(yte, p):<span class="s">.3f</span>}<span class="s">"</span>)</code></pre>
+    print(
+        <span class="s">f"</span>{name:<span class="s">10s</span>}<span class="s">  calibration error </span>{ece(yte, p):<span class="s">.3f</span>}<span class="s">   </span><span class="s">"</span>
+        <span class="s">f"</span><span class="s">Brier score </span>{brier_score_loss(yte, p):<span class="s">.3f</span>}<span class="s">"</span>
+    )</code></pre>
 <pre class="listing out" aria-label="output"><code>raw         calibration error 0.102   Brier score 0.121
 calibrated  calibration error 0.021   Brier score 0.103</code></pre>
 <p>Naive Bayes counts copies of the same evidence as if they were independent, so it is far too sure. Calibration fits a monotone correction on held-out folds. It repairs the probabilities and leaves the ranking nearly as it was.</p>
@@ -757,10 +863,20 @@ calibrated  calibration error 0.021   Brier score 0.103</code></pre>
 <span class="k">from</span> sklearn.linear_model <span class="k">import</span> LogisticRegression
 <span class="k">from</span> sklearn.pipeline <span class="k">import</span> make_pipeline
 
-texts = [<span class="s">"refund not received"</span>, <span class="s">"please cancel my order"</span>, <span class="s">"card was charged twice"</span>, <span class="s">"where is my refund"</span>,
-         <span class="s">"app crashes on start"</span>, <span class="s">"screen stays black"</span>, <span class="s">"cannot log in to the app"</span>, <span class="s">"error after the update"</span>]
+texts = [
+    <span class="s">"refund not received"</span>,
+    <span class="s">"please cancel my order"</span>,
+    <span class="s">"card was charged twice"</span>,
+    <span class="s">"where is my refund"</span>,
+    <span class="s">"app crashes on start"</span>,
+    <span class="s">"screen stays black"</span>,
+    <span class="s">"cannot log in to the app"</span>,
+    <span class="s">"error after the update"</span>,
+]
 labels = [<span class="s">"billing"</span>] * 4 + [<span class="s">"technical"</span>] * 4
-m = make_pipeline(TfidfVectorizer(ngram_range=(1, 2)), LogisticRegression()).fit(texts, labels)
+m = make_pipeline(TfidfVectorizer(ngram_range=(1, 2)), LogisticRegression()).fit(
+    texts, labels
+)
 <span class="k">for</span> q <span class="k">in</span> (<span class="s">"charged twice for one order"</span>, <span class="s">"the app shows an error"</span>, <span class="s">"bonjour"</span>):
     p = m.predict_proba([q])[0].max()
     print(<span class="s">f"</span>{q!r}<span class="s">: </span>{m.predict([q])[0]}<span class="s"> (</span>{p:<span class="s">.2f</span>}<span class="s">)</span><span class="s">"</span>)</code></pre>
@@ -783,11 +899,23 @@ m = make_pipeline(TfidfVectorizer(ngram_range=(1, 2)), LogisticRegression()).fit
 
 X, truth = make_blobs(600, centers=4, cluster_std=0.8, random_state=3)
 rng = np.random.default_rng(0)
-null = np.c_[[rng.permutation(c) <span class="k">for</span> c <span class="k">in</span> X.T]].T                    <span class="c"># same columns, no joint structure</span>
+<span class="c"># same columns, no joint structure</span>
+null = np.c_[[rng.permutation(c) <span class="k">for</span> c <span class="k">in</span> X.T]].T
 <span class="k">for</span> k <span class="k">in</span> range(2, 7):
-    a, b = (silhouette_score(D, KMeans(k, n_init=10, random_state=0).fit_predict(D)) <span class="k">for</span> D <span class="k">in</span> (X, null))
+    a, b = (
+        silhouette_score(D, KMeans(k, n_init=10, random_state=0).fit_predict(D))
+        <span class="k">for</span> D <span class="k">in</span> (X, null)
+    )
     print(<span class="s">f"</span><span class="s">k = </span>{k}<span class="s">:  data </span>{a:<span class="s">.2f</span>}<span class="s">   shuffled </span>{b:<span class="s">.2f</span>}<span class="s">"</span>)
-print(<span class="s">"agreement with the truth at k = 4:"</span>, round(adjusted_rand_score(truth, KMeans(4, n_init=10, random_state=0).fit_predict(X)), 3))</code></pre>
+print(
+    <span class="s">"agreement with the truth at k = 4:"</span>,
+    round(
+        adjusted_rand_score(
+            truth, KMeans(4, n_init=10, random_state=0).fit_predict(X)
+        ),
+        3,
+    ),
+)</code></pre>
 <pre class="listing out" aria-label="output"><code>k = 2:  data 0.65   shuffled 0.40
 k = 3:  data 0.65   shuffled 0.41
 k = 4:  data 0.79   shuffled 0.43
@@ -808,13 +936,19 @@ agreement with the truth at k = 4: 1.0</code></pre>
 X = load_digits().data
 Xc = X - X.mean(0)
 U, s, Vt = np.linalg.svd(Xc, full_matrices=<span class="k">False</span>)
-share = s ** 2 / np.sum(s ** 2)
+share = s**2 / np.sum(s**2)
 print(<span class="s">"first five shares of variance:"</span>, share[:5].round(3))
-print(<span class="s">"same as scikit-learn:"</span>, np.allclose(share[:5], PCA(5).fit(X).explained_variance_ratio_))
+print(
+    <span class="s">"same as scikit-learn:"</span>,
+    np.allclose(share[:5], PCA(5).fit(X).explained_variance_ratio_),
+)
 <span class="k">for</span> q <span class="k">in</span> (2, 10, 30):
     back = Xc @ Vt[:q].T @ Vt[:q]
-    err = np.sum((Xc - back) ** 2) / np.sum(Xc ** 2)
-    print(<span class="s">f"</span>{q:<span class="s">2d</span>}<span class="s"> components: error </span>{err:<span class="s">.3f</span>}<span class="s">, dropped variance </span>{share[q:].sum():<span class="s">.3f</span>}<span class="s">"</span>)</code></pre>
+    err = np.sum((Xc - back) ** 2) / np.sum(Xc**2)
+    print(
+        <span class="s">f"</span>{q:<span class="s">2d</span>}<span class="s"> components: error </span>{err:<span class="s">.3f</span>}<span class="s">, </span><span class="s">"</span>
+        <span class="s">f"</span><span class="s">dropped variance </span>{share[q:].sum():<span class="s">.3f</span>}<span class="s">"</span>
+    )</code></pre>
 <pre class="listing out" aria-label="output"><code>first five shares of variance: [0.149 0.136 0.118 0.084 0.058]
 same as scikit-learn: True
  2 components: error 0.715, dropped variance 0.715
@@ -835,13 +969,21 @@ x = np.r_[rng.normal(0, 1, 300), rng.normal(4, 1.5, 200)]
 pi, mu, sd = np.array([0.5, 0.5]), np.array([-1.0, 1.0]), np.array([1.0, 1.0])
 last = -np.inf
 <span class="k">for</span> step <span class="k">in</span> range(500):
-    dens = pi * np.exp(-0.5 * ((x[:, <span class="k">None</span>] - mu) / sd) ** 2) / (sd * np.sqrt(2 * np.pi))   <span class="c"># (n, 2)</span>
+    <span class="c"># (n, 2)</span>
+    dens = (
+        pi
+        * np.exp(-0.5 * ((x[:, <span class="k">None</span>] - mu) / sd) ** 2)
+        / (sd * np.sqrt(2 * np.pi))
+    )
     ll = np.log(dens.sum(1)).sum()
     <span class="k">assert</span> ll &gt;= last - 1e-9, <span class="s">"the likelihood fell: there is a bug"</span>
-    <span class="k">if</span> ll - last &lt; 1e-8: <span class="k">break</span>
+    <span class="k">if</span> ll - last &lt; 1e-8:
+        <span class="k">break</span>
     last = ll
-    g = dens / dens.sum(1, keepdims=<span class="k">True</span>)                                                  <span class="c"># E-step</span>
-    Nk = g.sum(0)                                                                          <span class="c"># M-step</span>
+    <span class="c"># E-step</span>
+    g = dens / dens.sum(1, keepdims=<span class="k">True</span>)
+    <span class="c"># M-step</span>
+    Nk = g.sum(0)
     pi, mu = Nk / len(x), (g * x[:, <span class="k">None</span>]).sum(0) / Nk
     sd = np.sqrt((g * (x[:, <span class="k">None</span>] - mu) ** 2).sum(0) / Nk)
 print(<span class="s">f"</span><span class="s">stopped after </span>{step}<span class="s"> steps at log-likelihood </span>{ll:<span class="s">.2f</span>}<span class="s">"</span>)
@@ -860,12 +1002,18 @@ weights [0.59 0.41] means [-0.08  3.95] deviations [1.01 1.46]</code></pre>
 
 rng = np.random.default_rng(0)
 t = rng.uniform(0, 10, 2000)
-normal = np.c_[t, t + rng.normal(scale=0.3, size=2000)]              <span class="c"># two readings that go together</span>
-odd = np.array([[3.5, 6.5], [5.0, 5.1], [14.0, 14.0]])               <span class="c"># broken link, ordinary, off the scale</span>
+<span class="c"># two readings that go together</span>
+normal = np.c_[t, t + rng.normal(scale=0.3, size=2000)]
+<span class="c"># broken link, ordinary, off the scale</span>
+odd = np.array([[3.5, 6.5], [5.0, 5.1], [14.0, 14.0]])
 
-<span class="k">def</span> percentile(train, new):                                          <span class="c"># share of normal points that look less odd</span>
+<span class="c"># share of normal points that look less odd</span>
+<span class="k">def</span> percentile(train, new):
     m = IsolationForest(n_estimators=300, random_state=0).fit(train)
-    <span class="k">return</span> [round(float(np.mean(-m.score_samples(train) &lt; s)), 2) <span class="k">for</span> s <span class="k">in</span> -m.score_samples(new)]
+    <span class="k">return</span> [
+        round(float(np.mean(-m.score_samples(train) &lt; s)), 2)
+        <span class="k">for</span> s <span class="k">in</span> -m.score_samples(new)
+    ]
 
 gap = <span class="k">lambda</span> A: np.c_[A, A[:, 1] - A[:, 0]]
 print(<span class="s">"raw readings:       "</span>, percentile(normal, odd))
@@ -884,22 +1032,32 @@ with the difference: [1.0, 0.27, 0.98]</code></pre>
 <div class="equation-block">$$a_t=\arg\max_a\;\hat\mu_a+\sqrt{\frac{2\ln t}{n_a}},\qquad \text{regret}_T=T\mu^\ast-\sum_{t\le T}\mu_{a_t}$$</div>
 <pre class="listing"><code><span class="k">import</span> numpy <span class="k">as</span> np
 
-p = np.array([0.45, 0.50, 0.60])                       <span class="c"># true success rates, unknown to the agent</span>
+<span class="c"># true success rates, unknown to the agent</span>
+p = np.array([0.45, 0.50, 0.60])
 
 <span class="k">def</span> play(rule, T=5000, seed=0):
     rng = np.random.default_rng(seed)
     n, s, regret = np.zeros(3), np.zeros(3), 0.0
     <span class="k">for</span> t <span class="k">in</span> range(1, T + 1):
-        <span class="k">if</span> t &lt;= 3: a = t - 1                                                        <span class="c"># try each once</span>
-        <span class="k">elif</span> rule == <span class="s">"greedy"</span>: a = np.argmax(s / n)
-        <span class="k">elif</span> rule == <span class="s">"eps"</span>: a = rng.integers(3) <span class="k">if</span> rng.random() &lt; 0.1 <span class="k">else</span> np.argmax(s / n)
-        <span class="k">else</span>: a = np.argmax(s / n + np.sqrt(2 * np.log(t) / n))
-        n[a] += 1; s[a] += rng.random() &lt; p[a]; regret += p.max() - p[a]
+        <span class="c"># try each once</span>
+        <span class="k">if</span> t &lt;= 3:
+            a = t - 1
+        <span class="k">elif</span> rule == <span class="s">"greedy"</span>:
+            a = np.argmax(s / n)
+        <span class="k">elif</span> rule == <span class="s">"eps"</span>:
+            a = rng.integers(3) <span class="k">if</span> rng.random() &lt; 0.1 <span class="k">else</span> np.argmax(s / n)
+        <span class="k">else</span>:
+            a = np.argmax(s / n + np.sqrt(2 * np.log(t) / n))
+        n[a] += 1
+        s[a] += rng.random() &lt; p[a]
+        regret += p.max() - p[a]
     <span class="k">return</span> regret
 
 <span class="k">for</span> rule <span class="k">in</span> (<span class="s">"greedy"</span>, <span class="s">"eps"</span>, <span class="s">"ucb"</span>):
     r = [play(rule, seed=k) <span class="k">for</span> k <span class="k">in</span> range(40)]
-    print(<span class="s">f"</span>{rule:<span class="s">6s</span>}<span class="s"> average regret </span>{np.mean(r):<span class="s">5.0f</span>}<span class="s">   worst run </span>{np.max(r):<span class="s">5.0f</span>}<span class="s">"</span>)</code></pre>
+    print(
+        <span class="s">f"</span>{rule:<span class="s">6s</span>}<span class="s"> average regret </span>{np.mean(r):<span class="s">5.0f</span>}<span class="s">   worst run </span>{np.max(r):<span class="s">5.0f</span>}<span class="s">"</span>
+    )</code></pre>
 <pre class="listing out" aria-label="output"><code>greedy average regret   339   worst run   750
 eps    average regret    60   worst run   292
 ucb    average regret   120   worst run   192</code></pre>
@@ -915,14 +1073,13 @@ ucb    average regret   120   worst run   192</code></pre>
 <ul class="var-def-list"><li class="var-def-item"><span class="var-symbol">$\alpha$</span><span class="var-desc">learning rate.</span></li><li class="var-def-item"><span class="var-symbol">$\gamma$</span><span class="var-desc">discount factor.</span></li></ul>
 <pre class="listing"><code><span class="k">import</span> numpy <span class="k">as</span> np
 
-grid = [<span class="s">"S..."</span>,
-        <span class="s">".#.X"</span>,        <span class="c"># X is a pit, # a wall</span>
-        <span class="s">"...G"</span>]
-moves = [(-1, 0), (0, 1), (1, 0), (0, -1)]             <span class="c"># up, right, down, left</span>
+grid = [<span class="s">"S..."</span>, <span class="s">".#.X"</span>, <span class="s">"...G"</span>]  <span class="c"># X is a pit, # a wall</span>
+moves = [(-1, 0), (0, 1), (1, 0), (0, -1)]  <span class="c"># up, right, down, left</span>
 
 <span class="k">def</span> step(s, a):
     r, c = s[0] + moves[a][0], s[1] + moves[a][1]
-    <span class="k">if</span> <span class="k">not</span> (0 &lt;= r &lt; 3 <span class="k">and</span> 0 &lt;= c &lt; 4) <span class="k">or</span> grid[r][c] == <span class="s">"#"</span>: r, c = s
+    <span class="k">if</span> <span class="k">not</span> (0 &lt;= r &lt; 3 <span class="k">and</span> 0 &lt;= c &lt; 4) <span class="k">or</span> grid[r][c] == <span class="s">"#"</span>:
+        r, c = s
     reward = {<span class="s">"G"</span>: 1.0, <span class="s">"X"</span>: -1.0}.get(grid[r][c], -0.02)
     <span class="k">return</span> (r, c), reward, grid[r][c] <span class="k">in</span> <span class="s">"GX"</span>
 
@@ -937,7 +1094,12 @@ Q = np.zeros((3, 4, 4))
         s = s2
 
 <span class="k">for</span> r <span class="k">in</span> range(3):
-    print(<span class="s">" "</span>.join(grid[r][c] <span class="k">if</span> grid[r][c] <span class="k">in</span> <span class="s">"#XG"</span> <span class="k">else</span> <span class="s">"^&gt;v&lt;"</span>[Q[r, c].argmax()] <span class="k">for</span> c <span class="k">in</span> range(4)))
+    print(
+        <span class="s">" "</span>.join(
+            grid[r][c] <span class="k">if</span> grid[r][c] <span class="k">in</span> <span class="s">"#XG"</span> <span class="k">else</span> <span class="s">"^&gt;v&lt;"</span>[Q[r, c].argmax()]
+            <span class="k">for</span> c <span class="k">in</span> range(4)
+        )
+    )
 print(<span class="s">"value of the start:"</span>, round(Q[0, 0].max(), 3))</code></pre>
 <pre class="listing out" aria-label="output"><code>&gt; &gt; v &lt;
 v # v X
@@ -959,13 +1121,22 @@ value of the start: 0.74</code></pre>
 
 rng = np.random.default_rng(0)
 a, b, noise = rng.normal(size=(3, 1500))
-copy = a + rng.normal(scale=0.05, size=1500)                          <span class="c"># nearly the same as a</span>
+<span class="c"># nearly the same as a</span>
+copy = a + rng.normal(scale=0.05, size=1500)
 y = 2 * a + b + rng.normal(scale=0.3, size=1500)
-<span class="k">for</span> names, X <span class="k">in</span> [([<span class="s">"a"</span>, <span class="s">"b"</span>, <span class="s">"noise"</span>], np.c_[a, b, noise]), ([<span class="s">"a"</span>, <span class="s">"b"</span>, <span class="s">"noise"</span>, <span class="s">"copy"</span>], np.c_[a, b, noise, copy])]:
+<span class="k">for</span> names, X <span class="k">in</span> [
+    ([<span class="s">"a"</span>, <span class="s">"b"</span>, <span class="s">"noise"</span>], np.c_[a, b, noise]),
+    ([<span class="s">"a"</span>, <span class="s">"b"</span>, <span class="s">"noise"</span>, <span class="s">"copy"</span>], np.c_[a, b, noise, copy]),
+]:
     Xtr, Xte, ytr, yte = train_test_split(X, y, random_state=0)
     m = RandomForestRegressor(100, max_features=0.5, random_state=0).fit(Xtr, ytr)
-    imp = permutation_importance(m, Xte, yte, n_repeats=10, random_state=0).importances_mean
-    print(<span class="s">f"</span><span class="s">R2 = </span>{m.score(Xte, yte):<span class="s">.2f</span>}<span class="s">  </span><span class="s">"</span>, {n: round(float(i), 2) <span class="k">for</span> n, i <span class="k">in</span> zip(names, imp)})</code></pre>
+    imp = permutation_importance(
+        m, Xte, yte, n_repeats=10, random_state=0
+    ).importances_mean
+    print(
+        <span class="s">f"</span><span class="s">R2 = </span>{m.score(Xte, yte):<span class="s">.2f</span>}<span class="s">  </span><span class="s">"</span>,
+        {n: round(float(i), 2) <span class="k">for</span> n, i <span class="k">in</span> zip(names, imp)},
+    )</code></pre>
 <pre class="listing out" aria-label="output"><code>R2 = 0.95   {'a': 1.34, 'b': 0.33, 'noise': -0.0}
 R2 = 0.97   {'a': 0.48, 'b': 0.33, 'noise': -0.0, 'copy': 0.34}</code></pre>
 <p>In the second fit the importance of <code>a</code> drops sharply, although nothing about the world has changed. The two copies share the credit. Importance describes a model and not a cause, and with correlated features it must be read for groups of features together.</p>
@@ -982,16 +1153,21 @@ R2 = 0.97   {'a': 0.48, 'b': 0.33, 'noise': -0.0, 'copy': 0.34}</code></pre>
 <span class="k">from</span> sklearn.model_selection <span class="k">import</span> train_test_split
 
 X, y = load_digits(return_X_y=<span class="k">True</span>)
-X = X / 16                                                            <span class="c"># pixels between 0 and 1</span>
+<span class="c"># pixels between 0 and 1</span>
+X = X / 16
 Xtr, Xte, ytr, yte = train_test_split(X, y, random_state=0)
 m = LogisticRegression(max_iter=2000).fit(Xtr, ytr)
 
-grad = (m.predict_proba(Xte) - np.eye(10)[yte]) @ m.coef_              <span class="c"># d loss / d pixels</span>
+<span class="c"># d loss / d pixels</span>
+grad = (m.predict_proba(Xte) - np.eye(10)[yte]) @ m.coef_
 rng = np.random.default_rng(0)
 <span class="k">for</span> eps <span class="k">in</span> (0.0, 0.05, 0.1, 0.2):
     attack = np.clip(Xte + eps * np.sign(grad), 0, 1)
     random = np.clip(Xte + eps * rng.choice([-1, 1], Xte.shape), 0, 1)
-    print(<span class="s">f"</span><span class="s">change per pixel </span>{eps:<span class="s">.2f</span>}<span class="s">:  random </span>{m.score(random, yte):<span class="s">.2f</span>}<span class="s">   chosen </span>{m.score(attack, yte):<span class="s">.2f</span>}<span class="s">"</span>)</code></pre>
+    print(
+        <span class="s">f"</span><span class="s">change per pixel </span>{eps:<span class="s">.2f</span>}<span class="s">:  random </span>{m.score(random, yte):<span class="s">.2f</span>}<span class="s">   </span><span class="s">"</span>
+        <span class="s">f"</span><span class="s">chosen </span>{m.score(attack, yte):<span class="s">.2f</span>}<span class="s">"</span>
+    )</code></pre>
 <pre class="listing out" aria-label="output"><code>change per pixel 0.00:  random 0.96   chosen 0.96
 change per pixel 0.05:  random 0.96   chosen 0.86
 change per pixel 0.10:  random 0.95   chosen 0.61
@@ -1012,9 +1188,11 @@ change per pixel 0.20:  random 0.91   chosen 0.09</code></pre>
 
 X, y = load_digits(return_X_y=<span class="k">True</span>)
 X = X / 16
-net = MLPClassifier((32,), max_iter=800, random_state=0).fit(X, y)     <span class="c"># trained to name the digit</span>
+<span class="c"># trained to name the digit</span>
+net = MLPClassifier((32,), max_iter=800, random_state=0).fit(X, y)
 hidden = np.maximum(0, X @ net.coefs_[0] + net.intercepts_[0])
-loops = np.isin(y, [0, 6, 8, 9]).astype(int)                           <span class="c"># never mentioned in training</span>
+<span class="c"># never mentioned in training</span>
+loops = np.isin(y, [0, 6, 8, 9]).astype(int)
 control = np.random.default_rng(0).permutation(loops)
 probe = LogisticRegression(max_iter=3000)
 <span class="k">for</span> name, target <span class="k">in</span> [(<span class="s">"has a closed loop"</span>, loops), (<span class="s">"random labels"</span>, control)]:
@@ -1035,12 +1213,20 @@ share of the larger class: 0.6</code></pre>
 <pre class="listing"><code><span class="k">import</span> numpy <span class="k">as</span> np
 
 rng = np.random.default_rng(0)
-hard = rng.random(400)                                                <span class="c"># difficulty shared by both models</span>
+<span class="c"># difficulty shared by both models</span>
+hard = rng.random(400)
 A = (rng.random(400) * 0.3 + 0.7 * hard &lt; 0.68).astype(float)
 B = (rng.random(400) * 0.3 + 0.7 * hard &lt; 0.64).astype(float)
 boot = rng.integers(400, size=(10_000, 400))
 ci = <span class="k">lambda</span> v: np.quantile(v, [0.025, 0.975]).round(3)
-print(<span class="s">"A"</span>, A.mean().round(3), ci(A[boot].mean(1)), <span class="s">"  B"</span>, B.mean().round(3), ci(B[boot].mean(1)))
+print(
+    <span class="s">"A"</span>,
+    A.mean().round(3),
+    ci(A[boot].mean(1)),
+    <span class="s">"  B"</span>,
+    B.mean().round(3),
+    ci(B[boot].mean(1)),
+)
 print(<span class="s">"difference"</span>, (A - B).mean().round(3), ci((A - B)[boot].mean(1)))</code></pre>
 <pre class="listing out" aria-label="output"><code>A 0.712 [0.668 0.758]   B 0.658 [0.61  0.702]
 difference 0.055 [0.012 0.095]</code></pre>
@@ -1057,9 +1243,14 @@ difference 0.055 [0.012 0.095]</code></pre>
 <span class="k">from</span> sklearn.linear_model <span class="k">import</span> Ridge
 
 m = Ridge().fit(np.arange(10.0).reshape(-1, 1), np.arange(10.0) * 2)
-buffer = io.BytesIO(); joblib.dump(m, buffer)
-card = {<span class="s">"model"</span>: <span class="s">"Ridge"</span>, <span class="s">"sklearn"</span>: sklearn.__version__.rsplit(<span class="s">"."</span>, 1)[0], <span class="s">"rows"</span>: 10,
-        <span class="s">"sha256"</span>: hashlib.sha256(buffer.getvalue()).hexdigest()[:16] + <span class="s">"..."</span>}
+buffer = io.BytesIO()
+joblib.dump(m, buffer)
+card = {
+    <span class="s">"model"</span>: <span class="s">"Ridge"</span>,
+    <span class="s">"sklearn"</span>: sklearn.__version__.rsplit(<span class="s">"."</span>, 1)[0],
+    <span class="s">"rows"</span>: 10,
+    <span class="s">"sha256"</span>: hashlib.sha256(buffer.getvalue()).hexdigest()[:16] + <span class="s">"..."</span>,
+}
 print(json.dumps({k: v <span class="k">for</span> k, v <span class="k">in</span> card.items() <span class="k">if</span> k != <span class="s">"sha256"</span>}))
 again = joblib.load(io.BytesIO(buffer.getvalue()))
 print(np.allclose(again.predict([[3.0]]), m.predict([[3.0]])))</code></pre>
@@ -1078,10 +1269,13 @@ True</code></pre>
 
 rng = np.random.default_rng(0)
 X, y = rng.normal(size=(80, 5)), rng.integers(0, 2, 80)
-fit = <span class="k">lambda</span> X, y, **k: LogisticRegression(**{<span class="s">"tol"</span>: 1e-8, <span class="s">"max_iter"</span>: 5000, **k}).fit(X, y)
+fit = <span class="k">lambda</span> X, y, **k: LogisticRegression(
+    **{<span class="s">"tol"</span>: 1e-8, <span class="s">"max_iter"</span>: 5000, **k}
+).fit(X, y)
 
 <span class="k">def</span> test_memorises_four_rows():
-    few = 100 * X[:4]                                      <span class="c"># large inputs make the penalty negligible</span>
+    <span class="c"># large inputs make the penalty negligible</span>
+    few = 100 * X[:4]
     <span class="k">assert</span> fit(few, [0, 1, 0, 1]).score(few, [0, 1, 0, 1]) == 1.0
 
 <span class="k">def</span> test_row_order_does_not_matter():
@@ -1097,7 +1291,8 @@ fit = <span class="k">lambda</span> X, y, **k: LogisticRegression(**{<span class
 
 <span class="k">for</span> name, t <span class="k">in</span> list(globals().items()):
     <span class="k">if</span> name.startswith(<span class="s">"test_"</span>):
-        t(); print(<span class="s">"ok  "</span>, name)</code></pre>
+        t()
+        print(<span class="s">"ok  "</span>, name)</code></pre>
 <pre class="listing out" aria-label="output"><code>ok   test_memorises_four_rows
 ok   test_row_order_does_not_matter
 ok   test_same_input_same_output
