@@ -33,7 +33,7 @@ def crosslink(s):
 def inline(s):
     keep = []
     def hold(m): keep.append(m.group(0)); return f'\x00{len(keep)-1}\x00'
-    s = re.sub(r'\\\$', '&#36;', s)
+    s = re.sub(r'\\\$', '<span>&#36;</span>', s)
     s = re.sub(r'\$[^$\n]+\$', hold, s)
     s = re.sub(r'`([^`]+)`', lambda m: (keep.append('<code>' + html.escape(m.group(1)) + '</code>'), f'\x00{len(keep)-1}\x00')[1], s)
     s = cites(s)
