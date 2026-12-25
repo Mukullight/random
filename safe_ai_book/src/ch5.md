@@ -19,7 +19,7 @@ A machine fills the gap only if somebody taught it how. Norbert Wiener saw the c
 
 So **alignment** means that a system does what we intend and not only what we say. The word "we" needs the same care. A chatbot may be aligned with its *user*, who wants a clever insult, or with its *developer*, who does not want to publish one, or with *society*, which was not consulted. Most real disputes about whether a model is aligned turn out to be disputes about which of the three was meant.
 
-One way to write it down: let $T(\pi)$ be how well a plan $\pi$ does what was said, and $H(\pi)$ everything the speaker would have objected to. A literal system minimises the first alone. What we wanted was
+One way to write it down: let $T(\pi)$ measure how far a plan $\pi$ falls short of what was said, here the minutes to the airport, and $H(\pi)$ everything the speaker would have objected to. A literal system minimises the first alone. What we wanted was
 
 $$\pi^\star = \arg\min_{\pi}\; T(\pi) + \lambda\, H(\pi)$$
 
