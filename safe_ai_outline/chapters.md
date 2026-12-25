@@ -6,7 +6,7 @@ These are suggested subsections for every main section of the book. The section 
 - **Sources** lines give starting points, not a full reading list.
 - **Check** marks facts that change quickly. Confirm them on the day you write.
 
-The titles, authors and years of the sources were checked against public indexes on 2026-12-25. Five could not be confirmed because the sites blocked the check: Chalmers (2010), Horowitz (2018), LeCun (2022), Orseau and Armstrong (2016) and Soares et al. (2015). The EU, NIST and Council of Europe documents were not looked up. Only the listings were checked, so read each source before citing it.
+The titles, authors and years of the sources were checked against public indexes on 2026-12-25. The EU, NIST and Council of Europe documents were not looked up. Only the listings were checked, so read each source before citing it.
 
 Each topic has one home chapter, so the same ground is not covered twice:
 
