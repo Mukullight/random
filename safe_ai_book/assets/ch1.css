@@ -28,3 +28,5 @@ body.ch1.light-mode,[data-theme=light] .ch1{--f-bg:#fdf4dc;--f-panel:#f3e6c1;--f
 .ch1 .new-sub sup a,.ch1 .prose sup a{color:var(--acc);text-decoration:none;padding:0 .1em}
 @media(max-width:600px){.ch1 .fig{margin-left:-.5rem;margin-right:-.5rem}.ch1 .fig-stage{padding:0 .25rem}}
 @media(prefers-reduced-motion:reduce){.ch1 *{scroll-behavior:auto!important}}
+.ch1 .anchor{display:block;height:0;scroll-margin-top:4.5rem}
+.ch1 [id]{scroll-margin-top:4.5rem}
