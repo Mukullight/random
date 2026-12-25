@@ -13,7 +13,7 @@
   --p0:light-dark(#c81d25,#ff5a5f);--p1:light-dark(#1d3557,#a8c0e0);--p2:light-dark(#e07a1f,#f6a96a);--p3:light-dark(#21867a,#5cc8b9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:116px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 h1,h2,h3{font-family:var(--disp),Inter,sans-serif;line-height:1.08;margin:0;font-weight:700}
@@ -150,7 +150,7 @@ function theme(n) {
   root.setProperty('--deep', th.deep); root.setProperty('--disp', `'${th.f}'`);
   root.setProperty('--h0', th.c[0][0]); root.setProperty('--h1', th.c[1][0]); root.setProperty('--h2', th.c[2][0]);
 }
-function current(h) { [...nav.children].forEach(a => a.getAttribute('href') === h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); }
+function current(h) { [...nav.children].forEach(a => a.getAttribute('href') === h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); const on = nav.querySelector('[aria-current]'); if (on) nav.scrollLeft = on.offsetLeft - nav.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2; }
 
 function contents() {
   theme(1); current('#contents');

@@ -69,13 +69,14 @@ K.flow = (g, o, svg) => {
     else S('line', { x1: a[0] + ox * ex, y1: a[1] + oy * ex, x2: b[0] - ox * ex, y2: b[1] - oy * ex, stroke: MU, 'stroke-width': 2, 'marker-end': mk }, g); }
   const bx = o.nodes.map((s, i) => box(g, pos[i][0], pos[i][1], bw, bh, s, 13));
   if (o.fail != null) T(g, pos[o.fail][0], pos[o.fail][1] + bh / 2 + 16, o.failText || 'fails here', 12, 20, { fill: BAD, 'font-weight': 600 });
-  const dot = S('circle', { r: 8, fill: C }, g), step = 1.3, P = seg * step + 1.6;
+  const dot = S('circle', { r: 7, fill: C }, g), low = bh / 2 - 9, step = 1.3, P = seg * step + 1.6;
   return { P, still: seg * step, f(t) {
     const u = Math.min(t / step, seg), i = Math.min(Math.floor(u), seg - 1), k = ease(u - i), a = pos[i % n], b = pos[(i + 1) % n];
     let x = lerp(a[0], b[0], k), y = lerp(a[1], b[1], k), cur = Math.round(u) % n;
     if (o.loop && i === seg - 1 && n > 2) { const q = [(a[0] + b[0]) / 2, H + 10]; x = (1 - k) ** 2 * a[0] + 2 * (1 - k) * k * q[0] + k * k * b[0]; y = (1 - k) ** 2 * (a[1] + bh / 2) + 2 * (1 - k) * k * q[1] + k * k * (b[1] + bh / 2); }
     const failed = o.fail != null && u >= o.fail;
     if (failed) { x = pos[o.fail][0] + 26; y = pos[o.fail][1] - bh / 2 + 6 + Math.min(t - o.fail * step, 1) * 20; cur = o.fail; }
+    if (!failed && !(o.loop && i === seg - 1 && n > 2)) y += low;
     set(dot, { cx: x, cy: y, fill: failed ? BAD : C });
     bx.forEach((b, j) => set(b.r, { fill: j === cur ? TINT : CARD, 'stroke-width': j === cur ? 3.5 : 2, stroke: failed && j === o.fail ? BAD : A }));
   } };
@@ -149,7 +150,7 @@ K.net = (g, o) => {
   const secret = mode === 'collude' ? S('path', { d: `M${pos[pair[0]][0]} ${pos[pair[0]][1]}Q${cx} ${cy - 10} ${pos[pair[1]][0]} ${pos[pair[1]][1]}`, fill: 'none', stroke: BAD, 'stroke-width': 3, 'stroke-dasharray': '6 6' }, g) : null;
   const rad = labels.length ? 25 : 12;
   const nodes = pos.map((p, i) => { const c = S('circle', { cx: p[0], cy: p[1], r: mode === 'hub' && i === 0 ? rad + 8 : rad, fill: CARD, stroke: A, 'stroke-width': 2.5 }, g); if (labels[i]) T(g, p[0], p[1], labels[i], 11, 9); return c; });
-  if (o.note) T(g, cx, cy, o.note, 13, 18, { fill: mode === 'collude' ? BAD : MU, 'font-weight': 600 });
+  if (o.note) T(g, cx, mode === 'collude' ? cy + 30 : cy, o.note, 13, 18, { fill: mode === 'collude' ? BAD : MU, 'font-weight': 600 });
   const pk = Array.from({ length: mode === 'spread' || mode === 'cascade' ? 0 : 7 }, () => S('circle', { r: 5.5, fill: C }, g));
   const P = mode === 'spread' || mode === 'cascade' ? md * .9 + 2.6 : 6;
   return { P, still: P - 1, f(t) {
@@ -184,7 +185,7 @@ K.quad = (g, o, svg) => {
   const cx = W / 2, cy = H / 2, w = W / 2 - 22, h = H / 2 - 30, mk = arrowHead(svg);
   S('line', { x1: cx - w, y1: cy, x2: cx + w, y2: cy, stroke: MU, 'stroke-width': 1.5, 'marker-end': mk, 'marker-start': mk }, g);
   S('line', { x1: cx, y1: cy + h, x2: cx, y2: cy - h, stroke: MU, 'stroke-width': 1.5, 'marker-end': mk, 'marker-start': mk }, g);
-  T(g, cx - w + 2, cy + 14, o.x[0], 11.5, 16, { 'text-anchor': 'start', fill: MU }); T(g, cx + w - 2, cy + 14, o.x[1], 11.5, 16, { 'text-anchor': 'end', fill: MU });
+  T(g, cx - w + 2, cy + 14, o.x[0], 11.5, 26, { 'text-anchor': 'start', fill: MU }); T(g, cx + w - 2, cy + 14, o.x[1], 11.5, 26, { 'text-anchor': 'end', fill: MU });
   T(g, cx + 8, cy + h + 14, o.y[0], 11.5, 30, { 'text-anchor': 'start', fill: MU }); T(g, cx + 8, cy - h - 14, o.y[1], 11.5, 30, { 'text-anchor': 'start', fill: MU });
   const pts = o.pts.map(([l, x, y], i) => { const X = cx + x * (w - 50), Y = cy - y * (h - 16);
     const c = S('circle', { r: 9, fill: i % 2 ? B : A, stroke: CARD, 'stroke-width': 2 }, g);
@@ -293,8 +294,8 @@ K.swarm = (g, o) => {
   const ps = Array.from({ length: n }, (_, i) => ({ x: 20 + r() * (W - 40), y: 20 + r() * (H - 40), a: r() * TAU, s: .5 + r(), k: r(), c: S('circle', { r: 5, fill: i % 5 ? A : C }, g) }));
   let res, ring, lane = [];
   if (mode === 'converge' || mode === 'drift') { ring = S('circle', { cx, cy, r: 38, fill: 'none', stroke: C, 'stroke-width': 2.5, 'stroke-dasharray': '6 5' }, g); T(g, cx, cy - 52, o.target || 'goal', 13, 22, { 'font-weight': 700, fill: C }); }
-  if (mode === 'commons') { res = S('circle', { cx, cy, r: 70, fill: TINT, stroke: A, 'stroke-width': 2 }, g); g.insertBefore(res, g.firstChild); T(g, cx, cy, o.target || 'shared resource', 13, 14, { 'font-weight': 700 }); }
-  if (mode === 'race') { const ln = o.labels || ['Lab A', 'Lab B', 'Lab C', 'Lab D']; ln.forEach((l, i) => { const y = 64 + i * (H - 90) / ln.length; S('line', { x1: 80, y1: y, x2: W - 16, y2: y, stroke: MU, 'stroke-dasharray': '3 6' }, g); T(g, 70, y, l, 12.5, 10, { 'text-anchor': 'end' }); lane.push({ y, c: S('circle', { r: 9, fill: i % 2 ? B : A }, g), s: .8 + r() * .4 }); });
+  if (mode === 'commons') { res = S('circle', { cx, cy, r: 70, fill: TINT, stroke: A, 'stroke-width': 2 }, g); g.insertBefore(res, g.firstChild); T(g, cx, 14, o.target || 'shared resource', 13.5, 30, { 'font-weight': 700, fill: A }); }
+  if (mode === 'race') { const ln = o.labels || ['Lab A', 'Lab B', 'Lab C', 'Lab D']; ln.forEach((l, i) => { const y = 64 + i * (H - 90) / ln.length; S('line', { x1: 80, y1: y, x2: W - 16, y2: y, stroke: MU, 'stroke-dasharray': '3 6' }, g); T(g, 70, y, l, 12.5, 10, { 'text-anchor': 'end' }); lane.push({ y, c: S('circle', { r: 9, fill: i % 2 ? B : A }, g), s: o.speeds ? o.speeds[i] : .8 + r() * .4 }); });
     ps.forEach(p => p.c.setAttribute('opacity', 0)); res = S('rect', { x: 80, y: 18, height: 12, rx: 6, fill: C }, g); T(g, 70, 24, o.target || 'safety work', 11.5, 12, { 'text-anchor': 'end', fill: C }); }
   if (o.label) T(g, W - 12, H - 14, o.label, 12, 40, { 'text-anchor': 'end', fill: MU });
   const P = 7;
@@ -322,7 +323,7 @@ K.split = (g, o) => {
     T(g, c.x + pw / 2, 26, c.t, 15, 22, { 'font-weight': 700, fill: j ? C : A });
     const m = c.pts.length; c.pts.forEach((s, i) => items.push({ e: T(g, c.x + pw / 2, 64 + i * (H - 76) / m + 12, s, 12.5, 25), j, i })); });
   items.sort((a, b) => a.i - b.i || a.j - b.j);
-  const vs = T(g, W / 2, H / 2, o.vs || 'vs', 12, 6, { fill: MU, 'font-weight': 700 });
+  const vs = T(g, W / 2, H / 2, o.vs ?? 'vs', 12, 6, { fill: MU, 'font-weight': 700 });
   const P = items.length * .65 + 2.6;
   return { P, still: P - .5, f(t) { items.forEach((it, i) => { const k = ph(t, i * .65, i * .65 + .45); it.e.setAttribute('opacity', k); it.e.setAttribute('transform', `translate(0 ${(1 - k) * 8})`); }); vs.setAttribute('opacity', .5 + .5 * Math.sin(t * 3)); } };
 };
@@ -340,18 +341,18 @@ K.grid = (g, o) => {
 
 K.orbit = (g, o) => {
   const cx = W / 2, cy = H / 2, sats = o.sats, n = sats.length;
-  [1, 2].forEach(k => S('ellipse', { cx, cy, rx: 90 * k * .9 + 10, ry: 50 * k * .9 + 6, fill: 'none', stroke: MU, 'stroke-dasharray': '3 5' }, g));
+  [1, 2].forEach(k => S('ellipse', { cx, cy, rx: k * 64 + 40, ry: k * 44 + 24, fill: 'none', stroke: MU, 'stroke-dasharray': '3 5' }, g));
   const ls = sats.map(() => S('line', { x1: cx, y1: cy, stroke: A, 'stroke-width': 1.2, opacity: .5 }, g));
   S('circle', { cx, cy, r: 46, fill: TINT, stroke: C, 'stroke-width': 3 }, g); T(g, cx, cy, o.center, 12.5, 11, { 'font-weight': 700 });
-  const ss = sats.map((s, i) => { const gg = S('g', {}, g); S('rect', { x: -48, y: -15, width: 96, height: 30, rx: 15, fill: CARD, stroke: i % 2 ? B : A, 'stroke-width': 2 }, gg); T(gg, 0, 0, s, 11.5, 15); return { gg, rr: i % 2 ? 2 : 1, a0: i / n * TAU, sp: i % 2 ? .35 : .5 }; });
-  return { P: 12, still: 0, f(t) { ss.forEach((s, i) => { const a = s.a0 + t * s.sp * (TAU / 12) * 1.2, x = cx + Math.cos(a) * (90 * s.rr * .9 + 10), y = cy + Math.sin(a) * (50 * s.rr * .9 + 6);
+  const ss = sats.map((s, i) => { const gg = S('g', {}, g); S('rect', { x: -48, y: -15, width: 96, height: 30, rx: 15, fill: CARD, stroke: i % 2 ? B : A, 'stroke-width': 2 }, gg); T(gg, 0, 0, s, 11.5, 15); return { gg, rr: i % 2 ? 2 : 1, a0: i / n * TAU, sp: 1 }; });
+  return { P: 26, still: 1, f(t) { ss.forEach((s, i) => { const a = s.a0 + t * TAU / 26, x = cx + Math.cos(a) * (s.rr * 64 + 40), y = cy + Math.sin(a) * (s.rr * 44 + 24);
     s.gg.setAttribute('transform', `translate(${x} ${y})`); set(ls[i], { x2: x, y2: y, opacity: .25 + .5 * (Math.sin(t * 2 + i) * .5 + .5) }); }); } };
 };
 
 K.domino = (g, o) => {
-  const it = o.items, n = it.length, gap = (W - 40) / n, th = 110, tw = 22, base = H - 70;
+  const it = o.items, n = it.length, gap = (W - 76) / n, th = 84, tw = 20, base = H - 84;
   S('line', { x1: 10, y1: base, x2: W - 10, y2: base, stroke: MU, 'stroke-width': 2 }, g);
-  const ds = it.map((s, i) => { const x = 20 + i * gap + gap / 2 - tw / 2, gg = S('g', {}, g);
+  const ds = it.map((s, i) => { const x = 12 + i * gap + gap / 2 - tw / 2, gg = S('g', {}, g);
     S('rect', { x, y: base - th, width: tw, height: th, rx: 4, fill: i === 0 ? C : A, 'fill-opacity': i === 0 ? 1 : .8 }, gg);
     T(g, x + tw / 2, base + 28, s, 11.5, Math.max(8, Math.round(gap / 6.4))); return { gg, x }; });
   if (o.stop != null) { const x = ds[o.stop].x - 12; S('rect', { x: x - 5, y: base - th - 10, width: 9, height: th + 10, rx: 3, fill: C }, g); T(g, x, base - th - 22, o.stopText || 'circuit breaker', 12, 20, { fill: C, 'font-weight': 700 }); }
@@ -367,7 +368,7 @@ K.signal = (g, o) => {
   spikes.forEach(([i, real]) => { for (let d = -3; d <= 3; d++) base[(i + d + N) % N] += (real ? .5 : .43) * Math.exp(-(d * d) / 3); });
   const ty = y0 - th * h;
   S('line', { x1: 10, y1: ty, x2: W - 10, y2: ty, stroke: C, 'stroke-width': 2, 'stroke-dasharray': '7 5' }, g);
-  T(g, W - 12, ty - 12, o.label || 'alert threshold', 12, 30, { 'text-anchor': 'end', fill: C, 'font-weight': 600 });
+  T(g, 12, H - 14, '- - ' + (o.label || 'alert threshold'), 12.5, 46, { 'text-anchor': 'start', fill: C, 'font-weight': 600 });
   const path = S('path', { fill: 'none', stroke: A, 'stroke-width': 2.6, 'stroke-linejoin': 'round' }, g);
   const marks = spikes.map(([, real]) => ({ c: S('circle', { r: 9, fill: 'none', stroke: real ? BAD : MU, 'stroke-width': 3 }, g), t: T(g, 0, 0, real ? (o.real || 'real') : (o.fake || 'false alarm'), 11.5, 14, { fill: real ? BAD : MU, 'font-weight': 700 }) }));
   const win = 110, dx = (W - 20) / win;
@@ -383,7 +384,7 @@ K.radar = (g, o) => {
   [.33, .66, 1].forEach(k => S('polygon', { points: ax.map((_, i) => pt(i, k).join(',')).join(' '), fill: 'none', stroke: MU, opacity: .5 }, g));
   ax.forEach((s, i) => { const p = pt(i, 1), q = pt(i, 1.22); S('line', { x1: cx, y1: cy, x2: p[0], y2: p[1], stroke: MU, opacity: .5 }, g); T(g, q[0], q[1], s, 12, 13, { 'font-weight': 600 }); });
   const poly = S('polygon', { fill: A, 'fill-opacity': .25, stroke: A, 'stroke-width': 3, 'stroke-linejoin': 'round' }, g);
-  const tt = T(g, 14, 16, '', 14, 30, { 'text-anchor': 'start', 'font-weight': 700, fill: A });
+  const tt = T(g, 12, 26, '', 13.5, 15, { 'text-anchor': 'start', 'font-weight': 700, fill: A });
   const P = pr.length * 2.4;
   return { P, still: .9, f(t) { const i = Math.floor(t / 2.4) % pr.length, j = (i + 1) % pr.length, k = ease(ph(t % 2.4, 1.5, 2.4));
     poly.setAttribute('points', ax.map((_, a) => pt(a, lerp(pr[i].v[a], pr[j].v[a], k)).join(',')).join(' ')); put(tt, k > .5 ? pr[j].t : pr[i].t); } };
@@ -420,12 +421,13 @@ K.chat = (g, o) => {
   if (o.title) T(g, W / 2, 14, o.title, 12.5, 60, { fill: MU });
   const need = ms.reduce((s, m) => s + wrap(m[1], 40).length * lh + 25, 0), gap = Math.max(5, Math.min(18, (H - y - 6 - need) / ms.length + 7));
   const bs = ms.map(([who, text, flag]) => { const n = wrap(text, 40).length, h = n * lh + 16, w = Math.min(290, Math.max(70, Math.max(...wrap(text, 40).map(l => [...l].reduce((n, c) => n + (c.charCodeAt(0) > 0x2E7F ? 2 : 1), 0))) * 6.6 + 24)), x = who ? W - 12 - w : 12, gg = S('g', {}, g);
+    if (who === 2) { T(gg, W / 2, y + h / 2, text, sz, 52, { fill: flag ? BAD : MU, 'font-weight': 600 }); y += h + gap; return { gg, who }; }
     S('rect', { x, y, width: w, height: h, rx: 12, fill: who ? TINT : CARD, stroke: flag ? BAD : who ? C : A, 'stroke-width': flag ? 3 : 1.8 }, gg);
     T(gg, x + w / 2, y + h / 2, text, sz, 40, flag ? { fill: BAD, 'font-weight': 600 } : {});
     const nm = (o.who || [])[who]; if (nm) T(gg, who ? x - 8 : x + w + 8, y + h / 2, nm, 11.5, 12, { 'text-anchor': who ? 'end' : 'start', fill: MU, 'font-weight': 600 });
     y += h + gap; return { gg, who }; });
   const P = ms.length * 1.2 + 2.8;
-  return { P, still: P - 1, f(t) { bs.forEach((b, i) => { const k = ease(ph(t, i * 1.2, i * 1.2 + .5)) * (1 - ph(t, P - .4, P)); b.gg.setAttribute('opacity', k); b.gg.setAttribute('transform', `translate(${(b.who ? 1 : -1) * (1 - k) * 26} 0)`); }); } };
+  return { P, still: P - 1, f(t) { bs.forEach((b, i) => { const k = ease(ph(t, i * 1.2, i * 1.2 + .5)) * (1 - ph(t, P - .4, P)); b.gg.setAttribute('opacity', k); b.gg.setAttribute('transform', b.who === 2 ? `translate(0 ${(1 - k) * 12})` : `translate(${(b.who ? 1 : -1) * (1 - k) * 26} 0)`); }); } };
 };
 
 /* nn: a small network lights up layer by layer; modes forward, ablate, steer, probe */
