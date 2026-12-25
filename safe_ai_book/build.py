@@ -19,7 +19,8 @@ def inline(s):
 def slug(n): return 's-' + n.replace('.', '-')
 
 def fig(line):
-    fid, title, cap = [x.strip() for x in line[5:].split('|', 2)]
+    fid, rest = line[5:].strip().split(None, 1)
+    title, _, cap = [x.strip() for x in rest.partition('|')]
     lab = re.sub('<[^>]+>|\\$', '', inline(cap)).replace('"', '&quot;')
     return (f'<figure class="fig" data-fig="{fid}" id="fig-{fid.replace(".", "-")}"><div class="fig-head"><span class="fig-no">Figure {fid}</span><span class="fig-title">{inline(title)}</span>'
             f'<span class="fig-btns"><button type="button" class="fig-again">restart</button><button type="button" class="fig-play" aria-pressed="false">pause</button></span></div>'

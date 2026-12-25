@@ -17,5 +17,5 @@ const run = () => { const ids = Object.keys(FIGS);
         const c = f.g.c.getImageData(0, 0, f.cv.width, f.cv.height).data; let ink = 0; for (let i = 3; i < c.length; i += 64) if (c[i] > 20) ink++; if (ink < 60) note('looks empty'); } catch (e) { note('ERROR ' + e.message + ' ' + (e.stack || '').split('\n')[1]); } } }
   g.innerHTML = ''; document.getElementById('out').textContent = `${ids.length} figures, ${out.length} notes\n` + out.join('\n'); };
 onerror = (m, s, l) => { document.getElementById('out').textContent += `\nSCRIPT ERROR ${m} line ${l}`; };
-Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(() => setTimeout(run, 60));
+const fam = getComputedStyle(document.body).getPropertyValue('--f-font').split(',')[0]; Promise.race([Promise.all([document.fonts.load('400 13px ' + fam), document.fonts.load('600 13px ' + fam)]), new Promise(r => setTimeout(r, 4000))]).then(() => setTimeout(run, 60));
 </script></body>
