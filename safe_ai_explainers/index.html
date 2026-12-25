@@ -98,6 +98,9 @@ figcaption button{flex:none;min-width:44px;min-height:44px;border-radius:50%;bor
 .v5 h3{font-family:Inter,sans-serif;font-weight:700}
 .v5 .fig{border:3px solid var(--c);border-radius:30px}
 @media(max-width:760px){article.sub .in{grid-template-columns:minmax(0,1fr)}.v2 .txt{grid-template-columns:minmax(0,1fr)}.v1 .in>figure,.v4 .in>figure{order:0}}
+.chk{font-size:14px;color:var(--mu);margin:14px 0 0!important}.chk a{color:var(--a);font-weight:600}
+.read{background:var(--bg2);padding-block:22px;border-bottom:1px solid var(--line)}.read .in{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 28px;font-size:14.5px;color:var(--mu)}.read b{color:var(--ink)}
+@media(max-width:760px){.read .in{grid-template-columns:minmax(0,1fr)}}
 .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .pager a{font-weight:700;text-decoration:none;padding:14px 18px;border:2px solid var(--line);border-radius:12px;min-height:44px}
 .pager a:hover{border-color:var(--p0)}
@@ -117,6 +120,7 @@ footer{color:var(--mu);font-size:14px;border-top:1px solid var(--line)}
 <script src="data/ch6.js"></script>
 <script src="data/ch7.js"></script>
 <script src="data/ch8.js"></script>
+<script src="data/sources.js"></script>
 <script src="engine.js"></script>
 <script>
 {
@@ -132,7 +136,7 @@ const THEME = {
   8: { f: 'DM Serif Display', deep: '#0f1a4a', c: [['#2337a8', '#8193ff'], ['#d9481c', '#ff8a65'], ['#0e8f8c', '#5fe0dd'], ['#3c3c3c', '#d0d0d0']] },
 };
 const PERM = [[0, 1, 2], [1, 2, 0], [2, 3, 0], [3, 0, 1], [0, 3, 2], [1, 0, 3], [2, 1, 3], [3, 2, 0]];
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '’' })[c]);
 const slug = id => id.replace(/\./g, '-');
 const app = document.getElementById('app'), nav = document.getElementById('nav'), root = document.documentElement.style;
 const count = ch => ch.sections.reduce((s, x) => s + x.subs.length, 0);
@@ -157,7 +161,7 @@ function contents() {
   book.map(c => { const th = THEME[c.n] || THEME[1];
     return `<section class="chap band" style="--k:light-dark(${th.c[0][0]},${th.c[0][1]})"><div class="in"><div><div class="num">Chapter ${c.n} · ${count(c)} subsections</div><h2><a href="#ch${c.n}">${esc(c.title)}</a></h2><p class="lead">${esc(c.q)}</p></div>
     <div class="toc">${c.sections.map(s => `<section><h4>${esc(s.id)} ${esc(s.t)}</h4><ol>${s.subs.map(u => `<li><a href="#ch${slug(u.id)}"><span>${esc(u.id)}</span><b>${esc(u.t)}</b></a></li>`).join('')}</ol></section>`).join('')}</div></div></section>`; }).join('');
-  Explainer.mount(app.querySelector('[data-hero]'), ['orbit', { center: 'Safe super-intelligence', sats: book.map(c => c.short) }]);
+  Explainer.mount(app.querySelector('[data-hero]'), ['orbit', { center: 'Safe super- intelligence', sats: book.map(c => c.short) }]);
 }
 
 function chapter(n, target) {
@@ -168,9 +172,10 @@ function chapter(n, target) {
     const head = `<header class="sechead band" id="s${slug(s.id)}" style="--sec:${['var(--deep)', `color-mix(in srgb,${th.c[si % 4][0]} 78%,#000)`][si % 2]}"><div class="in"><span class="n">${esc(s.id)}</span><h2>${esc(s.t)}</h2>${s.note ? `<p>${esc(s.note)}</p>` : ''}</div></header>`;
     const subs = s.subs.map(u => { const k = i++, p = PERM[k % 8], v = k % 6;
       return `<article class="sub band v${v}" id="ch${slug(u.id)}" style="--a:var(--p${p[0]});--b:var(--p${p[1]});--c:var(--p${p[2]})"><div class="in">
-      <div class="txt"><div class="hd"><div class="id">${esc(u.id)}</div><h3>${esc(u.t)}</h3></div><p>${esc(u.p)}</p>${u.k ? `<ul class="keys">${u.k.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>
+      <div class="txt"><div class="hd"><div class="id">${esc(u.id)}</div><h3>${esc(u.t)}</h3></div><p>${esc(u.p)}</p>${u.k ? `<ul class="keys">${u.k.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${u.src ? `<p class="chk">Checked 25 December 2026: ${u.src.map(([l, h]) => `<a href="${h}" target="_blank" rel="noopener">${esc(l)}</a>`).join(', ')}</p>` : ''}</div>
       <figure><div class="fig" data-k="${k}"></div><figcaption><button type="button" aria-label="Pause animation" data-p>II</button><span>${esc(u.cap || '')}</span></figcaption></figure></div></article>`; }).join('');
-    return head + subs; }).join('');
+    const rd = (window.SOURCES || {})[s.id];
+    return head + subs + (rd ? `<aside class="read band"><div class="in"><b>Read next for ${esc(s.id)}</b><span>${esc(rd)}</span></div></aside>` : ''); }).join('');
   const prev = book.find(x => x.n === n - 1), next = book.find(x => x.n === n + 1);
   app.innerHTML = `<section class="hero band"><div class="in"><div><div style="font-weight:700;color:#cfd4da">Chapter ${n} · ${count(c)} subsections</div><h1>${esc(c.title)}</h1><p class="q">${esc(c.q)}</p></div><figure><div class="fig" data-hero></div></figure></div></section>
   <nav class="secnav band" aria-label="Sections"><div class="in scroll">${c.sections.map(s => `<a href="#ch${slug(s.id)}">${esc(s.id)} ${esc(s.t)}</a>`).join('')}</div></nav>${secs}

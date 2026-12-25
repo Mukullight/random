@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Figure check</title>
+<style>body{margin:0;font:13px Inter,Arial,sans-serif;background:#fff;--ink:#15171a;--mu:#5f6670;--bad:#c1121f;--card:#fff;--a:#c81d25;--b:#1d3557;--c:#e07a1f;--tint:#f8dada}
+#g{display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:8px}#g>div{border:1px solid #ddd;padding:2px}svg{width:100%;display:block;font-family:Inter,Arial,sans-serif}pre{white-space:pre-wrap}</style></head><body><div id="g"></div><pre id="out"></pre>
+<script src="../data/ch1.js"></script><script src="../data/ch2.js"></script><script src="../data/ch3.js"></script><script src="../data/ch4.js"></script><script src="../data/ch5.js"></script><script src="../data/ch6.js"></script><script src="../data/ch7.js"></script><script src="../data/ch8.js"></script>
+<script src="../engine.js"></script>
+<script>
+/* Renders figures at rest and through their loop. Lists drawing errors, text outside
+   the picture and text overlapping other text. ?only=3.1.2,4.1.7 shows chosen figures;
+   ?t=2.5 draws them at that second; ?check=1 runs the check over everything. */
+const q = new URLSearchParams(location.search), g = document.getElementById('g'), out = [], errs = [];
+console.error = (...a) => errs.push(a.join(' '));
+const all = BOOK.flatMap(c => [{ id: 'hero' + c.n, a: c.hero }, ...c.sections.flatMap(s => s.subs)]);
+const only = q.get('only') && q.get('only').split(','), list = only ? all.filter(u => only.some(o => u.id === o || (o.endsWith('.') && u.id.startsWith(o)))) : q.get('kind') ? all.filter(u => u.a[0] === q.get('kind')) : all;
+if (q.get('n')) g.style.setProperty('--n', q.get('n'));
+for (const u of list) {
+  const d = document.createElement('div'); g.appendChild(d); d.innerHTML = `<b>${u.id} ${u.a[0]}</b>`;
+  let r; const e0 = errs.length; try { r = Explainer.mount(d, u.a); } catch (e) { errs.push(u.id + ' ' + e.message); }
+  if (errs.length > e0) out.push(`${u.id} ERROR ${errs.slice(e0).join('; ')}`);
+  if (!r) continue; r.paused = true;
+  if (q.get('t')) r.anim.f(+q.get('t') % r.anim.P);
+  if (!q.get('check')) continue;
+  const svg = d.querySelector('svg'), m = svg.getBoundingClientRect(), k = 440 / m.width, seen = new Set(), P = r.anim.P;
+  const times = [r.anim.still ?? P * .75]; for (let i = 0; i < 14; i++) times.push(P * i / 14);
+  times.forEach((t, ti) => {
+    try { r.anim.f(t); } catch (e) { const s = `${u.id} ${u.a[0]} THROWS at ${t.toFixed(1)}: ${e.message}`; if (!seen.has(s)) { seen.add(s); out.push(s); } return; }
+    if (/NaN|undefined/.test(svg.innerHTML) && !seen.has('nan')) { seen.add('nan'); out.push(`${u.id} ${u.a[0]} NaN or undefined in the drawing`); }
+    const op = e => { let o = 1; while (e && e !== svg) { const v = e.getAttribute('opacity'); if (v != null) o *= +v; e = e.parentNode; } return o; };
+    const ts = [...svg.querySelectorAll('text')].filter(e => e.textContent.trim() && op(e) > .5).map(e => { const b = e.getBoundingClientRect(); return { s: e.textContent, x: (b.left - m.left) * k, y: (b.top - m.top) * k, w: b.width * k, h: b.height * k }; });
+    for (const b of ts) if (u.a[0] !== 'stack' && (b.x < -2 || b.y < -3 || b.x + b.w > 442 || b.y + b.h > 283)) { const key = 'o' + b.s; if (!seen.has(key)) { seen.add(key); out.push(`${u.id} ${u.a[0]} OUTSIDE "${b.s}" ${[b.x, b.y, b.x + b.w, b.y + b.h].map(Math.round)}`); } }
+    if (ti === 0) for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) { const a = ts[i], b = ts[j], ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y); if (ox > 3 && oy > 4) out.push(`${u.id} ${u.a[0]} OVERLAP "${a.s}" / "${b.s}" ${Math.round(ox)}x${Math.round(oy)}`); }
+    if (ti === 0) [...svg.querySelectorAll('rect + text')].forEach(e => { const R = e.previousElementSibling.getBoundingClientRect(), b = e.getBoundingClientRect(); if (e.getAttribute('text-anchor') === 'middle' && b.width * k > 0 && R.height * k > 18 && R.width * k > 20 && Math.abs((R.left + R.right) - (b.left + b.right)) * k < 6 && (b.width > R.width + 1 || b.height > R.height + 3)) out.push(`${u.id} ${u.a[0]} SPILLS "${e.textContent}" text ${Math.round(b.width * k)}x${Math.round(b.height * k)} box ${Math.round(R.width * k)}x${Math.round(R.height * k)}`); });
+  });
+}
+if (q.get('check')) { g.remove(); document.getElementById('out').textContent = `${list.length} figures, ${out.length} notes\n` + out.join('\n'); }
+</script></body></html>

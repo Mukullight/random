@@ -20,7 +20,7 @@ function T(p, x, y, s, size = 14, max = 18, at = {}) {
   return e;
 }
 function put(e, s, x = e._x, y = e._y) {
-  s = String(s ?? '');
+  s = String(s ?? '').replace(/'/g, '’');
   if (e._s === s && e._x === x && e._y === y) return;
   e._s = s; e._x = x; e._y = y; e.setAttribute('x', x);
   const w = wrap(s, e._m), lines = w.length ? w : [''], lh = e._z * 1.18, y0 = y - (lines.length - 1) * lh / 2;
@@ -123,6 +123,10 @@ K.curve = (g, o, svg) => {
     const p = S('path', { d: 'M' + pts.map(q => q.map(v => v.toFixed(1)).join(' ')).join('L'), fill: 'none', stroke: s.c || cols[i], 'stroke-width': 3.2, 'stroke-linecap': 'round', pathLength: 1, 'stroke-dasharray': s.dash ? '0.02 0.015' : '1 1' }, g);
     const end = pts[80], lab = T(g, end[0] + 6, end[1], s.l || '', 12.5, 13, { 'text-anchor': 'start', fill: s.c || cols[i], 'font-weight': 600 });
     return { p, pts, lab, dash: s.dash }; });
+  const ord = ser.filter(s => s.lab._s).map(s => ({ s, y: s.lab._y, h: wrap(s.lab._s, 13).length * 14.8 + 3 })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ord.length; i++) ord[i].y = Math.max(ord[i].y, ord[i - 1].y + (ord[i].h + ord[i - 1].h) / 2);
+  if (ord.length) { const z = ord[ord.length - 1]; let lim = H - 16 - z.h / 2; for (let i = ord.length - 1; i >= 0; i--) { ord[i].y = Math.min(ord[i].y, lim); if (i) lim = ord[i].y - (ord[i].h + ord[i - 1].h) / 2; } }
+  ord.forEach(q => put(q.s.lab, q.s.lab._s, q.s.lab._x, q.y));
   const dot = S('circle', { r: 6.5, fill: C, stroke: CARD, 'stroke-width': 2 }, g);
   return { P: 6.5, still: 4, f(t) { const k = ease(ph(t, .2, 3.4)) * (1 - ph(t, 6, 6.5));
     ser.forEach(s => { if (!s.dash) s.p.setAttribute('stroke-dashoffset', 1 - k); else s.p.setAttribute('opacity', k); s.lab.setAttribute('opacity', ph(k, .9, 1)); });
@@ -370,7 +374,7 @@ K.signal = (g, o) => {
   return { P: N / 22, still: 2, f(t) { const off = t * 22;
     let d = ''; for (let j = 0; j <= win; j++) { const v = base[Math.floor(off + j) % N]; d += (j ? 'L' : 'M') + (10 + j * dx).toFixed(1) + ' ' + (y0 - clamp(v, 0, 1.1) * h).toFixed(1); }
     path.setAttribute('d', d);
-    spikes.forEach(([i], k) => { let j = ((i - off) % N + N) % N, vis = j <= win, x = 10 + j * dx, y = y0 - clamp(base[i], 0, 1.1) * h; set(marks[k].c, { cx: x, cy: y, opacity: vis && base[i] > th ? 1 : 0 }); put(marks[k].t, marks[k].t._s, x, Math.max(14, y - 22)); marks[k].t.setAttribute('opacity', vis && base[i] > th ? 1 : 0); }); } };
+    spikes.forEach(([i], k) => { let j = ((i - off) % N + N) % N, vis = j <= win, x = 10 + j * dx, y = y0 - clamp(base[i], 0, 1.1) * h; set(marks[k].c, { cx: x, cy: y, opacity: vis && base[i] > th ? 1 : 0 }); put(marks[k].t, marks[k].t._s, clamp(x, 44, W - 44), Math.max(20, y - 26)); marks[k].t.setAttribute('opacity', vis && base[i] > th ? 1 : 0); }); } };
 };
 
 K.radar = (g, o) => {
@@ -408,6 +412,118 @@ K.counter = (g, o) => {
   return { P: n * step + 1, still: n * step - .2, f(t) { const i = Math.min(Math.floor(t / step), n - 1), j = Math.max(i - 1, 0), k = ease(ph(t - i * step, 0, 1.2)), v = i === 0 ? seq[0][0] : lerp(seq[j][0], seq[i][0], k);
     put(big, (o.pre || '') + (o.d != null ? v.toFixed(o.d) : Math.round(v).toLocaleString()) + (o.suf || ''));
     put(sub, seq[i][1]); bar.setAttribute('width', (W - 120) * clamp(Math.abs(v) / mx)); } };
+};
+
+/* chat: a conversation appears message by message; a flagged message is marked as the problem */
+K.chat = (g, o) => {
+  const ms = o.msgs, sz = 12.5, lh = 15; let y = o.title ? 34 : 10;
+  if (o.title) T(g, W / 2, 14, o.title, 12.5, 60, { fill: MU });
+  const need = ms.reduce((s, m) => s + wrap(m[1], 40).length * lh + 25, 0), gap = Math.max(5, Math.min(18, (H - y - 6 - need) / ms.length + 7));
+  const bs = ms.map(([who, text, flag]) => { const n = wrap(text, 40).length, h = n * lh + 16, w = Math.min(290, Math.max(70, Math.max(...wrap(text, 40).map(l => [...l].reduce((n, c) => n + (c.charCodeAt(0) > 0x2E7F ? 2 : 1), 0))) * 6.6 + 24)), x = who ? W - 12 - w : 12, gg = S('g', {}, g);
+    S('rect', { x, y, width: w, height: h, rx: 12, fill: who ? TINT : CARD, stroke: flag ? BAD : who ? C : A, 'stroke-width': flag ? 3 : 1.8 }, gg);
+    T(gg, x + w / 2, y + h / 2, text, sz, 40, flag ? { fill: BAD, 'font-weight': 600 } : {});
+    const nm = (o.who || [])[who]; if (nm) T(gg, who ? x - 8 : x + w + 8, y + h / 2, nm, 11.5, 12, { 'text-anchor': who ? 'end' : 'start', fill: MU, 'font-weight': 600 });
+    y += h + gap; return { gg, who }; });
+  const P = ms.length * 1.2 + 2.8;
+  return { P, still: P - 1, f(t) { bs.forEach((b, i) => { const k = ease(ph(t, i * 1.2, i * 1.2 + .5)) * (1 - ph(t, P - .4, P)); b.gg.setAttribute('opacity', k); b.gg.setAttribute('transform', `translate(${(b.who ? 1 : -1) * (1 - k) * 26} 0)`); }); } };
+};
+
+/* nn: a small network lights up layer by layer; modes forward, ablate, steer, probe */
+K.nn = (g, o) => {
+  const L = o.layers || [4, 5, 5, 3], n = L.length, mode = o.mode || 'forward', x0 = o.in ? 104 : 40, x1 = W - (o.out ? 112 : 40), yT = 34, yB = H - 34;
+  const hot = o.hot || L.map((c, i) => i % 2 ? [0, 2].filter(v => v < c) : [1]), alt = o.alt || hot;
+  const pos = L.map((c, i) => Array.from({ length: c }, (_, j) => [lerp(x0, x1, i / (n - 1)), lerp(yT, yB, (j + .5) / c)]));
+  const E = []; for (let i = 0; i < n - 1; i++) pos[i].forEach((a, p) => pos[i + 1].forEach((b, q) => E.push({ e: S('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: MU, 'stroke-width': 1, opacity: .28 }, g), i, p, q })));
+  const N = pos.map(l => l.map(p => S('circle', { cx: p[0], cy: p[1], r: 11, fill: CARD, stroke: A, 'stroke-width': 2 }, g)));
+  const outs = (o.out || []).map((s, j) => pos[n - 1][j] && T(g, x1 + 18, pos[n - 1][j][1], s, 12, 14, { 'text-anchor': 'start', 'font-weight': 600 }));
+  (o.in || []).forEach((s, j) => pos[0][j] && T(g, x0 - 18, pos[0][j][1], s, 12, 13, { 'text-anchor': 'end' }));
+  const at = o.at || [1, hot[1][0]], m = pos[at[0]][at[1]];
+  const mark = S('g', { opacity: 0 }, g);
+  if (mode === 'ablate') S('path', { d: `M${m[0] - 13} ${m[1] - 13}L${m[0] + 13} ${m[1] + 13}M${m[0] + 13} ${m[1] - 13}L${m[0] - 13} ${m[1] + 13}`, stroke: BAD, 'stroke-width': 4.5, 'stroke-linecap': 'round' }, mark);
+  if (mode === 'steer') S('path', { d: `M${m[0]} 6L${m[0]} ${m[1] - 15}M${m[0] - 7} ${m[1] - 24}L${m[0]} ${m[1] - 14}L${m[0] + 7} ${m[1] - 24}`, stroke: C, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, mark);
+  if (mode === 'probe') S('circle', { cx: m[0], cy: m[1], r: 19, fill: 'none', stroke: C, 'stroke-width': 4 }, mark);
+  const note = T(g, W / 2, H - 12, '', 13, 60, { 'font-weight': 700, fill: A });
+  const two = mode === 'ablate' || mode === 'steer', half = n * .7 + 1.8, P = two ? half * 2 : half + (mode === 'probe' ? 1.6 : .6);
+  return { P, still: P - .7, f(t) { const second = two && t >= half, u = second ? t - half : t, path = second ? alt : hot;
+    const on = (i, j) => path[i].includes(j) && u > i * .7 + .1;
+    N.forEach((l, i) => l.forEach((c, j) => { const dead = mode === 'ablate' && second && i === at[0] && j === at[1]; set(c, { fill: dead ? CARD : on(i, j) ? (second ? C : A) : CARD, r: on(i, j) && !dead ? 12.5 : 11 }); }));
+    E.forEach(({ e, i, p, q }) => { const h = on(i, p) && path[i + 1].includes(q); set(e, { stroke: h ? (second ? C : A) : MU, 'stroke-width': h ? 3 : 1, opacity: h ? .95 : .28 }); });
+    outs.forEach((s, j) => s && s.setAttribute('opacity', on(n - 1, j) ? 1 : .35));
+    mark.setAttribute('opacity', mode === 'probe' ? ph(t, at[0] * .7 + .5, at[0] * .7 + 1) : second ? 1 : 0);
+    put(note, second ? (o.note2 || '') : mode === 'probe' && t < at[0] * .7 + .8 ? '' : (o.note || '')); } };
+};
+
+/* pixels: an image, a change to it and the label a classifier gives; modes attack, saliency */
+K.pixels = (g, o) => {
+  const M = ['............', '.##......##.', '.###....###.', '.##########.', '.##########.', '.##.####.##.', '.##########.', '.####..####.', '.###.##.###.', '..########..', '...######...', '............'];
+  const q = 18, x0 = 16, y0 = 32, r = rng(o.seed || 4), sal = o.mode === 'saliency', cs = [];
+  M.forEach((row, i) => [...row].forEach((ch, j) => { const e = S('rect', { x: x0 + j * q, y: y0 + i * q, width: q - 1, height: q - 1, fill: ch === '#' ? A : TINT }, g), key = (i < 3 && ch === '#') || (i >= 5 && i <= 8 && j > 2 && j < 9);
+    cs.push({ v: S('rect', { x: x0 + j * q, y: y0 + i * q, width: q - 1, height: q - 1, fill: sal ? C : r() > .5 ? C : B, opacity: 0 }, g), k: sal ? (key ? .55 + .45 * r() : .08 * r()) : r() * .34 }); }));
+  T(g, x0 + 6 * q, 16, o.top || 'input image', 12.5, 34, { fill: MU });
+  const X = 342, l1 = T(g, X, 82, 'the model says', 12.5, 24, { fill: MU }), big = T(g, X, 116, '', 21, 14, { 'font-weight': 800, fill: A }), sub = T(g, X, 148, '', 14, 22), note = T(g, X, 210, '', 12.5, 24, { fill: MU });
+  return { P: 7, still: 5, f(t) { const k = ease(ph(t, 1.6, 3)) * (1 - ease(ph(t, 6.3, 7))); cs.forEach(c => c.v.setAttribute('opacity', k * c.k));
+    const f = k > .6 && !sal; put(big, f ? o.after[0] : o.before[0]); big.setAttribute('fill', f ? BAD : A); put(sub, f ? o.after[1] : o.before[1]); put(note, k > .3 ? (o.note || '') : (o.note0 || '')); } };
+};
+
+/* vectors: more features than dimensions, packed as directions in a plane */
+K.vectors = (g, o) => {
+  const F2 = o.features, n = F2.length, cx = W / 2 - (o.side ? 70 : 0), cy = H / 2 + 4, R = 88;
+  S('line', { x1: cx - 112, y1: cy, x2: cx + 112, y2: cy, stroke: MU, 'stroke-dasharray': '3 5' }, g); S('line', { x1: cx, y1: cy - 112, x2: cx, y2: cy + 112, stroke: MU, 'stroke-dasharray': '3 5' }, g);
+  const vs = F2.map((s, i) => ({ l: S('line', { x1: cx, y1: cy, stroke: [A, C, B][i % 3], 'stroke-width': 4.5, 'stroke-linecap': 'round' }, g), c: S('circle', { r: 7, fill: [A, C, B][i % 3] }, g), t: T(g, 0, 0, s, 12.5, 12, { 'font-weight': 700 }) }));
+  const cap = T(g, o.side ? W - 78 : W / 2, o.side ? cy : H - 8, '', 13, o.side ? 20 : 60, { fill: MU, 'font-weight': 600 });
+  const P = 8; return { P, still: 6, f(t) { const k = ease(ph(t, 2.2, 4)) * (1 - ease(ph(t, 7.2, 8)));
+    vs.forEach((v, i) => { const a0 = i < 2 ? -Math.PI / 2 + i * Math.PI / 2 : -Math.PI / 4, a1 = -Math.PI / 2 + i / n * TAU, a = lerp(a0, a1, k), len = R * (i < 2 ? 1 : k), hot = k > .95 && Math.floor(t * 1.6) % n === i;
+      const x = cx + Math.cos(a) * len, y = cy + Math.sin(a) * len; set(v.l, { x2: x, y2: y, 'stroke-width': hot ? 7.5 : 4.5, opacity: i < 2 ? 1 : k }); set(v.c, { cx: x, cy: y, r: hot ? 10 : 7, opacity: i < 2 ? 1 : k });
+      put(v.t, v.t._s, cx + Math.cos(a) * (len + 34), cy + Math.sin(a) * (len + 20)); v.t.setAttribute('opacity', i < 2 ? 1 : k); });
+    put(cap, k > .5 ? (o.after || '') : (o.before || '')); } };
+};
+
+/* pulse: a signal crosses a gap and returns while a counter runs */
+K.pulse = (g, o) => {
+  const y = 136, xa = 66, xb = W - 66;
+  S('line', { x1: xa, y1: y, x2: xb, y2: y, stroke: MU, 'stroke-dasharray': '3 7' }, g);
+  [[xa, o.l, A], [xb, o.r, B]].forEach(([x, s, c]) => { S('circle', { cx: x, cy: y, r: 34, fill: TINT, stroke: c, 'stroke-width': 3 }, g); T(g, x, y, s, 13, 9, { 'font-weight': 700 }); });
+  const wv = [0, 1, 2].map(i => S('circle', { cy: y, r: 9 + i * 7, fill: i ? 'none' : C, stroke: C, 'stroke-width': 2.5, opacity: 1 - i * .33 }, g));
+  const big = T(g, W / 2, 48, '', 30, 26, { 'font-weight': 800, fill: A }), sub = T(g, W / 2, 224, '', 13.5, 54), P = 8;
+  return { P, still: 3.2, f(t) { const k = clamp(t / 6.6), go = k < .5, u = go ? k * 2 : 2 - k * 2; wv.forEach(w => set(w, { cx: lerp(xa + 40, xb - 40, u) }));
+    put(big, `${(k * o.time).toFixed(o.d ?? 0)} ${o.unit}`); put(sub, k >= 1 ? (o.done || '') : go ? (o.out || '') : (o.back || '')); } };
+};
+
+/* share: a ring split into parts that change from one state to another */
+K.share = (g, o) => {
+  const cx = 128, cy = H / 2 + 8, R = 82, n = o.parts.length, cols = [A, C, B, MU, INK], s0 = o.parts.reduce((s, p) => s + p[1], 0), s1 = o.parts.reduce((s, p) => s + p[2], 0), len = TAU * R;
+  const tt = T(g, W / 2, 14, '', 13.5, 56, { 'font-weight': 700, fill: A });
+  const ps = o.parts.map((p, i) => { const y = cy + (i - (n - 1) / 2) * Math.min(42, 200 / n); S('rect', { x: 248, y: y - 8, width: 16, height: 16, rx: 4, fill: cols[i] }, g); T(g, 272, y, p[0], 12.5, 17, { 'text-anchor': 'start' });
+    return { e: S('circle', { cx, cy, r: R, fill: 'none', stroke: cols[i], 'stroke-width': 42, transform: `rotate(-90 ${cx} ${cy})` }, g), v: T(g, W - 8, y, '', 13.5, 8, { 'text-anchor': 'end', 'font-weight': 700 }), a: p[1] / s0, b: p[2] / s1 }; });
+  return { P: 7, still: 5, f(t) { const k = ease(ph(t, 1.8, 3.6)) * (1 - ease(ph(t, 6.2, 7))); let c = 0;
+    ps.forEach(p => { const v = lerp(p.a, p.b, k); set(p.e, { 'stroke-dasharray': `${Math.max(0, v * len - 2.5)} ${len}`, 'stroke-dashoffset': -c * len }); put(p.v, Math.round(v * 100) + '%'); c += v; }); put(tt, k > .5 ? o.to : o.from); } };
+};
+
+/* runs: many attempts at a long task; each step can fail, so few reach the end */
+K.runs = (g, o) => {
+  const n = o.n || 10, steps = o.steps || 100, p = o.p ?? .99, r = rng(o.seed || 2), x0 = 62, x1 = W - 16, top = 26, rh = (H - 76) / n;
+  const rs = Array.from({ length: n }, (_, i) => { let s = 0; while (s < steps && r() < p) s++; const y = top + (i + .5) * rh; T(g, x0 - 8, y, (o.row || 'Run') + ' ' + (i + 1), 11, 12, { 'text-anchor': 'end', fill: MU });
+    S('rect', { x: x0, y: y - rh * .3, width: x1 - x0, height: rh * .6, rx: 3, fill: TINT }, g); return { b: S('rect', { x: x0, y: y - rh * .3, width: 0, height: rh * .6, rx: 3, fill: A }, g), x: T(g, 0, y, '×', 17, 2, { fill: BAD, 'font-weight': 800 }), s, y }; });
+  T(g, x0, 12, 'step 1', 11.5, 12, { 'text-anchor': 'start', fill: MU }); T(g, x1, 12, `step ${steps}`, 11.5, 12, { 'text-anchor': 'end', fill: MU });
+  const sum = T(g, W / 2, H - 32, '', 16, 60, { 'font-weight': 800, fill: A }); T(g, W / 2, H - 10, o.label || '', 12.5, 64, { fill: MU });
+  return { P: 7.5, still: 6.5, f(t) { const at = ph(t, .2, 5) * steps; let ok = 0; rs.forEach(q => { const v = Math.min(at, q.s), dead = q.s < steps && at > q.s; set(q.b, { width: v / steps * (x1 - x0), fill: dead ? MU : A }); put(q.x, '×', x0 + v / steps * (x1 - x0) + 7, q.y); q.x.setAttribute('opacity', dead ? 1 : 0); if (!dead) ok++; });
+    put(sum, `${ok} of ${n} ${at >= steps ? 'finished without an error' : 'still going'}`); } };
+};
+
+/* scatter: points and a fitted line or boundary; modes fit, boundary, margin, shift */
+K.scatter = (g, o, svg) => {
+  const mode = o.mode || 'boundary', r = rng(o.seed || 6), x0 = 44, y0 = H - 36, w = W - 64, h = H - 62, mk = arrowHead(svg), n = o.n || 34, X = v => x0 + v * w, Y = v => y0 - v * h;
+  S('line', { x1: x0, y1: y0, x2: x0 + w + 8, y2: y0, stroke: MU, 'stroke-width': 1.5, 'marker-end': mk }, g); S('line', { x1: x0, y1: y0, x2: x0, y2: y0 - h - 8, stroke: MU, 'stroke-width': 1.5, 'marker-end': mk }, g);
+  T(g, x0 + w / 2, H - 14, o.x || '', 12.5, 40, { fill: MU }); T(g, 16, y0 - h / 2, o.y || '', 12.5, 30, { fill: MU, transform: `rotate(-90 16 ${y0 - h / 2})` });
+  const ps = Array.from({ length: n }, (_, i) => { const c = i % 2, a = r(), b = r(); let x, y; if (mode === 'fit') { x = .05 + .9 * a; y = .12 + .7 * x + (b - .5) * .22; } else { x = (c ? .58 : .06) + a * .34; y = (c ? .5 : .08) + b * .4; }
+    return { e: S('circle', { r: 5.5, fill: mode === 'fit' ? A : c ? C : A }, g), x, y, c }; });
+  const band = mode === 'margin' ? S('polygon', { fill: C, 'fill-opacity': .16 }, g) : null, ln = S('line', { stroke: INK, 'stroke-width': 3.4, 'stroke-linecap': 'round' }, g), lab = T(g, x0 + 10, 12, '', 13, 56, { 'text-anchor': 'start', 'font-weight': 700, fill: A });
+  return { P: 7, still: 4.6, f(t) { const k = ease(ph(t, .5, 3)) * (1 - ease(ph(t, 6.3, 7))), s = mode === 'shift' ? ease(ph(t, 3.2, 4.4)) * (1 - ease(ph(t, 6.3, 7))) : 0; let L;
+    if (mode === 'fit') L = [0, lerp(.5, .12, k), 1, lerp(.5, .82, k)]; else if (mode === 'margin') L = [lerp(.05, .31, k), lerp(.35, .96, k), lerp(.95, .75, k), lerp(.6, .02, k)]; else L = [lerp(.05, .28, k), lerp(.35, .96, k), lerp(.95, .72, k), lerp(.6, .02, k)];
+    set(ln, { x1: X(L[0]), y1: Y(L[1]), x2: X(L[2]), y2: Y(L[3]) });
+    if (band) { const d = .13 * k; band.setAttribute('points', [[L[0] - d, L[1]], [L[2] - d, L[3]], [L[2] + d, L[3]], [L[0] + d, L[1]]].map(([a, b]) => X(a) + ',' + Y(b)).join(' ')); }
+    let bad = 0; ps.forEach(p => { const x = p.x + s * (p.c ? -.26 : .2), y = p.y + s * (p.c ? -.16 : .1), side = (x - L[0]) / (L[2] - L[0]) , yl = L[1] + side * (L[3] - L[1]), right = y > yl, wrong = mode !== 'fit' && k > .97 && right !== !!p.c; if (wrong) bad++; set(p.e, { cx: X(x), cy: Y(y), stroke: wrong ? BAD : 'none', 'stroke-width': 3 }); });
+    put(lab, s > .5 ? `${o.after || 'After the shift'}: ${bad} wrong` : k > .97 ? (o.label || '') : (o.start || 'fitting…')); } };
 };
 
 /* ------------------------------------------------------------------ runtime */
