@@ -74,7 +74,7 @@ PICS = {
     "games": ("Children’s Games", "Pieter Bruegel the Elder", "1560", "Kunsthistorisches Museum, Vienna", COMMONS + "Pieter_Bruegel_the_Elder_-_Children%E2%80%99s_Games_-_Google_Art_Project.jpg", "games", "The pebble sorters, and later the fleshlings."),
     "kratzer": ("Nikolaus Kratzer", "Hans Holbein the Younger", "1528", "Musée du Louvre, Paris", COMMONS + "Portrait_of_Nicholas_Kratzer_(1528)_Hans_Holbein_d._J._(Louvre_Museum).jpg", "kratzer2", "The one asking about the calculation. He was astronomer to Henry VIII."),
     "sodom": ("Landscape with the Destruction of Sodom and Gomorrah", "Joachim Patinir", "about 1520", "Museum Boijmans Van Beuningen, Rotterdam", COMMONS + "Joachim_Patinir_-_Landscape_with_the_Destruction_of_Sodom_and_Gomorrah_-_Google_Art_Project.jpg", "sodom", "The atmosphere, igniting."),
-    "adam": ("The Creation of Adam", "Michelangelo", "about 1511", "Sistine Chapel, Vatican", COMMONS + "Michelangelo_-_Creation_of_Adam_(cropped).jpg", "adam", "The creator and the constructed agent. The hand pointing at what I think is from here too, turned around."),
+    "adam": ("The Creation of Adam", "Michelangelo", "about 1511", "Sistine Chapel, Vatican", COMMONS + "Michelangelo_-_Creation_of_Adam_(cropped).jpg", "adam", "The creator and the constructed agent. The hand pointing at what I think is from here too, turned around, and so is the picture you see when the link is shared."),
     "melencolia": ("Melencolia I", "Albrecht Dürer", "1514", "The Metropolitan Museum of Art, New York", COMMONS + "Melencolia_I_MET_DP815743.jpg", "melencolia", "Theses 2 and 4."),
     "hare": ("Hare", "Albrecht Dürer", "1502", "Albertina, Vienna", COMMONS + "Albrecht_D%C3%BCrer_-_Hare,_1502_-_Google_Art_Project.jpg", "hare", "Theses 3 and 5."),
     "vesalius": ("De humani corporis fabrica, page 164", "Andreas Vesalius", "1543", "Printed in Basel by Johannes Oporinus", COMMONS + "Vesalius_Fabrica_p164.jpg", "vesalius", "The AI looking at its own weights."),
@@ -160,8 +160,13 @@ def shell(title, desc, body, cls="", page="", script=True, colour="#2346a8"):
 <meta property="og:title" content="{e(full)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="article">
-<meta property="og:url" content="{URL}{page}">
-<meta property="og:image" content="{URL}img/card.jpg">
+<meta property="og:site_name" content="{name}">
+<meta property="og:url" content="{URL}{'' if page == 'index.html' else page}">
+<meta name="image" property="og:image" content="{URL}img/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Michelangelo’s two hands reaching for each other with a giant yellow paper clip in between. It says: Super smart. Only wants paper clips.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">

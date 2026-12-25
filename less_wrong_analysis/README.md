@@ -16,4 +16,6 @@ Edit the text in `src/pages`, then run `python3 src/build.py`. It writes all the
 
 `style.css` and `figures.css` hold the look and where the moving parts sit. `stage.js` moves the figures and runs the pebble heap. Everything can be read without it.
 
+`img/share.jpg` is the picture people see when the link is posted somewhere. It is a screenshot of `src/share/share.html` at 1200 by 630.
+
 The pictures are in the public domain. The fonts (IM Fell Double Pica, EB Garamond) are under the SIL Open Font License.
