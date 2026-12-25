@@ -33,3 +33,11 @@ body.ch1.light-mode,[data-theme=light] .ch1{--f-bg:#fdf4dc;--f-panel:#f3e6c1;--f
 /* these two parts sit between plain paragraphs of section III, so they take the same type */
 .ch1 #related .prose>p,.ch1 #limits .prose>p{color:inherit;font-size:inherit}
 .ch1 #related .prose>p strong,.ch1 #limits .prose>p strong{color:inherit}
+/* the appendix links were dark blue on black */
+.ch1:not(.light-mode) .preview-link,.ch1:not(.light-mode) .preview-link:hover{color:#5ddf76;border-bottom-color:#5ddf76}
+.ch1 .toc-list .toc-sub a.active{color:var(--accent)}
+.ch1 .ch1-list{color:var(--ink2);margin:0 0 1.4rem;padding-left:1.6rem;font-size:1.1rem}.ch1 .ch1-list li{margin:.35rem 0}
+.ch1 .ch1-note{font-family:var(--f-font);font-size:.82rem;color:var(--f-mute)}
+/* long formulas and links scroll or wrap inside their own box, so a phone page never moves sideways */
+.ch1 .step-body{min-width:0;overflow-x:auto;overflow-y:hidden}
+.ch1 .footnotes a{overflow-wrap:anywhere}
