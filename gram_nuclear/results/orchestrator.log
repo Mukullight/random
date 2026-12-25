@@ -12,3 +12,5 @@
 2026-12-25 09:22:41 data: submitted run 162546202831972
 2026-12-25 09:30:47 data: RUNNING 
 2026-12-25 09:30:48 probe: submitted run 448663971179402
+2026-12-25 09:34:04 probe: RUNNING 
+2026-12-25 09:36:08 probe: complete ['throughput after 20 steps: 51337 tok/s; projected train time 0.01 h', 'peak GPU memory 7.89 GB', 'throughput after 20 steps: 7204 tok/s; projected train time 0.04 h', 'peak GPU memory 9.29 GB']

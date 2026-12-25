@@ -10,10 +10,18 @@
    "remote": "RUNNING"
   },
   "probe": {
-   "status": "running",
+   "status": "complete",
    "attempts": 0,
    "run_id": 448663971179402,
-   "submitted_at": "2026-12-25 09:30:48"
+   "submitted_at": "2026-12-25 09:30:48",
+   "remote": "TERMINATED SUCCESS",
+   "finished_at": "2026-12-25 09:36:00",
+   "speed": [
+    "throughput after 20 steps: 51337 tok/s; projected train time 0.01 h",
+    "peak GPU memory 7.89 GB",
+    "throughput after 20 steps: 7204 tok/s; projected train time 0.04 h",
+    "peak GPU memory 9.29 GB"
+   ]
   },
   "gram": {
    "status": "pending"
@@ -28,5 +36,5 @@
    "status": "pending"
   }
  },
- "updated": "2026-12-25 09:30:48"
+ "updated": "2026-12-25 09:36:08"
 }
