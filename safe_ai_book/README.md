@@ -20,6 +20,7 @@ Pages load fonts and MathJax from public CDNs, so formulas and typefaces need a 
 
 - `src/chN.md` holds the text, `figs/chN.js` the figures, `src/chapters.json` the titles and file names.
 - `python3 build.py N` writes the page for chapter N. Without a number it builds all of them.
+- `assets/hold.js` keeps a linked section in place while formulas and figures above it take their final height; every page loads it.
 - `assets/fig.js` runs the figures. Each one computes its model or plots its data live; numbers that are only illustrative say so in the caption.
 - `src/facts.md` lists dated facts and where they were found.
 
