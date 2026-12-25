@@ -14,6 +14,8 @@ for head, body in re.findall(r'(?m)^@@ (.+)\n((?:(?!^@@ ).*\n?)*)', Path(sys.arg
         i = t.index('\n# References'); top, ref = t[:i], t[i:].rstrip('\n').split('\n')
         new = [l for l in body.split('\n') if l.strip()]
         cit = [l for l in new if l.startswith('[^') and l.split(']:')[0] not in {r.split(']:')[0] for r in ref}]
+        urls = {u for l in cit for u in re.findall(r'\((https?://[^)]+)\)', l)}
+        ref = [l for l in ref if not (l.startswith('- ') and len(re.findall(r'\]\(http', l)) == 1 and urls & set(re.findall(r'\((https?://[^)]+)\)', l)))]
         at = max([j for j, l in enumerate(ref) if l.startswith('[^')] or [1]) + 1
         ref[at:at] = cit; ref += [l for l in new if l.startswith('- ') and l not in ref]
         docs[sec] = top + '\n'.join(ref) + '\n'; continue
