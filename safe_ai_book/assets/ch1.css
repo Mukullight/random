@@ -41,3 +41,4 @@ body.ch1.light-mode,[data-theme=light] .ch1{--f-bg:#fdf4dc;--f-panel:#f3e6c1;--f
 /* long formulas and links scroll or wrap inside their own box, so a phone page never moves sideways */
 .ch1 .step-body{min-width:0;overflow-x:auto;overflow-y:hidden}
 .ch1 .footnotes a{overflow-wrap:anywhere}
+@media(min-width:1024px){.ch1 .toc-sidebar .toc-list a{padding-right:.9rem}}
