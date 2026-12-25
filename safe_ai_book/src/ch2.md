@@ -188,7 +188,7 @@ of people are immune. For smallpox, with $R_0$ around 5, that is about 80 per ce
 
 The Montreal Protocol of 1987 phased out the chemicals that were destroying the ozone layer. It worked because substitutes existed, because the rules could be tightened as evidence came in, and because countries outside the treaty lost trade. Every member state of the United Nations has joined it. Aviation became safer in part because pilots can report their own mistakes confidentially. The American reporting system, run by NASA since 1976, receives them by the thousand every month.
 
-The three share a list worth copying: clear evidence, a workable alternative, monitoring that finds trouble early, and an institution with authority to act on what it finds. Section 6 asks which of these AI has. For now, the answer is parts of the first.
+The three share a list worth copying: clear evidence, a workable alternative, monitoring that finds trouble early, and an institution with authority to act on what it finds. Chapter 6 asks which of these AI has. For now, the answer is parts of the first.
 
 !fig 2.2.8 Rings around a fire | An outbreak on a network of 130 people. Do nothing, vaccinate a random share beforehand, or watch for cases and vaccinate their contacts. Compare how many are infected and how many doses each strategy uses.
 
