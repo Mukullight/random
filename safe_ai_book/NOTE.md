@@ -7,7 +7,7 @@
 - Long sections: 1.6, 3.3, 4.1, 4.3, 5.1, 5.3, 5.4, 5.5, 5.6, 6.1, 5.2, 5.7, 1.4, 1.5, 1.7, 2.1 to 2.5, and all of chapters 3, 4, 5, 6 and 7 (5,200 words or more each).
 
 **Still short, in this order** (strike off when done)
-8.1 to 8.5
+8.4 | 8.5
 
 **How to write one section**
 1. Read `src/N.M.md`. Keep its headings, numbers, good text and every `!fig` line.
