@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds the pages: src/chN-intro.md opens a chapter, src/N.M.md is one section. Run: python3 build.py [5 | 5.4 ...]"""
 import re, html, json, sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / 'tools')); import split1
 R = pathlib.Path(__file__).parent
 CH = json.loads((R / 'src/chapters.json').read_text())
 
@@ -166,7 +167,7 @@ def section_page(c, sec, secs, prev, nxt):
         toc += f'<li><a href="#{slug(u["id"])}"><span class="toc-no">{u["id"]}</span> {inline(u["t"])}</a>' + ('<ol>' + ''.join(f'<li><a href="#{i}">{re.sub("<[^>]+>", "", t)}</a></li>' for i, t in hs) + '</ol>' if hs else '') + '</li>'
         parts += f'\n<article class="sub" id="{slug(u["id"])}"><h3><span class="sub-no">{u["id"]}</span> {inline(u["t"])}</h3>\n{b}</article>'
     refs = references(sec['refs']); w = count(lead + parts); nf = parts.count('data-fig='); mins = max(1, round(w / 230))
-    sibs = ''.join(f'<li><a href="{file_of(x["id"])}"{" aria-current=page" if x["id"] == sec["id"] else ""}>{x["id"]} {inline(x["t"])}</a></li>' for x in secs)
+    sibs = ''.join(f'<li><a href="{file_of(x["id"])}"{" aria-current=page" if x["id"] == sec["id"] else ""}>{x["id"]} {inline(x["t"])}</a></li>' for x in ([dict(id=n, t=y) for n, y, _, _ in split1.OWN] if c['n'] == 1 else []) + secs)
     nav = lambda x, d: f'<a class="pg {d}" href="{x[0]}"><small>{"Previous" if d == "prev" else "Next"} section</small>{x[1]}</a>' if x else '<span></span>'
     t = plain(inline(sec['t'])); first = plain(blocks(sec['lead'])).split('\n')[0]
     head = f'''<header class="sec-hero"><div class="sec-hero-in"><p class="crumb"><a href="{c["file"]}">Chapter {c["n"]}: {c["title"]}</a></p>
@@ -209,13 +210,13 @@ def chapter_page(c, secs, stats):
     return shell(c, f'{c["n"]}. {c["title"]}', c['sub'], f'Chapter {c["n"]} of the book Building Safe Superintelligence: {c["title"]}. {c["sub"]} Opens {len(secs)} in-depth sections with {tf} live simulations, equations and references.', bar, head, body, [f'figs/ch{c["n"]}.js'], go), tw, tf
 
 def first_chapter(secs, stats):
-    p = R / CH[0]['file']; h = p.read_text()
+    p = R / 'src/ch1-page.html'; h = p.read_text()   # the author's page; tools/split1.py makes the pages from it
     for s in secs:
         w, nf = stats[s['id']]; f = file_of(s['id'])
         new = ''.join(f'<li><a href="{f}#{slug(u["id"])}"><span>{u["id"]}</span> {inline(u["t"])}</a></li>' for u in s['subs'])
         new = f'<ol class="ch1-parts">{new}</ol>\n<p class="ch1-go"><a href="{f}">Read section {s["id"]}</a> <span>{len(s["subs"])} parts · {nf} figures · {round(w / 230)} min</span></p>'
         h = re.sub(rf'(<!-- parts {re.escape(s["id"])} -->).*?(<!-- /parts)', lambda m: m[1] + new + m[2], h, flags=re.S)
-    p.write_text(h)
+    p.write_text(h); split1.split(stats, secs)
 
 if __name__ == '__main__':
     # python3 build.py      -> every page
@@ -224,11 +225,13 @@ if __name__ == '__main__':
     want = sys.argv[1:] or [str(c['n']) for c in CH]
     ALL = {c['n']: load(c['n']) for c in CH}
     for a in re.findall(r'id="s-(1-\d(?:-\d+)?)"', (R / CH[0]['file']).read_text()): KNOWN[a.replace('-', '.')] = CH[0]['file'] + '#s-' + a
+    for n, x, _, _ in split1.OWN: KNOWN[n] = file_of(n)
     for ss in ALL.values():
         for s in ss:
             KNOWN[s['id']] = file_of(s['id'])
             for u in s['subs']: KNOWN[u['id']] = file_of(s['id']) + '#' + slug(u['id'])
     flat = [(file_of(s['id']), f'{s["id"]} {inline(s["t"])}', s['id']) for c in CH for s in ALL[c['n']]]
+    flat[:0] = [(file_of(n), f'{n} {x}', n) for n, x, _, _ in split1.OWN]
     for c in CH:
         secs = ALL[c['n']]
         if not secs or not any(w.split('.')[0] == str(c['n']) for w in want): continue
