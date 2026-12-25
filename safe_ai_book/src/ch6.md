@@ -2,7 +2,7 @@ In 1865 the British Parliament required every steam carriage on the public road 
 
 We are in that position again, and we have begun to replace the flag. This chapter looks at the replacements one by one. We start with what governance is and why it is needed at all. We then read the main frameworks, from the risk management method of the American standards institute to the European law and its Chinese and American counterparts. After that come the companies themselves, then the attempts of nations to agree, and last the one ingredient of modern AI that can be weighed and counted, which is computing power.
 
-A word on dates. Everything here was checked in December 2026, and much of it will move. Where a rule is only a draft the text says so.
+A word on dates. This is the state of things as we found it in December 2026, in official texts where we could reach them and in press reports or legal summaries where we could not. Much of it will move. Where a rule is only a draft the text says so. Look up the current version before you rely on any of it.
 
 # 6.1 Introduction to AI Governance
 
