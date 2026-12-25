@@ -1,0 +1,223 @@
+#Heads of state & government
+Donald Trump|President of the United States|United States|99|100|97|97
+Xi Jinping|General Secretary, President and military chairman of China|China|100|96|98|88
+Vladimir Putin|President of Russia|Russia|90|95|80|78
+Narendra Modi|Prime Minister of India|India|88|78|78|88
+Mohammed bin Salman|Crown Prince and Prime Minister; chairs the Public Investment Fund|Saudi Arabia|84|60|88|62
+Mohamed bin Zayed Al Nahyan|President of the UAE, ruler of Abu Dhabi|United Arab Emirates|80|56|87|50
+Emmanuel Macron|President of France|France|78|76|66|60
+Recep Tayyip Erdoğan|President of Turkey|Turkey|82|72|58|68
+Friedrich Merz|Chancellor of Germany|Germany|80|58|76|52
+Andy Burnham|Prime Minister of the United Kingdom since July 2026|United Kingdom|78|72|66|54
+Sanae Takaichi|Prime Minister of Japan|Japan|79|60|75|56
+Mojtaba Khamenei|Supreme Leader of Iran|Iran|76|72|50|64
+Kim Jong Un|Supreme leader of North Korea|North Korea|80|78|30|48
+Volodymyr Zelenskyy|President of Ukraine|Ukraine|70|76|42|72
+Gadi Eisenkot|Prime Minister of Israel since December 2026|Israel|72|78|50|50
+Luiz Inácio Lula da Silva|President of Brazil|Brazil|78|46|62|60
+Giorgia Meloni|Prime Minister of Italy|Italy|74|50|62|58
+Mark Carney|Prime Minister of Canada|Canada|74|48|66|54
+Lee Jae Myung|President of South Korea|South Korea|76|60|64|46
+Prabowo Subianto|President of Indonesia|Indonesia|78|52|58|48
+Claudia Sheinbaum|President of Mexico|Mexico|77|44|60|56
+Li Qiang|Premier of China|China|80|30|80|38
+Tamim bin Hamad Al Thani|Emir of Qatar|Qatar|72|34|80|56
+Anthony Albanese|Prime Minister of Australia|Australia|72|42|60|46
+Abdel Fattah el-Sisi|President of Egypt|Egypt|76|56|46|44
+Shehbaz Sharif|Prime Minister of Pakistan|Pakistan|64|44|44|44
+Javier Milei|President of Argentina|Argentina|70|34|50|60
+Pedro Sánchez|Prime Minister of Spain|Spain|68|42|60|50
+Donald Tusk|Prime Minister of Poland|Poland|68|52|54|46
+Tô Lâm|General Secretary and President of Vietnam|Vietnam|78|50|52|38
+Lai Ching-te|President of Taiwan|Taiwan|68|48|56|50
+Ahmed al-Sharaa|President of Syria|Syria|66|52|24|50
+Cyril Ramaphosa|President of South Africa|South Africa|66|34|46|46
+Bola Tinubu|President of Nigeria|Nigeria|70|42|44|42
+Abiy Ahmed|Prime Minister of Ethiopia|Ethiopia|70|50|34|40
+Alexander Lukashenko|President of Belarus|Belarus|70|46|30|32
+Bart De Wever|Caretaker Prime Minister of Belgium|Belgium|56|26|46|30
+Rob Jetten|Prime Minister of the Netherlands|Netherlands|62|32|56|36
+Ulf Kristersson|Prime Minister of Sweden|Sweden|60|36|50|32
+Jonas Gahr Støre|Prime Minister of Norway|Norway|60|32|66|32
+Mette Frederiksen|Prime Minister of Denmark|Denmark|61|34|48|42
+Alexander Stubb|President of Finland|Finland|56|42|34|46
+Petteri Orpo|Prime Minister of Finland|Finland|55|26|42|26
+Guy Parmelin|President of the Swiss Confederation, 2026|Switzerland|52|18|52|24
+Christian Stocker|Chancellor of Austria|Austria|57|18|46|26
+Péter Magyar|Prime Minister of Hungary since May 2026|Hungary|63|26|40|48
+Andrej Babiš|Prime Minister of the Czech Republic; Agrofert founder|Czech Republic|59|26|50|38
+Robert Fico|Prime Minister of Slovakia|Slovakia|55|20|32|34
+Kyriakos Mitsotakis|Prime Minister of Greece|Greece|60|34|42|34
+Luís Montenegro|Prime Minister of Portugal|Portugal|56|20|40|26
+Micheál Martin|Taoiseach of Ireland|Ireland|56|10|52|30
+Nicușor Dan|President of Romania|Romania|56|34|34|30
+Luca Niculescu|Prime Minister of Romania|Romania|54|20|38|24
+Rumen Radev|Prime Minister of Bulgaria|Bulgaria|55|22|30|30
+Karol Nawrocki|President of Poland|Poland|56|36|26|40
+Andrej Plenković|Prime Minister of Croatia|Croatia|54|18|32|24
+Janez Janša|Prime Minister of Slovenia|Slovenia|50|14|28|26
+Đuro Macut|Prime Minister of Serbia|Serbia|44|14|28|18
+Aleksandar Vučić|Dominant Serbian politician and former president|Serbia|54|24|28|38
+Edi Rama|Prime Minister of Albania|Albania|52|14|24|32
+Albin Kurti|Prime Minister of Kosovo|Kosovo|44|12|18|26
+Hristijan Mickoski|Prime Minister of North Macedonia|North Macedonia|44|10|18|18
+Milojko Spajić|Prime Minister of Montenegro|Montenegro|40|8|18|16
+Maia Sandu|President of Moldova|Moldova|50|14|18|38
+Serhii Koretskyi|Prime Minister of Ukraine|Ukraine|54|30|38|26
+Kristen Michal|Prime Minister of Estonia|Estonia|46|20|24|22
+Andris Kulbergs|Prime Minister of Latvia|Latvia|46|20|24|18
+Gitanas Nausėda|President of Lithuania|Lithuania|48|26|20|24
+Mindaugas Sinkevičius|Prime Minister of Lithuania|Lithuania|45|18|24|18
+Kristrún Frostadóttir|Prime Minister of Iceland|Iceland|42|4|22|22
+Luc Frieden|Prime Minister of Luxembourg|Luxembourg|43|4|40|18
+Robert Abela|Prime Minister of Malta|Malta|40|5|20|14
+Nikos Christodoulides|President of Cyprus|Cyprus|47|16|24|24
+Mikhail Mishustin|Prime Minister of Russia|Russia|68|28|64|28
+Kassym-Jomart Tokayev|President of Kazakhstan|Kazakhstan|67|32|46|30
+Shavkat Mirziyoyev|President of Uzbekistan|Uzbekistan|66|30|38|26
+Sadyr Japarov|President of Kyrgyzstan|Kyrgyzstan|56|18|20|20
+Emomali Rahmon|President of Tajikistan|Tajikistan|62|24|18|22
+Serdar Berdimuhamedow|President of Turkmenistan|Turkmenistan|52|20|28|16
+Gurbanguly Berdimuhamedow|Chairman of the People's Council, Turkmenistan|Turkmenistan|58|24|32|20
+Ilham Aliyev|President of Azerbaijan|Azerbaijan|66|40|42|30
+Nikol Pashinyan|Prime Minister of Armenia|Armenia|52|18|20|28
+Irakli Kobakhidze|Prime Minister of Georgia|Georgia|50|16|22|22
+Bidzina Ivanishvili|Billionaire founder and honorary chairman of Georgian Dream|Georgia|56|18|44|30
+Masoud Pezeshkian|President of Iran|Iran|58|28|42|38
+Ali al-Zaidi|Prime Minister of Iraq|Iraq|60|36|44|28
+Salman bin Abdulaziz Al Saud|King of Saudi Arabia|Saudi Arabia|66|34|68|50
+Mishal Al-Ahmad Al-Jaber Al-Sabah|Emir of Kuwait|Kuwait|62|20|68|28
+Hamad bin Isa Al Khalifa|King of Bahrain|Bahrain|56|18|36|22
+Haitham bin Tariq|Sultan of Oman|Oman|62|22|46|28
+Abdullah II of Jordan|King of Jordan|Jordan|64|34|28|44
+Joseph Aoun|President of Lebanon|Lebanon|48|28|16|30
+Nawaf Salam|Prime Minister of Lebanon|Lebanon|48|16|18|28
+Mahmoud Abbas|President of the Palestinian Authority|Palestine|44|18|18|40
+Rashad al-Alimi|Chairman of Yemen's Presidential Leadership Council|Yemen|42|30|14|18
+Mohammed bin Rashid Al Maktoum|Ruler of Dubai, Prime Minister of the UAE|United Arab Emirates|66|28|76|54
+Mohammed bin Abdulrahman bin Jassim Al Thani|Prime Minister and Foreign Minister of Qatar|Qatar|64|22|66|42
+Kais Saied|President of Tunisia|Tunisia|60|24|20|26
+Abdelmadjid Tebboune|President of Algeria|Algeria|64|40|44|28
+Mohammed VI|King of Morocco|Morocco|68|36|46|44
+Mohamed al-Menfi|Chairman of Libya's Presidential Council|Libya|34|18|16|14
+Abdul Hamid Dbeibeh|Prime Minister in Tripoli, Libya|Libya|46|26|40|18
+Tarique Rahman|Prime Minister of Bangladesh|Bangladesh|68|38|40|46
+Balen Shah|Prime Minister of Nepal|Nepal|56|16|22|40
+Anura Kumara Dissanayake|President of Sri Lanka|Sri Lanka|58|22|24|32
+Mohamed Muizzu|President of the Maldives|Maldives|40|6|14|18
+Tshering Tobgay|Prime Minister of Bhutan|Bhutan|36|5|14|20
+Jigme Khesar Namgyel Wangchuck|King of Bhutan|Bhutan|42|8|16|32
+Hibatullah Akhundzada|Supreme Leader of the Taliban|Afghanistan|68|50|20|48
+Min Aung Hlaing|President of Myanmar and former junta chief|Myanmar|58|56|24|24
+Anutin Charnvirakul|Prime Minister of Thailand|Thailand|62|28|46|34
+Vajiralongkorn|King of Thailand|Thailand|52|34|66|46
+Anwar Ibrahim|Prime Minister of Malaysia|Malaysia|64|24|46|42
+Ibrahim Iskandar|King of Malaysia and Sultan of Johor|Malaysia|48|18|44|28
+Lawrence Wong|Prime Minister of Singapore|Singapore|64|30|66|40
+Bongbong Marcos|President of the Philippines|Philippines|66|32|42|42
+Hun Manet|Prime Minister of Cambodia|Cambodia|54|26|22|22
+Hun Sen|Senate and ruling party president, Cambodia|Cambodia|60|32|28|30
+Thongloun Sisoulith|General Secretary and President of Laos|Laos|54|18|16|16
+Hassanal Bolkiah|Sultan of Brunei|Brunei|52|10|54|28
+Xanana Gusmão|Prime Minister of Timor-Leste|Timor-Leste|38|6|12|20
+Lê Minh Hưng|Prime Minister of Vietnam|Vietnam|60|20|46|22
+Nyam-Osoryn Uchral|Prime Minister of Mongolia|Mongolia|46|10|20|14
+Christopher Luxon|Prime Minister of New Zealand|New Zealand|56|14|40|28
+James Marape|Prime Minister of Papua New Guinea|Papua New Guinea|46|8|18|16
+Sitiveni Rabuka|Prime Minister of Fiji|Fiji|38|8|12|16
+Paul Kagame|President of Rwanda|Rwanda|64|46|22|38
+Félix Tshisekedi|President of the Democratic Republic of the Congo|DR Congo|60|34|32|26
+Yoweri Museveni|President of Uganda|Uganda|64|38|26|30
+William Ruto|President of Kenya|Kenya|62|28|32|38
+Samia Suluhu Hassan|President of Tanzania|Tanzania|62|26|28|28
+Hakainde Hichilema|President of Zambia|Zambia|54|14|24|24
+Emmerson Mnangagwa|President of Zimbabwe|Zimbabwe|56|26|24|24
+João Lourenço|President of Angola|Angola|60|28|36|22
+Daniel Chapo|President of Mozambique|Mozambique|52|20|24|18
+Netumbo Nandi-Ndaitwah|President of Namibia|Namibia|48|8|20|22
+Duma Boko|President of Botswana|Botswana|46|8|22|20
+Peter Mutharika|President of Malawi|Malawi|46|8|12|16
+Salva Kiir|President of South Sudan|South Sudan|50|30|14|14
+Abdel Fattah al-Burhan|Army chief and head of Sudan's Sovereignty Council|Sudan|54|56|24|26
+Hassan Sheikh Mohamud|President of Somalia|Somalia|46|24|12|20
+Isaias Afwerki|President of Eritrea|Eritrea|58|34|12|18
+Ismaïl Omar Guelleh|President of Djibouti|Djibouti|48|12|18|14
+Mahamat Déby|President of Chad|Chad|56|34|18|16
+Paul Biya|President of Cameroon, the world's oldest head of state|Cameroon|58|24|24|22
+Teodoro Obiang Nguema Mbasogo|President of Equatorial Guinea|Equatorial Guinea|54|14|30|16
+Brice Oligui Nguema|President of Gabon|Gabon|52|20|24|16
+Denis Sassou Nguesso|President of the Republic of the Congo|Congo|54|18|22|14
+Faustin-Archange Touadéra|President of the Central African Republic|Central African Republic|46|18|10|12
+Évariste Ndayishimiye|President of Burundi|Burundi|48|20|8|14
+Alassane Ouattara|President of Ivory Coast|Ivory Coast|58|20|30|26
+John Mahama|President of Ghana|Ghana|56|16|26|30
+Bassirou Diomaye Faye|President of Senegal|Senegal|54|16|22|30
+Assimi Goita|Military ruler of Mali|Mali|54|34|16|24
+Ibrahim Traoré|Military ruler of Burkina Faso|Burkina Faso|54|32|14|46
+Abdourahamane Tiani|Military ruler of Niger|Niger|52|30|16|18
+Mamady Doumbouya|President of Guinea|Guinea|54|24|24|16
+Faure Gnassingbé|Prime Minister and long-time ruler of Togo|Togo|50|14|14|12
+Romuald Wadagni|President of Benin|Benin|48|12|16|14
+Joseph Boakai|President of Liberia|Liberia|42|6|10|14
+Julius Maada Bio|President of Sierra Leone|Sierra Leone|44|8|10|16
+Adama Barrow|President of the Gambia|Gambia|40|6|8|12
+Mohamed Ould Ghazouani|President of Mauritania|Mauritania|48|18|16|14
+Navin Ramgoolam|Prime Minister of Mauritius|Mauritius|42|4|22|14
+Michael Randrianirina|Colonel who took power as president of Madagascar|Madagascar|48|22|12|16
+Mswati III|King of Eswatini, an absolute monarch|Eswatini|48|10|18|14
+Sam Matekane|Prime Minister of Lesotho|Lesotho|36|6|10|10
+Delcy Rodríguez|Acting President of Venezuela|Venezuela|58|32|40|32
+Abelardo de la Espriella|President of Colombia since August 2026|Colombia|64|38|40|40
+Keiko Fujimori|President of Peru since July 2026|Peru|60|28|36|36
+José Antonio Kast|President of Chile|Chile|62|24|42|36
+Daniel Noboa|President of Ecuador|Ecuador|58|26|30|30
+Rodrigo Paz|President of Bolivia|Bolivia|54|18|24|22
+Yamandú Orsi|President of Uruguay|Uruguay|50|10|24|22
+Pedro Alliana|President of Paraguay|Paraguay|52|14|20|16
+Irfaan Ali|President of Guyana|Guyana|46|8|36|18
+Miguel Díaz-Canel|First Secretary and President of Cuba|Cuba|60|30|16|32
+Luis Abinader|President of the Dominican Republic|Dominican Republic|54|14|28|24
+Alix Didier Fils-Aimé|Acting Prime Minister of Haiti|Haiti|34|14|8|14
+Nayib Bukele|President of El Salvador|El Salvador|62|30|20|60
+Bernardo Arévalo|President of Guatemala|Guatemala|50|12|24|22
+Nasry Asfura|President of Honduras|Honduras|50|14|18|16
+Daniel Ortega|Co-president of Nicaragua|Nicaragua|56|24|14|24
+Rosario Murillo|Co-president of Nicaragua|Nicaragua|55|22|14|22
+Laura Fernández|President of Costa Rica|Costa Rica|50|6|24|22
+José Raúl Mulino|President of Panama|Panama|52|8|36|24
+Andrew Holness|Prime Minister of Jamaica|Jamaica|46|8|18|22
+Kamla Persad-Bissessar|Prime Minister of Trinidad and Tobago|Trinidad and Tobago|46|8|26|18
+Mia Mottley|Prime Minister of Barbados and climate-finance voice|Barbados|42|4|18|42
+Philip Davis|Prime Minister of the Bahamas|Bahamas|38|4|20|14
+#Royals & ceremonial heads
+Charles III|King of the United Kingdom and 14 other realms|United Kingdom|50|24|50|78
+William, Prince of Wales|Heir to the British throne|United Kingdom|34|10|46|70
+Naruhito|Emperor of Japan|Japan|34|4|24|58
+Felipe VI|King of Spain|Spain|40|22|18|44
+Willem-Alexander|King of the Netherlands|Netherlands|36|8|24|38
+Philippe of Belgium|King of the Belgians|Belgium|38|10|12|30
+Frederik X|King of Denmark|Denmark|34|8|16|36
+Carl XVI Gustaf|King of Sweden|Sweden|28|6|14|34
+Haakon VIII|King of Norway|Norway|34|8|14|34
+Albert II, Prince of Monaco|Sovereign Prince of Monaco|Monaco|40|4|32|28
+Hans-Adam II|Prince of Liechtenstein; owns LGT bank|Liechtenstein|36|2|44|16
+Droupadi Murmu|President of India|India|48|28|12|38
+Sergio Mattarella|President of Italy|Italy|54|28|14|42
+Frank-Walter Steinmeier|President of Germany|Germany|46|10|12|38
+Isaac Herzog|President of Israel|Israel|44|10|12|36
+Asif Ali Zardari|President of Pakistan|Pakistan|48|18|30|26
+Tharman Shanmugaratnam|President of Singapore|Singapore|44|8|40|28
+Petr Pavel|President of the Czech Republic|Czech Republic|44|26|12|32
+Peter Pellegrini|President of Slovakia|Slovakia|40|12|12|20
+Catherine Connolly|President of Ireland|Ireland|34|4|8|28
+Mansour bin Zayed Al Nahyan|Vice President of the UAE; Mubadala chairman; Manchester City owner|United Arab Emirates|58|18|78|38
+Tahnoun bin Zayed Al Nahyan|UAE National Security Adviser; chairs ADIA, ADQ and G42|United Arab Emirates|60|46|84|34
+Khaled bin Mohamed Al Nahyan|Crown Prince of Abu Dhabi|United Arab Emirates|56|22|72|24
+Hamdan bin Mohammed Al Maktoum|Crown Prince of Dubai; UAE Defence Minister|United Arab Emirates|50|38|56|48
+Salman bin Hamad Al Khalifa|Crown Prince and Prime Minister of Bahrain|Bahrain|50|14|36|18
+Moza bint Nasser|Mother of the Emir; chairs Qatar Foundation|Qatar|42|4|50|46
+Hussein bin Abdullah, Crown Prince of Jordan|Crown Prince of Jordan|Jordan|40|14|14|28
+Queen Rania of Jordan|Queen consort of Jordan|Jordan|28|2|14|44
+Kim Ju Ae|Daughter of Kim Jong Un, presented as heir|North Korea|30|10|8|28
+Kim Yo Jong|Sister of Kim Jong Un; senior party official|North Korea|56|34|14|32
+Alwaleed bin Talal|Prince and founder of Kingdom Holding|Saudi Arabia|30|2|0|40

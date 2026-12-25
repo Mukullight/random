@@ -1,0 +1,105 @@
+#Media & entertainment business
+Rupert Murdoch|Chairman emeritus of Fox and News Corp|United States|40|0|60|72
+Lachlan Murdoch|Chairman and CEO of Fox; chair of News Corp|United States|40|0|62|76
+David Ellison|Chairman and CEO of Paramount Skydance|United States|34|0|66|68
+Brian L. Roberts|Chairman and co-CEO of Comcast|United States|26|0|70|60
+Josh D'Amaro|CEO of Disney|United States|22|0|70|68
+Ted Sarandos|Co-CEO of Netflix|United States|20|0|68|76
+Greg Peters|Co-CEO of Netflix|United States|14|0|66|62
+David Zaslav|CEO of Warner Bros. Discovery|United States|18|0|56|56
+Bob Iger|Former CEO of Disney|United States|20|0|38|44
+A. G. Sulzberger|Publisher of The New York Times|United States|34|0|36|70
+Meredith Kopit Levien|CEO of The New York Times Company|United States|18|0|42|48
+Joe Kahn|Executive editor of The New York Times|United States|28|0|10|58
+Emma Tucker|Editor-in-chief of The Wall Street Journal|United States|24|0|10|50
+Bari Weiss|Editor-in-chief of CBS News|United States|26|0|18|54
+Michael Bloomberg|Founder of Bloomberg L.P. and philanthropist|United States|44|0|76|60
+Almar Latour|CEO of Dow Jones|United States|14|0|38|36
+David Thomson|Chairman of Thomson Reuters|Canada|18|0|60|34
+Alessandra Galloni|Editor-in-chief of Reuters|United Kingdom|20|0|8|48
+Zanny Minton Beddoes|Editor-in-chief of The Economist|United Kingdom|22|0|10|46
+Roula Khalaf|Editor of the Financial Times|United Kingdom|22|0|8|44
+Katharine Viner|Editor-in-chief of The Guardian|United Kingdom|16|0|8|42
+Matt Brittin|Director-General of the BBC|United Kingdom|26|0|40|66
+Mark Thompson|Chairman and CEO of CNN|United States|22|0|32|56
+Suzanne Scott|CEO of Fox News Media|United States|28|0|40|66
+Mathias Döpfner|CEO of Axel Springer|Germany|32|0|48|58
+Vincent Bolloré|Controls Vivendi, Canal+ and CNews|France|40|0|56|60
+Pier Silvio Berlusconi|CEO of MediaForEurope|Italy|28|0|44|50
+Jonathan Harmsworth|Owner of the Daily Mail (Viscount Rothermere)|United Kingdom|30|0|34|52
+Paul Marshall|Hedge fund manager; owns GB News and The Spectator|United Kingdom|28|0|34|46
+Shen Haixiong|Head of China Media Group|China|44|0|46|74
+Fu Hua|President of Xinhua News Agency|China|42|0|32|66
+Margarita Simonyan|Editor-in-chief of RT|Russia|34|0|24|54
+Nasser bin Faisal Al Thani|Director general of Al Jazeera Media Network|Qatar|26|0|36|62
+Subhash Chandra|Founder of Zee and Essel Group|India|20|0|22|40
+Samir Jain|Vice-chairman of The Times Group|India|26|0|38|54
+Uday Shankar|Vice chairman of JioStar|India|18|0|50|60
+Kalanithi Maran|Founder of Sun Group|India|18|0|38|38
+Michael Rapino|CEO of Live Nation|United States|12|0|52|44
+Lucian Grainge|CEO of Universal Music Group|United Kingdom|14|0|54|56
+Rob Stringer|Chairman of Sony Music Group|United Kingdom|8|0|46|44
+Robert Kyncl|CEO of Warner Music Group|United States|8|0|42|40
+Bang Si-hyuk|Chairman of Hybe|South Korea|14|0|40|50
+Kathleen Kennedy|Film producer|United States|6|0|20|34
+Donna Langley|Chair of NBCUniversal Entertainment|United States|10|0|44|44
+Dana Walden|President and chief creative officer of Disney|United States|10|0|46|46
+Bela Bajaria|Chief content officer of Netflix|United States|10|0|50|52
+Ari Emanuel|CEO of TKO and Endeavor founder|United States|22|0|50|48
+Bryan Lourd|CEO of CAA|United States|12|0|32|34
+Byron Allen|Owner of Allen Media Group|United States|10|0|28|28
+Barry Diller|Chairman of IAC|United States|16|0|42|26
+John C. Malone|Cable magnate (John Malone)|United States|20|0|52|30
+Shari Redstone|Former Paramount controlling owner|United States|8|0|30|18
+John Wren|CEO of Omnicom|United States|14|0|48|54
+Arthur Sadoun|CEO of Publicis|France|14|0|46|50
+Cindy Rose|CEO of WPP|United Kingdom|12|0|42|46
+Daisy Veerasingham|CEO of the Associated Press|United States|18|0|14|48
+Robert Thomson|CEO of News Corp|United States|22|0|46|46
+Mark Penn|CEO of Stagwell and pollster|United States|24|0|32|30
+#Voices, creators & commentators
+Joe Rogan|Podcaster|United States|32|0|38|80
+MrBeast|YouTube's most-subscribed creator|United States|12|0|42|82
+Tucker Carlson|Political commentator|United States|36|0|24|70
+Ben Shapiro|Co-founder of The Daily Wire|United States|26|0|24|58
+Sean Hannity|Fox News host|United States|34|0|28|56
+Laura Ingraham|Fox News host|United States|26|0|20|48
+Jesse Watters|Fox News host|United States|24|0|16|50
+Rachel Maddow|MS NOW host|United States|20|0|18|48
+Megyn Kelly|Podcaster and commentator|United States|22|0|18|52
+Candace Owens|Podcaster and commentator|United States|20|0|14|58
+Nick Fuentes|Far-right streamer|United States|16|0|6|46
+Laura Loomer|Activist and Trump confidante|United States|34|0|4|42
+Hasan Piker|Political streamer|United States|14|0|10|48
+Alex Jones|Conspiracy broadcaster|United States|14|0|4|46
+Theo Von|Comedian and podcaster|United States|10|0|16|50
+Andrew Tate|Online influencer|United Kingdom|8|0|16|52
+IShowSpeed|Streamer|United States|6|0|20|62
+Kai Cenat|Streamer|United States|6|0|20|56
+Khaby Lame|TikTok's most-followed creator|Italy|4|0|18|58
+Charli D'Amelio|TikTok creator and dancer|United States|2|0|18|52
+PewDiePie|YouTube creator|Sweden|4|0|18|50
+Mark Rober|Science and engineering YouTuber|United States|6|0|18|50
+Lex Fridman|Podcaster|United States|14|0|12|52
+Alex Cooper|Host of Call Her Daddy|United States|8|0|24|50
+Mel Robbins|Author and podcaster|United States|4|0|18|46
+Steven Bartlett|Host of The Diary of a CEO|United Kingdom|8|0|18|50
+Andrew Huberman|Neuroscientist and podcaster|United States|8|0|14|50
+Oprah Winfrey|Media owner|United States|24|0|40|70
+Jon Stewart|Host of The Daily Show|United States|18|0|18|52
+John Oliver|Host of Last Week Tonight|United States|14|0|14|46
+Stephen Colbert|Comedian and former Late Show host|United States|14|0|16|44
+Jimmy Kimmel|Late-night host|United States|16|0|16|48
+Jimmy Fallon|Late-night host|United States|8|0|18|46
+Bill Maher|Host of Real Time|United States|14|0|14|42
+Kara Swisher|Technology journalist|United States|14|0|8|38
+Ezra Klein|Columnist and podcaster|United States|24|0|6|50
+Christiane Amanpour|CNN chief international anchor|United Kingdom|14|0|6|42
+Bob Woodward|Investigative journalist|United States|14|0|8|38
+Arnab Goswami|Founder of Republic TV|India|26|0|16|54
+Ravish Kumar|Journalist and YouTuber|India|14|0|4|50
+Dhruv Rathee|YouTuber|India|16|0|6|54
+CarryMinati|YouTuber (Ajey Nagar)|India|4|0|10|50
+Raj Shamani|Podcaster|India|8|0|8|40
+Cyril Hanouna|TV host|France|16|0|10|44
+Vladimir Solovyov|Russian state TV host|Russia|24|0|10|48

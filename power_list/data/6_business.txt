@@ -1,0 +1,253 @@
+#Business & industry
+Amin H. Nasser|President and CEO of Saudi Aramco|Saudi Arabia|40|2|88|14
+Darren Woods|Chairman and CEO of ExxonMobil|United States|36|0|82|20
+Mike Wirth|Chairman and CEO of Chevron|United States|34|0|77|16
+Wael Sawan|CEO of Shell|United Kingdom|28|0|76|14
+Meg O'Neill|CEO of BP|United Kingdom|24|0|68|12
+Patrick Pouyanné|Chairman and CEO of TotalEnergies|France|32|0|74|16
+Sultan Ahmed Al Jaber|CEO of ADNOC|United Arab Emirates|48|0|80|28
+Saad Sherida al-Kaabi|CEO of QatarEnergy and energy minister|Qatar|46|0|76|10
+Igor Sechin|CEO of Rosneft|Russia|52|10|66|14
+Alexey Miller|CEO of Gazprom|Russia|44|4|64|12
+Alexey Likhachev|Head of Rosatom|Russia|40|28|54|10
+Sergey Chemezov|CEO of Rostec|Russia|48|46|52|10
+Dai Houliang|Chairman of China National Petroleum Corporation|China|32|0|80|4
+Zhang Zhigang|Chairman of State Grid Corporation of China|China|32|0|80|4
+Magda Chambriard|CEO of Petrobras|Brazil|32|0|70|14
+Anders Opedal|CEO of Equinor|Norway|22|0|66|8
+Claudio Descalzi|CEO of Eni|Italy|28|0|64|10
+Gary Nagle|CEO of Glencore|Switzerland|18|0|66|8
+Ivan Glasenberg|Glencore's largest individual shareholder|Switzerland|14|0|0|8
+Richard Holtum|CEO of Trafigura|Singapore|16|0|64|4
+Russell Hardy|CEO of Vitol|United Kingdom|16|0|64|4
+Brian Sikes|Chairman and CEO of Cargill|United States|18|0|68|6
+Brandon Craig|CEO of BHP|Australia|20|0|70|8
+Simon Trott|CEO of Rio Tinto|Australia|20|0|68|8
+Gustavo Pimenta|CEO of Vale|Brazil|16|0|60|6
+James Taiclet|CEO of Lockheed Martin|United States|30|50|66|12
+Christopher Calio|CEO of RTX|United States|26|44|68|8
+Kathy Warden|CEO of Northrop Grumman|United States|24|44|62|10
+Phebe Novakovic|CEO of General Dynamics|United States|24|42|62|8
+Kelly Ortberg|CEO of Boeing|United States|26|30|68|16
+Guillaume Faury|CEO of Airbus|France|28|22|68|10
+Charles Woodburn|CEO of BAE Systems|United Kingdom|22|42|60|6
+Armin Papperger|CEO of Rheinmetall|Germany|26|46|60|16
+Larry Culp|CEO of GE Aerospace|United States|20|18|70|12
+Selçuk Bayraktar|Chairman of Baykar, drone maker|Turkey|38|44|38|38
+John Furner|CEO of Walmart|United States|26|0|84|26
+Greg Penner|Chairman of Walmart|United States|20|0|74|10
+Ron Vachris|CEO of Costco|United States|14|0|72|12
+Ted Decker|CEO of Home Depot|United States|14|0|68|8
+Stephen Hemsley|CEO of UnitedHealth Group|United States|28|0|78|14
+David Joyner|CEO of CVS Health|United States|22|0|72|8
+David Ricks|CEO of Eli Lilly|United States|28|0|78|22
+Mike Doustdar|CEO of Novo Nordisk|Denmark|18|0|64|14
+Joaquin Duato|CEO of Johnson & Johnson|United States|20|0|74|10
+Albert Bourla|CEO of Pfizer|United States|26|0|68|28
+Robert M. Davis|CEO of Merck|United States|20|0|70|8
+Rob Michael|CEO of AbbVie|United States|18|0|68|6
+Pascal Soriot|CEO of AstraZeneca|United Kingdom|24|0|70|14
+Vas Narasimhan|CEO of Novartis|Switzerland|18|0|68|12
+Thomas Schinecker|CEO of Roche|Switzerland|18|0|68|8
+Stéphane Bancel|CEO of Moderna|United States|14|0|42|18
+Shailesh Jejurikar|CEO of Procter & Gamble|United States|14|0|72|18
+Philipp Navratil|CEO of Nestlé|Switzerland|16|0|70|16
+Fernando Fernández|CEO of Unilever|United Kingdom|14|0|64|14
+Henrique Braun|CEO of Coca-Cola|United States|14|0|68|26
+Ramon Laguarta|CEO of PepsiCo|United States|14|0|66|20
+Chris Kempczinski|CEO of McDonald's|United States|14|0|66|24
+Elliott Hill|CEO of Nike|United States|10|0|56|30
+Brian Niccol|CEO of Starbucks|United States|10|0|58|22
+Michael Fiddelke|CEO of Target|United States|10|0|58|10
+Bernard Arnault|Chairman and CEO of LVMH|France|34|0|80|44
+Delphine Arnault|CEO of Christian Dior Couture|France|12|0|52|26
+Françoise Bettencourt Meyers|L'Oréal heiress|France|12|0|0|14
+Nicolas Hieronimus|CEO of L'Oréal|France|14|0|64|24
+François-Henri Pinault|Chairman of Kering|France|16|0|50|22
+François Pinault|Founder of Kering|France|14|0|0|14
+Alain Wertheimer|Co-owner of Chanel|France|8|0|0|16
+Gérard Wertheimer|Co-owner of Chanel|France|6|0|0|10
+Luca de Meo|CEO of Kering|France|10|0|50|10
+Amancio Ortega|Founder of Inditex (Zara)|Spain|12|0|0|22
+Marta Ortega|Chair of Inditex|Spain|10|0|60|20
+Tadashi Yanai|Founder and CEO of Fast Retailing (Uniqlo)|Japan|14|0|70|24
+Carlos Slim|Founder of Grupo Carso and América Móvil (Carlos Slim Helu)|Mexico|38|0|78|34
+Germán Larrea Mota-Velasco|CEO of Grupo México (Germán Larrea Mota Velasco)|Mexico|24|0|0|10
+Rob Walton|Walmart heir|United States|18|0|0|12
+Jim Walton|Walmart heir|United States|18|0|0|10
+Alice Walton|Walmart heir and arts patron|United States|18|0|0|24
+Lukas Walton|Walmart heir and impact investor|United States|10|0|0|10
+Charles Koch|Chairman of Koch, Inc. and political donor|United States|44|0|76|44
+Julia Koch|Koch, Inc. shareholder|United States|22|0|0|16
+Miriam Adelson|Casino heiress, Republican donor, Dallas Mavericks owner|United States|46|0|0|34
+Timothy Mellon|Reclusive heir and Republican mega-donor|United States|38|0|44|8
+Richard Uihlein|Uline co-founder and donor|United States|34|0|44|14
+Jacqueline Mars|Mars heir|United States|8|0|0|10
+John Mars|Mars heir|United States|8|0|0|10
+Phil Knight|Co-founder of Nike|United States|16|0|0|26
+Thomas Frist Jr.|Co-founder of HCA Healthcare (Thomas Frist Jr)|United States|14|0|0|8
+Harold Hamm|Founder of Continental Resources and donor|United States|34|0|0|16
+Robert Mercer|Investor and political donor|United States|30|0|36|24
+Rick Caruso|Developer and Los Angeles politician|United States|18|0|34|20
+Donald Bren|Chairman of the Irvine Company|United States|14|0|0|6
+Stephen Ross|Chairman of Related Companies; owns the Miami Dolphins|United States|18|0|0|18
+Dan Gilbert|Founder of Rocket Mortgage (Daniel Gilbert)|United States|16|0|0|16
+Philip Anschutz|Founder of AEG|United States|16|0|0|18
+Stan Kroenke|Owner of Arsenal and the LA Rams (Stanley Kroenke)|United States|14|0|0|30
+Jerry Jones|Owner of the Dallas Cowboys|United States|18|0|0|34
+Robert Kraft|Owner of the New England Patriots|United States|22|0|0|30
+Todd Boehly|Co-owner of Chelsea and the Dodgers|United States|8|0|50|24
+Josh Harris|Co-founder of Apollo; sports owner (Joshua Harris)|United States|10|0|52|18
+Tilman Fertitta|Restaurant owner and US ambassador to Italy|United States|28|0|0|22
+Laurene Powell Jobs|Founder of Emerson Collective; owns The Atlantic|United States|26|0|0|40
+MacKenzie Scott|Philanthropist|United States|18|0|0|40
+Melinda French Gates|Founder of Pivotal Ventures|United States|24|0|0|46
+Mary Barra|Chair and CEO of General Motors|United States|26|2|72|28
+Jim Farley|CEO of Ford|United States|22|0|68|24
+Bill Ford|Executive chairman of Ford|United States|20|0|48|18
+Akio Toyoda|Chairman of Toyota|Japan|28|0|74|26
+Kenta Kon|President and CEO of Toyota|Japan|20|0|78|8
+Toshihiro Mibe|CEO of Honda|Japan|14|0|60|6
+Oliver Blume|CEO of Volkswagen Group|Germany|28|0|72|12
+Ola Källenius|CEO of Mercedes-Benz|Germany|24|0|66|12
+Milan Nedeljković|CEO of BMW|Germany|18|0|62|6
+Susanne Klatten|BMW heir and industrialist|Germany|16|0|0|8
+Stefan Quandt|BMW heir and industrialist|Germany|14|0|0|6
+Wolfgang Porsche|Head of the Porsche-Piëch family|Germany|20|0|58|10
+Dieter Schwarz|Owner of Lidl and Kaufland|Germany|16|0|0|8
+John Elkann|Chairman of Stellantis, Ferrari and Exor|Italy|26|0|68|30
+Antonio Filosa|CEO of Stellantis|Italy|16|0|62|8
+Benedetto Vigna|CEO of Ferrari|Italy|8|0|52|18
+Giovanni Ferrero|Executive chairman of Ferrero|Italy|10|0|0|12
+Marina Berlusconi|Chair of Fininvest|Italy|28|0|48|36
+Chung Eui-sun|Executive chairman of Hyundai Motor Group|South Korea|28|2|74|14
+Koo Kwang-mo|Chairman of LG Group|South Korea|22|0|64|10
+Shin Dong-bin|Chairman of Lotte Group|South Korea|18|0|48|8
+Kim Dong-kwan|Vice chairman of Hanwha Group|South Korea|22|34|54|6
+Roland Busch|CEO of Siemens|Germany|24|0|72|10
+Joe Creed|CEO of Caterpillar|United States|14|0|68|6
+John C. May|CEO of Deere & Company|United States|16|0|62|8
+Vimal Kapur|CEO of Honeywell|United States|14|8|64|4
+John Stankey|CEO of AT&T|United States|20|0|70|18
+Dan Schulman|CEO of Verizon|United States|18|0|68|16
+Srini Gopalan|CEO of T-Mobile US|United States|14|0|68|10
+Timotheus Höttges|CEO of Deutsche Telekom|Germany|22|0|68|12
+Xavier Niel|Founder of Iliad; Le Monde co-owner|France|26|0|0|38
+Patrick Drahi|Founder of Altice|France|14|0|40|16
+Rodolphe Saadé|CEO of CMA CGM; owns BFM TV|France|28|0|62|32
+Martin Bouygues|Chairman of Bouygues; controls TF1|France|22|0|46|34
+Éric Trappier|CEO of Dassault Aviation|France|24|42|48|8
+Mukesh Ambani|Chairman of Reliance Industries|India|48|0|83|58
+Nita Ambani|Founder of Reliance Foundation and IOC member|India|22|0|52|38
+Akash Ambani|Chairman of Reliance Jio|India|16|0|56|28
+Isha Ambani|Director of Reliance Retail|India|14|0|54|24
+Gautam Adani|Chairman of Adani Group|India|46|4|78|40
+Natarajan Chandrasekaran|Chairman of Tata Sons|India|32|4|74|24
+Noel Tata|Chairman of Tata Trusts|India|24|0|60|16
+Kumar Mangalam Birla|Chairman of Aditya Birla Group (Kumar Birla)|India|20|0|64|18
+Savitri Jindal|Chair emerita of O.P. Jindal Group|India|22|0|0|10
+Sajjan Jindal|Chairman of JSW Group|India|22|0|56|12
+Sunil Mittal|Founder of Bharti Enterprises|India|28|2|60|22
+Lakshmi Mittal|Executive chairman of ArcelorMittal|India|20|0|66|16
+Cyrus Poonawalla|Founder of the Serum Institute of India|India|14|0|0|10
+Adar Poonawalla|CEO of the Serum Institute of India|India|18|0|50|20
+Dilip Shanghvi|Founder of Sun Pharma|India|12|0|0|8
+Radhakishan Damani|Founder of DMart|India|8|0|0|14
+Anand Mahindra|Chairman of Mahindra Group|India|18|2|50|36
+Vinod Adani|Offshore investor in the Adani family|Cyprus|12|0|0|4
+K. P. Singh|Chairman emeritus of DLF (Kushal Pal Singh)|India|10|0|0|6
+Zhong Shanshan|Founder of Nongfu Spring|China|14|0|0|16
+He Xiangjian|Founder of Midea|China|12|0|0|6
+Eric Li|Chairman of Geely|China|18|0|56|12
+Wang Wei|Founder of SF Express|China|12|0|0|8
+Qin Yinglin|Founder of Muyuan Foods|China|12|0|0|6
+Zheng Shuliang|Controls China Hongqiao aluminium|China|8|0|0|4
+Li Ka-shing|Founder of CK Hutchison|Hong Kong|26|0|71|24
+Victor Li|Chairman of CK Hutchison|Hong Kong|18|0|60|6
+Peter Woo|Former chairman of Wheelock and Wharf|Hong Kong|14|0|0|6
+Robert Kuok|Founder of Kuok Group|Malaysia|22|0|0|14
+Dhanin Chearavanont|Senior chairman of Charoen Pokphand Group|Thailand|32|0|62|14
+Sarath Ratanavadi|CEO of Gulf Development|Thailand|26|0|0|8
+Prajogo Pangestu|Founder of Barito Pacific|Indonesia|18|0|0|6
+R. Budi Hartono|Co-owner of Djarum and Bank Central Asia|Indonesia|18|0|0|6
+Low Tuck Kwong|Founder of Bayan Resources|Indonesia|14|0|0|4
+Enrique Razon|Chairman of International Container Terminal Services (Enrique Razon Jr.)|Philippines|22|0|0|10
+Ramon Ang|Chairman of San Miguel Corporation|Philippines|26|0|46|14
+Phạm Nhật Vượng|Founder of Vingroup (Pham Nhat Vuong)|Vietnam|34|0|0|24
+Gina Rinehart|Executive chair of Hancock Prospecting|Australia|34|0|0|28
+Andrew Forrest|Founder of Fortescue|Australia|24|0|0|28
+Harry Triguboff|Founder of Meriton|Australia|12|0|0|6
+Anthony Pratt|Executive chairman of Visy and Pratt Industries|Australia|20|0|0|10
+Mike Cannon-Brookes|Co-founder of Atlassian|Australia|18|0|0|20
+Graeme Hart|Packaging investor|New Zealand|8|0|0|4
+Aliko Dangote|Founder of Dangote Group|Nigeria|38|0|70|36
+Abdulsamad Rabiu|Founder of BUA Group|Nigeria|22|0|0|14
+Mike Adenuga|Founder of Globacom|Nigeria|18|0|46|14
+Femi Otedola|Nigerian banking and energy investor|Nigeria|16|0|34|18
+Tony Elumelu|Chairman of Heirs Holdings and UBA|Nigeria|20|0|40|28
+Johann Rupert|Chairman of Richemont|South Africa|24|0|60|18
+Nicky Oppenheimer|Former chairman of De Beers|South Africa|12|0|0|8
+Patrice Motsepe|Mining magnate and president of CAF|South Africa|30|0|38|32
+Naguib Sawiris|Chairman of Orascom Investment|Egypt|16|0|40|22
+Nassef Sawiris|Investor and Aston Villa co-owner|Egypt|14|0|0|14
+Issad Rebrab|Founder of Cevital|Algeria|12|0|36|10
+Jorge Paulo Lemann|Co-founder of 3G Capital|Brazil|20|0|62|18
+Eduardo Saverin|Co-founder of Facebook and B Capital|Brazil|10|0|0|18
+Joesley Batista|Co-owner of JBS|Brazil|32|0|54|12
+Wesley Batista|Co-owner of JBS|Brazil|26|0|54|8
+André Esteves|Chairman of BTG Pactual|Brazil|28|0|56|14
+Iris Fontbona|Head of the Luksic family|Chile|18|0|0|6
+Ricardo Salinas Pliego|Chairman of Grupo Salinas and TV Azteca|Mexico|30|0|42|42
+Jaime Gilinski|Colombian banker (Jaime Gilinski Bacal)|Colombia|22|0|0|14
+Luis Carlos Sarmiento|Founder of Grupo Aval|Colombia|24|0|0|12
+Alexey Mordashov|Main owner of Severstal|Russia|22|0|0|6
+Vladimir Potanin|President of Nornickel|Russia|26|0|0|8
+Vagit Alekperov|Founder of Lukoil|Russia|22|0|0|6
+Leonid Mikhelson|CEO of Novatek|Russia|26|0|0|4
+Gennady Timchenko|Investor close to the Kremlin|Russia|34|2|0|6
+Arkady Rotenberg|Construction magnate close to Putin|Russia|34|2|44|6
+Yury Kovalchuk|Main shareholder of Bank Rossiya; media owner|Russia|46|2|40|54
+Suleiman Kerimov|Investor and Russian senator|Russia|26|0|0|8
+Oleg Deripaska|Founder of Rusal|Russia|22|0|42|16
+Vladimir Lisin|Chairman of NLMK|Russia|14|0|0|4
+Andrey Melnichenko|Founder of EuroChem and SUEK|Russia|14|0|0|6
+Alisher Usmanov|Metals and telecom investor|Russia|26|0|0|14
+Mikhail Fridman|Co-founder of Alfa Group|Russia|14|0|0|10
+Roman Abramovich|Investor and former Chelsea owner|Russia|22|0|0|24
+Rinat Akhmetov|Founder of SCM Holdings|Ukraine|26|6|50|18
+Daniel Křetínský|Energy investor; owns Royal Mail (Daniel Kretinsky)|Czech Republic|26|0|54|20
+Renáta Kellnerová|Majority owner of PPF Group (Renata Kellnerova)|Czech Republic|18|0|0|10
+Mark Mateschitz|Co-owner of Red Bull|Austria|12|0|0|20
+Gianluigi Aponte|Founder of MSC, the largest container line|Switzerland|24|0|74|6
+Vincent Clerc|CEO of Maersk|Denmark|18|0|64|8
+Robert Uggla|Chairman of A.P. Moller Holding|Denmark|16|0|58|4
+John Fredriksen|Shipping investor|Cyprus|14|0|0|6
+Stefan Persson|Main shareholder of H&M|Sweden|10|0|0|10
+Jacob Wallenberg|Chairman of Investor AB|Sweden|30|0|64|10
+Marcus Wallenberg|Chairman of SEB and Saab|Sweden|28|18|60|8
+Anders Holch Povlsen|Owner of Bestseller|Denmark|10|0|0|8
+Jim Ratcliffe|Founder of Ineos; Manchester United co-owner (James Ratcliffe)|United Kingdom|20|0|62|32
+James Dyson|Founder of Dyson|United Kingdom|16|0|0|20
+Len Blavatnik|Founder of Access Industries; Warner Music owner|United Kingdom|18|0|0|32
+Idan Ofer|Shipping and energy investor|Israel|14|0|0|6
+Eyal Ofer|Real estate and shipping investor|Israel|10|0|0|6
+Hussain Sajwani|Founder of Damac|United Arab Emirates|18|0|0|18
+Sulaiman Al Habib|Founder of a Saudi hospital group|Saudi Arabia|10|0|0|6
+Ahmed bin Saeed Al Maktoum|Chairman and CEO of Emirates Group|United Arab Emirates|38|0|62|18
+Yuvraj Narayan|Group CEO of DP World|United Arab Emirates|18|0|60|4
+Raj Subramaniam|CEO of FedEx|United States|16|0|60|10
+Carol Tomé|CEO of UPS|United States|16|0|60|12
+Ed Bastian|CEO of Delta Air Lines|United States|16|0|56|16
+Scott Kirby|CEO of United Airlines|United States|16|0|54|16
+Julie Sweet|Chair and CEO of Accenture|United States|18|0|66|18
+Bob Sternfels|Global managing partner of McKinsey|United States|34|0|52|32
+Christoph Schweizer|CEO of Boston Consulting Group|Germany|22|0|46|18
+Joe Ucuzoglu|Global CEO of Deloitte|United States|22|0|58|14
+Mohamed Kande|Global chairman of PwC|United States|20|0|54|12
+Janet Truncale|Global chair and CEO of EY|United States|20|0|54|12
+Gary Wingrove|Global chairman and CEO of KPMG|Australia|18|0|50|8
+Suzanne Clark|President of the US Chamber of Commerce|United States|40|0|36|22
+Joshua Bolten|CEO of the Business Roundtable|United States|34|0|28|12
+Jaan Tallinn|Skype co-founder, AI-safety funder and investor|Estonia|16|0|0|30
+Pierre Omidyar|Founder of eBay; philanthropist|United States|16|0|0|24
+Dustin Moskovitz|Co-founder of Facebook; Coefficient Giving funder|United States|18|0|52|28

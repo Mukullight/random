@@ -1,0 +1,152 @@
+#Culture & sport
+Taylor Swift|Singer-songwriter|United States|22|0|36|84
+Beyoncé|Singer and businesswoman|United States|18|0|36|76
+Rihanna|Singer and founder of Fenty|Barbados|10|0|36|70
+Lady Gaga|Singer and actress|United States|10|0|28|64
+Selena Gomez|Actress and founder of Rare Beauty|United States|10|0|34|72
+Ariana Grande|Singer and actress|United States|6|0|26|68
+Billie Eilish|Singer-songwriter|United States|8|0|22|66
+Justin Bieber|Singer|Canada|4|0|28|70
+Drake|Rapper|Canada|6|0|30|66
+Kendrick Lamar|Rapper|United States|10|0|26|62
+Kanye West|Rapper and designer|United States|10|0|26|62
+Jay-Z|Rapper and founder of Roc Nation|United States|18|0|38|58
+Eminem|Rapper|United States|4|0|26|58
+Bad Bunny|Singer and rapper|United States|14|0|28|72
+Shakira|Singer|Colombia|8|0|28|66
+Karol G|Singer|Colombia|4|0|22|58
+The Weeknd|Singer|Canada|4|0|28|60
+Bruno Mars|Singer|United States|2|0|24|58
+Ed Sheeran|Singer-songwriter|United Kingdom|4|0|28|56
+Adele|Singer|United Kingdom|2|0|26|54
+Dua Lipa|Singer|United Kingdom|6|0|22|58
+Harry Styles|Singer|United Kingdom|4|0|24|58
+Miley Cyrus|Singer|United States|4|0|22|60
+Katy Perry|Singer|United States|6|0|26|58
+Jennifer Lopez|Singer and actress|United States|6|0|28|58
+Cardi B|Rapper|United States|10|0|18|56
+Nicki Minaj|Rapper|United States|14|0|20|56
+Sabrina Carpenter|Singer|United States|4|0|20|56
+Olivia Rodrigo|Singer|United States|6|0|18|52
+Post Malone|Singer and rapper|United States|2|0|20|50
+Travis Scott|Rapper|United States|2|0|20|50
+Bono|U2 singer and campaigner|Ireland|20|0|30|46
+Paul McCartney|Musician|United Kingdom|8|0|36|56
+Madonna|Singer|United States|6|0|32|50
+Bruce Springsteen|Musician|United States|14|0|34|50
+Jungkook|Singer, BTS|South Korea|4|0|18|60
+RM|Rapper and leader of BTS|South Korea|8|0|18|58
+V|Singer, BTS (Kim Taehyung)|South Korea|2|0|18|58
+Jimin|Singer, BTS|South Korea|2|0|18|57
+Lisa|Singer, Blackpink|Thailand|6|0|18|62
+Jennie|Singer, Blackpink|South Korea|4|0|18|60
+Rosé|Singer, Blackpink|South Korea|2|0|18|56
+Jisoo|Singer, Blackpink|South Korea|2|0|16|54
+Jay Chou|Singer|Taiwan|4|0|22|50
+Arijit Singh|Playback singer|India|4|0|12|56
+A. R. Rahman|Composer|India|6|0|14|48
+Diljit Dosanjh|Singer and actor|India|6|0|14|50
+Burna Boy|Singer|Nigeria|4|0|12|46
+Wizkid|Singer|Nigeria|2|0|12|44
+Cristiano Ronaldo|Footballer, the most-followed person on social media|Portugal|18|0|38|86
+Lionel Messi|Footballer|Argentina|14|0|36|82
+Kylian Mbappé|Footballer|France|14|0|26|68
+Neymar|Footballer|Brazil|10|0|28|68
+Lamine Yamal|Footballer|Spain|4|0|18|64
+Erling Haaland|Footballer|Norway|2|0|22|56
+Mohamed Salah|Footballer|Egypt|10|0|22|62
+Vinícius Júnior|Footballer|Brazil|8|0|20|56
+Jude Bellingham|Footballer|United Kingdom|2|0|18|52
+David Beckham|Co-owner of Inter Miami|United Kingdom|12|0|32|58
+Zinedine Zidane|Football manager|France|6|0|20|50
+Pep Guardiola|Football manager|Spain|10|0|22|48
+LeBron James|Basketball player and businessman|United States|16|0|34|68
+Stephen Curry|Basketball player|United States|8|0|30|58
+Michael Jordan|Basketball icon and Jordan Brand|United States|8|0|42|62
+Shaquille O'Neal|Former basketball player and broadcaster|United States|4|0|26|48
+Magic Johnson|Former basketball player and investor|United States|10|0|34|42
+Tom Brady|Broadcaster and Raiders co-owner|United States|8|0|26|48
+Patrick Mahomes|American football quarterback|United States|6|0|24|48
+Travis Kelce|American football player|United States|4|0|18|46
+Tiger Woods|Golfer|United States|12|0|34|50
+Serena Williams|Tennis champion and investor|United States|10|0|28|52
+Roger Federer|Tennis champion|Switzerland|6|0|34|50
+Novak Djokovic|Tennis player|Serbia|12|0|24|50
+Rafael Nadal|Tennis champion|Spain|4|0|22|46
+Carlos Alcaraz|Tennis player|Spain|2|0|20|48
+Jannik Sinner|Tennis player|Italy|2|0|20|44
+Coco Gauff|Tennis player|United States|6|0|16|40
+Simone Biles|Gymnast|United States|8|0|14|44
+Shohei Ohtani|Baseball player|Japan|6|0|32|58
+Lewis Hamilton|Formula One driver|United Kingdom|12|0|28|56
+Max Verstappen|Formula One driver|Netherlands|2|0|24|48
+Virat Kohli|Cricketer|India|12|0|26|74
+MS Dhoni|Cricketer|India|8|0|22|62
+Rohit Sharma|Cricketer|India|4|0|18|54
+Sachin Tendulkar|Former cricketer|India|12|0|24|60
+Babar Azam|Cricketer|Pakistan|2|0|10|42
+Conor McGregor|Fighter and entrepreneur|Ireland|8|0|24|48
+Khabib Nurmagomedov|Former UFC champion|Russia|6|0|18|50
+Manny Pacquiao|Boxer and politician|Philippines|14|0|24|46
+Gianni Infantino|President of FIFA|FIFA|48|0|56|58
+Kirsty Coventry|President of the International Olympic Committee|IOC|40|0|48|44
+Aleksander Čeferin|President of UEFA|UEFA|34|0|50|34
+Jay Shah|Chairman of the International Cricket Council|India|44|0|46|40
+Roger Goodell|Commissioner of the NFL|United States|28|0|60|46
+Adam Silver|Commissioner of the NBA|United States|22|0|54|42
+Rob Manfred|Commissioner of Major League Baseball|United States|16|0|48|28
+Stefano Domenicali|CEO of Formula One|Italy|14|0|46|36
+Florentino Pérez|President of Real Madrid; chairman of ACS|Spain|28|0|52|44
+Nasser Al-Khelaifi|President of Paris Saint-Germain and beIN|Qatar|32|0|58|42
+Dana White|CEO of the UFC|United States|26|0|40|50
+Shah Rukh Khan|Actor and producer|India|14|0|34|74
+Salman Khan|Actor|India|8|0|28|64
+Aamir Khan|Actor and producer|India|8|0|24|54
+Amitabh Bachchan|Actor|India|10|0|28|62
+Akshay Kumar|Actor|India|8|0|26|54
+Deepika Padukone|Actor|India|8|0|22|58
+Priyanka Chopra|Actor and producer|India|10|0|22|60
+Alia Bhatt|Actor|India|4|0|20|56
+Rajinikanth|Actor|India|12|0|22|56
+Prabhas|Actor|India|2|0|18|50
+S. S. Rajamouli|Film director|India|4|0|18|46
+Karan Johar|Film producer|India|4|0|22|42
+Jackie Chan|Actor|Hong Kong|12|0|32|56
+Dwayne Johnson|Actor and businessman|United States|12|0|36|72
+Kevin Hart|Comedian and actor|United States|6|0|32|58
+Tom Cruise|Actor and producer|United States|6|0|34|56
+Leonardo DiCaprio|Actor and environmental campaigner|United States|14|0|30|56
+Will Smith|Actor|United States|4|0|32|56
+Zendaya|Actor|United States|4|0|20|60
+Margot Robbie|Actor and producer|Australia|4|0|22|46
+Scarlett Johansson|Actor|United States|8|0|24|48
+Angelina Jolie|Actor and humanitarian|United States|14|0|24|52
+George Clooney|Actor and activist|United States|18|0|28|46
+Brad Pitt|Actor and producer|United States|4|0|28|46
+Ryan Reynolds|Actor and entrepreneur|Canada|6|0|30|50
+Arnold Schwarzenegger|Actor and former governor|United States|16|0|34|50
+Tyler Perry|Studio owner and filmmaker|United States|12|0|40|44
+Steven Spielberg|Film director|United States|12|0|50|50
+Christopher Nolan|Film director|United Kingdom|4|0|28|48
+James Cameron|Film director|Canada|8|0|36|48
+George Lucas|Creator of Star Wars|United States|6|0|48|44
+Kim Kardashian|Founder of Skims and media personality|United States|18|0|42|74
+Kylie Jenner|Founder of Kylie Cosmetics|United States|6|0|34|70
+Kendall Jenner|Model|United States|2|0|22|60
+Khloé Kardashian|Media personality|United States|2|0|20|58
+Kris Jenner|Talent manager|United States|6|0|28|46
+Gigi Hadid|Model|United States|4|0|18|44
+Anna Wintour|Chief content officer of Condé Nast|United States|20|0|26|50
+Edward Enninful|Fashion editor and founder of EE72|United Kingdom|6|0|14|30
+Prince Harry|Duke of Sussex|United Kingdom|10|0|20|50
+Meghan Markle|Duchess of Sussex|United States|8|0|18|50
+Catherine, Princess of Wales|Princess of Wales|United Kingdom|22|0|30|64
+Shigeru Miyamoto|Nintendo game designer|Japan|2|0|22|38
+Ai Weiwei|Artist and dissident|China|6|0|10|34
+Banksy|Anonymous street artist|United Kingdom|4|0|14|40
+Dave Chappelle|Comedian|United States|8|0|22|46
+Trevor Noah|Comedian and author|South Africa|8|0|22|44
+Gordon Ramsay|Chef and broadcaster|United Kingdom|2|0|28|46
+Zach King|TikTok filmmaker|United States|2|0|14|44
+Donald Glover|Actor and musician|United States|2|0|16|36
+Pharrell Williams|Musician and Louis Vuitton designer|United States|4|0|28|46

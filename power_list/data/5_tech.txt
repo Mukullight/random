@@ -1,0 +1,170 @@
+#Technology & AI
+Elon Musk|CEO of Tesla and SpaceX (now including xAI and X)|United States|52|46|98|94
+Mark Zuckerberg|Chairman and CEO of Meta|United States|42|6|92|93
+Jensen Huang|President and CEO of Nvidia|United States|44|12|92|62
+Sundar Pichai|CEO of Alphabet and Google|United States|38|6|91|91
+Satya Nadella|Chairman and CEO of Microsoft|United States|38|14|91|76
+Jeff Bezos|Founder of Amazon and Blue Origin; owns the Washington Post|United States|40|12|90|66
+Larry Page|Co-founder and controlling shareholder of Alphabet|United States|20|0|86|52
+Sergey Brin|Co-founder and controlling shareholder of Alphabet|United States|24|0|85|54
+Sam Altman|CEO of OpenAI|United States|42|10|78|85
+Dario Amodei|CEO of Anthropic|United States|38|10|76|72
+Tim Cook|Executive chairman of Apple|United States|40|0|82|58
+John Ternus|CEO of Apple|United States|30|0|88|66
+Andy Jassy|CEO of Amazon|United States|32|8|89|58
+Larry Ellison|Executive chairman of Oracle|United States|46|10|84|62
+Lisa Su|Chair and CEO of AMD|United States|24|4|74|36
+C. C. Wei|Chairman and CEO of TSMC|Taiwan|34|8|86|26
+Hock Tan|CEO of Broadcom|United States|18|2|80|16
+Demis Hassabis|Chairman of Google DeepMind and Nobel laureate|United Kingdom|28|4|54|68
+Zhang Yiming|Founder of ByteDance|China|26|0|80|80
+Liang Rubo|CEO of ByteDance|China|20|0|72|66
+Shou Zi Chew|CEO of TikTok|Singapore|22|0|52|68
+Pony Ma|Chairman and CEO of Tencent (Ma Huateng)|China|30|0|82|72
+Martin Lau|President of Tencent|China|12|0|66|38
+Jack Ma|Co-founder of Alibaba|China|24|0|66|56
+Eddie Wu|CEO of Alibaba|China|20|0|72|46
+Joseph Tsai|Chairman of Alibaba|Canada|22|0|70|36
+Ren Zhengfei|Founder and CEO of Huawei|China|40|20|74|46
+Meng Wanzhou|Deputy chair and CFO of Huawei|China|22|6|58|28
+Lei Jun|Founder and CEO of Xiaomi|China|22|0|66|50
+Robin Li|CEO of Baidu|China|18|0|52|46
+Liang Wenfeng|Founder and CEO of DeepSeek|China|28|4|69|56
+Colin Huang|Founder of PDD (Temu, Pinduoduo)|China|14|0|66|34
+Richard Liu|Founder and chairman of JD.com|China|14|0|56|26
+Wang Xing|CEO of Meituan|China|14|0|56|24
+William Ding|CEO of NetEase|China|12|0|0|26
+Yang Yuanqing|CEO of Lenovo|China|14|0|54|14
+Wang Xingxing|CEO of Unitree Robotics|China|14|4|0|24
+Yang Zhilin|CEO of Moonshot AI|China|12|0|42|30
+Zhang Peng|CEO of Zhipu AI|China|12|2|40|22
+Yan Junjie|CEO of MiniMax|China|10|0|42|24
+Chen Tianshi|CEO of Cambricon|China|16|4|0|10
+Jay Y. Lee|Executive chairman of Samsung Electronics (Lee Jae-yong)|South Korea|40|2|84|36
+Chey Tae-won|Chairman of SK Group|South Korea|32|0|76|18
+Kwak Noh-jung|CEO of SK Hynix|South Korea|18|0|72|8
+Lee Hae-jin|Founder and chairman of Naver|South Korea|14|0|48|34
+Choi Soo-yeon|CEO of Naver|South Korea|10|0|44|26
+Christophe Fouquet|CEO of ASML|Netherlands|30|2|78|16
+Lip-Bu Tan|CEO of Intel|United States|26|6|68|24
+Sanjay Mehrotra|CEO of Micron|United States|20|0|72|12
+Cristiano Amon|CEO of Qualcomm|United States|16|2|66|14
+Rene Haas|CEO of Arm|United Kingdom|16|0|66|16
+Gary Dickerson|CEO of Applied Materials|United States|12|0|62|6
+Tim Archer|CEO of Lam Research|United States|12|0|62|6
+Haviv Ilan|CEO of Texas Instruments|United States|10|0|60|6
+Rick Tsai|CEO of MediaTek|Taiwan|10|0|56|6
+Young Liu|Chairman of Foxconn|Taiwan|24|0|70|14
+Terry Gou|Founder of Foxconn|Taiwan|26|0|56|24
+Michael Dell|Chairman and CEO of Dell Technologies|United States|26|2|82|28
+Bill Gates|Co-founder of Microsoft; chairs the Gates Foundation|United States|44|0|77|72
+Steve Ballmer|Former Microsoft CEO; owns the LA Clippers|United States|14|0|0|30
+Safra Catz|Executive vice chair of Oracle|United States|22|2|56|14
+Clay Magouyrk|Co-CEO of Oracle|United States|16|2|66|14
+Mike Sicilia|Co-CEO of Oracle|United States|16|2|66|12
+Marc Benioff|CEO of Salesforce; owns Time|United States|24|0|62|42
+Arvind Krishna|Chairman and CEO of IBM|United States|22|4|66|22
+Chuck Robbins|Chairman and CEO of Cisco|United States|20|4|66|14
+Bill McDermott|CEO of ServiceNow|United States|14|0|60|16
+Christian Klein|CEO of SAP|Germany|20|0|66|14
+Hasso Plattner|Co-founder of SAP|Germany|12|0|0|14
+Alex Karp|CEO of Palantir|United States|40|44|64|50
+Shyam Sankar|CTO of Palantir|United States|24|34|42|24
+Palmer Luckey|Founder of Anduril Industries|United States|24|40|46|40
+Brian Schimpf|CEO of Anduril Industries|United States|16|38|48|10
+Gwynne Shotwell|President of SpaceX|United States|24|30|70|26
+Greg Brockman|President of OpenAI|United States|22|2|61|46
+Bret Taylor|Chairman of OpenAI; CEO of Sierra|United States|20|0|54|30
+Sarah Friar|CFO of OpenAI|United States|12|0|62|20
+Jakub Pachocki|Chief scientist of OpenAI|United States|12|2|40|38
+Daniela Amodei|President of Anthropic|United States|22|2|66|44
+Jared Kaplan|Co-founder and chief science officer of Anthropic|United States|14|2|0|36
+Jack Clark|Co-founder of Anthropic, policy|United States|24|2|0|38
+Christopher Olah|Co-founder of Anthropic, interpretability researcher|Canada|10|0|0|34
+Tom Brown|Co-founder of Anthropic|United States|10|0|0|24
+Ilya Sutskever|CEO of Safe Superintelligence|Israel|16|0|44|50
+Mira Murati|CEO of Thinking Machines Lab|United States|14|0|44|40
+Alexandr Wang|Chief AI officer of Meta|United States|20|8|50|40
+Mustafa Suleyman|CEO of Microsoft AI|United Kingdom|20|0|50|50
+Koray Kavukcuoglu|Chief technologist of Google DeepMind|United Kingdom|12|0|46|32
+Jeff Dean|Chief scientist of Google|United States|14|0|40|42
+Yann LeCun|AI scientist and founder of AMI Labs|France|14|0|34|52
+Arthur Mensch|CEO of Mistral AI|France|26|4|46|40
+Aravind Srinivas|CEO of Perplexity|United States|12|0|42|42
+Michael Truell|CEO of Cursor|United States|10|0|46|32
+Clément Delangue|CEO of Hugging Face|France|12|0|36|38
+Ali Ghodsi|CEO of Databricks|United States|14|0|58|20
+Edwin Chen|CEO of Surge AI|United States|8|0|0|14
+Brett Adcock|CEO of Figure AI|United States|10|2|0|24
+Fei-Fei Li|Stanford AI scientist; CEO of World Labs|United States|20|0|32|50
+Andrej Karpathy|AI researcher and educator|United States|10|0|24|52
+Thomas Kurian|CEO of Google Cloud|United States|16|4|70|22
+Matt Garman|CEO of Amazon Web Services|United States|18|8|74|20
+Ruth Porat|President and CIO of Alphabet|United States|20|0|70|20
+Amy Hood|CFO of Microsoft|United States|14|0|74|12
+Brad Smith|President of Microsoft|United States|36|6|50|34
+Kevin Scott|CTO of Microsoft|United States|10|0|46|20
+Colette Kress|CFO of Nvidia|United States|10|0|66|10
+Bill Dally|Chief scientist of Nvidia|United States|8|0|30|22
+Neal Mohan|CEO of YouTube|United States|22|0|62|80
+Adam Mosseri|Head of Instagram|United States|18|0|48|74
+Andrew Bosworth|CTO of Meta|United States|10|6|40|34
+Susan Li|CFO of Meta|United States|10|0|68|10
+Dina Powell McCormick|President and vice chair of Meta|United States|36|0|54|26
+Joel Kaplan|Chief global affairs officer of Meta|United States|36|0|30|46
+Will Cathcart|Head of WhatsApp|United States|14|0|34|58
+Pavel Durov|Founder of Telegram|United Arab Emirates|28|10|58|68
+Evan Spiegel|CEO of Snap|United States|14|0|36|54
+Steve Huffman|CEO of Reddit|United States|14|0|46|56
+Jimmy Wales|Co-founder of Wikipedia|United Kingdom|12|0|8|54
+Meredith Whittaker|President of the Signal Foundation|United States|16|0|6|40
+Moxie Marlinspike|Cryptographer and creator of Signal|United States|8|0|10|32
+Linus Torvalds|Creator of Linux and Git|Finland|10|0|18|54
+Tim Berners-Lee|Inventor of the World Wide Web|United Kingdom|12|0|10|48
+Jack Dorsey|Co-founder of Twitter and Block|United States|12|0|46|42
+Reid Hoffman|Co-founder of LinkedIn; investor|United States|24|0|34|40
+Eric Schmidt|Former Google CEO, defence-tech investor|United States|36|20|69|42
+Marc Andreessen|Co-founder of Andreessen Horowitz|United States|36|2|64|54
+Ben Horowitz|Co-founder of Andreessen Horowitz|United States|24|0|62|30
+Vinod Khosla|Founder of Khosla Ventures|United States|18|0|0|34
+John Doerr|Chairman of Kleiner Perkins|United States|18|0|0|24
+Alfred Lin|Managing partner at Sequoia Capital|United States|10|0|58|14
+Pat Grady|Managing partner at Sequoia Capital|United States|10|0|56|14
+Garry Tan|CEO of Y Combinator|United States|18|0|44|38
+Paul Graham|Co-founder of Y Combinator|United Kingdom|10|0|40|46
+Joshua Kushner|Founder of Thrive Capital (Josh Kushner)|United States|16|0|62|22
+Chris Lehane|Policy chief of OpenAI|United States|32|0|14|26
+Dara Khosrowshahi|CEO of Uber|United States|20|0|62|24
+Brian Chesky|CEO of Airbnb|United States|18|0|56|28
+Tobi Lütke|CEO of Shopify|Canada|16|0|60|26
+Daniel Ek|Founder and executive chairman of Spotify|Sweden|18|6|0|56
+Reed Hastings|Co-founder of Netflix|United States|18|0|38|40
+Matthew Prince|CEO of Cloudflare|United States|24|8|56|36
+George Kurtz|CEO of CrowdStrike|United States|16|10|58|16
+Nikesh Arora|CEO of Palo Alto Networks|United States|18|10|62|16
+Jay Chaudhry|CEO of Zscaler|United States|10|6|0|10
+Michael Intrator|CEO of CoreWeave|United States|10|0|60|12
+Charles Liang|CEO of Super Micro Computer|United States|10|0|50|8
+Morris Chang|Founder of TSMC|Taiwan|24|0|38|34
+Robin Zeng|Chairman of CATL|China|26|0|74|16
+Wang Chuanfu|Chairman and CEO of BYD|China|26|0|74|26
+Forrest Li|CEO of Sea Limited|Singapore|14|0|56|26
+Anthony Tan|CEO of Grab|Singapore|14|0|48|16
+Marcos Galperin|Founder of Mercado Libre|Argentina|22|0|60|28
+Hiroshi Mikitani|CEO of Rakuten|Japan|16|0|46|20
+Bom Kim|Founder of Coupang|South Korea|14|0|48|12
+Chris Xu|Founder and CEO of Shein|China|10|0|54|22
+Nandan Nilekani|Chairman of Infosys; architect of Aadhaar|India|34|0|44|34
+Shiv Nadar|Founder of HCL|India|14|0|0|18
+Azim Premji|Founder of Wipro and philanthropist|India|16|0|56|28
+Narayana Murthy|Co-founder of Infosys|India|14|0|44|34
+Tekedra Mawakana|Co-CEO of Waymo|United States|12|0|46|16
+Gabe Newell|President of Valve|United States|8|0|0|42
+Tim Sweeney|CEO of Epic Games|United States|14|0|42|36
+David Baszucki|CEO of Roblox|United States|12|0|46|46
+Shuntaro Furukawa|President of Nintendo|Japan|8|0|54|36
+Hiroki Totoki|CEO of Sony|Japan|14|0|66|40
+Robert Pera|CEO of Ubiquiti|United States|6|0|0|8
+Adam Foroughi|CEO of AppLovin|United States|8|0|0|18
+Jared Isaacman|NASA Administrator|United States|48|8|40|34
+Vitalik Buterin|Co-founder of Ethereum|Canada|14|0|36|46

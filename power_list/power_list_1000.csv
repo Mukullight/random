@@ -1,0 +1,1001 @@
+rank,name,role,place,field,score,rule,force,money,minds,net_worth_usd_bn
+1,Donald Trump,President of the United States,United States,Heads of state & government,99.0,99,100,97,97,7.1
+2,Xi Jinping,"General Secretary, President and military chairman of China",China,Heads of state & government,97.7,100,96,98,88,
+3,Vladimir Putin,President of Russia,Russia,Heads of state & government,89.8,90,95,80,78,
+4,Narendra Modi,Prime Minister of India,India,Heads of state & government,85.5,88,78,78,88,
+5,Elon Musk,CEO of Tesla and SpaceX (now including xAI and X),United States,Technology & AI,84.9,52,46,98,94,969.0
+6,Mohammed bin Salman,Crown Prince and Prime Minister; chairs the Public Investment Fund,Saudi Arabia,Heads of state & government,80.3,84,60,88,62,
+7,Mohamed bin Zayed Al Nahyan,"President of the UAE, ruler of Abu Dhabi",United Arab Emirates,Heads of state & government,76.9,80,56,87,50,
+8,Mark Zuckerberg,Chairman and CEO of Meta,United States,Technology & AI,76.4,42,6,92,93,252.6
+9,Kevin Warsh,Chair of the US Federal Reserve,United States,Finance & central banks,75.1,74,0,97,54,
+10,Recep Tayyip Erdoğan,President of Turkey,Turkey,Heads of state & government,75.0,82,72,58,68,
+11,Sundar Pichai,CEO of Alphabet and Google,United States,Technology & AI,74.55,38,6,91,91,1.6
+12,Emmanuel Macron,President of France,France,Heads of state & government,73.9,78,76,66,60,
+13,Friedrich Merz,Chancellor of Germany,Germany,Heads of state & government,72.9,80,58,76,52,
+14,Sanae Takaichi,Prime Minister of Japan,Japan,Heads of state & government,72.85,79,60,75,56,
+15,Scott Bessent,US Secretary of the Treasury,United States,"Politics, law & diplomacy",72.5,78,22,86,52,
+16,Andy Burnham,Prime Minister of the United Kingdom since July 2026,United Kingdom,Heads of state & government,72.3,78,72,66,54,
+17,Satya Nadella,Chairman and CEO of Microsoft,United States,Technology & AI,71.6,38,14,91,76,1.4
+18,Pete Hegseth,US Secretary of Defense,United States,"Politics, law & diplomacy",71.2,62,80,66,54,
+19,Volodymyr Zelenskyy,President of Ukraine,Ukraine,Heads of state & government,70.7,70,76,42,72,
+20,Mojtaba Khamenei,Supreme Leader of Iran,Iran,Heads of state & government,70.6,76,72,50,64,
+21,Pope Leo XIV,"Head of the Catholic Church, 1.4 billion followers",Vatican City,Religion & belief,70.3,62,4,56,92,
+22,Christine Lagarde,President of the European Central Bank,European Union,Finance & central banks,69.9,68,0,92,46,
+23,Tamim bin Hamad Al Thani,Emir of Qatar,Qatar,Heads of state & government,69.8,72,34,80,56,
+24,Kim Jong Un,Supreme leader of North Korea,North Korea,Heads of state & government,69.7,80,78,30,48,
+25,Gadi Eisenkot,Prime Minister of Israel since December 2026,Israel,Heads of state & government,69.5,72,78,50,50,
+26,Jensen Huang,President and CEO of Nvidia,United States,Technology & AI,69.3,44,12,92,62,124.0
+27,Sam Altman,CEO of OpenAI,United States,Technology & AI,69.3,42,10,78,85,3.3
+28,Marco Rubio,US Secretary of State and National Security Advisor,United States,"Politics, law & diplomacy",68.8,80,60,48,60,
+29,Jeff Bezos,Founder of Amazon and Blue Origin; owns the Washington Post,United States,Technology & AI,68.7,40,12,90,66,391.0
+30,Li Qiang,Premier of China,China,Heads of state & government,68.7,80,30,80,38,
+31,Asim Munir,Field marshal; Pakistan's Chief of Defence Forces,Pakistan,Military & intelligence,68.5,76,80,38,38,
+32,Larry Fink,Chairman and CEO of BlackRock,United States,Finance & central banks,68.2,48,0,95,54,1.3
+33,Luiz Inácio Lula da Silva,President of Brazil,Brazil,Heads of state & government,68.1,78,46,62,60,
+34,Ursula von der Leyen,President of the European Commission,European Union,"Politics, law & diplomacy",68.1,80,20,72,54,
+35,Lee Jae Myung,President of South Korea,South Korea,Heads of state & government,67.6,76,60,64,46,
+36,Tahnoun bin Zayed Al Nahyan,"UAE National Security Adviser; chairs ADIA, ADQ and G42",United Arab Emirates,Royals & ceremonial heads,67.3,60,46,84,34,
+37,Dan Caine,Chairman of the US Joint Chiefs of Staff,United States,Military & intelligence,66.6,54,88,42,28,
+38,Jamie Dimon,Chairman and CEO of JPMorgan Chase,United States,Finance & central banks,66.4,46,0,91,56,3.2
+39,Mark Carney,Prime Minister of Canada,Canada,Heads of state & government,66.4,74,48,66,54,
+40,Claudia Sheinbaum,President of Mexico,Mexico,Heads of state & government,66.3,77,44,60,56,
+41,Giorgia Meloni,Prime Minister of Italy,Italy,Heads of state & government,66.2,74,50,62,58,
+42,Prabowo Subianto,President of Indonesia,Indonesia,Heads of state & government,66.1,78,52,58,48,
+43,JD Vance,Vice President of the United States,United States,"Politics, law & diplomacy",65.9,78,36,42,68,
+44,Larry Ellison,Executive chairman of Oracle,United States,Technology & AI,65.4,46,10,84,62,161.0
+45,Mohammed bin Rashid Al Maktoum,"Ruler of Dubai, Prime Minister of the UAE",United Arab Emirates,Heads of state & government,65.4,66,28,76,54,
+46,John Ternus,CEO of Apple,United States,Technology & AI,65.0,30,0,88,66,
+47,Amit Shah,Home Minister of India,India,"Politics, law & diplomacy",64.9,78,54,38,56,
+48,Andy Jassy,CEO of Amazon,United States,Technology & AI,64.6,32,8,89,58,
+49,Andrey Belousov,Defence Minister of Russia,Russia,Military & intelligence,64.3,58,78,60,16,
+50,Zhang Yiming,Founder of ByteDance,China,Technology & AI,63.9,26,0,80,80,84.0
+51,Pony Ma,Chairman and CEO of Tencent (Ma Huateng),China,Technology & AI,63.5,30,0,82,72,40.1
+52,Abdel Fattah el-Sisi,President of Egypt,Egypt,Heads of state & government,63.3,76,56,46,44,
+53,Tô Lâm,General Secretary and President of Vietnam,Vietnam,Heads of state & government,63.3,78,50,52,38,
+54,Mukesh Ambani,Chairman of Reliance Industries,India,Business & industry,63.2,48,0,83,58,86.0
+55,Bill Gates,Co-founder of Microsoft; chairs the Gates Foundation,United States,Technology & AI,63.1,44,0,77,72,118.8
+56,Stephen Miller,White House Chief of Staff since November 2026,United States,"Politics, law & diplomacy",63.1,78,44,30,58,
+57,Yasir Al-Rumayyan,Governor of the Public Investment Fund; chairs Aramco and Newcastle United,Saudi Arabia,Finance & central banks,63.1,50,0,88,44,
+58,Kristalina Georgieva,Managing Director of the IMF,IMF,International organisations,62.9,62,0,84,36,
+59,Dario Amodei,CEO of Anthropic,United States,Technology & AI,62.7,38,10,76,72,37.3
+60,Pan Gongsheng,Governor of the People's Bank of China,China,Finance & central banks,62.5,62,0,88,20,
+61,Zhang Shengmin,Vice Chairman of China's Central Military Commission,China,Military & intelligence,62.3,60,82,34,12,
+62,Kazuo Ueda,Governor of the Bank of Japan,Japan,Finance & central banks,62.2,60,0,86,28,
+63,Anthony Albanese,Prime Minister of Australia,Australia,Heads of state & government,62.1,72,42,60,46,
+64,Ahmad Vahidi,Commander-in-chief of Iran's Revolutionary Guards,Iran,Military & intelligence,61.7,60,76,42,24,
+65,Tim Cook,Executive chairman of Apple,United States,Technology & AI,61.5,40,0,82,58,3.0
+66,Charles III,King of the United Kingdom and 14 other realms,United Kingdom,Royals & ceremonial heads,61.4,50,24,50,78,
+67,Salman bin Abdulaziz Al Saud,King of Saudi Arabia,Saudi Arabia,Heads of state & government,61.4,66,34,68,50,
+68,He Lifeng,Vice Premier for the economy and US trade talks,China,"Politics, law & diplomacy",61.3,68,4,80,26,
+69,Mansour bin Zayed Al Nahyan,Vice President of the UAE; Mubadala chairman; Manchester City owner,United Arab Emirates,Royals & ceremonial heads,61.0,58,18,78,38,
+70,Javier Milei,President of Argentina,Argentina,Heads of state & government,60.9,70,34,50,60,
+71,Alexander Bortnikov,Director of Russia's FSB,Russia,Military & intelligence,60.8,62,78,30,18,
+72,Pedro Sánchez,Prime Minister of Spain,Spain,Heads of state & government,60.7,68,42,60,50,
+73,Russell Vought,Director of the Office of Management and Budget,United States,"Politics, law & diplomacy",60.4,68,10,74,36,
+74,Lai Ching-te,President of Taiwan,Taiwan,Heads of state & government,60.3,68,48,56,50,
+75,Donald Tusk,Prime Minister of Poland,Poland,Heads of state & government,59.9,68,52,54,46,
+76,Cai Qi,Director of the party's General Office; runs Xi's office,China,"Politics, law & diplomacy",59.8,76,42,30,50,
+77,Michael Bloomberg,Founder of Bloomberg L.P. and philanthropist,United States,Media & entertainment business,59.6,44,0,76,60,94.9
+78,Sergey Brin,Co-founder and controlling shareholder of Alphabet,United States,Technology & AI,59.6,24,0,85,54,222.9
+79,Hakeem Jeffries,"House Democratic leader, expected Speaker from January 2027",United States,"Politics, law & diplomacy",59.5,72,12,58,52,
+80,John Ratcliffe,Director of the CIA,United States,Military & intelligence,59.5,60,72,34,34,
+81,Lachlan Murdoch,Chairman and CEO of Fox; chair of News Corp,United States,Media & entertainment business,59.5,40,0,62,76,
+82,Ajay Banga,President of the World Bank,World Bank,International organisations,59.3,58,0,80,32,
+83,John Roberts,Chief Justice of the United States,United States,"Politics, law & diplomacy",59.3,82,10,44,42,
+84,Robert F. Kennedy Jr.,US Secretary of Health and Human Services,United States,"Politics, law & diplomacy",59.2,64,6,66,64,
+85,Valery Gerasimov,Chief of the Russian General Staff,Russia,Military & intelligence,59.1,46,84,24,20,
+86,Larry Page,Co-founder and controlling shareholder of Alphabet,United States,Technology & AI,59.0,20,0,86,52,242.1
+87,Avigdor Lieberman,Defence Minister and designated acting PM of Israel,Israel,"Politics, law & diplomacy",58.8,60,70,40,28,
+88,Mark Rutte,Secretary General of NATO,NATO,International organisations,58.8,66,62,40,42,
+89,Neal Mohan,CEO of YouTube,United States,Technology & AI,58.8,22,0,62,80,
+90,Andrew Bailey,Governor of the Bank of England; chairs the Financial Stability Board,United Kingdom,Finance & central banks,58.7,58,0,80,28,
+91,John Healey,Chancellor of the Exchequer,United Kingdom,"Politics, law & diplomacy",58.6,64,14,74,28,
+92,Peter Thiel,Investor; co-founder of PayPal and Palantir,United States,Finance & central banks,58.3,46,14,72,56,39.2
+93,Lawrence Wong,Prime Minister of Singapore,Singapore,Heads of state & government,58.0,64,30,66,40,
+94,Ted Sarandos,Co-CEO of Netflix,United States,Media & entertainment business,58.0,20,0,68,76,
+95,Abdulaziz bin Salman,Energy Minister of Saudi Arabia,Saudi Arabia,"Politics, law & diplomacy",57.9,62,2,76,28,
+96,Stephen Schwarzman,Chairman and CEO of Blackstone,United States,Finance & central banks,57.9,44,0,83,36,41.4
+97,Rajnath Singh,Defence Minister of India,India,"Politics, law & diplomacy",57.8,64,60,48,36,
+98,Jay Y. Lee,Executive chairman of Samsung Electronics (Lee Jae-yong),South Korea,Technology & AI,57.6,40,2,84,36,28.0
+99,Nirmala Sitharaman,Finance Minister of India,India,"Politics, law & diplomacy",57.6,64,2,72,36,
+100,Mohammed bin Abdulrahman bin Jassim Al Thani,Prime Minister and Foreign Minister of Qatar,Qatar,Heads of state & government,57.5,64,22,66,42,
+101,Chuck Schumer,"Senate Democratic leader, expected Majority Leader from January 2027",United States,"Politics, law & diplomacy",57.4,70,12,56,48,
+102,Rupert Murdoch,Chairman emeritus of Fox and News Corp,United States,Media & entertainment business,57.25,40,0,61,72,26.9
+103,Mikhail Mishustin,Prime Minister of Russia,Russia,Heads of state & government,57.0,68,28,64,28,
+104,Abiy Ahmed,Prime Minister of Ethiopia,Ethiopia,Heads of state & government,56.9,70,50,34,40,
+105,Chen Yixin,Minister of State Security of China,China,Military & intelligence,56.9,60,70,24,30,
+106,Ding Xuexiang,First-ranked Vice Premier of China,China,"Politics, law & diplomacy",56.9,72,8,66,24,
+107,Gautam Adani,Chairman of Adani Group,India,Business & industry,56.9,46,4,78,40,74.0
+108,Barack Obama,Former US president,United States,"Politics, law & diplomacy",56.8,42,2,34,82,
+109,Ali al-Sistani,"Grand Ayatollah, leading Shia authority",Iraq,Religion & belief,56.7,52,22,30,74,
+110,Khaldoon Al Mubarak,CEO of Mubadala; chairs Manchester City,United Arab Emirates,Finance & central banks,56.7,48,2,80,30,
+111,Samuel Paparo,Commander of US Indo-Pacific Command,United States,Military & intelligence,56.7,38,84,24,16,
+112,Bola Tinubu,President of Nigeria,Nigeria,Heads of state & government,56.5,70,42,44,42,
+113,Ren Zhengfei,Founder and CEO of Huawei,China,Technology & AI,56.5,40,20,74,46,
+114,Alexus Grynkewich,NATO Supreme Allied Commander Europe,United States,Military & intelligence,56.4,42,82,22,16,
+115,Amin H. Nasser,President and CEO of Saudi Aramco,Saudi Arabia,Business & industry,56.3,40,2,88,14,
+116,Masayoshi Son,Founder and CEO of SoftBank,Japan,Finance & central banks,56.3,32,0,82,42,53.5
+117,Vajiralongkorn,King of Thailand,Thailand,Heads of state & government,56.3,52,34,66,46,
+118,C. C. Wei,Chairman and CEO of TSMC,Taiwan,Technology & AI,56.2,34,8,86,26,
+119,John C. Williams,President of the New York Fed,United States,Finance & central banks,56.2,50,0,82,18,
+120,Sultan Ahmed Al Jaber,CEO of ADNOC,United Arab Emirates,Business & industry,56.2,48,0,80,28,
+121,Bernard Arnault,Chairman and CEO of LVMH,France,Business & industry,56.1,34,0,80,44,108.8
+122,Lars Klingbeil,Vice-Chancellor and Finance Minister of Germany,Germany,"Politics, law & diplomacy",56.1,62,4,72,28,
+123,Jonas Gahr Støre,Prime Minister of Norway,Norway,Heads of state & government,56.0,60,32,66,32,
+124,Ahmed al-Sharaa,President of Syria,Syria,Heads of state & government,55.9,66,52,24,50,
+125,Gavin Newsom,Governor of California until January 2027,United States,"Politics, law & diplomacy",55.9,60,12,58,62,
+126,Markwayne Mullin,US Secretary of Homeland Security,United States,"Politics, law & diplomacy",55.9,64,56,42,36,
+127,Mehmet Oz,Head of the US Medicare and Medicaid agency,United States,"Ideas, science & causes",55.9,52,0,72,46,
+128,Todd Blanche,US Attorney General,United States,"Politics, law & diplomacy",55.9,72,44,26,42,
+129,Khaled bin Mohamed Al Nahyan,Crown Prince of Abu Dhabi,United Arab Emirates,Royals & ceremonial heads,55.8,56,22,72,24,
+130,Boris Pistorius,Defence Minister of Germany,Germany,"Politics, law & diplomacy",55.7,58,58,56,38,
+131,Hibatullah Akhundzada,Supreme Leader of the Taliban,Afghanistan,Heads of state & government,55.7,68,50,20,48,
+132,Mishal Al-Ahmad Al-Jaber Al-Sabah,Emir of Kuwait,Kuwait,Heads of state & government,55.7,62,20,68,28,
+133,Mohammed VI,King of Morocco,Morocco,Heads of state & government,55.7,68,36,46,44,
+134,Nicolai Tangen,CEO of Norway's sovereign wealth fund,Norway,Finance & central banks,55.7,28,0,88,30,
+135,Wang Huning,Chairman of the CPPCC and chief party ideologist,China,"Politics, law & diplomacy",55.7,70,10,28,62,
+136,Charles Koch,"Chairman of Koch, Inc. and political donor",United States,Business & industry,55.6,44,0,76,44,76.9
+137,David Ellison,Chairman and CEO of Paramount Skydance,United States,Media & entertainment business,55.6,34,0,66,68,
+138,Eyal Zamir,Chief of the General Staff of Israel,Israel,Military & intelligence,55.6,44,78,24,20,
+139,Liang Rubo,CEO of ByteDance,China,Technology & AI,55.5,20,0,72,66,2.2
+140,Ajit Doval,National Security Advisor of India,India,Military & intelligence,55.4,60,68,16,32,
+141,Josh D'Amaro,CEO of Disney,United States,Media & entertainment business,55.3,22,0,70,68,
+142,Tarique Rahman,Prime Minister of Bangladesh,Bangladesh,Heads of state & government,55.3,68,38,40,46,
+143,Cristiano Ronaldo,"Footballer, the most-followed person on social media",Portugal,Culture & sport,55.2,18,0,38,86,1.2
+144,Alex Karp,CEO of Palantir,United States,Technology & AI,55.1,40,44,64,50,
+145,Shen Haixiong,Head of China Media Group,China,Media & entertainment business,55.1,44,0,46,74,
+146,Ken Griffin,Founder of Citadel and political donor,United States,Finance & central banks,55.0,40,0,78,40,56.4
+147,Li Xi,Head of China's anti-corruption commission,China,"Politics, law & diplomacy",54.9,74,44,30,24,
+148,Cyril Ramaphosa,President of South Africa,South Africa,Heads of state & government,54.8,66,34,46,46,
+149,David Solomon,Chairman and CEO of Goldman Sachs,United States,Finance & central banks,54.8,36,0,82,32,
+150,John Thune,Senate Majority Leader until January 2027,United States,"Politics, law & diplomacy",54.7,68,12,54,40,
+151,Lee Hsien Loong,Senior Minister of Singapore and GIC chairman,Singapore,"Politics, law & diplomacy",54.7,54,8,70,36,
+152,Sanjay Malhotra,Governor of the Reserve Bank of India,India,Finance & central banks,54.7,56,0,76,18,
+153,Taylor Swift,Singer-songwriter,United States,Culture & sport,54.55,22,0,37,84,2.0
+154,Elvira Nabiullina,Governor of the Bank of Russia,Russia,Finance & central banks,54.5,56,2,74,22,
+155,Joshua Rudd,Head of the NSA and US Cyber Command,United States,Military & intelligence,54.5,44,72,30,30,
+156,Khalid bin Salman,Defence Minister of Saudi Arabia,Saudi Arabia,"Politics, law & diplomacy",54.5,60,58,52,22,
+157,Li Shulei,Head of China's propaganda department,China,"Politics, law & diplomacy",54.5,62,4,24,70,
+158,Mike Johnson,Speaker of the House until January 2027,United States,"Politics, law & diplomacy",54.5,68,12,52,42,
+159,Wes Streeting,Defence Secretary,United Kingdom,"Politics, law & diplomacy",54.5,59,58,46,36,
+160,Kash Patel,Director of the FBI,United States,Military & intelligence,54.4,58,62,26,42,
+161,Alexander Lukashenko,President of Belarus,Belarus,Heads of state & government,54.3,70,46,30,32,
+162,Joe Rogan,Podcaster,United States,"Voices, creators & commentators",54.3,32,0,38,80,
+163,Mohan Bhagwat,Head of the Rashtriya Swayamsevak Sangh,India,"Politics, law & diplomacy",54.3,62,12,24,68,
+164,Howard Lutnick,US Secretary of Commerce,United States,"Politics, law & diplomacy",54.2,64,10,62,38,7.1
+165,Salim Ramji,CEO of Vanguard,United States,Finance & central banks,54.2,26,0,90,18,
+166,Brad Cooper,Commander of US Central Command,United States,Military & intelligence,54.1,36,80,22,18,
+167,Wang Xiaohong,Minister of Public Security of China,China,"Politics, law & diplomacy",54.1,64,62,28,24,
+168,Zohran Mamdani,Mayor of New York City,United States,"Politics, law & diplomacy",54.1,54,14,48,64,
+169,Shehbaz Sharif,Prime Minister of Pakistan,Pakistan,Heads of state & government,54.0,64,44,44,44,
+170,Brian L. Roberts,Chairman and co-CEO of Comcast,United States,Media & entertainment business,53.9,26,0,70,60,
+171,Brian Moynihan,Chairman and CEO of Bank of America,United States,Finance & central banks,53.9,32,0,84,26,
+172,Greg Abel,CEO of Berkshire Hathaway,United States,Finance & central banks,53.9,26,0,86,28,
+173,Chen Wenqing,"Head of China's political, legal and policing apparatus",China,"Politics, law & diplomacy",53.8,66,60,22,24,
+174,Dallin H. Oaks,President of the Church of Jesus Christ of Latter-day Saints,United States,Religion & belief,53.8,32,0,74,48,
+175,Yogi Adityanath,Chief Minister of Uttar Pradesh,India,"Politics, law & diplomacy",53.8,62,24,46,54,
+176,Pavel Durov,Founder of Telegram,United Arab Emirates,Technology & AI,53.7,28,10,58,68,6.6
+177,Carlos Slim,Founder of Grupo Carso and América Móvil (Carlos Slim Helu),Mexico,Business & industry,53.6,38,0,78,34,121.3
+178,Rob Jetten,Prime Minister of the Netherlands,Netherlands,Heads of state & government,53.6,62,32,56,36,
+179,Satsuki Katayama,Finance Minister of Japan,Japan,"Politics, law & diplomacy",53.55,57,0,72,22,
+180,MrBeast,YouTube's most-subscribed creator,United States,"Voices, creators & commentators",53.3,12,0,42,82,
+181,Zheng Shanjie,Head of the National Development and Reform Commission,China,"Politics, law & diplomacy",53.3,60,2,72,14,
+182,Zhuang Rongwen,Head of the Cyberspace Administration of China,China,"Politics, law & diplomacy",53.2,60,10,28,66,
+183,Liang Wenfeng,Founder and CEO of DeepSeek,China,Technology & AI,53.1,28,4,69,56,59.2
+184,Bongbong Marcos,President of the Philippines,Philippines,Heads of state & government,53.0,66,32,42,42,
+185,Darren Woods,Chairman and CEO of ExxonMobil,United States,Business & industry,53.0,36,0,82,20,
+186,Kassym-Jomart Tokayev,President of Kazakhstan,Kazakhstan,Heads of state & government,52.8,67,32,46,30,
+187,Jens Stoltenberg,Finance Minister of Norway,Norway,"Politics, law & diplomacy",52.7,52,6,68,34,
+188,Changpeng Zhao,Founder of Binance,Canada,Finance & central banks,52.6,24,0,75,46,114.6
+189,"William, Prince of Wales",Heir to the British throne,United Kingdom,Royals & ceremonial heads,52.6,34,10,46,70,
+190,Ilham Aliyev,President of Azerbaijan,Azerbaijan,Heads of state & government,52.5,66,40,42,30,
+191,Nayib Bukele,President of El Salvador,El Salvador,Heads of state & government,52.5,62,30,20,60,
+192,Eric Schmidt,"Former Google CEO, defence-tech investor",United States,Technology & AI,52.4,36,20,69,42,59.7
+193,John Furner,CEO of Walmart,United States,Business & industry,52.4,26,0,84,26,
+194,Anwar Ibrahim,Prime Minister of Malaysia,Malaysia,Heads of state & government,52.2,64,24,46,42,
+195,Mette Frederiksen,Prime Minister of Denmark,Denmark,Heads of state & government,52.2,61,34,48,42,
+196,Demis Hassabis,Chairman of Google DeepMind and Nobel laureate,United Kingdom,Technology & AI,52.1,28,4,54,68,
+197,Lionel Messi,Footballer,Argentina,Culture & sport,52.1,14,0,36,82,1.1
+198,Michael Dell,Chairman and CEO of Dell Technologies,United States,Technology & AI,52.1,26,2,82,28,218.1
+199,Péter Magyar,Prime Minister of Hungary since May 2026,Hungary,Heads of state & government,52.1,63,26,40,48,
+200,Jane Fraser,Chair and CEO of Citigroup,United States,Finance & central banks,52.0,30,0,80,30,
+201,Jay Clayton,US Director of National Intelligence,United States,Military & intelligence,52.0,58,60,34,24,
+202,Jeff Yass,Co-founder of Susquehanna; donor and ByteDance investor,United States,Finance & central banks,52.0,38,0,76,30,77.8
+203,Wang Yi,Foreign Minister of China,China,"Politics, law & diplomacy",51.9,70,16,32,42,
+204,Abdelmadjid Tebboune,President of Algeria,Algeria,Heads of state & government,51.8,64,40,44,28,
+205,Abelardo de la Espriella,President of Colombia since August 2026,Colombia,Heads of state & government,51.8,64,38,40,40,
+206,Martin Schlegel,Chairman of the Swiss National Bank,Switzerland,Finance & central banks,51.8,48,0,76,12,
+207,Mykhailo Drapatyi,Commander-in-chief of Ukraine's armed forces,Ukraine,Military & intelligence,51.8,40,74,20,18,
+208,Adam Mosseri,Head of Instagram,United States,Technology & AI,51.7,18,0,48,74,
+209,Marc Rowan,CEO of Apollo Global Management,United States,Finance & central banks,51.7,38,0,76,28,7.7
+210,Michelle Bowman,Fed Vice Chair for Supervision,United States,Finance & central banks,51.6,50,0,74,14,
+211,Roman Gofman,Director of the Mossad,Israel,Military & intelligence,51.6,46,70,18,22,
+212,Abigail Johnson,CEO of Fidelity Investments,United States,Finance & central banks,51.5,26,0,84,20,41.6
+213,Hamdan bin Mohammed Al Maktoum,Crown Prince of Dubai; UAE Defence Minister,United Arab Emirates,Royals & ceremonial heads,51.5,50,38,56,48,
+214,Liao Lin,"Chairman of ICBC, the world's largest bank by assets",China,Finance & central banks,51.4,34,0,84,6,
+215,Paul Kagame,President of Rwanda,Rwanda,Heads of state & government,51.4,64,46,22,38,
+216,Clarence Thomas,US Supreme Court justice,United States,"Politics, law & diplomacy",51.2,72,4,32,40,
+217,James Taiclet,CEO of Lockheed Martin,United States,Business & industry,51.2,30,50,66,12,
+218,Yevhenii Khmara,Defence Minister of Ukraine,Ukraine,Military & intelligence,51.2,48,64,40,12,
+219,Marc Andreessen,Co-founder of Andreessen Horowitz,United States,Technology & AI,51.1,36,2,64,54,18.5
+220,Ulf Kristersson,Prime Minister of Sweden,Sweden,Heads of state & government,51.1,60,36,50,32,
+221,Lan Fo'an,Finance Minister of China,China,"Politics, law & diplomacy",51.0,56,2,70,12,
+222,Saad Sherida al-Kaabi,CEO of QatarEnergy and energy minister,Qatar,Business & industry,51.0,46,0,76,10,
+223,Abdullah II of Jordan,King of Jordan,Jordan,Heads of state & government,50.9,64,34,28,44,
+224,Shinjirō Koizumi,Defence Minister of Japan,Japan,"Politics, law & diplomacy",50.8,54,52,48,36,
+225,Greg Peters,Co-CEO of Netflix,United States,Media & entertainment business,50.6,14,0,66,62,
+226,Jack Ma,Co-founder of Alibaba,China,Technology & AI,50.6,24,0,66,56,24.0
+227,Eddie Wu,CEO of Alibaba,China,Technology & AI,50.5,20,0,72,46,
+228,Anutin Charnvirakul,Prime Minister of Thailand,Thailand,Heads of state & government,50.4,62,28,46,34,
+229,Zhang Qingsong,Chairman of China Investment Corporation,China,Finance & central banks,50.4,38,0,80,6,
+230,Andrej Babiš,Prime Minister of the Czech Republic; Agrofert founder,Czech Republic,Heads of state & government,50.3,59,26,50,38,4.5
+231,Philip Jefferson,Vice Chair of the Federal Reserve,United States,Finance & central banks,50.3,46,0,74,12,
+232,Richard Correll,Commander of US Strategic Command,United States,Military & intelligence,50.3,30,78,20,8,
+233,Shou Zi Chew,CEO of TikTok,Singapore,Technology & AI,50.3,22,0,52,68,
+234,Gianni Infantino,President of FIFA,FIFA,Culture & sport,50.2,48,0,56,58,
+235,Kim Kardashian,Founder of Skims and media personality,United States,Culture & sport,50.2,18,0,42,74,1.9
+236,Zhao Leji,Chairman of the National People's Congress,China,"Politics, law & diplomacy",50.2,72,10,36,28,
+237,Amy Coney Barrett,US Supreme Court justice,United States,"Politics, law & diplomacy",50.0,71,4,34,36,
+238,Kyrylo Budanov,Head of the Ukrainian President's Office,Ukraine,Military & intelligence,50.0,58,56,16,36,
+239,Lisa Su,Chair and CEO of AMD,United States,Technology & AI,50.0,24,4,74,36,2.7
+240,Vincent Bolloré,"Controls Vivendi, Canal+ and CNews",France,Media & entertainment business,50.0,40,0,56,60,8.3
+241,Aliko Dangote,Founder of Dangote Group,Nigeria,Business & industry,49.9,38,0,70,36,53.6
+242,C. Joseph Vijay,Film star turned Chief Minister of Tamil Nadu,India,"Politics, law & diplomacy",49.9,54,8,44,58,
+243,Ashwini Vaishnaw,"Minister of Railways, IT and Information of India",India,"Politics, law & diplomacy",49.8,58,2,56,44,
+244,Beyoncé,Singer and businesswoman,United States,Culture & sport,49.7,18,0,36,76,
+245,Chen Jining,Party Secretary of Shanghai,China,"Politics, law & diplomacy",49.7,60,10,62,18,
+246,Christopher Calio,CEO of RTX,United States,Business & industry,49.7,26,44,68,8,
+247,Shavkat Mirziyoyev,President of Uzbekistan,Uzbekistan,Heads of state & government,49.6,66,30,38,26,
+248,Brett Kavanaugh,US Supreme Court justice,United States,"Politics, law & diplomacy",49.5,71,4,34,34,
+249,Sergey Kiriyenko,First deputy chief of staff running Kremlin domestic politics,Russia,"Politics, law & diplomacy",49.5,60,14,34,52,
+250,Sébastien Lecornu,Prime Minister of France,France,"Politics, law & diplomacy",49.5,60,22,50,32,
+251,Joachim Nagel,President of the Bundesbank,Germany,Finance & central banks,49.4,48,0,70,16,
+252,Mike Wirth,Chairman and CEO of Chevron,United States,Business & industry,49.4,34,0,77,16,
+253,Ted Pick,Chairman and CEO of Morgan Stanley,United States,Finance & central banks,49.4,28,0,80,16,
+254,David Ricks,CEO of Eli Lilly,United States,Business & industry,49.3,28,0,78,22,
+255,José Antonio Kast,President of Chile,Chile,Heads of state & government,49.3,62,24,42,36,
+256,Alexander Stubb,President of Finland,Finland,Heads of state & government,49.2,56,42,34,46,
+257,Ali al-Zaidi,Prime Minister of Iraq,Iraq,Heads of state & government,49.2,60,36,44,28,
+258,A. G. Sulzberger,Publisher of The New York Times,United States,Media & entertainment business,49.1,34,0,36,70,
+259,Christophe Fouquet,CEO of ASML,Netherlands,Technology & AI,49.1,30,2,78,16,
+260,Igor Sechin,CEO of Rosneft,Russia,Business & industry,49.1,52,10,66,14,
+261,Oprah Winfrey,Media owner,United States,"Voices, creators & commentators",49.1,24,0,42,70,3.4
+262,Paolo Ardoino,CEO of Tether,Italy,Finance & central banks,49.1,24,0,78,26,38.0
+263,Jamieson Greer,US Trade Representative,United States,"Politics, law & diplomacy",49.0,62,6,54,26,
+264,Kyriakos Mitsotakis,Prime Minister of Greece,Greece,Heads of state & government,49.0,60,34,42,34,
+265,Min Aung Hlaing,President of Myanmar and former junta chief,Myanmar,Heads of state & government,49.0,58,56,24,24,
+266,Natarajan Chandrasekaran,Chairman of Tata Sons,India,Business & industry,49.0,32,4,74,24,
+267,Abdul-Malik al-Houthi,Leader of the Houthis,Yemen,Armed movements,48.9,50,56,18,44,
+268,Georges Elhedery,Group Chief Executive of HSBC,United Kingdom,Finance & central banks,48.9,26,0,80,16,
+269,Haitham bin Tariq,Sultan of Oman,Oman,Heads of state & government,48.9,62,22,46,28,
+270,S. Jaishankar,External Affairs Minister of India,India,"Politics, law & diplomacy",48.9,64,14,20,50,
+271,Asim Malik,Head of Pakistan's ISI,Pakistan,Military & intelligence,48.8,52,64,16,14,
+272,Gwynne Shotwell,President of SpaceX,United States,Technology & AI,48.8,24,30,70,26,1.8
+273,Lei Jun,Founder and CEO of Xiaomi,China,Technology & AI,48.8,22,0,66,50,20.4
+274,Mohammed Al-Jadaan,Finance Minister of Saudi Arabia,Saudi Arabia,"Politics, law & diplomacy",48.8,52,0,68,12,
+275,Paul Atkins,Chairman of the US Securities and Exchange Commission,United States,"Politics, law & diplomacy",48.8,56,2,62,24,
+276,Chey Tae-won,Chairman of SK Group,South Korea,Technology & AI,48.7,32,0,76,18,4.9
+277,Huang Kunming,Party Secretary of Guangdong,China,"Politics, law & diplomacy",48.7,58,8,62,16,
+278,Samuel Alito,US Supreme Court justice,United States,"Politics, law & diplomacy",48.7,70,4,32,34,
+279,Dai Houliang,Chairman of China National Petroleum Corporation,China,Business & industry,48.6,32,0,80,4,
+280,Patriarch Kirill of Moscow,Head of the Russian Orthodox Church,Russia,Religion & belief,48.6,48,4,28,64,
+281,Steve Ballmer,Former Microsoft CEO; owns the LA Clippers,United States,Technology & AI,48.6,14,0,78,30,147.7
+282,Turki Alalshikh,Chairman of the Saudi General Entertainment Authority,Saudi Arabia,"Politics, law & diplomacy",48.6,46,2,56,54,
+283,Yoweri Museveni,President of Uganda,Uganda,Heads of state & government,48.6,64,38,26,30,
+284,Zhang Zhigang,Chairman of State Grid Corporation of China,China,Business & industry,48.6,32,0,80,4,
+285,Alexandria Ocasio-Cortez,US representative and progressive leader,United States,"Politics, law & diplomacy",48.5,48,2,22,66,
+286,António Guterres,UN Secretary-General until 31 December 2026,United Nations,International organisations,48.5,58,10,30,56,
+287,Wu Qing,Chairman of China's securities regulator,China,Finance & central banks,48.5,52,0,68,10,
+288,Ana Botín,Executive chair of Santander,Spain,Finance & central banks,48.4,30,0,74,26,
+289,Charles Scharf,CEO of Wells Fargo,United States,Finance & central banks,48.4,28,0,78,16,
+290,Christopher Waller,Federal Reserve governor,United States,Finance & central banks,48.4,44,0,70,16,
+291,Mohsen Rezaei,Secretary of Iran's Supreme National Security Council,Iran,"Politics, law & diplomacy",48.4,60,54,16,22,
+292,Zhang Jinliang,Chairman of China Construction Bank,China,Finance & central banks,48.4,30,0,80,6,
+293,Fu Hua,President of Xinhua News Agency,China,Media & entertainment business,48.3,42,0,32,66,
+294,Chris Wright,US Secretary of Energy,United States,"Politics, law & diplomacy",48.2,58,20,52,28,
+295,Li Yunze,Head of China's National Financial Regulatory Administration,China,Finance & central banks,48.2,52,0,68,8,
+296,Miriam Adelson,"Casino heiress, Republican donor, Dallas Mavericks owner",United States,Business & industry,48.1,46,0,63,34,30.5
+297,Stephen Hemsley,CEO of UnitedHealth Group,United States,Business & industry,48.1,28,0,78,14,
+298,Tiff Macklem,Governor of the Bank of Canada,Canada,Finance & central banks,48.1,48,0,68,14,
+299,William Ruto,President of Kenya,Kenya,Heads of state & government,48.1,62,28,32,38,
+300,Masoud Pezeshkian,President of Iran,Iran,Heads of state & government,48.0,58,28,42,38,
+301,Akio Toyoda,Chairman of Toyota,Japan,Business & industry,47.9,28,0,74,26,
+302,Dhiraj Seth,Chief of the Army Staff of India,India,Military & intelligence,47.9,34,70,24,8,
+303,Gabriel Galípolo,Governor of the Central Bank of Brazil,Brazil,Finance & central banks,47.9,50,0,66,16,
+304,Abdel Fattah al-Burhan,Army chief and head of Sudan's Sovereignty Council,Sudan,Heads of state & government,47.8,54,56,24,26,
+305,Neil Gorsuch,US Supreme Court justice,United States,"Politics, law & diplomacy",47.7,69,4,32,32,
+306,Bernie Sanders,US senator and progressive leader,United States,"Politics, law & diplomacy",47.6,50,2,26,62,
+307,Shah Rukh Khan,Actor and producer,India,Culture & sport,47.6,14,0,34,74,
+308,Tucker Carlson,Political commentator,United States,"Voices, creators & commentators",47.6,36,0,24,70,
+309,Zhang Guoqing,Vice Premier of China for industry,China,"Politics, law & diplomacy",47.6,60,10,58,14,
+310,Benjamin Netanyahu,Former prime minister and Likud leader,Israel,"Politics, law & diplomacy",47.5,52,10,10,64,
+311,Daniela Amodei,President of Anthropic,United States,Technology & AI,47.5,22,2,66,44,37.4
+312,Mohammed Saif Al-Sowaidi,CEO of the Qatar Investment Authority,Qatar,Finance & central banks,47.5,32,0,76,10,
+313,Ge Haijiao,Chairman of Bank of China,China,Finance & central banks,47.4,30,0,78,6,
+314,Michele Bullock,Governor of the Reserve Bank of Australia,Australia,Finance & central banks,47.4,48,0,66,16,
+315,Muqtada al-Sadr,Shia cleric and Iraqi movement leader,Iraq,Armed movements,47.4,48,40,14,56,
+316,N. S. Raja Subramani,Chief of Defence Staff of India,India,Military & intelligence,47.4,36,68,24,8,
+317,Patrick Pouyanné,Chairman and CEO of TotalEnergies,France,Business & industry,47.4,32,0,74,16,
+318,Wang Chuanfu,Chairman and CEO of BYD,China,Technology & AI,47.4,26,0,74,26,18.9
+319,Joseph Tsai,Chairman of Alibaba,Canada,Technology & AI,47.3,22,0,70,36,11.4
+320,Viktor Zolotov,Commander of Russia's National Guard,Russia,Military & intelligence,47.3,46,64,20,8,
+321,Alice Walton,Walmart heir and arts patron,United States,Business & industry,47.2,18,0,77,24,133.7
+322,Keiko Fujimori,President of Peru since July 2026,Peru,Heads of state & government,47.2,60,28,36,36,
+323,Suzanne Scott,CEO of Fox News Media,United States,Media & entertainment business,47.2,28,0,40,66,
+324,Greg Abbott,Governor of Texas until January 2027,United States,"Politics, law & diplomacy",47.1,54,18,48,42,
+325,Hemedti,Commander of Sudan's Rapid Support Forces,Sudan,Armed movements,47.1,44,56,38,24,
+326,Hock Tan,CEO of Broadcom,United States,Technology & AI,47.1,18,2,80,16,
+327,Mary Barra,Chair and CEO of General Motors,United States,Business & industry,47.1,26,2,72,28,
+328,Melinda French Gates,Founder of Pivotal Ventures,United States,Business & industry,47.1,24,0,64,46,34.3
+329,Sergio Ermotti,CEO of UBS,Switzerland,Finance & central banks,47.1,24,0,78,14,
+330,Wael Sawan,CEO of Shell,United Kingdom,Business & industry,47.1,28,0,76,14,
+331,Armin Papperger,CEO of Rheinmetall,Germany,Business & industry,47.0,26,46,60,16,
+332,Delcy Rodríguez,Acting President of Venezuela,Venezuela,Heads of state & government,47.0,58,32,40,32,
+333,Emmanuel Moulin,Governor of the Bank of France,France,Finance & central banks,47.0,46,0,68,10,
+334,Kelly Ortberg,CEO of Boeing,United States,Business & industry,47.0,26,30,68,16,
+335,Ronald O'Hanley,Chairman and CEO of State Street,United States,Finance & central banks,47.0,22,0,80,10,
+336,Bruce Flatt,CEO of Brookfield,Canada,Finance & central banks,46.9,26,0,76,16,6.4
+337,Matt Brittin,Director-General of the BBC,United Kingdom,Media & entertainment business,46.9,26,0,40,66,
+338,Shabana Mahmood,Home Secretary,United Kingdom,"Politics, law & diplomacy",46.9,61,36,26,32,
+339,Dwayne Johnson,Actor and businessman,United States,Culture & sport,46.8,12,0,36,72,
+340,Lê Minh Hưng,Prime Minister of Vietnam,Vietnam,Heads of state & government,46.8,60,20,46,22,
+341,Steve Witkoff,US Special Envoy and presidential negotiator,United States,"Politics, law & diplomacy",46.8,60,22,34,38,
+342,Mohammad Bagher Ghalibaf,Speaker of Iran's parliament,Iran,"Politics, law & diplomacy",46.7,60,38,24,32,
+343,Bart De Wever,Caretaker Prime Minister of Belgium,Belgium,Heads of state & government,46.6,56,26,46,30,
+344,Catherine Vautrin,Armed Forces Minister of France,France,"Politics, law & diplomacy",46.6,52,52,40,16,
+345,Kathy Warden,CEO of Northrop Grumman,United States,Business & industry,46.6,24,44,62,10,
+346,Philip R. Lane,ECB chief economist,European Union,Finance & central banks,46.6,42,0,68,14,
+347,Micheál Martin,Taoiseach of Ireland,Ireland,Heads of state & government,46.5,56,10,52,30,
+348,Nigel Farage,Leader of Reform UK,United Kingdom,"Politics, law & diplomacy",46.4,50,2,18,62,
+349,Sergey Lavrov,Foreign Minister of Russia,Russia,"Politics, law & diplomacy",46.4,62,12,18,46,
+350,Tu Gengxin,Minister of Commerce of China,China,"Politics, law & diplomacy",46.4,58,2,58,18,
+351,Amancio Ortega,Founder of Inditex (Zara),Spain,Business & industry,46.3,12,0,78,22,147.2
+352,Brendan Carr,Chairman of the Federal Communications Commission,United States,"Politics, law & diplomacy",46.3,56,2,34,52,
+353,Chung Eui-sun,Executive chairman of Hyundai Motor Group,South Korea,Business & industry,46.3,28,2,74,14,
+354,Kathy Hochul,Governor of New York,United States,"Politics, law & diplomacy",46.3,56,10,50,32,
+355,Ron DeSantis,Governor of Florida until January 2027,United States,"Politics, law & diplomacy",46.3,54,12,44,46,
+356,Sergey Naryshkin,Director of Russia's foreign intelligence service,Russia,Military & intelligence,46.3,48,60,16,18,
+357,İbrahim Kalın,Head of Turkish intelligence (MIT),Turkey,Military & intelligence,46.2,50,58,14,22,
+358,Roland Lescure,Finance Minister of France,France,"Politics, law & diplomacy",46.2,54,0,60,18,
+359,Brian Armstrong,CEO of Coinbase,United States,Finance & central banks,46.1,34,0,64,36,8.9
+360,Fabien Mandon,Chief of the Defence Staff of France,France,Military & intelligence,46.1,34,66,24,10,
+361,Ryan McInerney,CEO of Visa,United States,Finance & central banks,46.1,20,0,78,14,
+362,Surya Kant,Chief Justice of India,India,"Politics, law & diplomacy",46.1,68,4,28,30,
+363,Karol Nawrocki,President of Poland,Poland,Heads of state & government,46.0,56,36,26,40,
+364,Selena Gomez,Actress and founder of Rare Beauty,United States,Culture & sport,46.0,10,0,34,72,
+365,Félix Tshisekedi,President of the Democratic Republic of the Congo,DR Congo,Heads of state & government,45.9,60,34,32,26,
+366,John Lee Ka-chiu,Chief Executive of Hong Kong,Hong Kong,"Politics, law & diplomacy",45.9,54,20,52,26,
+367,Phebe Novakovic,CEO of General Dynamics,United States,Business & industry,45.9,24,42,62,8,
+368,Rahul Gandhi,Leader of the Opposition in India,India,"Politics, law & diplomacy",45.9,52,2,18,60,
+369,Robin Zeng,Chairman of CATL,China,Technology & AI,45.9,26,0,74,16,35.0
+370,Sergey Chemezov,CEO of Rostec,Russia,Business & industry,45.9,48,46,52,10,
+371,David Zini,Director of the Shin Bet,Israel,Military & intelligence,45.8,44,62,14,16,
+372,Jack Clark,"Co-founder of Anthropic, policy",United States,Technology & AI,45.8,24,2,65,38,37.6
+373,Jordan Bardella,President of the National Rally,France,"Politics, law & diplomacy",45.8,54,2,14,60,
+374,Ketanji Brown Jackson,US Supreme Court justice,United States,"Politics, law & diplomacy",45.8,64,4,26,38,
+375,Mathias Döpfner,CEO of Axel Springer,Germany,Media & entertainment business,45.8,32,0,48,58,
+376,Sonia Sotomayor,US Supreme Court justice,United States,"Politics, law & diplomacy",45.8,64,4,26,38,
+377,Ahmed el-Tayeb,Grand Imam of al-Azhar,Egypt,Religion & belief,45.7,40,0,18,66,
+378,Christian Stocker,Chancellor of Austria,Austria,Heads of state & government,45.7,57,18,46,26,
+379,François-Philippe Champagne,Finance Minister of Canada,Canada,"Politics, law & diplomacy",45.7,52,0,60,18,
+380,Jay Bhattacharya,Director of the US National Institutes of Health,United States,"Ideas, science & causes",45.7,48,0,56,38,
+381,Roger Goodell,Commissioner of the NFL,United States,Culture & sport,45.7,28,0,60,46,
+382,Alexandre de Moraes,Justice of Brazil's Supreme Court,Brazil,"Politics, law & diplomacy",45.6,62,10,14,46,
+383,Isabel Schnabel,ECB executive board member,European Union,Finance & central banks,45.6,42,0,66,14,
+384,Li Ka-shing,Founder of CK Hutchison,Hong Kong,Business & industry,45.6,26,0,71,24,48.0
+385,Władysław Kosiniak-Kamysz,Defence Minister of Poland,Poland,"Politics, law & diplomacy",45.6,50,50,42,18,
+386,Devendra Fadnavis,Chief Minister of Maharashtra,India,"Politics, law & diplomacy",45.5,54,10,52,30,
+387,Frank M. Bradley,Commander of US Special Operations Command,United States,Military & intelligence,45.5,28,70,18,8,
+388,Greg Brockman,President of OpenAI,United States,Technology & AI,45.5,22,2,61,46,25.5
+389,Matt Garman,CEO of Amazon Web Services,United States,Technology & AI,45.5,18,8,74,20,
+390,Rihanna,Singer and founder of Fenty,Barbados,Culture & sport,45.5,10,0,36,70,1.0
+391,George Soros,Investor and founder of Open Society Foundations,United States,Finance & central banks,45.45,38,0,51,54,8.6
+392,João Lourenço,President of Angola,Angola,Heads of state & government,45.4,60,28,36,22,
+393,John Elkann,"Chairman of Stellantis, Ferrari and Exor",Italy,Business & industry,45.4,26,0,68,30,2.5
+394,Lim Chow Kiat,CEO of GIC,Singapore,Finance & central banks,45.4,26,0,76,6,
+395,Nadia Calviño,President of the European Investment Bank,EIB,International organisations,45.4,44,0,64,16,
+396,Richard Knighton,Chief of the Defence Staff of the UK,United Kingdom,Military & intelligence,45.4,34,64,26,10,
+397,Xavier Becerra,Governor-elect of California,United States,"Politics, law & diplomacy",45.4,54,8,50,34,
+398,Yaşar Güler,Defence Minister of Turkey,Turkey,"Politics, law & diplomacy",45.4,50,54,30,14,
+399,Bidzina Ivanishvili,Billionaire founder and honorary chairman of Georgian Dream,Georgia,Heads of state & government,45.3,56,18,44,30,2.7
+400,Guillaume Faury,CEO of Airbus,France,Business & industry,45.3,28,22,68,10,
+401,Hun Sen,"Senate and ruling party president, Cambodia",Cambodia,Heads of state & government,45.3,60,32,28,30,
+402,Oliver Bäte,CEO of Allianz,Germany,Finance & central banks,45.3,22,0,76,12,
+403,Rob Walton,Walmart heir,United States,Business & industry,45.3,18,0,78,12,147.5
+404,Virat Kohli,Cricketer,India,Culture & sport,45.3,12,0,26,74,
+405,Alexey Miller,CEO of Gazprom,Russia,Business & industry,45.2,44,4,64,12,
+406,Anton Siluanov,Finance Minister of Russia,Russia,"Politics, law & diplomacy",45.2,52,4,60,12,
+407,Hassanal Bolkiah,Sultan of Brunei,Brunei,Heads of state & government,45.2,52,10,54,28,
+408,Kenta Kon,President and CEO of Toyota,Japan,Business & industry,45.2,20,0,78,8,
+409,Nitin Nabin,President of the BJP,India,"Politics, law & diplomacy",45.2,60,4,40,32,
+410,Uday Shankar,Vice chairman of JioStar,India,Media & entertainment business,45.2,18,0,50,60,
+411,Bad Bunny,Singer and rapper,United States,Culture & sport,45.1,14,0,28,72,
+412,Hiroki Totoki,CEO of Sony,Japan,Technology & AI,45.1,14,0,66,40,
+413,Magda Chambriard,CEO of Petrobras,Brazil,Business & industry,45.1,32,0,70,14,
+414,Marc Benioff,CEO of Salesforce; owns Time,United States,Technology & AI,45.1,24,0,62,42,7.4
+415,Yin Li,Party Secretary of Beijing,China,"Politics, law & diplomacy",45.1,58,12,50,16,
+416,Daniel Ek,Founder and executive chairman of Spotify,Sweden,Technology & AI,45.05,18,6,55,56,13.8
+417,Dilhan Pillay,CEO of Temasek,Singapore,Finance & central banks,45.0,26,0,74,10,
+418,Ed Miliband,Foreign Secretary,United Kingdom,"Politics, law & diplomacy",45.0,62,14,24,36,
+419,Jared Kushner,Founder of Affinity Partners; informal US negotiator,United States,"Politics, law & diplomacy",45.0,54,10,44,40,1.0
+420,Patrick Collison,Co-founder and CEO of Stripe,Ireland,Finance & central banks,45.0,20,0,66,36,17.5
+421,Saïd Chengriha,Chief of staff of Algeria's army,Algeria,Military & intelligence,45.0,52,56,20,10,
+422,Albert Bourla,CEO of Pfizer,United States,Business & industry,44.9,26,0,68,28,
+423,Dong Jun,Defence Minister of China,China,Military & intelligence,44.9,44,58,22,16,
+424,Igor Kostyukov,Head of Russian military intelligence (GRU),Russia,Military & intelligence,44.9,36,66,14,8,
+425,LeBron James,Basketball player and businessman,United States,Culture & sport,44.9,16,0,34,68,1.4
+426,Oliver Blume,CEO of Volkswagen Group,Germany,Business & industry,44.8,28,0,72,12,
+427,Samia Suluhu Hassan,President of Tanzania,Tanzania,Heads of state & government,44.8,62,26,28,28,
+428,David Zaslav,CEO of Warner Bros. Discovery,United States,Media & entertainment business,44.7,18,0,56,56,
+429,Eddie Yue,Head of the Hong Kong Monetary Authority,Hong Kong,Finance & central banks,44.7,42,0,66,8,
+430,Ibrahim Traoré,Military ruler of Burkina Faso,Burkina Faso,Heads of state & government,44.7,54,32,14,46,
+431,Lip-Bu Tan,CEO of Intel,United States,Technology & AI,44.7,26,6,68,24,
+432,Yury Kovalchuk,Main shareholder of Bank Rossiya; media owner,Russia,Business & industry,44.7,46,2,40,54,
+433,JB Pritzker,Governor of Illinois; Hyatt heir,United States,"Politics, law & diplomacy",44.6,52,8,46,42,4.2
+434,Nicușor Dan,President of Romania,Romania,Heads of state & government,44.6,56,34,34,30,
+435,Fabio Panetta,Governor of the Bank of Italy,Italy,Finance & central banks,44.5,44,0,64,10,
+436,Imran Khan,Former prime minister of Pakistan and founder of PTI,Pakistan,"Politics, law & diplomacy",44.5,40,0,10,66,
+437,Jim Walton,Walmart heir,United States,Business & industry,44.5,18,0,77,10,144.2
+438,Petteri Orpo,Prime Minister of Finland,Finland,Heads of state & government,44.5,55,26,42,26,
+439,Richard Marles,Defence Minister and Deputy PM of Australia,Australia,"Politics, law & diplomacy",44.5,50,48,38,18,
+440,Charles Woodburn,CEO of BAE Systems,United Kingdom,Business & industry,44.4,22,42,60,6,
+441,Giancarlo Giorgetti,Finance Minister of Italy,Italy,"Politics, law & diplomacy",44.4,52,0,58,16,
+442,Guy Parmelin,"President of the Swiss Confederation, 2026",Switzerland,Heads of state & government,44.4,52,18,52,24,
+443,Kylie Jenner,Founder of Kylie Cosmetics,United States,Culture & sport,44.4,6,0,34,70,
+444,Khalifa Haftar,Commander of eastern Libya's forces,Libya,Military & intelligence,44.3,50,50,32,20,
+445,Martin Lau,President of Tencent,China,Technology & AI,44.3,12,0,66,38,3.0
+446,Nasser Al-Khelaifi,President of Paris Saint-Germain and beIN,Qatar,Culture & sport,44.3,32,0,58,42,
+447,Omar García Harfuch,Security Secretary of Mexico,Mexico,"Politics, law & diplomacy",44.3,52,48,18,30,
+448,Donald Trump Jr.,Trump Organization executive and political operator,United States,"Politics, law & diplomacy",44.2,40,2,40,56,
+449,Hakan Fidan,Foreign Minister of Turkey,Turkey,"Politics, law & diplomacy",44.2,60,32,14,32,
+450,Jonathan Gray,President of Blackstone,United States,Finance & central banks,44.2,22,0,72,18,8.6
+451,Sean Duffy,US Secretary of Transportation,United States,"Politics, law & diplomacy",44.2,54,6,46,34,
+452,Teresa Ribera,EU competition commissioner,European Union,"Politics, law & diplomacy",44.2,54,0,56,18,
+453,Miguel Díaz-Canel,First Secretary and President of Cuba,Cuba,Heads of state & government,44.1,60,30,16,32,
+454,Phạm Nhật Vượng,Founder of Vingroup (Pham Nhat Vuong),Vietnam,Business & industry,44.1,34,0,64,24,36.9
+455,14th Dalai Lama,Spiritual leader of Tibetan Buddhism,India,Religion & belief,44.0,26,0,10,72,
+456,Luis Caputo,Economy Minister of Argentina,Argentina,"Politics, law & diplomacy",44.0,52,0,56,20,
+457,Nitin Gadkari,Road Transport Minister of India,India,"Politics, law & diplomacy",44.0,52,2,52,32,
+458,Elizabeth Warren,US senator; senior Democrat on Banking,United States,"Politics, law & diplomacy",43.9,52,2,38,48,
+459,Gianluigi Aponte,"Founder of MSC, the largest container line",Switzerland,Business & industry,43.9,24,0,74,6,44.2
+460,Julia Koch,"Koch, Inc. shareholder",United States,Business & industry,43.9,22,0,72,16,84.6
+461,Larry Culp,CEO of GE Aerospace,United States,Business & industry,43.9,20,18,70,12,1.8
+462,Luís Montenegro,Prime Minister of Portugal,Portugal,Heads of state & government,43.9,56,20,40,26,
+463,Maroš Šefčovič,EU trade commissioner,European Union,"Politics, law & diplomacy",43.9,54,0,56,16,
+464,Nasser bin Faisal Al Thani,Director general of Al Jazeera Media Network,Qatar,Media & entertainment business,43.9,26,0,36,62,
+465,Steve Scalise,House Majority Leader until January 2027,United States,"Politics, law & diplomacy",43.9,56,6,42,32,
+466,Thomas Peterffy,Founder of Interactive Brokers,United States,Finance & central banks,43.9,18,0,74,16,96.4
+467,Brooke Rollins,US Secretary of Agriculture,United States,"Politics, law & diplomacy",43.8,54,4,50,26,
+468,Elena Kagan,US Supreme Court justice,United States,"Politics, law & diplomacy",43.8,64,4,26,30,
+469,Guido Crosetto,Defence Minister of Italy,Italy,"Politics, law & diplomacy",43.8,50,46,34,22,
+470,Jared Kaplan,Co-founder and chief science officer of Anthropic,United States,Technology & AI,43.8,14,2,65,36,37.6
+471,Jim Chalmers,Treasurer of Australia,Australia,"Politics, law & diplomacy",43.8,50,0,56,22,
+472,Marine Le Pen,Senior figure of the National Rally,France,"Politics, law & diplomacy",43.8,50,2,14,58,
+473,Michael Miebach,CEO of Mastercard,United States,Finance & central banks,43.8,20,0,74,12,
+474,Michael Saylor,Executive chairman of Strategy,United States,Finance & central banks,43.8,12,0,60,48,4.3
+475,Ray Dalio,Founder of Bridgewater,United States,Finance & central banks,43.8,22,0,58,46,18.9
+476,Bill Ackman,Founder of Pershing Square,United States,Finance & central banks,43.7,28,0,54,50,
+477,Edir Macedo,Founder of the Universal Church; owns Record TV,Brazil,Religion & belief,43.7,38,0,40,56,2.0
+478,Liu Guozhong,Vice Premier of China for agriculture and health,China,"Politics, law & diplomacy",43.7,58,6,48,14,
+479,MacKenzie Scott,Philanthropist,United States,Business & industry,43.7,18,0,62,40,29.0
+480,Blaise Metreweli,Chief of MI6,United Kingdom,Military & intelligence,43.6,40,58,16,20,
+481,Christopher Luxon,Prime Minister of New Zealand,New Zealand,Heads of state & government,43.6,56,14,40,28,
+482,Colin Huang,"Founder of PDD (Temu, Pinduoduo)",China,Technology & AI,43.6,14,0,66,34,31.8
+483,Daniel Noboa,President of Ecuador,Ecuador,Heads of state & government,43.6,58,26,30,30,
+484,Josh Shapiro,Governor of Pennsylvania,United States,"Politics, law & diplomacy",43.6,52,8,42,42,
+485,Lucian Grainge,CEO of Universal Music Group,United Kingdom,Media & entertainment business,43.6,14,0,54,56,
+486,Phan Văn Giang,Defence Minister of Vietnam,Vietnam,Military & intelligence,43.6,50,54,22,8,
+487,Ramzan Kadyrov,Head of the Chechen Republic,Russia,"Politics, law & diplomacy",43.6,50,44,22,36,
+488,Serhii Koretskyi,Prime Minister of Ukraine,Ukraine,Heads of state & government,43.6,54,30,38,26,
+489,Doug Burgum,US Secretary of the Interior,United States,"Politics, law & diplomacy",43.5,56,6,44,26,
+490,Greg Penner,Chairman of Walmart,United States,Business & industry,43.5,20,0,74,10,
+491,Jean-Laurent Bonnafé,CEO of BNP Paribas,France,Finance & central banks,43.5,24,0,72,10,
+492,Joaquin Duato,CEO of Johnson & Johnson,United States,Business & industry,43.5,20,0,74,10,
+493,Leonard Leo,Conservative legal and donor-network organiser,United States,"Politics, law & diplomacy",43.5,54,0,42,40,
+494,Roland Busch,CEO of Siemens,Germany,Business & industry,43.5,24,0,72,10,
+495,Sjafrie Sjamsoeddin,Defence Minister of Indonesia,Indonesia,Military & intelligence,43.5,48,52,30,10,
+496,Paul Singer,Founder of Elliott Management,United States,Finance & central banks,43.4,34,0,62,26,7.2
+497,Alice Weidel,Co-leader of the AfD,Germany,"Politics, law & diplomacy",43.3,50,0,12,58,
+498,Jim Farley,CEO of Ford,United States,Business & industry,43.3,22,0,68,24,
+499,Koo Yun-cheol,Finance Minister of South Korea,South Korea,"Politics, law & diplomacy",43.3,50,0,58,12,
+500,Piyush Goyal,Commerce Minister of India,India,"Politics, law & diplomacy",43.3,54,2,50,24,
+501,Sirajuddin Haqqani,Taliban Interior Minister,Afghanistan,"Politics, law & diplomacy",43.3,52,50,18,20,
+502,Tarcísio de Freitas,Governor of São Paulo,Brazil,"Politics, law & diplomacy",43.3,50,12,48,34,
+503,Thomas Kurian,CEO of Google Cloud,United States,Technology & AI,43.3,16,4,70,22,
+504,Ahmed bin Saeed Al Maktoum,Chairman and CEO of Emirates Group,United Arab Emirates,Business & industry,43.2,38,0,62,18,
+505,Michael Jordan,Basketball icon and Jordan Brand,United States,Culture & sport,43.2,8,0,44,62,4.3
+506,Moza bint Nasser,Mother of the Emir; chairs Qatar Foundation,Qatar,Royals & ceremonial heads,43.2,42,4,50,46,
+507,Rodolphe Saadé,CEO of CMA CGM; owns BFM TV,France,Business & industry,43.2,28,0,62,32,7.9
+508,Aleksandar Vučić,Dominant Serbian politician and former president,Serbia,Heads of state & government,43.1,54,24,28,38,
+509,Christian Sewing,CEO of Deutsche Bank,Germany,Finance & central banks,43.1,28,0,68,14,
+510,Esmail Qaani,Commander of Iran's Quds Force,Iran,Military & intelligence,43.1,38,58,20,16,
+511,Pascal Soriot,CEO of AstraZeneca,United Kingdom,Business & industry,43.1,24,0,70,14,
+512,Sergei Sobyanin,Mayor of Moscow,Russia,"Politics, law & diplomacy",43.1,52,8,52,22,
+513,Sergio Mattarella,President of Italy,Italy,Royals & ceremonial heads,43.1,54,28,14,42,
+514,Tadashi Yanai,Founder and CEO of Fast Retailing (Uniqlo),Japan,Business & industry,43.1,14,0,70,24,64.2
+515,Tedros Adhanom Ghebreyesus,Director-General of the WHO,WHO,International organisations,43.1,52,0,34,48,
+516,Young Liu,Chairman of Foxconn,Taiwan,Technology & AI,43.1,24,0,70,14,
+517,António Costa,President of the European Council,European Union,"Politics, law & diplomacy",43.0,60,8,32,28,
+518,Diosdado Cabello,Venezuelan Interior Minister and party power broker,Venezuela,"Politics, law & diplomacy",43.0,52,44,24,24,
+519,Joe Bae,Co-CEO of KKR,United States,Finance & central banks,43.0,22,0,72,10,
+520,Mehmet Şimşek,Finance Minister of Turkey,Turkey,"Politics, law & diplomacy",43.0,52,0,54,20,
+521,Ruth Porat,President and CIO of Alphabet,United States,Technology & AI,43.0,20,0,70,20,
+522,Scott Nuttall,Co-CEO of KKR,United States,Finance & central banks,43.0,22,0,72,10,2.4
+523,Sergei Shoigu,Secretary of Russia's Security Council,Russia,Military & intelligence,43.0,52,46,22,22,
+524,Ted Cruz,"US senator, chairs the Commerce Committee",United States,"Politics, law & diplomacy",43.0,52,4,34,46,
+525,Wellington Koo,Defence Minister of Taiwan,Taiwan,Military & intelligence,43.0,42,52,34,14,
+526,Andrew Ferguson,Chairman of the Federal Trade Commission,United States,"Politics, law & diplomacy",42.9,54,2,46,28,
+527,Balen Shah,Prime Minister of Nepal,Nepal,Heads of state & government,42.9,56,16,22,40,
+528,N. Chandrababu Naidu,Chief Minister of Andhra Pradesh; key coalition partner,India,"Politics, law & diplomacy",42.9,54,6,42,32,
+529,Ngozi Okonjo-Iweala,Director-General of the WTO,WTO,International organisations,42.9,52,0,46,36,
+530,Anura Kumara Dissanayake,President of Sri Lanka,Sri Lanka,Heads of state & government,42.8,58,22,24,32,
+531,"Catherine, Princess of Wales",Princess of Wales,United Kingdom,Culture & sport,42.8,22,0,30,64,
+532,Robert Fico,Prime Minister of Slovakia,Slovakia,Heads of state & government,42.8,55,20,32,34,
+533,Sanjay Mehrotra,CEO of Micron,United States,Technology & AI,42.8,20,0,72,12,1.3
+534,David Joyner,CEO of CVS Health,United States,Business & industry,42.7,22,0,72,8,
+535,Dmitry Medvedev,Deputy chairman of Russia's Security Council,Russia,"Politics, law & diplomacy",42.7,52,34,16,40,
+536,Gina Rinehart,Executive chair of Hancock Prospecting,Australia,Business & industry,42.7,34,0,60,28,22.6
+537,John Stankey,CEO of AT&T,United States,Business & industry,42.7,20,0,70,18,
+538,Kim Yo Jong,Sister of Kim Jong Un; senior party official,North Korea,Royals & ceremonial heads,42.7,56,34,14,32,
+539,Len Blavatnik,Founder of Access Industries; Warner Music owner,United Kingdom,Business & industry,42.7,18,0,64,32,35.4
+540,Naim Qassem,Secretary-General of Hezbollah,Lebanon,Armed movements,42.7,40,50,20,38,
+541,Victoria Rodríguez Ceja,Governor of the Bank of Mexico,Mexico,Finance & central banks,42.7,46,0,60,8,
+542,Gurbanguly Berdimuhamedow,"Chairman of the People's Council, Turkmenistan",Turkmenistan,Heads of state & government,42.6,58,24,32,20,
+543,Henrique Braun,CEO of Coca-Cola,United States,Business & industry,42.6,14,0,68,26,
+544,Justin Bieber,Singer,Canada,Culture & sport,42.6,4,0,28,70,
+545,Kylian Mbappé,Footballer,France,Culture & sport,42.6,14,0,26,68,
+546,Nancy Pelosi,Speaker emerita of the House,United States,"Politics, law & diplomacy",42.6,44,2,36,52,
+547,Shailesh Jejurikar,CEO of Procter & Gamble,United States,Business & industry,42.6,14,0,72,18,
+548,Andrea Orcel,CEO of UniCredit,Italy,Finance & central banks,42.5,26,0,66,20,
+549,Christopher Olah,"Co-founder of Anthropic, interpretability researcher",Canada,Technology & AI,42.5,10,0,65,34,37.7
+550,Gina Hinojosa,Governor-elect of Texas,United States,"Politics, law & diplomacy",42.5,50,14,44,34,
+551,Neymar,Footballer,Brazil,Culture & sport,42.5,10,0,28,68,
+552,Susan Collins,"US senator, chairs Appropriations",United States,"Politics, law & diplomacy",42.5,52,6,48,26,
+553,Alassane Ouattara,President of Ivory Coast,Ivory Coast,Heads of state & government,42.4,58,20,30,26,
+554,Ayman Al-Sayari,Governor of the Saudi Central Bank,Saudi Arabia,Finance & central banks,42.4,42,0,62,6,
+555,Chia Der Jiun,Managing Director of the Monetary Authority of Singapore,Singapore,Finance & central banks,42.4,42,0,62,6,
+556,Junichi Hanzawa,President and Group CEO of MUFG,Japan,Finance & central banks,42.4,18,0,74,6,
+557,Laurene Powell Jobs,Founder of Emerson Collective; owns The Atlantic,United States,Business & industry,42.4,26,0,57,40,16.0
+558,Amy Hood,CFO of Microsoft,United States,Technology & AI,42.3,14,0,74,12,
+559,Françoise Bettencourt Meyers,L'Oréal heiress,France,Business & industry,42.3,12,0,74,14,102.4
+560,Mark Suzman,CEO of the Gates Foundation,United States,"Ideas, science & causes",42.3,28,0,64,22,
+561,Markus Söder,Minister-President of Bavaria,Germany,"Politics, law & diplomacy",42.3,52,4,42,36,
+562,Alexey Likhachev,Head of Rosatom,Russia,Business & industry,42.2,40,28,54,10,
+563,Arvind Krishna,Chairman and CEO of IBM,United States,Technology & AI,42.2,22,4,66,22,
+564,Steve Cohen,Founder of Point72 and owner of the Mets,United States,Finance & central banks,42.2,18,0,66,26,26.7
+565,Ben Horowitz,Co-founder of Andreessen Horowitz,United States,Technology & AI,42.1,24,0,62,30,18.1
+566,Emomali Rahmon,President of Tajikistan,Tajikistan,Heads of state & government,42.1,62,24,18,22,
+567,Hamad bin Isa Al Khalifa,King of Bahrain,Bahrain,Heads of state & government,42.1,56,18,36,22,
+568,Kais Saied,President of Tunisia,Tunisia,Heads of state & government,42.1,60,24,20,26,
+569,Li Ganjie,Head of the United Front Work Department,China,"Politics, law & diplomacy",42.1,58,10,24,34,
+570,Luca Niculescu,Prime Minister of Romania,Romania,Heads of state & government,42.1,54,20,38,24,
+571,Oleksandr Poklad,Head of the Security Service of Ukraine,Ukraine,Military & intelligence,42.1,42,58,12,8,
+572,Germán Larrea Mota-Velasco,CEO of Grupo México (Germán Larrea Mota Velasco),Mexico,Business & industry,42.0,24,0,69,10,56.7
+573,Giancarlo Devasini,Chairman of Tether,Italy,Finance & central banks,42.0,16,0,73,10,89.3
+574,Hassan Rashad,Head of Egyptian General Intelligence,Egypt,Military & intelligence,42.0,48,52,20,10,
+575,J. K. Rowling,Author of Harry Potter and campaigner,United Kingdom,"Ideas, science & causes",42.0,20,0,32,62,
+576,Jim Ratcliffe,Founder of Ineos; Manchester United co-owner (James Ratcliffe),United Kingdom,Business & industry,42.0,20,0,62,32,16.7
+577,Ricardo Trevilla Trejo,Defence Secretary of Mexico,Mexico,Military & intelligence,42.0,44,52,28,8,
+578,Tony Blair,Former prime minister; runs the Tony Blair Institute,United Kingdom,"Politics, law & diplomacy",42.0,46,4,34,50,
+579,Doug Collins,US Secretary of Veterans Affairs,United States,"Politics, law & diplomacy",41.9,50,4,52,20,
+580,Anne Keast-Butler,Director of GCHQ,United Kingdom,Military & intelligence,41.8,36,58,16,14,
+581,Meg O'Neill,CEO of BP,United Kingdom,Business & industry,41.8,24,0,68,12,
+582,Valdis Dombrovskis,EU economy commissioner,European Union,"Politics, law & diplomacy",41.8,52,0,54,12,
+583,Henna Virkkunen,EU technology commissioner,European Union,"Politics, law & diplomacy",41.7,54,2,40,30,
+584,Jay-Z,Rapper and founder of Roc Nation,United States,Culture & sport,41.7,18,0,40,58,2.8
+585,Kirill Dmitriev,Head of the Russian Direct Investment Fund; envoy to the US,Russia,"Politics, law & diplomacy",41.7,50,4,46,32,
+586,Kwak Noh-jung,CEO of SK Hynix,South Korea,Technology & AI,41.7,18,0,72,8,
+587,Rumen Radev,Prime Minister of Bulgaria,Bulgaria,Heads of state & government,41.7,55,22,30,30,
+588,Sadiq Khan,Mayor of London,United Kingdom,"Politics, law & diplomacy",41.7,48,12,40,42,
+589,Jeffrey Sprecher,Chair and CEO of Intercontinental Exchange (NYSE),United States,Finance & central banks,41.6,26,0,66,14,
+590,Steve Huffman,CEO of Reddit,United States,Technology & AI,41.6,14,0,46,56,
+591,Abdullah bin Zayed Al Nahyan,Foreign Minister of the UAE,United Arab Emirates,"Politics, law & diplomacy",41.5,58,8,30,28,
+592,Angela Rayner,Housing Secretary,United Kingdom,"Politics, law & diplomacy",41.5,54,2,32,38,
+593,Fatih Karahan,Governor of Turkey's central bank,Turkey,Finance & central banks,41.5,44,0,58,10,
+594,Henry Kravis,Co-founder of KKR,United States,Finance & central banks,41.5,26,0,64,20,12.5
+595,Katherina Reiche,Economy Minister of Germany,Germany,"Politics, law & diplomacy",41.5,53,0,48,20,
+596,Naruhito,Emperor of Japan,Japan,Royals & ceremonial heads,41.5,34,4,24,58,
+597,Selçuk Bayraktar,"Chairman of Baykar, drone maker",Turkey,Business & industry,41.5,38,44,40,38,2.7
+598,Ariana Grande,Singer and actress,United States,Culture & sport,41.4,6,0,26,68,
+599,Drake,Rapper,Canada,Culture & sport,41.4,6,0,30,66,
+600,Isaias Afwerki,President of Eritrea,Eritrea,Heads of state & government,41.4,58,34,12,18,
+601,Jaan Tallinn,"Skype co-founder, AI-safety funder and investor",Estonia,Business & industry,41.4,16,0,63,30,30.9
+602,Kaja Kallas,EU foreign policy chief,European Union,"Politics, law & diplomacy",41.4,56,14,20,36,
+603,Matthew Prince,CEO of Cloudflare,United States,Technology & AI,41.4,24,8,56,36,11.3
+604,Palmer Luckey,Founder of Anduril Industries,United States,Technology & AI,41.4,24,40,46,40,5.0
+605,Philipp Navratil,CEO of Nestlé,Switzerland,Business & industry,41.4,16,0,70,16,
+606,Xavier Niel,Founder of Iliad; Le Monde co-owner,France,Business & industry,41.4,26,0,56,38,14.6
+607,C. S. Venkatakrishnan,Group Chief Executive of Barclays,United Kingdom,Finance & central banks,41.3,22,0,68,12,
+608,Gholam-Hossein Mohseni-Eje'i,Chief Justice of Iran,Iran,"Politics, law & diplomacy",41.3,60,28,16,18,
+609,Ma Mingzhe,Founder and chairman of Ping An,China,Finance & central banks,41.3,22,0,68,12,
+610,Mary Callahan Erdoes,CEO of JPMorgan Asset & Wealth Management,United States,Finance & central banks,41.3,14,0,72,12,
+611,Masato Kanda,President of the Asian Development Bank,ADB,International organisations,41.3,42,0,58,12,
+612,Ron Vachris,CEO of Costco,United States,Business & industry,41.3,14,0,72,12,
+613,Shi Taifeng,Head of the party's organisation department,China,"Politics, law & diplomacy",41.3,64,8,20,22,
+614,Timotheus Höttges,CEO of Deutsche Telekom,Germany,Business & industry,41.3,22,0,68,12,
+615,Brandon Craig,CEO of BHP,Australia,Business & industry,41.2,20,0,70,8,
+616,David Thomson,Chairman of Thomson Reuters,Canada,Media & entertainment business,41.2,18,0,60,34,7.2
+617,Florentino Pérez,President of Real Madrid; chairman of ACS,Spain,Culture & sport,41.2,28,0,52,44,5.9
+618,Jerry Jones,Owner of the Dallas Cowboys,United States,Business & industry,41.2,18,0,60,34,22.6
+619,María Corina Machado,Venezuelan opposition leader and Nobel Peace laureate,Venezuela,"Politics, law & diplomacy",41.2,40,0,8,60,
+620,Robert M. Davis,CEO of Merck,United States,Business & industry,41.2,20,0,70,8,
+621,Shakira,Singer,Colombia,Culture & sport,41.2,8,0,28,66,
+622,Abbas Araghchi,Foreign Minister of Iran,Iran,"Politics, law & diplomacy",41.1,56,14,10,40,
+623,Chris Kempczinski,CEO of McDonald's,United States,Business & industry,41.1,14,0,66,24,
+624,Dhanin Chearavanont,Senior chairman of Charoen Pokphand Group,Thailand,Business & industry,41.1,32,0,62,14,16.9
+625,John Wren,CEO of Omnicom,United States,Media & entertainment business,41.1,14,0,48,54,
+626,Zhong Shanshan,Founder of Nongfu Spring,China,Business & industry,41.1,14,0,70,16,66.5
+627,D. K. Shivakumar,Chief Minister of Karnataka,India,"Politics, law & diplomacy",41.0,50,6,46,26,
+628,Howard Graham Buffett,Chairman of Berkshire Hathaway,United States,Finance & central banks,41.0,20,0,66,20,
+629,Ibrahim Iskandar,King of Malaysia and Sultan of Johor,Malaysia,Heads of state & government,41.0,48,18,44,28,
+630,Jacob Wallenberg,Chairman of Investor AB,Sweden,Business & industry,41.0,30,0,64,10,
+631,John Mahama,President of Ghana,Ghana,Heads of state & government,41.0,56,16,26,30,
+632,Kirsty Coventry,President of the International Olympic Committee,IOC,Culture & sport,41.0,40,0,48,44,
+633,Thomas Buberl,CEO of AXA,France,Finance & central banks,41.0,18,0,70,10,
+634,Carsten Breuer,Inspector General of the German armed forces,Germany,Military & intelligence,40.9,32,56,26,10,
+635,Dan Schulman,CEO of Verizon,United States,Business & industry,40.9,18,0,68,16,
+636,John Collison,Co-founder and president of Stripe,Ireland,Finance & central banks,40.9,16,0,64,26,17.5
+637,Adam Silver,Commissioner of the NBA,United States,Culture & sport,40.8,22,0,54,42,
+638,Adena Friedman,Chair and CEO of Nasdaq,United States,Finance & central banks,40.8,22,0,64,22,
+639,Mahamat Déby,President of Chad,Chad,Heads of state & government,40.8,56,34,18,16,
+640,Ola Källenius,CEO of Mercedes-Benz,Germany,Business & industry,40.8,24,0,66,12,
+641,Paul Biya,"President of Cameroon, the world's oldest head of state",Cameroon,Heads of state & government,40.8,58,24,24,22,
+642,William Ding,CEO of NetEase,China,Technology & AI,40.8,12,0,65,26,38.3
+643,Assimi Goita,Military ruler of Mali,Mali,Heads of state & government,40.7,54,34,16,24,
+644,Byron Donalds,Governor-elect of Florida,United States,"Politics, law & diplomacy",40.7,48,10,40,38,
+645,David Sacks,Venture capitalist tied to Trump technology policy,United States,"Politics, law & diplomacy",40.7,46,2,40,46,
+646,Lee Zeldin,Administrator of the US EPA,United States,"Ideas, science & causes",40.7,56,2,30,32,
+647,Sean Hannity,Fox News host,United States,"Voices, creators & commentators",40.7,34,0,28,56,
+648,Maryam Nawaz,"Chief Minister of Punjab, Pakistan",Pakistan,"Politics, law & diplomacy",40.6,50,10,34,38,
+649,Stan Kroenke,Owner of Arsenal and the LA Rams (Stanley Kroenke),United States,Business & industry,40.6,14,0,62,30,27.6
+650,Yuan Jiajun,Party Secretary of Chongqing,China,"Politics, law & diplomacy",40.6,54,8,44,12,
+651,Chuck Robbins,Chairman and CEO of Cisco,United States,Technology & AI,40.5,20,4,66,14,
+652,Claudio Descalzi,CEO of Eni,Italy,Business & industry,40.5,28,0,64,10,
+653,Emmerson Mnangagwa,President of Zimbabwe,Zimbabwe,Heads of state & government,40.5,56,26,24,24,
+654,Jim Jordan,Chairman of the House Judiciary Committee,United States,"Politics, law & diplomacy",40.5,52,4,24,42,
+655,Lady Gaga,Singer and actress,United States,Culture & sport,40.5,10,0,28,64,
+656,Marcus Wallenberg,Chairman of SEB and Saab,Sweden,Business & industry,40.5,28,18,60,8,
+657,Mustafa Suleyman,CEO of Microsoft AI,United Kingdom,Technology & AI,40.5,20,0,50,50,
+658,Sunil Mittal,Founder of Bharti Enterprises,India,Business & industry,40.5,28,2,60,22,14.3
+659,Suvendu Adhikari,Chief Minister of West Bengal,India,"Politics, law & diplomacy",40.5,51,10,38,30,
+660,Yair Lapid,Foreign Minister of Israel,Israel,"Politics, law & diplomacy",40.5,56,12,12,38,
+661,Andrej Plenković,Prime Minister of Croatia,Croatia,Heads of state & government,40.4,54,18,32,24,
+662,Andrés Manuel López Obrador,Former president and founder of Morena,Mexico,"Politics, law & diplomacy",40.4,48,2,8,54,
+663,Dilan Yeşilgöz,Dutch Defence Minister and VVD leader,Netherlands,"Politics, law & diplomacy",40.4,48,36,32,26,
+664,Lakshmi Mittal,Executive chairman of ArcelorMittal,India,Business & industry,40.4,20,0,66,16,29.7
+665,Sadhguru,Founder of the Isha Foundation,India,Religion & belief,40.4,26,0,26,60,
+666,Samir Jain,Vice-chairman of The Times Group,India,Media & entertainment business,40.4,26,0,38,54,
+667,Ari Emanuel,CEO of TKO and Endeavor founder,United States,Media & entertainment business,40.3,22,0,50,48,
+668,Israel Englander,Founder of Millennium Management,United States,Finance & central banks,40.3,14,0,70,12,27.6
+669,Marcos Galperin,Founder of Mercado Libre,Argentina,Technology & AI,40.3,22,0,60,28,7.9
+670,Vas Narasimhan,CEO of Novartis,Switzerland,Business & industry,40.3,18,0,68,12,
+671,Julie Sweet,Chair and CEO of Accenture,United States,Business & industry,40.2,18,0,66,18,
+672,Matteo Salvini,Deputy Prime Minister of Italy,Italy,"Politics, law & diplomacy",40.2,50,2,30,42,
+673,Perry Warjiyo,Governor of Bank Indonesia,Indonesia,Finance & central banks,40.2,44,0,56,8,
+674,Pier Silvio Berlusconi,CEO of MediaForEurope,Italy,Media & entertainment business,40.2,28,0,44,50,3.5
+675,Robin Li,CEO of Baidu,China,Technology & AI,40.2,18,0,52,46,5.8
+676,Salman Khan,Actor,India,Culture & sport,40.2,8,0,28,64,
+677,Simon Trott,CEO of Rio Tinto,Australia,Business & industry,40.2,20,0,68,8,
+678,Christian Klein,CEO of SAP,Germany,Technology & AI,40.1,20,0,66,14,
+679,Muhoozi Kainerugaba,Uganda's defence chief and president's son,Uganda,Military & intelligence,40.1,46,46,14,28,
+680,Nicolas Hieronimus,CEO of L'Oréal,France,Business & industry,40.1,14,0,64,24,
+681,Ramon Laguarta,CEO of PepsiCo,United States,Business & industry,40.1,14,0,66,20,
+682,Bela Bajaria,Chief content officer of Netflix,United States,Media & entertainment business,40.0,10,0,50,52,
+683,C. S. Setty,Chairman of State Bank of India,India,Finance & central banks,40.0,26,0,64,10,
+684,Dara Khosrowshahi,CEO of Uber,United States,Technology & AI,40.0,20,0,62,24,
+685,Jay Shah,Chairman of the International Cricket Council,India,Culture & sport,40.0,44,0,46,40,
+686,Tom Brown,Co-founder of Anthropic,United States,Technology & AI,40.0,10,0,65,24,37.9
+687,Dina Powell McCormick,President and vice chair of Meta,United States,Technology & AI,39.9,36,0,54,26,
+688,Harold Hamm,Founder of Continental Resources and donor,United States,Business & industry,39.9,34,0,58,16,19.0
+689,Jared Isaacman,NASA Administrator,United States,Technology & AI,39.9,48,8,40,34,
+690,Meng Wanzhou,Deputy chair and CFO of Huawei,China,Technology & AI,39.9,22,6,58,28,
+691,Alexander Dobrindt,Interior Minister of Germany,Germany,"Politics, law & diplomacy",39.8,54,28,22,24,
+692,Ken McCallum,Director General of MI5,United Kingdom,Military & intelligence,39.8,40,52,14,16,
+693,Mark Mateschitz,Co-owner of Red Bull,Austria,Business & industry,39.8,12,0,66,20,41.5
+694,Masoud Barzani,Leader of the Kurdistan Democratic Party,Iraq,"Politics, law & diplomacy",39.8,48,34,28,30,
+695,Nikolai Patrushev,Putin aide and former Security Council chief,Russia,Military & intelligence,39.8,50,42,16,18,
+696,Radosław Sikorski,Foreign Minister of Poland,Poland,"Politics, law & diplomacy",39.8,54,12,14,38,
+697,Anders Opedal,CEO of Equinor,Norway,Business & industry,39.7,22,0,66,8,
+698,Billie Eilish,Singer-songwriter,United States,Culture & sport,39.7,8,0,22,66,
+699,Brad Smith,President of Microsoft,United States,Technology & AI,39.7,36,6,50,34,
+700,Dieter Schwarz,Owner of Lidl and Kaufland,Germany,Business & industry,39.7,16,0,69,8,58.7
+701,Doug Ford,Premier of Ontario,Canada,"Politics, law & diplomacy",39.7,48,2,44,30,
+702,Haitham Al Ghais,Secretary General of OPEC,OPEC,International organisations,39.7,40,0,54,18,
+703,Kumar Mangalam Birla,Chairman of Aditya Birla Group (Kumar Birla),India,Business & industry,39.7,20,0,64,18,22.5
+704,Rafael Grossi,Director General of the IAEA,IAEA,International organisations,39.7,52,22,14,36,
+705,Thomas Schinecker,CEO of Roche,Switzerland,Business & industry,39.7,18,0,68,8,
+706,Tom Cotton,"US senator, chairs the Intelligence Committee",United States,"Politics, law & diplomacy",39.7,52,26,18,32,
+707,Bill Clinton,Former US president,United States,"Politics, law & diplomacy",39.6,34,2,26,54,
+708,Chen Min'er,Party Secretary of Tianjin,China,"Politics, law & diplomacy",39.6,54,8,40,12,
+709,Cho Jung-tai,Premier of Taiwan,Taiwan,"Politics, law & diplomacy",39.6,50,12,44,16,
+710,David Tepper,Founder of Appaloosa,United States,Finance & central banks,39.6,14,0,64,22,28.5
+711,Gennady Timchenko,Investor close to the Kremlin,Russia,Business & industry,39.6,34,2,60,6,24.2
+712,Melania Trump,First Lady of the United States,United States,"Politics, law & diplomacy",39.6,32,0,24,56,
+713,Will Cathcart,Head of WhatsApp,United States,Technology & AI,39.6,14,0,34,58,
+714,Amitabh Bachchan,Actor,India,Culture & sport,39.5,10,0,28,62,
+715,Savitri Jindal,Chair emerita of O.P. Jindal Group,India,Business & industry,39.5,22,0,65,10,39.6
+716,Stanley Druckenmiller,Investor,United States,Finance & central banks,39.5,30,0,52,36,8.9
+717,Viktor Orbán,Former prime minister and Fidesz leader,Hungary,"Politics, law & diplomacy",39.5,44,2,22,50,
+718,Bassirou Diomaye Faye,President of Senegal,Senegal,Heads of state & government,39.4,54,16,22,30,
+719,Brian Sikes,Chairman and CEO of Cargill,United States,Business & industry,39.4,18,0,68,6,
+720,José Raúl Mulino,President of Panama,Panama,Heads of state & government,39.4,52,8,36,24,
+721,Kim Dong-kwan,Vice chairman of Hanwha Group,South Korea,Business & industry,39.4,22,34,54,6,
+722,Rene Haas,CEO of Arm,United Kingdom,Technology & AI,39.4,16,0,66,16,
+723,Rob Michael,CEO of AbbVie,United States,Business & industry,39.4,18,0,68,6,
+724,Bob Sternfels,Global managing partner of McKinsey,United States,Business & industry,39.3,34,0,52,32,
+725,Clay Magouyrk,Co-CEO of Oracle,United States,Technology & AI,39.3,16,2,66,14,
+726,Cristiano Amon,CEO of Qualcomm,United States,Technology & AI,39.3,16,2,66,14,
+727,J. P. Nadda,Health Minister of India,India,"Politics, law & diplomacy",39.3,52,2,38,24,
+728,Mark Thompson,Chairman and CEO of CNN,United States,Media & entertainment business,39.3,22,0,32,56,
+729,Steven Spielberg,Film director,United States,Culture & sport,39.3,12,0,50,50,7.9
+730,Linda McMahon,US Secretary of Education,United States,"Politics, law & diplomacy",39.2,48,2,42,30,
+731,Richard Teng,Co-CEO of Binance,Singapore,Finance & central banks,39.2,18,0,62,22,
+732,Ben Shapiro,Co-founder of The Daily Wire,United States,"Voices, creators & commentators",39.1,26,0,24,58,
+733,Faisal bin Farhan Al Saud,Foreign Minister of Saudi Arabia,Saudi Arabia,"Politics, law & diplomacy",39.1,56,8,22,28,
+734,Jerome Powell,Former Fed chair,United States,Finance & central banks,39.1,34,0,48,40,
+735,Margarita Simonyan,Editor-in-chief of RT,Russia,Media & entertainment business,39.1,34,0,24,54,
+736,Mullah Yaqoob,Taliban Defence Minister,Afghanistan,Military & intelligence,39.1,44,50,10,14,
+737,Daniel Ortega,Co-president of Nicaragua,Nicaragua,Heads of state & government,39.0,56,24,14,24,
+738,Edi Rama,Prime Minister of Albania,Albania,Heads of state & government,39.0,52,14,24,32,
+739,Hun Manet,Prime Minister of Cambodia,Cambodia,Heads of state & government,39.0,54,26,22,22,
+740,Jonathan Harmsworth,Owner of the Daily Mail (Viscount Rothermere),United Kingdom,Media & entertainment business,39.0,30,0,34,52,
+741,Kanye West,Rapper and designer,United States,Culture & sport,39.0,10,0,26,62,
+742,Katherine Clark,House Democratic Whip,United States,"Politics, law & diplomacy",39.0,52,4,36,24,
+743,Kendrick Lamar,Rapper,United States,Culture & sport,39.0,10,0,26,62,
+744,Koo Kwang-mo,Chairman of LG Group,South Korea,Business & industry,39.0,22,0,64,10,2.6
+745,Luis Abinader,President of the Dominican Republic,Dominican Republic,Heads of state & government,39.0,54,14,28,24,
+746,Mike Sicilia,Co-CEO of Oracle,United States,Technology & AI,39.0,16,2,66,12,
+747,Srini Gopalan,CEO of T-Mobile US,United States,Business & industry,39.0,14,0,68,10,
+748,Dana White,CEO of the UFC,United States,Culture & sport,38.9,26,0,40,50,
+749,Droupadi Murmu,President of India,India,Royals & ceremonial heads,38.9,48,28,12,38,
+750,Éric Trappier,CEO of Dassault Aviation,France,Business & industry,38.9,24,42,48,8,
+751,Fatih Birol,Executive Director of the International Energy Agency,IEA,International organisations,38.9,42,0,46,36,
+752,Joshua Kushner,Founder of Thrive Capital (Josh Kushner),United States,Technology & AI,38.9,16,0,62,22,16.7
+753,Nikesh Arora,CEO of Palo Alto Networks,United States,Technology & AI,38.9,18,10,62,16,1.8
+754,Parag Jain,Head of India's Research and Analysis Wing,India,Military & intelligence,38.9,38,54,12,6,
+755,Phil Knight,Co-founder of Nike,United States,Business & industry,38.9,16,0,60,26,24.3
+756,Tobi Lütke,CEO of Shopify,Canada,Technology & AI,38.9,16,0,60,26,15.4
+757,Alexandr Wang,Chief AI officer of Meta,United States,Technology & AI,38.8,20,8,50,40,3.2
+758,Anton Vaino,Kremlin chief of staff,Russia,"Politics, law & diplomacy",38.8,56,18,26,16,
+759,Carlo Messina,CEO of Intesa Sanpaolo,Italy,Finance & central banks,38.8,24,0,62,12,
+760,David Beckham,Co-owner of Inter Miami,United Kingdom,Culture & sport,38.8,12,0,32,58,1.0
+761,Michael Rapino,CEO of Live Nation,United States,Media & entertainment business,38.8,12,0,52,44,
+762,Nita Ambani,Founder of Reliance Foundation and IOC member,India,Business & industry,38.8,22,0,52,38,
+763,Robert Kraft,Owner of the New England Patriots,United States,Business & industry,38.8,22,0,56,30,15.2
+764,Abdul Hamid Dbeibeh,"Prime Minister in Tripoli, Libya",Libya,Heads of state & government,38.7,46,26,40,18,
+765,Alex Soros,Chairman of Open Society Foundations,United States,Finance & central banks,38.7,38,0,46,40,
+766,Gary Nagle,CEO of Glencore,Switzerland,Business & industry,38.7,18,0,66,8,
+767,Johann Rupert,Chairman of Richemont,South Africa,Business & industry,38.7,24,0,60,18,14.9
+768,Jorge Paulo Lemann,Co-founder of 3G Capital,Brazil,Business & industry,38.7,20,0,62,18,18.9
+769,Ted Decker,CEO of Home Depot,United States,Business & industry,38.7,14,0,68,8,
+770,Vladimir Potanin,President of Nornickel,Russia,Business & industry,38.7,26,0,62,8,29.7
+771,Aga Khan V,Imam of the Nizari Ismailis,Portugal,Religion & belief,38.6,24,0,48,44,
+772,Aleksander Čeferin,President of UEFA,UEFA,Culture & sport,38.6,34,0,50,34,
+773,Andrew Forrest,Founder of Fortescue,Australia,Business & industry,38.6,24,0,56,28,15.9
+774,Arthur Sadoun,CEO of Publicis,France,Media & entertainment business,38.6,14,0,46,50,
+775,Evan Spiegel,CEO of Snap,United States,Technology & AI,38.6,14,0,38,54,2.3
+776,Henry Fernandez,CEO of MSCI,United States,Finance & central banks,38.6,14,0,66,14,
+777,Maia Sandu,President of Moldova,Moldova,Heads of state & government,38.6,50,14,18,38,
+778,Mike Doustdar,CEO of Novo Nordisk,Denmark,Business & industry,38.6,18,0,64,14,
+779,Nicolas Lerner,Head of France's DGSE,France,Military & intelligence,38.6,36,54,12,8,
+780,Eduardo Saverin,Co-founder of Facebook and B Capital,Brazil,Business & industry,38.5,10,0,65,18,40.7
+781,Harvey Schwartz,CEO of Carlyle,United States,Finance & central banks,38.5,20,0,64,10,
+782,Zou Jiayi,President of the Asian Infrastructure Investment Bank,AIIB,International organisations,38.5,40,0,54,10,
+783,Alexey Mordashov,Main owner of Severstal,Russia,Business & industry,38.4,22,0,64,6,36.9
+784,Ilya Sutskever,CEO of Safe Superintelligence,Israel,Technology & AI,38.4,16,0,44,50,
+785,Joe Creed,CEO of Caterpillar,United States,Business & industry,38.4,14,0,68,6,
+786,Noel Tata,Chairman of Tata Trusts,India,Business & industry,38.4,24,0,60,16,
+787,R. Doraiswamy,CEO of Life Insurance Corporation of India,India,Finance & central banks,38.4,22,0,64,6,
+788,Ramdev,Yoga guru and co-founder of Patanjali,India,Religion & belief,38.4,26,0,34,52,
+789,Martina Cheung,CEO of S&P Global,United States,Finance & central banks,38.3,14,0,66,12,
+790,Teodoro Obiang Nguema Mbasogo,President of Equatorial Guinea,Equatorial Guinea,Heads of state & government,38.3,54,14,30,16,
+791,David Vélez,CEO of Nubank,Colombia,Finance & central banks,38.2,18,0,60,22,13.1
+792,Jean-Luc Mélenchon,Founder of La France Insoumise,France,"Politics, law & diplomacy",38.2,44,0,8,52,
+793,John Doerr,Chairman of Kleiner Perkins,United States,Technology & AI,38.2,18,0,59,24,21.1
+794,Mamady Doumbouya,President of Guinea,Guinea,Heads of state & government,38.2,54,24,24,16,
+795,Paul McCartney,Musician,United Kingdom,Culture & sport,38.2,8,0,36,56,
+796,Revanth Reddy,Chief Minister of Telangana,India,"Politics, law & diplomacy",38.2,48,6,40,24,
+797,Roberta Metsola,President of the European Parliament,European Union,"Politics, law & diplomacy",38.2,52,0,32,28,
+798,Suleiman Kerimov,Investor and Russian senator,Russia,Business & industry,38.2,26,0,61,8,25.7
+799,Leonid Mikhelson,CEO of Novatek,Russia,Business & industry,38.1,26,0,62,4,28.3
+800,Lesetja Kganyago,Governor of the South African Reserve Bank,South Africa,Finance & central banks,38.1,44,0,50,14,
+801,Rodrigo Paz,President of Bolivia,Bolivia,Heads of state & government,38.1,54,18,24,22,
+802,Salman bin Hamad Al Khalifa,Crown Prince and Prime Minister of Bahrain,Bahrain,Royals & ceremonial heads,38.1,50,14,36,18,
+803,Shiv Nadar,Founder of HCL,India,Technology & AI,38.1,14,0,63,18,31.3
+804,Terry Gou,Founder of Foxconn,Taiwan,Technology & AI,38.1,26,0,56,24,13.5
+805,Franklin Graham,Evangelist and head of Samaritan's Purse,United States,Religion & belief,38.0,34,0,30,50,
+806,George Roberts,Co-founder of KKR,United States,Finance & central banks,38.0,18,0,64,10,13.8
+807,Hakainde Hichilema,President of Zambia,Zambia,Heads of state & government,38.0,54,14,24,24,
+808,Mohamed Salah,Footballer,Egypt,Culture & sport,38.0,10,0,22,62,
+809,Nawaz Sharif,President of the PML-N,Pakistan,"Politics, law & diplomacy",38.0,50,4,24,36,
+810,Susan Li,CFO of Meta,United States,Technology & AI,38.0,10,0,68,10,
+811,Iris Fontbona,Head of the Luksic family,Chile,Business & industry,37.9,18,0,65,6,38.8
+812,Kamala Harris,Former US vice president,United States,"Politics, law & diplomacy",37.9,34,0,16,54,
+813,Kevin Hart,Comedian and actor,United States,Culture & sport,37.9,6,0,32,58,
+814,Shohei Ohtani,Baseball player,Japan,Culture & sport,37.9,6,0,32,58,
+815,Abdourahamane Tiani,Military ruler of Niger,Niger,Heads of state & government,37.8,52,30,16,18,
+816,Ilan Goldfajn,President of the Inter-American Development Bank,IDB,International organisations,37.8,40,0,52,12,
+817,Isabel Díaz Ayuso,President of the Community of Madrid,Spain,"Politics, law & diplomacy",37.8,46,2,34,38,
+818,Jackie Chan,Actor,Hong Kong,Culture & sport,37.8,12,0,32,56,
+819,Khalid bin Ali Al Humaidan,Head of Saudi General Intelligence,Saudi Arabia,Military & intelligence,37.8,42,48,18,6,
+820,Nikol Pashinyan,Prime Minister of Armenia,Armenia,Heads of state & government,37.8,52,18,20,28,
+821,Pietro Parolin,Cardinal Secretary of State of the Holy See,Vatican City,Religion & belief,37.8,46,2,34,38,
+822,Robert Thomson,CEO of News Corp,United States,Media & entertainment business,37.8,22,0,46,46,
+823,Sachin Tendulkar,Former cricketer,India,Culture & sport,37.8,12,0,24,60,
+824,Sadyr Japarov,President of Kyrgyzstan,Kyrgyzstan,Heads of state & government,37.8,56,18,20,20,
+825,Sarah Friar,CFO of OpenAI,United States,Technology & AI,37.8,12,0,62,20,
+826,Terrence Duffy,Chairman and CEO of CME Group,United States,Finance & central banks,37.8,20,0,62,12,
+827,Alain Wertheimer,Co-owner of Chanel,France,Business & industry,37.7,8,0,65,16,39.4
+828,Alan Garber,President of Harvard University,United States,"Ideas, science & causes",37.7,28,0,50,34,
+829,Brett Adcock,CEO of Figure AI,United States,Technology & AI,37.7,10,2,60,24,23.4
+830,Brian Chesky,CEO of Airbnb,United States,Technology & AI,37.7,18,0,56,28,12.8
+831,Christopher Hohn,Founder of TCI Fund Management,United Kingdom,Finance & central banks,37.7,18,0,60,20,11.8
+832,Gabe Newell,President of Valve,United States,Technology & AI,37.7,8,0,52,42,10.2
+833,Johann Wadephul,Foreign Minister of Germany,Germany,"Politics, law & diplomacy",37.7,55,10,18,26,
+834,Mark Kelly,US senator,United States,"Politics, law & diplomacy",37.7,48,10,18,40,
+835,MS Dhoni,Cricketer,India,Culture & sport,37.7,8,0,22,62,
+836,Rosario Murillo,Co-president of Nicaragua,Nicaragua,Heads of state & government,37.7,55,22,14,22,
+837,Stephen Curry,Basketball player,United States,Culture & sport,37.7,8,0,30,58,
+838,Thomas Frist Jr.,Co-founder of HCA Healthcare (Thomas Frist Jr),United States,Business & industry,37.7,14,0,66,8,41.4
+839,Tom Emmer,House Majority Whip until January 2027,United States,"Politics, law & diplomacy",37.7,50,4,36,22,
+840,Vincent Clerc,CEO of Maersk,Denmark,Business & industry,37.7,18,0,64,8,
+841,Abigail Spanberger,Governor of Virginia,United States,"Politics, law & diplomacy",37.6,48,6,34,30,
+842,Fernando Fernández,CEO of Unilever,United Kingdom,Business & industry,37.6,14,0,64,14,
+843,Leonardo DiCaprio,Actor and environmental campaigner,United States,Culture & sport,37.6,14,0,30,56,
+844,Morris Chang,Founder of TSMC,Taiwan,Technology & AI,37.6,24,0,51,34,8.6
+845,Serdar Berdimuhamedow,President of Turkmenistan,Turkmenistan,Heads of state & government,37.6,52,20,28,16,
+846,The Weeknd,Singer,Canada,Culture & sport,37.6,4,0,28,60,
+847,Ajit Jain,Vice chairman of Berkshire Hathaway insurance,United States,Finance & central banks,37.5,12,0,66,10,
+848,Bhupendrabhai Patel,Chief Minister of Gujarat,India,"Politics, law & diplomacy",37.5,46,6,46,16,
+849,Bret Taylor,Chairman of OpenAI; CEO of Sierra,United States,Technology & AI,37.5,20,0,54,30,2.5
+850,Danielle Smith,Premier of Alberta,Canada,"Politics, law & diplomacy",37.5,46,0,40,30,
+851,Flávio Bolsonaro,Brazilian senator and right-wing leader,Brazil,"Politics, law & diplomacy",37.5,44,0,10,50,
+852,Giovanni Ferrero,Executive chairman of Ferrero,Italy,Business & industry,37.5,10,0,66,12,44.2
+853,Hillary Clinton,Former US secretary of state,United States,"Politics, law & diplomacy",37.5,32,2,22,52,
+854,Joe Kahn,Executive editor of The New York Times,United States,Media & entertainment business,37.5,28,0,10,58,
+855,John C. Malone,Cable magnate (John Malone),United States,Media & entertainment business,37.5,20,0,54,30,11.8
+856,Lukas Walton,Walmart heir and impact investor,United States,Business & industry,37.5,10,0,67,10,49.4
+857,Mike Waltz,US Ambassador to the United Nations,United States,"Politics, law & diplomacy",37.5,54,10,10,32,
+858,Minoru Kihara,Chief Cabinet Secretary of Japan,Japan,"Politics, law & diplomacy",37.5,56,10,22,20,
+859,Uday Kotak,Founder of Kotak Mahindra Bank,India,Finance & central banks,37.5,20,0,57,24,16.9
+860,Yair Golan,National Security Minister of Israel,Israel,"Politics, law & diplomacy",37.5,48,34,14,24,
+861,Akash Ambani,Chairman of Reliance Jio,India,Business & industry,37.4,16,0,56,28,
+862,Azim Premji,Founder of Wipro and philanthropist,India,Technology & AI,37.4,16,0,56,28,8.1
+863,Dilma Rousseff,President of the New Development Bank,NDB,International organisations,37.4,38,0,48,26,
+864,Jean-Noël Barrot,Foreign Minister of France,France,"Politics, law & diplomacy",37.4,54,10,16,28,
+865,Scott Turner,US Secretary of Housing and Urban Development,United States,"Politics, law & diplomacy",37.4,48,2,42,18,
+866,Tom Cruise,Actor and producer,United States,Culture & sport,37.4,6,0,34,56,
+867,Vagit Alekperov,Founder of Lukoil,Russia,Business & industry,37.4,22,0,62,6,29.5
+868,Arthur Mensch,CEO of Mistral AI,France,Technology & AI,37.3,26,4,46,40,1.8
+869,Janez Janša,Prime Minister of Slovenia,Slovenia,Heads of state & government,37.3,50,14,28,26,
+870,Joseph Aoun,President of Lebanon,Lebanon,Heads of state & government,37.3,48,28,16,30,
+871,Khalil al-Hayya,Leader of Hamas,Palestine,Armed movements,37.3,40,40,16,38,
+872,Tilman Fertitta,Restaurant owner and US ambassador to Italy,United States,Business & industry,37.3,28,0,54,22,12.9
+873,Asif Ali Zardari,President of Pakistan,Pakistan,Royals & ceremonial heads,37.2,48,18,30,26,
+874,Catherine Pollard,Caretaker UN Secretary-General from January 2027,United Nations,International organisations,37.2,50,8,30,26,
+875,Jacqueline Mars,Mars heir,United States,Business & industry,37.2,8,0,67,10,50.3
+876,John Mars,Mars heir,United States,Business & industry,37.2,8,0,67,10,50.3
+877,Marina Berlusconi,Chair of Fininvest,Italy,Business & industry,37.2,28,0,48,36,3.5
+878,Meredith Kopit Levien,CEO of The New York Times Company,United States,Media & entertainment business,37.2,18,0,42,48,
+879,Shuntaro Furukawa,President of Nintendo,Japan,Technology & AI,37.2,8,0,54,36,
+880,Vinod Khosla,Founder of Khosla Ventures,United States,Technology & AI,37.2,18,0,52,34,10.5
+881,André Esteves,Chairman of BTG Pactual,Brazil,Business & industry,37.1,28,0,56,14,8.7
+882,Bang Si-hyuk,Chairman of Hybe,South Korea,Media & entertainment business,37.1,14,0,40,50,
+883,Felipe VI,King of Spain,Spain,Royals & ceremonial heads,37.1,40,22,18,44,
+884,Lamine Yamal,Footballer,Spain,Culture & sport,37.1,4,0,18,64,
+885,Vimal Kapur,CEO of Honeywell,United States,Business & industry,37.1,14,8,64,4,
+886,Colette Kress,CFO of Nvidia,United States,Technology & AI,37.0,10,0,66,10,1.2
+887,Elliott Hill,CEO of Nike,United States,Business & industry,37.0,10,0,56,30,
+888,Mélanie Joly,Industry Minister of Canada,Canada,"Politics, law & diplomacy",37.0,48,0,40,20,
+889,Priyanka Chopra,Actor and producer,India,Culture & sport,37.0,10,0,22,60,
+890,Tharman Shanmugaratnam,President of Singapore,Singapore,Royals & ceremonial heads,37.0,44,8,40,28,
+891,Abdullah Öcalan,Imprisoned founder of the PKK,Turkey,"Politics, law & diplomacy",36.9,38,28,2,46,
+892,Anand Mahindra,Chairman of Mahindra Group,India,Business & industry,36.9,18,2,50,36,3.8
+893,Brian Schimpf,CEO of Anduril Industries,United States,Technology & AI,36.9,16,38,48,10,1.5
+894,Dan Gilbert,Founder of Rocket Mortgage (Daniel Gilbert),United States,Business & industry,36.9,16,0,61,16,24.7
+895,IShowSpeed,Streamer,United States,"Voices, creators & commentators",36.9,6,0,20,62,
+896,Jennifer Lopez,Singer and actress,United States,Culture & sport,36.9,6,0,28,58,
+897,Charles Schwab,Founder of Charles Schwab,United States,Finance & central banks,36.8,12,0,58,24,13.6
+898,Daniel Chapo,President of Mozambique,Mozambique,Heads of state & government,36.8,52,20,24,18,
+899,Enoch Adeboye,General Overseer of the Redeemed Christian Church of God,Nigeria,Religion & belief,36.8,26,0,22,54,
+900,Erika Kirk,CEO of Turning Point USA,United States,"Ideas, science & causes",36.8,34,0,22,50,
+901,Jack Dorsey,Co-founder of Twitter and Block,United States,Technology & AI,36.8,12,0,49,42,7.5
+902,Joesley Batista,Co-owner of JBS,Brazil,Business & industry,36.8,32,0,54,12,4.5
+903,Lewis Hamilton,Formula One driver,United Kingdom,Culture & sport,36.8,12,0,28,56,
+904,Sidi Ould Tah,President of the African Development Bank,AfDB,International organisations,36.8,40,0,50,12,
+905,Stephen Ross,Chairman of Related Companies; owns the Miami Dolphins,United States,Business & industry,36.7,18,0,59,18,21.5
+906,Brice Oligui Nguema,President of Gabon,Gabon,Heads of state & government,36.6,52,20,24,16,
+907,Denis Sassou Nguesso,President of the Republic of the Congo,Congo,Heads of state & government,36.6,54,18,22,14,
+908,Forrest Li,CEO of Sea Limited,Singapore,Technology & AI,36.6,14,0,56,26,7.2
+909,Joe Ucuzoglu,Global CEO of Deloitte,United States,Business & industry,36.6,22,0,58,14,
+910,John Barrasso,Senate Majority Whip,United States,"Politics, law & diplomacy",36.6,50,6,32,20,
+911,Louise Haigh,First Secretary of State,United Kingdom,"Politics, law & diplomacy",36.6,56,4,22,18,
+912,Richard Holtum,CEO of Trafigura,Singapore,Business & industry,36.6,16,0,64,4,
+913,Richard Liu,Founder and chairman of JD.com,China,Technology & AI,36.6,14,0,56,26,5.6
+914,Russell Hardy,CEO of Vitol,United Kingdom,Business & industry,36.6,16,0,64,4,
+915,Vyacheslav Volodin,Speaker of the State Duma,Russia,"Politics, law & diplomacy",36.6,52,6,20,28,
+916,Will Smith,Actor,United States,Culture & sport,36.6,4,0,32,56,
+917,Yann LeCun,AI scientist and founder of AMI Labs,France,Technology & AI,36.6,14,0,34,52,
+918,Yi He,Co-CEO and co-founder of Binance,China,Finance & central banks,36.6,14,0,58,22,
+919,Alexey Dyumin,Putin aide and State Council secretary,Russia,"Politics, law & diplomacy",36.5,48,32,18,18,
+920,Cyrus Poonawalla,Founder of the Serum Institute of India,India,Business & industry,36.5,14,0,63,10,32.6
+921,Daniel Křetínský,Energy investor; owns Royal Mail (Daniel Kretinsky),Czech Republic,Business & industry,36.5,26,0,54,20,9.2
+922,Dick Durbin,Senate Democratic Whip,United States,"Politics, law & diplomacy",36.5,50,6,28,26,
+923,Joel Kaplan,Chief global affairs officer of Meta,United States,Technology & AI,36.5,36,0,30,46,
+924,Koen Lenaerts,President of the EU Court of Justice,European Union,"Politics, law & diplomacy",36.5,58,0,24,10,
+925,Mahmoud Abbas,President of the Palestinian Authority,Palestine,Heads of state & government,36.5,44,18,18,40,
+926,Marta Ortega,Chair of Inditex,Spain,Business & industry,36.5,10,0,60,20,
+927,Ricardo Salinas Pliego,Chairman of Grupo Salinas and TV Azteca,Mexico,Business & industry,36.5,30,0,43,42,3.7
+928,Toshimitsu Motegi,Foreign Minister of Japan,Japan,"Politics, law & diplomacy",36.5,56,8,18,20,
+929,Andrea Pignataro,Founder of ION Group,Italy,Finance & central banks,36.4,12,0,65,6,38.6
+930,George Kurtz,CEO of CrowdStrike,United States,Technology & AI,36.4,16,10,58,16,14.3
+931,He Xiangjian,Founder of Midea,China,Business & industry,36.4,12,0,65,6,40.6
+932,Idan Ofer,Shipping and energy investor,Israel,Business & industry,36.4,14,0,64,6,34.9
+933,Katy Perry,Singer,United States,Culture & sport,36.4,6,0,26,58,
+934,Lisa,"Singer, Blackpink",Thailand,Culture & sport,36.4,6,0,18,62,
+935,Milan Nedeljković,CEO of BMW,Germany,Business & industry,36.4,18,0,62,6,
+936,Nik Storonsky,CEO of Revolut,United Kingdom,Finance & central banks,36.4,16,0,58,20,18.8
+937,David Baszucki,CEO of Roblox,United States,Technology & AI,36.3,12,0,46,46,3.1
+938,Antonio Filosa,CEO of Stellantis,Italy,Business & industry,36.2,16,0,62,8,
+939,Bari Weiss,Editor-in-chief of CBS News,United States,Media & entertainment business,36.2,26,0,18,54,
+940,Geraldo Alckmin,Vice President of Brazil,Brazil,"Politics, law & diplomacy",36.2,50,2,32,20,
+941,Hussain Sajwani,Founder of Damac,United Arab Emirates,Business & industry,36.2,18,0,58,18,18.4
+942,Jair Bolsonaro,Convicted former president of Brazil,Brazil,"Politics, law & diplomacy",36.2,32,0,8,54,
+943,John C. May,CEO of Deere & Company,United States,Business & industry,36.2,16,0,62,8,
+944,Ali Ghodsi,CEO of Databricks,United States,Technology & AI,36.1,14,0,58,20,7.6
+945,Alisher Usmanov,Metals and telecom investor,Russia,Business & industry,36.1,26,0,55,14,14.0
+946,Bill McDermott,CEO of ServiceNow,United States,Technology & AI,36.1,14,0,60,16,
+947,Candace Owens,Podcaster and commentator,United States,"Voices, creators & commentators",36.1,20,0,14,58,
+948,Eminem,Rapper,United States,Culture & sport,36.1,4,0,26,58,
+949,Gitanas Nausėda,President of Lithuania,Lithuania,Heads of state & government,36.1,48,26,20,24,
+950,Jaime Gilinski,Colombian banker (Jaime Gilinski Bacal),Colombia,Business & industry,36.1,22,0,57,14,16.4
+951,Miley Cyrus,Singer,United States,Culture & sport,36.1,4,0,22,60,
+952,Taro Aso,LDP kingmaker and former prime minister,Japan,"Politics, law & diplomacy",36.1,52,0,24,26,
+953,Wang Xing,CEO of Meituan,China,Technology & AI,36.1,14,0,56,24,6.9
+954,Andrius Kubilius,EU defence commissioner,European Union,"Politics, law & diplomacy",36.0,44,24,36,14,
+955,Brian Niccol,CEO of Starbucks,United States,Business & industry,36.0,10,0,58,22,
+956,Dana Walden,President and chief creative officer of Disney,United States,Media & entertainment business,36.0,10,0,46,46,
+957,Enrique Razon,Chairman of International Container Terminal Services (Enrique Razon Jr.),Philippines,Business & industry,36.0,22,0,58,10,17.9
+958,Eric Trump,Trump Organization and crypto venture executive,United States,"Politics, law & diplomacy",36.0,32,2,42,40,
+959,Fei-Fei Li,Stanford AI scientist; CEO of World Labs,United States,Technology & AI,36.0,20,0,32,50,
+960,Jarosław Kaczyński,Leader of Poland's Law and Justice,Poland,"Politics, law & diplomacy",36.0,48,0,10,42,
+961,Salih al-Fawzan,Grand Mufti of Saudi Arabia,Saudi Arabia,Religion & belief,36.0,38,0,10,50,
+962,Salva Kiir,President of South Sudan,South Sudan,Heads of state & government,36.0,50,30,14,14,
+963,Steve Bannon,Host of War Room and populist strategist,United States,"Politics, law & diplomacy",36.0,32,2,12,52,
+964,Arnab Goswami,Founder of Republic TV,India,"Voices, creators & commentators",35.9,26,0,16,54,
+965,Arnold Schwarzenegger,Actor and former governor,United States,Culture & sport,35.9,16,0,34,50,1.2
+966,Chen Tianshi,CEO of Cambricon,China,Technology & AI,35.9,16,4,60,10,22.9
+967,Dmitry Peskov,Kremlin spokesman,Russia,"Politics, law & diplomacy",35.9,40,4,10,48,
+968,Ekrem İmamoğlu,Istanbul mayor and leading rival of Erdoğan,Turkey,"Politics, law & diplomacy",35.9,40,0,6,50,
+969,George Lucas,Creator of Star Wars,United States,Culture & sport,35.9,6,0,48,44,5.4
+970,Gérard Wertheimer,Co-owner of Chanel,France,Business & industry,35.9,6,0,65,10,39.4
+971,Lee Dong-su,Director of South Korea's intelligence service,South Korea,Military & intelligence,35.9,40,46,14,8,
+972,Philip Anschutz,Founder of AEG,United States,Business & industry,35.9,16,0,58,18,19.3
+973,Pierre Omidyar,Founder of eBay; philanthropist,United States,Business & industry,35.9,16,0,55,24,13.3
+974,Carol Tomé,CEO of UPS,United States,Business & industry,35.8,16,0,60,12,
+975,Howard Marks,Co-founder of Oaktree Capital,United States,Finance & central banks,35.8,12,0,50,36,2.2
+976,Kendall Jenner,Model,United States,Culture & sport,35.8,2,0,22,60,
+977,Safra Catz,Executive vice chair of Oracle,United States,Technology & AI,35.8,22,2,56,14,2.9
+978,Samrat Choudhary,Chief Minister of Bihar,India,"Politics, law & diplomacy",35.8,48,8,32,20,
+979,Deepika Padukone,Actor,India,Culture & sport,35.7,8,0,22,58,
+980,Dilip Shanghvi,Founder of Sun Pharma,India,Business & industry,35.7,12,0,63,8,30.6
+981,Dustin Moskovitz,Co-founder of Facebook; Coefficient Giving funder,United States,Business & industry,35.7,18,0,52,28,8.8
+982,Mitch McConnell,US senator and former Republican leader,United States,"Politics, law & diplomacy",35.7,46,6,24,34,
+983,Paul Marshall,Hedge fund manager; owns GB News and The Spectator,United Kingdom,Media & entertainment business,35.7,28,0,34,46,
+984,Sarath Ratanavadi,CEO of Gulf Development,Thailand,Business & industry,35.7,26,0,56,8,16.0
+985,Bruce Springsteen,Musician,United States,Culture & sport,35.6,14,0,34,50,1.2
+986,Devlet Bahçeli,"Leader of the MHP, Erdoğan's coalition partner",Turkey,"Politics, law & diplomacy",35.6,50,12,8,32,
+987,Ed Sheeran,Singer-songwriter,United Kingdom,Culture & sport,35.6,4,0,28,56,
+988,Harry Styles,Singer,United Kingdom,Culture & sport,35.6,4,0,24,58,
+989,Nandan Nilekani,Chairman of Infosys; architect of Aadhaar,India,Technology & AI,35.6,34,0,44,34,2.5
+990,Penny Wong,Foreign Minister of Australia,Australia,"Politics, law & diplomacy",35.6,50,8,12,32,
+991,Zendaya,Actor,United States,Culture & sport,35.6,4,0,20,60,
+992,Bernardo Arévalo,President of Guatemala,Guatemala,Heads of state & government,35.5,50,12,24,22,
+993,Irfaan Ali,President of Guyana,Guyana,Heads of state & government,35.5,46,8,36,18,
+994,Mamata Banerjee,Leader of the Trinamool Congress,India,"Politics, law & diplomacy",35.5,42,2,12,46,
+995,Raj Subramaniam,CEO of FedEx,United States,Business & industry,35.5,16,0,60,10,
+996,Shyam Sankar,CTO of Palantir,United States,Technology & AI,35.5,24,34,42,24,1.3
+997,Thongloun Sisoulith,General Secretary and President of Laos,Laos,Heads of state & government,35.5,54,18,16,16,
+998,Vlad Tenev,CEO of Robinhood,United States,Finance & central banks,35.5,10,0,54,28,6.2
+999,Wang Xingxing,CEO of Unitree Robotics,China,Technology & AI,35.5,14,4,54,24,12.5
+1000,Wolfgang Porsche,Head of the Porsche-Piëch family,Germany,Business & industry,35.5,20,0,58,10,

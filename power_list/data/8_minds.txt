@@ -1,0 +1,104 @@
+#Religion & belief
+Pope Leo XIV|Head of the Catholic Church, 1.4 billion followers|Vatican City|62|4|56|92
+Pietro Parolin|Cardinal Secretary of State of the Holy See|Vatican City|46|2|34|38
+Matteo Zuppi|Cardinal, papal peace envoy|Italy|24|0|12|28
+Luis Antonio Tagle|Cardinal, pro-prefect for evangelisation|Philippines|26|0|16|42
+Timothy Dolan|Cardinal, former Archbishop of New York|United States|18|0|10|32
+Bartholomew I|Ecumenical Patriarch of Constantinople|Turkey|28|0|10|52
+Patriarch Kirill of Moscow|Head of the Russian Orthodox Church|Russia|48|4|28|64
+Tawadros II|Pope of the Coptic Orthodox Church|Egypt|28|0|10|44
+Epiphanius I|Head of the Orthodox Church of Ukraine|Ukraine|22|0|6|34
+Sarah Mullally|Archbishop of Canterbury|United Kingdom|34|0|24|46
+14th Dalai Lama|Spiritual leader of Tibetan Buddhism|India|26|0|10|72
+Ahmed el-Tayeb|Grand Imam of al-Azhar|Egypt|40|0|18|66
+Ali al-Sistani|Grand Ayatollah, leading Shia authority|Iraq|52|22|30|74
+Salih al-Fawzan|Grand Mufti of Saudi Arabia|Saudi Arabia|38|0|10|50
+Muhammad bin Abdul Karim Issa|Secretary General of the Muslim World League|Saudi Arabia|32|0|24|38
+Aga Khan V|Imam of the Nizari Ismailis|Portugal|24|0|48|44
+Yahya Cholil Staquf|Senior figure of Nahdlatul Ulama|Indonesia|32|0|12|48
+Mufti Taqi Usmani|Islamic scholar and finance jurist|Pakistan|24|0|14|50
+Mahmood Madani|President of Jamiat Ulema-e-Hind|India|24|0|6|40
+Mufti Menk|Zimbabwean Islamic preacher|Zimbabwe|10|0|8|52
+Zakir Naik|Islamic televangelist|Malaysia|12|0|8|50
+Omar Suleiman|American imam and founder of Yaqeen Institute|United States|12|0|6|40
+Amr Khaled|Egyptian Muslim preacher|Egypt|10|0|6|42
+Dallin H. Oaks|President of the Church of Jesus Christ of Latter-day Saints|United States|32|0|74|48
+Franklin Graham|Evangelist and head of Samaritan's Purse|United States|34|0|30|50
+Paula White-Cain|Pastor and White House faith adviser (Paula White)|United States|34|0|14|36
+Rick Warren|Pastor and author|United States|14|0|14|42
+Joel Osteen|Pastor of Lakewood Church|United States|12|0|22|46
+T. D. Jakes|Bishop of The Potter's House|United States|12|0|18|42
+Edir Macedo|Founder of the Universal Church; owns Record TV|Brazil|38|0|40|56
+Silas Malafaia|Brazilian evangelical pastor|Brazil|30|0|14|46
+Enoch Adeboye|General Overseer of the Redeemed Christian Church of God|Nigeria|26|0|22|54
+David Oyedepo|Founder of Living Faith Church|Nigeria|20|0|22|48
+Chris Oyakhilome|Founder of Christ Embassy|Nigeria|14|0|16|42
+Ma'ruf Amin|Cleric and former vice president of Indonesia|Indonesia|22|0|10|34
+Sadhguru|Founder of the Isha Foundation|India|26|0|26|60
+Sri Sri Ravi Shankar|Founder of the Art of Living (Ravi Shankar)|India|22|0|22|52
+Ramdev|Yoga guru and co-founder of Patanjali|India|26|0|34|52
+Mata Amritanandamayi|Spiritual leader known as Amma|India|14|0|20|46
+David Miscavige|Leader of the Church of Scientology|United States|14|0|36|24
+Yitzhak Yosef|Rabbi and Shas spiritual leader|Israel|34|0|8|38
+Ephraim Mirvis|Chief Rabbi of the United Kingdom|United Kingdom|16|0|4|26
+#Ideas, science & causes
+Geoffrey Hinton|AI pioneer and Nobel laureate|Canada|18|0|8|56
+Yoshua Bengio|AI scientist; chairs the International AI Safety Report|Canada|24|0|8|50
+Jennifer Doudna|Nobel laureate, CRISPR co-inventor|United States|14|0|16|44
+Anthony Fauci|Immunologist and former NIAID director|United States|10|0|4|44
+Jay Bhattacharya|Director of the US National Institutes of Health|United States|48|0|56|38
+Mehmet Oz|Head of the US Medicare and Medicaid agency|United States|52|0|72|46
+Lee Zeldin|Administrator of the US EPA|United States|56|2|30|32
+Neil deGrasse Tyson|Astrophysicist and broadcaster|United States|6|0|8|50
+Jordan Peterson|Psychologist and author|Canada|14|0|16|56
+Yuval Noah Harari|Historian and author|Israel|14|0|12|56
+Noam Chomsky|Linguist and political critic|United States|8|0|4|50
+Francis Fukuyama|Political scientist|United States|12|0|2|38
+Slavoj Žižek|Philosopher|Slovenia|6|0|2|38
+Aleksandr Dugin|Russian ultranationalist philosopher|Russia|22|2|4|40
+Curtis Yarvin|Neoreactionary political writer|United States|22|0|4|38
+Peter Singer|Moral philosopher|Australia|8|0|4|36
+Nick Bostrom|Philosopher of existential risk|Sweden|10|0|4|38
+Eliezer Yudkowsky|AI-risk writer|United States|14|0|4|42
+Thomas Piketty|Economist of inequality|France|16|0|4|42
+Joseph Stiglitz|Nobel-winning economist|United States|18|0|6|38
+Paul Krugman|Nobel-winning economist and writer|United States|14|0|6|42
+Daron Acemoglu|Nobel-winning economist|United States|16|0|4|38
+Larry Summers|Economist and former Treasury secretary|United States|14|0|14|30
+Raghuram Rajan|Economist and former RBI governor|India|14|0|8|32
+Nassim Nicholas Taleb|Author and risk theorist|United States|6|0|10|40
+Malcolm Gladwell|Author|Canada|4|0|10|38
+Greta Thunberg|Climate and human-rights activist|Sweden|16|0|2|58
+Malala Yousafzai|Education activist and Nobel laureate|Pakistan|14|0|10|54
+David Attenborough|Broadcaster and naturalist|United Kingdom|12|0|6|62
+Al Gore|Climate campaigner and former US vice president|United States|20|0|28|42
+Bryan Stevenson|Lawyer and founder of the Equal Justice Initiative|United States|16|0|4|32
+Kevin Roberts|President of the Heritage Foundation|United States|42|0|22|40
+Christopher Rufo|Conservative activist|United States|32|0|4|42
+Erika Kirk|CEO of Turning Point USA|United States|34|0|22|50
+Al Sharpton|Civil rights activist and broadcaster|United States|22|0|6|40
+Sean O'Brien|President of the Teamsters|United States|36|4|22|32
+Shawn Fain|President of the United Auto Workers|United States|32|2|20|30
+Liz Shuler|President of the AFL-CIO|United States|34|0|18|20
+Randi Weingarten|President of the American Federation of Teachers|United States|32|0|14|28
+Agnès Callamard|Secretary General of Amnesty International|France|20|0|14|34
+Mark Suzman|CEO of the Gates Foundation|United States|28|0|64|22
+John-Arne Røttingen|CEO of the Wellcome Trust|United Kingdom|20|0|56|10
+Julian Assange|Founder of WikiLeaks|Australia|8|2|2|50
+Edward Snowden|Surveillance whistleblower|Russia|8|2|2|52
+Yulia Navalnaya|Russian opposition leader|Russia|18|0|4|44
+Joshua Wong|Pro-democracy activist|Hong Kong|6|0|0|32
+Jimmy Lai|Founder of Apple Daily and pro-democracy activist|Hong Kong|10|0|8|42
+Alan Garber|President of Harvard University|United States|28|0|50|34
+Jonathan Levin|President of Stanford University|United States|24|0|46|26
+Sally Kornbluth|President of MIT|United States|22|0|42|24
+Irene Tracey|Vice-Chancellor of the University of Oxford|United Kingdom|20|0|24|26
+Deborah Prentice|Vice-Chancellor of the University of Cambridge|United Kingdom|18|0|24|22
+Ibram X. Kendi|Historian and author|United States|8|0|4|32
+Ta-Nehisi Coates|Author and journalist|United States|8|0|4|36
+J. K. Rowling|Author of Harry Potter and campaigner|United Kingdom|20|0|32|62
+Stephen King|Author|United States|4|0|22|46
+Margaret Atwood|Author|Canada|6|0|8|38
+Salman Rushdie|Author|United Kingdom|6|0|8|40
+Chimamanda Ngozi Adichie|Author|Nigeria|8|0|6|38
+James Clear|Author of Atomic Habits|United States|2|0|14|36

@@ -1,0 +1,310 @@
+#Politics, law & diplomacy
+JD Vance|Vice President of the United States|United States|78|36|42|68
+Marco Rubio|US Secretary of State and National Security Advisor|United States|80|60|48|60
+Scott Bessent|US Secretary of the Treasury|United States|78|22|86|52
+Pete Hegseth|US Secretary of Defense|United States|62|80|66|54
+Stephen Miller|White House Chief of Staff since November 2026|United States|78|44|30|58
+Todd Blanche|US Attorney General|United States|72|44|26|42
+Markwayne Mullin|US Secretary of Homeland Security|United States|64|56|42|36
+Howard Lutnick|US Secretary of Commerce|United States|64|10|62|38
+Jamieson Greer|US Trade Representative|United States|62|6|54|26
+Russell Vought|Director of the Office of Management and Budget|United States|68|10|74|36
+Robert F. Kennedy Jr.|US Secretary of Health and Human Services|United States|64|6|66|64
+Chris Wright|US Secretary of Energy|United States|58|20|52|28
+Doug Burgum|US Secretary of the Interior|United States|56|6|44|26
+Brooke Rollins|US Secretary of Agriculture|United States|54|4|50|26
+Keith Sonderling|US Secretary of Labor|United States|50|4|28|16
+Sean Duffy|US Secretary of Transportation|United States|54|6|46|34
+Linda McMahon|US Secretary of Education|United States|48|2|42|30
+Doug Collins|US Secretary of Veterans Affairs|United States|50|4|52|20
+Scott Turner|US Secretary of Housing and Urban Development|United States|48|2|42|18
+Mike Waltz|US Ambassador to the United Nations|United States|54|10|10|32
+Brendan Carr|Chairman of the Federal Communications Commission|United States|56|2|34|52
+Paul Atkins|Chairman of the US Securities and Exchange Commission|United States|56|2|62|24
+Andrew Ferguson|Chairman of the Federal Trade Commission|United States|54|2|46|28
+David Sacks|Venture capitalist tied to Trump technology policy|United States|46|2|40|46
+Steve Witkoff|US Special Envoy and presidential negotiator|United States|60|22|34|38
+Jared Kushner|Founder of Affinity Partners; informal US negotiator|United States|54|10|44|40
+Donald Trump Jr.|Trump Organization executive and political operator|United States|40|2|40|56
+Eric Trump|Trump Organization and crypto venture executive|United States|32|2|42|40
+Melania Trump|First Lady of the United States|United States|32|0|24|56
+Susie Wiles|Republican strategist, former White House Chief of Staff|United States|48|6|14|32
+Hakeem Jeffries|House Democratic leader, expected Speaker from January 2027|United States|72|12|58|52
+Chuck Schumer|Senate Democratic leader, expected Majority Leader from January 2027|United States|70|12|56|48
+John Thune|Senate Majority Leader until January 2027|United States|68|12|54|40
+Mike Johnson|Speaker of the House until January 2027|United States|68|12|52|42
+Steve Scalise|House Majority Leader until January 2027|United States|56|6|42|32
+Tom Emmer|House Majority Whip until January 2027|United States|50|4|36|22
+Jim Jordan|Chairman of the House Judiciary Committee|United States|52|4|24|42
+Katherine Clark|House Democratic Whip|United States|52|4|36|24
+Dick Durbin|Senate Democratic Whip|United States|50|6|28|26
+John Barrasso|Senate Majority Whip|United States|50|6|32|20
+Nancy Pelosi|Speaker emerita of the House|United States|44|2|36|52
+Ted Cruz|US senator, chairs the Commerce Committee|United States|52|4|34|46
+Elizabeth Warren|US senator; senior Democrat on Banking|United States|52|2|38|48
+Bernie Sanders|US senator and progressive leader|United States|50|2|26|62
+Alexandria Ocasio-Cortez|US representative and progressive leader|United States|48|2|22|66
+Mark Kelly|US senator|United States|48|10|18|40
+Tom Cotton|US senator, chairs the Intelligence Committee|United States|52|26|18|32
+Mitch McConnell|US senator and former Republican leader|United States|46|6|24|34
+Susan Collins|US senator, chairs Appropriations|United States|52|6|48|26
+Gavin Newsom|Governor of California until January 2027|United States|60|12|58|62
+Xavier Becerra|Governor-elect of California|United States|54|8|50|34
+Gina Hinojosa|Governor-elect of Texas|United States|50|14|44|34
+Byron Donalds|Governor-elect of Florida|United States|48|10|40|38
+Greg Abbott|Governor of Texas until January 2027|United States|54|18|48|42
+Ron DeSantis|Governor of Florida until January 2027|United States|54|12|44|46
+Kathy Hochul|Governor of New York|United States|56|10|50|32
+JB Pritzker|Governor of Illinois; Hyatt heir|United States|52|8|46|42
+Josh Shapiro|Governor of Pennsylvania|United States|52|8|42|42
+Abigail Spanberger|Governor of Virginia|United States|48|6|34|30
+Zohran Mamdani|Mayor of New York City|United States|54|14|48|64
+Barack Obama|Former US president|United States|42|2|34|82
+Bill Clinton|Former US president|United States|34|2|26|54
+Hillary Clinton|Former US secretary of state|United States|32|2|22|52
+George W. Bush|Former US president|United States|28|2|18|44
+Joe Biden|Former US president|United States|30|2|12|46
+Kamala Harris|Former US vice president|United States|34|0|16|54
+Pete Buttigieg|Democratic politician|United States|30|0|10|48
+Steve Bannon|Host of War Room and populist strategist|United States|32|2|12|52
+Tulsi Gabbard|Former Director of National Intelligence|United States|28|4|6|42
+Marjorie Taylor Greene|Former US representative and political commentator|United States|22|0|10|44
+John Roberts|Chief Justice of the United States|United States|82|10|44|42
+Clarence Thomas|US Supreme Court justice|United States|72|4|32|40
+Samuel Alito|US Supreme Court justice|United States|70|4|32|34
+Sonia Sotomayor|US Supreme Court justice|United States|64|4|26|38
+Elena Kagan|US Supreme Court justice|United States|64|4|26|30
+Neil Gorsuch|US Supreme Court justice|United States|69|4|32|32
+Brett Kavanaugh|US Supreme Court justice|United States|71|4|34|34
+Amy Coney Barrett|US Supreme Court justice|United States|71|4|34|36
+Ketanji Brown Jackson|US Supreme Court justice|United States|64|4|26|38
+Leonard Leo|Conservative legal and donor-network organiser|United States|54|0|42|40
+Ken Martin|Chair of the Democratic National Committee|United States|40|0|28|22
+Joe Gruters|Chair of the Republican National Committee|United States|40|0|28|18
+Letitia James|Attorney General of New York|United States|46|6|24|30
+Zhao Leji|Chairman of the National People's Congress|China|72|10|36|28
+Wang Huning|Chairman of the CPPCC and chief party ideologist|China|70|10|28|62
+Cai Qi|Director of the party's General Office; runs Xi's office|China|76|42|30|50
+Ding Xuexiang|First-ranked Vice Premier of China|China|72|8|66|24
+Li Xi|Head of China's anti-corruption commission|China|74|44|30|24
+He Lifeng|Vice Premier for the economy and US trade talks|China|68|4|80|26
+Zhang Guoqing|Vice Premier of China for industry|China|60|10|58|14
+Liu Guozhong|Vice Premier of China for agriculture and health|China|58|6|48|14
+Wang Yi|Foreign Minister of China|China|70|16|32|42
+Chen Wenqing|Head of China's political, legal and policing apparatus|China|66|60|22|24
+Wang Xiaohong|Minister of Public Security of China|China|64|62|28|24
+Shi Taifeng|Head of the party's organisation department|China|64|8|20|22
+Li Ganjie|Head of the United Front Work Department|China|58|10|24|34
+Li Shulei|Head of China's propaganda department|China|62|4|24|70
+Chen Jining|Party Secretary of Shanghai|China|60|10|62|18
+Yin Li|Party Secretary of Beijing|China|58|12|50|16
+Yuan Jiajun|Party Secretary of Chongqing|China|54|8|44|12
+Huang Kunming|Party Secretary of Guangdong|China|58|8|62|16
+Chen Min'er|Party Secretary of Tianjin|China|54|8|40|12
+Tu Gengxin|Minister of Commerce of China|China|58|2|58|18
+Zheng Shanjie|Head of the National Development and Reform Commission|China|60|2|72|14
+Zhuang Rongwen|Head of the Cyberspace Administration of China|China|60|10|28|66
+Lan Fo'an|Finance Minister of China|China|56|2|70|12
+John Lee Ka-chiu|Chief Executive of Hong Kong|Hong Kong|54|20|52|26
+Peng Liyuan|First Lady of China|China|38|0|16|44
+Sergey Lavrov|Foreign Minister of Russia|Russia|62|12|18|46
+Sergey Kiriyenko|First deputy chief of staff running Kremlin domestic politics|Russia|60|14|34|52
+Anton Vaino|Kremlin chief of staff|Russia|56|18|26|16
+Dmitry Medvedev|Deputy chairman of Russia's Security Council|Russia|52|34|16|40
+Dmitry Peskov|Kremlin spokesman|Russia|40|4|10|48
+Vyacheslav Volodin|Speaker of the State Duma|Russia|52|6|20|28
+Valentina Matviyenko|Speaker of the Federation Council|Russia|50|6|18|22
+Yury Ushakov|Putin's foreign policy aide|Russia|50|14|12|20
+Kirill Dmitriev|Head of the Russian Direct Investment Fund; envoy to the US|Russia|50|4|46|32
+Sergei Sobyanin|Mayor of Moscow|Russia|52|8|52|22
+Anton Siluanov|Finance Minister of Russia|Russia|52|4|60|12
+Alexey Dyumin|Putin aide and State Council secretary|Russia|48|32|18|18
+Ramzan Kadyrov|Head of the Chechen Republic|Russia|50|44|22|36
+Amit Shah|Home Minister of India|India|78|54|38|56
+Rajnath Singh|Defence Minister of India|India|64|60|48|36
+S. Jaishankar|External Affairs Minister of India|India|64|14|20|50
+Nirmala Sitharaman|Finance Minister of India|India|64|2|72|36
+Nitin Gadkari|Road Transport Minister of India|India|52|2|52|32
+Piyush Goyal|Commerce Minister of India|India|54|2|50|24
+Ashwini Vaishnaw|Minister of Railways, IT and Information of India|India|58|2|56|44
+Nitin Nabin|President of the BJP|India|60|4|40|32
+J. P. Nadda|Health Minister of India|India|52|2|38|24
+Mohan Bhagwat|Head of the Rashtriya Swayamsevak Sangh|India|62|12|24|68
+Dattatreya Hosabale|General Secretary of the RSS|India|46|6|14|36
+Yogi Adityanath|Chief Minister of Uttar Pradesh|India|62|24|46|54
+Devendra Fadnavis|Chief Minister of Maharashtra|India|54|10|52|30
+N. Chandrababu Naidu|Chief Minister of Andhra Pradesh; key coalition partner|India|54|6|42|32
+C. Joseph Vijay|Film star turned Chief Minister of Tamil Nadu|India|54|8|44|58
+D. K. Shivakumar|Chief Minister of Karnataka|India|50|6|46|26
+Revanth Reddy|Chief Minister of Telangana|India|48|6|40|24
+Suvendu Adhikari|Chief Minister of West Bengal|India|51|10|38|30
+Bhupendrabhai Patel|Chief Minister of Gujarat|India|46|6|46|16
+Rekha Gupta|Chief Minister of Delhi|India|42|2|30|22
+Samrat Choudhary|Chief Minister of Bihar|India|48|8|32|20
+Himanta Biswa Sarma|Chief Minister of Assam|India|46|8|24|32
+Rahul Gandhi|Leader of the Opposition in India|India|52|2|18|60
+Mallikarjun Kharge|President of the Indian National Congress|India|46|2|18|32
+Sonia Gandhi|Senior Congress leader|India|42|2|18|38
+Priyanka Gandhi|Congress leader and MP|India|38|0|10|42
+Mamata Banerjee|Leader of the Trinamool Congress|India|42|2|12|46
+Arvind Kejriwal|Leader of the Aam Aadmi Party|India|38|2|10|46
+M. K. Stalin|President of the DMK|India|40|2|14|40
+Akhilesh Yadav|President of the Samajwadi Party|India|42|2|10|38
+Asaduddin Owaisi|President of AIMIM|India|32|0|6|40
+Surya Kant|Chief Justice of India|India|68|4|28|30
+Gyanesh Kumar|Chief Election Commissioner of India|India|56|2|8|24
+John Healey|Chancellor of the Exchequer|United Kingdom|64|14|74|28
+Ed Miliband|Foreign Secretary|United Kingdom|62|14|24|36
+Shabana Mahmood|Home Secretary|United Kingdom|61|36|26|32
+Wes Streeting|Defence Secretary|United Kingdom|59|58|46|36
+Louise Haigh|First Secretary of State|United Kingdom|56|4|22|18
+Angela Rayner|Housing Secretary|United Kingdom|54|2|32|38
+Kemi Badenoch|Leader of the Conservative Party|United Kingdom|46|2|10|42
+Nigel Farage|Leader of Reform UK|United Kingdom|50|2|18|62
+Keir Starmer|Former prime minister|United Kingdom|32|4|8|40
+Tony Blair|Former prime minister; runs the Tony Blair Institute|United Kingdom|46|4|34|50
+Sadiq Khan|Mayor of London|United Kingdom|48|12|40|42
+John Swinney|First Minister of Scotland|United Kingdom|46|2|34|22
+Sébastien Lecornu|Prime Minister of France|France|60|22|50|32
+Jordan Bardella|President of the National Rally|France|54|2|14|60
+Marine Le Pen|Senior figure of the National Rally|France|50|2|14|58
+Jean-Luc Mélenchon|Founder of La France Insoumise|France|44|0|8|52
+Édouard Philippe|Former prime minister and presidential contender|France|44|2|10|42
+Bruno Retailleau|Leader of Les Républicains|France|42|2|8|34
+Jean-Noël Barrot|Foreign Minister of France|France|54|10|16|28
+Roland Lescure|Finance Minister of France|France|54|0|60|18
+Catherine Vautrin|Armed Forces Minister of France|France|52|52|40|16
+Nicolas Sarkozy|Former president of France|France|26|0|12|36
+Lars Klingbeil|Vice-Chancellor and Finance Minister of Germany|Germany|62|4|72|28
+Boris Pistorius|Defence Minister of Germany|Germany|58|58|56|38
+Johann Wadephul|Foreign Minister of Germany|Germany|55|10|18|26
+Alexander Dobrindt|Interior Minister of Germany|Germany|54|28|22|24
+Katherina Reiche|Economy Minister of Germany|Germany|53|0|48|20
+Alice Weidel|Co-leader of the AfD|Germany|50|0|12|58
+Markus Söder|Minister-President of Bavaria|Germany|52|4|42|36
+Angela Merkel|Former chancellor of Germany|Germany|30|0|8|50
+Antonio Tajani|Foreign Minister of Italy|Italy|52|6|14|24
+Matteo Salvini|Deputy Prime Minister of Italy|Italy|50|2|30|42
+Guido Crosetto|Defence Minister of Italy|Italy|50|46|34|22
+Giancarlo Giorgetti|Finance Minister of Italy|Italy|52|0|58|16
+Elly Schlein|Leader of Italy's Democratic Party|Italy|42|0|6|38
+Alberto Núñez Feijóo|Leader of Spain's People's Party|Spain|48|0|10|36
+Santiago Abascal|Leader of Vox|Spain|42|0|6|42
+José Manuel Albares|Foreign Minister of Spain|Spain|48|4|10|20
+Isabel Díaz Ayuso|President of the Community of Madrid|Spain|46|2|34|38
+Carles Puigdemont|Leader of Junts and former Catalan president|Spain|38|0|4|34
+Radosław Sikorski|Foreign Minister of Poland|Poland|54|12|14|38
+Władysław Kosiniak-Kamysz|Defence Minister of Poland|Poland|50|50|42|18
+Jarosław Kaczyński|Leader of Poland's Law and Justice|Poland|48|0|10|42
+Geert Wilders|Leader of the Dutch PVV|Netherlands|40|0|6|44
+Dilan Yeşilgöz|Dutch Defence Minister and VVD leader|Netherlands|48|36|32|26
+Viktor Orbán|Former prime minister and Fidesz leader|Hungary|44|2|22|50
+Jens Stoltenberg|Finance Minister of Norway|Norway|52|6|68|34
+Ebba Busch|Foreign Minister of Sweden|Sweden|46|4|14|22
+Hakan Fidan|Foreign Minister of Turkey|Turkey|60|32|14|32
+Mehmet Şimşek|Finance Minister of Turkey|Turkey|52|0|54|20
+Yaşar Güler|Defence Minister of Turkey|Turkey|50|54|30|14
+Bilal Erdoğan|Businessman and son of the Turkish president|Turkey|40|2|24|26
+Ekrem İmamoğlu|Istanbul mayor and leading rival of Erdoğan|Turkey|40|0|6|50
+Özgür Özel|Turkish opposition politician|Turkey|42|0|8|34
+Devlet Bahçeli|Leader of the MHP, Erdoğan's coalition partner|Turkey|50|12|8|32
+Abdullah Öcalan|Imprisoned founder of the PKK|Turkey|38|28|2|46
+Avigdor Lieberman|Defence Minister and designated acting PM of Israel|Israel|60|70|40|28
+Yair Lapid|Foreign Minister of Israel|Israel|56|12|12|38
+Benjamin Netanyahu|Former prime minister and Likud leader|Israel|52|10|10|64
+Naftali Bennett|Former prime minister of Israel|Israel|42|4|12|38
+Bezalel Smotrich|Leader of Religious Zionism|Israel|40|4|10|34
+Itamar Ben-Gvir|Leader of Otzma Yehudit|Israel|38|6|4|40
+Yair Golan|National Security Minister of Israel|Israel|48|34|14|24
+Abbas Araghchi|Foreign Minister of Iran|Iran|56|14|10|40
+Mohammad Bagher Ghalibaf|Speaker of Iran's parliament|Iran|60|38|24|32
+Gholam-Hossein Mohseni-Eje'i|Chief Justice of Iran|Iran|60|28|16|18
+Mohsen Rezaei|Secretary of Iran's Supreme National Security Council|Iran|60|54|16|22
+Reza Pahlavi|Exiled son of the last Shah of Iran|Iran|24|2|10|52
+Hassan Khomeini|Cleric and grandson of Ayatollah Khomeini|Iran|32|2|6|32
+Faisal bin Farhan Al Saud|Foreign Minister of Saudi Arabia|Saudi Arabia|56|8|22|28
+Khalid bin Salman|Defence Minister of Saudi Arabia|Saudi Arabia|60|58|52|22
+Abdulaziz bin Salman|Energy Minister of Saudi Arabia|Saudi Arabia|62|2|76|28
+Mohammed Al-Jadaan|Finance Minister of Saudi Arabia|Saudi Arabia|52|0|68|12
+Turki Alalshikh|Chairman of the Saudi General Entertainment Authority|Saudi Arabia|46|2|56|54
+Abdullah bin Zayed Al Nahyan|Foreign Minister of the UAE|United Arab Emirates|58|8|30|28
+Anwar Gargash|Diplomatic adviser to the UAE president|United Arab Emirates|46|4|10|24
+Badr bin Hamad Al Busaidi|Foreign Minister of Oman and mediator|Oman|46|4|8|24
+Asaad al-Shaibani|Foreign Minister of Syria|Syria|46|8|10|18
+Nouri al-Maliki|Former Iraqi prime minister and coalition leader|Iraq|48|22|22|22
+Masoud Barzani|Leader of the Kurdistan Democratic Party|Iraq|48|34|28|30
+Badr Abdelatty|Foreign Minister of Egypt|Egypt|46|4|8|16
+Bilawal Bhutto Zardari|Chairman of the Pakistan People's Party|Pakistan|44|2|16|36
+Imran Khan|Former prime minister of Pakistan and founder of PTI|Pakistan|40|0|10|66
+Nawaz Sharif|President of the PML-N|Pakistan|50|4|24|36
+Maryam Nawaz|Chief Minister of Punjab, Pakistan|Pakistan|50|10|34|38
+Ishaq Dar|Foreign Minister of Pakistan|Pakistan|50|6|18|20
+Muhammad Yunus|Nobel laureate and former interim leader of Bangladesh|Bangladesh|30|0|14|46
+Sheikh Hasina|Exiled former prime minister of Bangladesh|Bangladesh|28|2|10|40
+Sirajuddin Haqqani|Taliban Interior Minister|Afghanistan|52|50|18|20
+Amir Khan Muttaqi|Taliban Foreign Minister|Afghanistan|42|6|6|18
+Toshimitsu Motegi|Foreign Minister of Japan|Japan|56|8|18|20
+Satsuki Katayama|Finance Minister of Japan|Japan|57|0|72|22
+Shinjirō Koizumi|Defence Minister of Japan|Japan|54|52|48|36
+Minoru Kihara|Chief Cabinet Secretary of Japan|Japan|56|10|22|20
+Taro Aso|LDP kingmaker and former prime minister|Japan|52|0|24|26
+Koo Yun-cheol|Finance Minister of South Korea|South Korea|50|0|58|12
+Lim Woong-soon|Foreign Minister of South Korea|South Korea|48|6|10|12
+Lin Chia-lung|Foreign Minister of Taiwan|Taiwan|46|6|10|16
+Cho Jung-tai|Premier of Taiwan|Taiwan|50|12|44|16
+Cheng Li-wun|Chair of the Kuomintang|Taiwan|44|0|12|34
+Penny Wong|Foreign Minister of Australia|Australia|50|8|12|32
+Richard Marles|Defence Minister and Deputy PM of Australia|Australia|50|48|38|18
+Jim Chalmers|Treasurer of Australia|Australia|50|0|56|22
+François-Philippe Champagne|Finance Minister of Canada|Canada|52|0|60|18
+Anita Anand|Foreign Minister of Canada|Canada|50|6|12|20
+Mélanie Joly|Industry Minister of Canada|Canada|48|0|40|20
+Pierre Poilievre|Leader of Canada's Conservatives|Canada|44|0|8|46
+Doug Ford|Premier of Ontario|Canada|48|2|44|30
+Danielle Smith|Premier of Alberta|Canada|46|0|40|30
+Fernando Haddad|Brazilian politician, former finance minister|Brazil|36|0|14|30
+Mauro Vieira|Foreign Minister of Brazil|Brazil|48|4|8|14
+Flávio Bolsonaro|Brazilian senator and right-wing leader|Brazil|44|0|10|50
+Jair Bolsonaro|Convicted former president of Brazil|Brazil|32|0|8|54
+Alexandre de Moraes|Justice of Brazil's Supreme Court|Brazil|62|10|14|46
+Geraldo Alckmin|Vice President of Brazil|Brazil|50|2|32|20
+Tarcísio de Freitas|Governor of São Paulo|Brazil|50|12|48|34
+Arthur Lira|Brazilian congressional power broker|Brazil|42|0|28|14
+Michelle Bolsonaro|Brazilian conservative politician|Brazil|28|0|4|42
+Luis Caputo|Economy Minister of Argentina|Argentina|52|0|56|20
+Cristina Fernández de Kirchner|Former president and Peronist leader|Argentina|38|0|8|46
+Karina Milei|Secretary-General of the Argentine presidency|Argentina|50|2|12|22
+Gustavo Petro|Former president of Colombia|Colombia|36|0|6|46
+Álvaro Uribe|Former president of Colombia|Colombia|40|4|12|40
+María Corina Machado|Venezuelan opposition leader and Nobel Peace laureate|Venezuela|40|0|8|60
+Diosdado Cabello|Venezuelan Interior Minister and party power broker|Venezuela|52|44|24|24
+Andrés Manuel López Obrador|Former president and founder of Morena|Mexico|48|2|8|54
+Omar García Harfuch|Security Secretary of Mexico|Mexico|52|48|18|30
+Harini Amarasuriya|Prime Minister of Sri Lanka|Sri Lanka|42|2|12|18
+Sara Duterte|Vice President of the Philippines|Philippines|42|2|8|40
+Rodrigo Duterte|Former Philippine president held by the ICC|Philippines|30|2|6|40
+Joko Widodo|Former president of Indonesia|Indonesia|42|2|14|42
+Andi Amran Sulaiman|Vice President of Indonesia since December 2026|Indonesia|46|2|12|20
+Megawati Sukarnoputri|Leader of Indonesia's PDI-P|Indonesia|44|0|10|34
+Thaksin Shinawatra|Former Thai prime minister and party patriarch|Thailand|40|0|26|40
+Mahathir Mohamad|Former prime minister of Malaysia|Malaysia|24|0|8|34
+Lee Hsien Loong|Senior Minister of Singapore and GIC chairman|Singapore|54|8|70|36
+Nyesom Wike|Nigerian minister and power broker|Nigeria|40|4|24|24
+Peter Obi|Nigerian opposition politician|Nigeria|32|0|10|40
+Atiku Abubakar|Nigerian opposition politician|Nigeria|32|0|20|30
+Julius Malema|Leader of South Africa's EFF|South Africa|32|2|4|42
+Paul Mashatile|Deputy President of South Africa|South Africa|46|4|18|16
+Jacob Zuma|Former South African president, MK Party leader|South Africa|36|4|6|34
+Bobi Wine|Ugandan opposition leader and musician|Uganda|24|0|4|38
+Ousmane Sonko|Senegalese political leader|Senegal|38|0|6|36
+Kaja Kallas|EU foreign policy chief|European Union|56|14|20|36
+Ursula von der Leyen|President of the European Commission|European Union|80|20|72|54
+António Costa|President of the European Council|European Union|60|8|32|28
+Roberta Metsola|President of the European Parliament|European Union|52|0|32|28
+Maroš Šefčovič|EU trade commissioner|European Union|54|0|56|16
+Teresa Ribera|EU competition commissioner|European Union|54|0|56|18
+Henna Virkkunen|EU technology commissioner|European Union|54|2|40|30
+Andrius Kubilius|EU defence commissioner|European Union|44|24|36|14
+Valdis Dombrovskis|EU economy commissioner|European Union|52|0|54|12
+Manfred Weber|Leader of the European People's Party|European Union|48|0|12|18
+Koen Lenaerts|President of the EU Court of Justice|European Union|58|0|24|10

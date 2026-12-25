@@ -1,0 +1,70 @@
+#Military & intelligence
+Dan Caine|Chairman of the US Joint Chiefs of Staff|United States|54|88|42|28
+John Ratcliffe|Director of the CIA|United States|60|72|34|34
+Kash Patel|Director of the FBI|United States|58|62|26|42
+Jay Clayton|US Director of National Intelligence|United States|58|60|34|24
+Joshua Rudd|Head of the NSA and US Cyber Command|United States|44|72|30|30
+Samuel Paparo|Commander of US Indo-Pacific Command|United States|38|84|24|16
+Brad Cooper|Commander of US Central Command|United States|36|80|22|18
+Alexus Grynkewich|NATO Supreme Allied Commander Europe|United States|42|82|22|16
+Richard Correll|Commander of US Strategic Command|United States|30|78|20|8
+Frank M. Bradley|Commander of US Special Operations Command|United States|28|70|18|8
+Zhang Shengmin|Vice Chairman of China's Central Military Commission|China|60|82|34|12
+Dong Jun|Defence Minister of China|China|44|58|22|16
+Chen Yixin|Minister of State Security of China|China|60|70|24|30
+Andrey Belousov|Defence Minister of Russia|Russia|58|78|60|16
+Valery Gerasimov|Chief of the Russian General Staff|Russia|46|84|24|20
+Alexander Bortnikov|Director of Russia's FSB|Russia|62|78|30|18
+Sergey Naryshkin|Director of Russia's foreign intelligence service|Russia|48|60|16|18
+Igor Kostyukov|Head of Russian military intelligence (GRU)|Russia|36|66|14|8
+Viktor Zolotov|Commander of Russia's National Guard|Russia|46|64|20|8
+Sergei Shoigu|Secretary of Russia's Security Council|Russia|52|46|22|22
+Nikolai Patrushev|Putin aide and former Security Council chief|Russia|50|42|16|18
+Ajit Doval|National Security Advisor of India|India|60|68|16|32
+N. S. Raja Subramani|Chief of Defence Staff of India|India|36|68|24|8
+Dhiraj Seth|Chief of the Army Staff of India|India|34|70|24|8
+Parag Jain|Head of India's Research and Analysis Wing|India|38|54|12|6
+Asim Munir|Field marshal; Pakistan's Chief of Defence Forces|Pakistan|76|80|38|38
+Asim Malik|Head of Pakistan's ISI|Pakistan|52|64|16|14
+Khawaja Asif|Defence Minister of Pakistan|Pakistan|42|30|14|18
+Eyal Zamir|Chief of the General Staff of Israel|Israel|44|78|24|20
+Roman Gofman|Director of the Mossad|Israel|46|70|18|22
+David Zini|Director of the Shin Bet|Israel|44|62|14|16
+Ahmad Vahidi|Commander-in-chief of Iran's Revolutionary Guards|Iran|60|76|42|24
+Esmail Qaani|Commander of Iran's Quds Force|Iran|38|58|20|16
+Mykhailo Drapatyi|Commander-in-chief of Ukraine's armed forces|Ukraine|40|74|20|18
+Kyrylo Budanov|Head of the Ukrainian President's Office|Ukraine|58|56|16|36
+Yevhenii Khmara|Defence Minister of Ukraine|Ukraine|48|64|40|12
+Oleksandr Poklad|Head of the Security Service of Ukraine|Ukraine|42|58|12|8
+Valerii Zaluzhnyi|Ukrainian general and political figure|Ukraine|34|18|6|46
+Richard Knighton|Chief of the Defence Staff of the UK|United Kingdom|34|64|26|10
+Blaise Metreweli|Chief of MI6|United Kingdom|40|58|16|20
+Ken McCallum|Director General of MI5|United Kingdom|40|52|14|16
+Anne Keast-Butler|Director of GCHQ|United Kingdom|36|58|16|14
+Fabien Mandon|Chief of the Defence Staff of France|France|34|66|24|10
+Nicolas Lerner|Head of France's DGSE|France|36|54|12|8
+Carsten Breuer|Inspector General of the German armed forces|Germany|32|56|26|10
+Martin Jäger|Head of Germany's BND|Germany|34|48|12|8
+İbrahim Kalın|Head of Turkish intelligence (MIT)|Turkey|50|58|14|22
+Hassan Rashad|Head of Egyptian General Intelligence|Egypt|48|52|20|10
+Khalid bin Ali Al Humaidan|Head of Saudi General Intelligence|Saudi Arabia|42|48|18|6
+Khalifa Haftar|Commander of eastern Libya's forces|Libya|50|50|32|20
+Saïd Chengriha|Chief of staff of Algeria's army|Algeria|52|56|20|10
+Muhoozi Kainerugaba|Uganda's defence chief and president's son|Uganda|46|46|14|28
+Murhaf Abu Qasra|Defence Minister of Syria|Syria|38|44|8|8
+Mazloum Abdi|Syrian Kurdish leader, former SDF commander|Syria|36|24|8|22
+Sjafrie Sjamsoeddin|Defence Minister of Indonesia|Indonesia|48|52|30|10
+Phan Văn Giang|Defence Minister of Vietnam|Vietnam|50|54|22|8
+Wellington Koo|Defence Minister of Taiwan|Taiwan|42|52|34|14
+Ricardo Trevilla Trejo|Defence Secretary of Mexico|Mexico|44|52|28|8
+Mullah Yaqoob|Taliban Defence Minister|Afghanistan|44|50|10|14
+Lee Dong-su|Director of South Korea's intelligence service|South Korea|40|46|14|8
+#Armed movements
+Naim Qassem|Secretary-General of Hezbollah|Lebanon|40|50|20|38
+Abdul-Malik al-Houthi|Leader of the Houthis|Yemen|50|56|18|44
+Khalil al-Hayya|Leader of Hamas|Palestine|40|40|16|38
+Hemedti|Commander of Sudan's Rapid Support Forces|Sudan|44|56|38|24
+Saif al-Adel|Reported leader of al-Qaeda|Iran|10|36|8|26
+Ahmad Diriye|Leader of al-Shabaab|Somalia|32|44|18|18
+Sultani Makenga|Military chief of the M23 movement|DR Congo|32|44|18|14
+Muqtada al-Sadr|Shia cleric and Iraqi movement leader|Iraq|48|40|14|56
