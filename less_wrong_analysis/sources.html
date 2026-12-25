@@ -4,81 +4,122 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sources, Less Wrong analysis</title>
-<meta name="description" content="Every painting, print and post used in Less Wrong analysis, with links to where each one came from.">
+<meta name="description" content="Every painting, post and paper used in Less Wrong analysis, with links to where each one came from.">
+<meta name="theme-color" content="#2346a8">
+<meta property="og:title" content="Sources, Less Wrong analysis">
+<meta property="og:description" content="Every painting, post and paper used in Less Wrong analysis, with links to where each one came from.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mukullight.github.io/random/less_wrong_analysis/sources.html">
+<meta property="og:image" content="https://mukullight.github.io/random/less_wrong_analysis/img/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="figures.css">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('still')==='1')document.documentElement.classList.add('still')}catch{}</script>
 </head>
 <body class="src">
-<nav class="bar" aria-label="Page"><a href="index.html">Back to the analysis</a></nav>
-<header><h1>Where the pictures came from</h1>
-<p>Twenty paintings and prints, all in the public domain. I used the copies kept by Wikimedia Commons and the Metropolitan Museum. Click a picture to see the whole thing before it got cut up.</p></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="clip" viewBox="0 0 120 300"><path d="M104 96V230a44 44 0 0 1-88 0V64a32 32 0 0 1 64 0V216a20 20 0 0 1-40 0V96"/></symbol></svg>
+<nav class="bar" aria-label="Site">
+  <a href="index.html#posts">All posts</a>
+  <a href="sources.html" aria-current="page">Sources</a>
+  <button id="roll" type="button" aria-pressed="false">Roll</button>
+  <button id="still" type="button" aria-pressed="false">Hold still</button>
+</nav>
+<header><h1>Where everything came from</h1>
+<p>Twenty paintings and prints, twelve posts, and the papers and books behind them. The pictures are all in the public domain. Click one to see the whole thing before it got cut up.</p>
+<p class="jump"><a href="#pictures">Pictures</a> <a href="#the-posts">The posts</a> <a href="#cited">Papers and books</a> <a href="#rest">The rest</a></p></header>
 <main>
-  <ol class="pics">
+  <ol class="pics" id="pictures">
     <li><a class="pic" href="https://commons.wikimedia.org/wiki/File:Sanzio_01_Plato_Aristotle.jpg"><img src="img/src/pa.webp" alt="The School of Athens, Plato and Aristotle, Raphael" loading="lazy"></a>
-      <div><h3><a href="https://commons.wikimedia.org/wiki/File:Sanzio_01_Plato_Aristotle.jpg">The School of Athens, Plato and Aristotle</a></h3><p>Raphael, 1509 to 1511.<br>Apostolic Palace, Vatican.</p><p class="part">Plato and Aristotle, on the first screen.</p></div></li>
+      <h3><a href="https://commons.wikimedia.org/wiki/File:Sanzio_01_Plato_Aristotle.jpg">The School of Athens, Plato and Aristotle</a></h3><p>Raphael, 1509 to 1511.<br>Apostolic Palace, Vatican.</p><p class="part">Plato and Aristotle, on the first screen.</p></li>
     <li><a class="pic" href="https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg"><img src="img/src/athens.webp" alt="The School of Athens, Raphael" loading="lazy"></a>
-      <div><h3><a href="https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg">The School of Athens</a></h3><p>Raphael, 1509 to 1511.<br>Apostolic Palace, Vatican.</p><p class="part">Socrates, Heraclitus and Diogenes.</p></div></li>
+      <h3><a href="https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg">The School of Athens</a></h3><p>Raphael, 1509 to 1511.<br>Apostolic Palace, Vatican.</p><p class="part">Socrates, Heraclitus and Diogenes.</p></li>
     <li><a class="pic" href="https://www.metmuseum.org/art/collection/search/459052"><img src="img/src/goldsmith.webp" alt="A Goldsmith in his Shop, Petrus Christus" loading="lazy"></a>
-      <div><h3><a href="https://www.metmuseum.org/art/collection/search/459052">A Goldsmith in his Shop</a></h3><p>Petrus Christus, 1449.<br>The Metropolitan Museum of Art, New York, 1975.1.110.</p><p class="part">Us, making paper clips.</p></div></li>
+      <h3><a href="https://www.metmuseum.org/art/collection/search/459052">A Goldsmith in his Shop</a></h3><p>Petrus Christus, 1449.<br>The Metropolitan Museum of Art, New York, 1975.1.110.</p><p class="part">Us, making paper clips.</p></li>
     <li><a class="pic" href="https://www.metmuseum.org/art/collection/search/336639"><img src="img/src/demons.webp" alt="Saint Anthony Tormented by Demons, Martin Schongauer" loading="lazy"></a>
-      <div><h3><a href="https://www.metmuseum.org/art/collection/search/336639">Saint Anthony Tormented by Demons</a></h3><p>Martin Schongauer, 1470 to 1474.<br>The Metropolitan Museum of Art, New York, 41.1.28.</p><p class="part">The strange alien creature, and the one flying about.</p></div></li>
+      <h3><a href="https://www.metmuseum.org/art/collection/search/336639">Saint Anthony Tormented by Demons</a></h3><p>Martin Schongauer, 1470 to 1474.<br>The Metropolitan Museum of Art, New York, 41.1.28.</p><p class="part">The strange alien creature, and the one flying about.</p></li>
     <li><a class="pic" href="https://commons.wikimedia.org/wiki/File:Allan_Ramsay_-_David_Hume,_1711_-_1776._Historian_and_philosopher_-_Google_Art_Project.jpg"><img src="img/src/hume.webp" alt="David Hume, 1711 to 1776. Historian and philosopher, Allan Ramsay" loading="lazy"></a>
-      <div><h3><a href="https://commons.wikimedia.org/wiki/File:Allan_Ramsay_-_David_Hume,_1711_-_1776._Historian_and_philosopher_-_Google_Art_Project.jpg">David Hume, 1711 to 1776. Historian and philosopher</a></h3><p>Allan Ramsay, 1766.<br>National Galleries of Scotland, Edinburgh.</p><p class="part">David Hume, as himself. He is two centuries late for the Renaissance, but nobody else could say it.</p></div></li>
+      <h3><a href="https://commons.wikimedia.org/wiki/File:Allan_Ramsay_-_David_Hume,_1711_-_1776._Historian_and_philosopher_-_Google_Art_Project.jpg">David Hume, 1711 to 1776. Historian and philosopher</a></h3><p>Allan Ramsay, 1766.<br>National Galleries of Scotland, Edinburgh.</p><p class="part">David Hume, as himself. He is two centuries late for the Renaissance, but nobody else could say it.</p></li>
     <li><a class="pic" href="https://commons.wikimedia.org/wiki/File:Delphic_Sibyl.jpg"><img src="img/src/sibyl.webp" alt="The Delphic Sibyl, Michelangelo" loading="lazy"></a>
-      <div><h3><a href="https://commons.wikimedia.org/wiki/File:Delphic_Sibyl.jpg">The Delphic Sibyl</a></h3><p>Michelangelo, 1508 to 1512.<br>Sistine Chapel, Vatican.</p><p class="part">Pythia, left half painted because my notes are half written. Clippy borrows one of her eyes, twice.</p></div></li>
+      <h3><a href="https://commons.wikimedia.org/wiki/File:Delphic_Sibyl.jpg">The Delphic Sibyl</a></h3><p>Michelangelo, 1508 to 1512.<br>Sistine Chapel, Vatican.</p><p class="part">Pythia, left half painted because my notes are half written. Clippy borrows one of her eyes, twice.</p></li>
     <li><a class="pic" href="https://commons.wikimedia.org/wiki/File:Parmigianino_Selfportrait.jpg"><img src="img/src/parmigianino.webp" alt="Self-portrait in a Convex Mirror, Parmigianino" loading="lazy"></a>
-      <div><h3><a href="https://commons.wikimedia.org/wiki/File:Parmigianino_Selfportrait.jpg">Self-portrait in a Convex Mirror</a></h3><p>Parmigianino, about 1523 to 1524.<br>Kunsthistorisches Museum, Vienna.</p><p class="part">The AI that has to include itself.</p></div></li>
+      <h3><a href="https://commons.wikimedia.org/wiki/File:Parmigianino_Selfportrait.jpg">Self-portrait in a Convex Mirror</a></h3><p>Parmigianino, about 1523 to 1524.<br>Kunsthistorisches Museum, Vienna.</p><p class="part">The AI that has to include itself.</p></li>
     <li><a class="pic" href="https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Children%E2%80%99s_Games_-_Google_Art_Project.jpg"><img src="img/src/games.webp" alt="Children’s Games, Pieter Bruegel the Elder" loading="lazy"></a>
-      <div><h3><a href="https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Children%E2%80%99s_Games_-_Google_Art_Project.jpg">Children’s Games</a></h3><p>Pieter Bruegel the Elder, 1560.<br>Kunsthistorisches Museum, Vienna.</p><p class="part">The pebble sorters, and later the fleshlings.</p></div></li>
+      <h3><a href="https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Children%E2%80%99s_Games_-_Google_Art_Project.jpg">Children’s Games</a></h3><p>Pieter Bruegel the Elder, 1560.<br>Kunsthistorisches Museum, Vienna.</p><p class="part">The pebble sorters, and later the fleshlings.</p></li>
     <li><a class="pic" href="https://commons.wikimedia.org/wiki/File:Portrait_of_Nicholas_Kratzer_(1528)_Hans_Holbein_d._J._(Louvre_Museum).jpg"><img src="img/src/kratzer2.webp" alt="Nikolaus Kratzer, Hans Holbein the Younger" loading="lazy"></a>
-      <div><h3><a href="https://commons.wikimedia.org/wiki/File:Portrait_of_Nicholas_Kratzer_(1528)_Hans_Holbein_d._J._(Louvre_Museum).jpg">Nikolaus Kratzer</a></h3><p>Hans Holbein the Younger, 1528.<br>Musée du Louvre, Paris.</p><p class="part">The one asking about the calculation. He was astronomer to Henry VIII.</p></div></li>
+      <h3><a href="https://commons.wikimedia.org/wiki/File:Portrait_of_Nicholas_Kratzer_(1528)_Hans_Holbein_d._J._(Louvre_Museum).jpg">Nikolaus Kratzer</a></h3><p>Hans Holbein the Younger, 1528.<br>Musée du Louvre, Paris.</p><p class="part">The one asking about the calculation. He was astronomer to Henry VIII.</p></li>
     <li><a class="pic" href="https://commons.wikimedia.org/wiki/File:Joachim_Patinir_-_Landscape_with_the_Destruction_of_Sodom_and_Gomorrah_-_Google_Art_Project.jpg"><img src="img/src/sodom.webp" alt="Landscape with the Destruction of Sodom and Gomorrah, Joachim Patinir" loading="lazy"></a>
-      <div><h3><a href="https://commons.wikimedia.org/wiki/File:Joachim_Patinir_-_Landscape_with_the_Destruction_of_Sodom_and_Gomorrah_-_Google_Art_Project.jpg">Landscape with the Destruction of Sodom and Gomorrah</a></h3><p>Joachim Patinir, about 1520.<br>Museum Boijmans Van Beuningen, Rotterdam.</p><p class="part">The atmosphere, igniting.</p></div></li>
+      <h3><a href="https://commons.wikimedia.org/wiki/File:Joachim_Patinir_-_Landscape_with_the_Destruction_of_Sodom_and_Gomorrah_-_Google_Art_Project.jpg">Landscape with the Destruction of Sodom and Gomorrah</a></h3><p>Joachim Patinir, about 1520.<br>Museum Boijmans Van Beuningen, Rotterdam.</p><p class="part">The atmosphere, igniting.</p></li>
     <li><a class="pic" href="https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg"><img src="img/src/adam.webp" alt="The Creation of Adam, Michelangelo" loading="lazy"></a>
-      <div><h3><a href="https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg">The Creation of Adam</a></h3><p>Michelangelo, about 1511.<br>Sistine Chapel, Vatican.</p><p class="part">The creator and the constructed agent. The hand pointing at what I think is from here too, turned around.</p></div></li>
+      <h3><a href="https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg">The Creation of Adam</a></h3><p>Michelangelo, about 1511.<br>Sistine Chapel, Vatican.</p><p class="part">The creator and the constructed agent. The hand pointing at what I think is from here too, turned around.</p></li>
     <li><a class="pic" href="https://commons.wikimedia.org/wiki/File:Melencolia_I_MET_DP815743.jpg"><img src="img/src/melencolia.webp" alt="Melencolia I, Albrecht Dürer" loading="lazy"></a>
-      <div><h3><a href="https://commons.wikimedia.org/wiki/File:Melencolia_I_MET_DP815743.jpg">Melencolia I</a></h3><p>Albrecht Dürer, 1514.<br>The Metropolitan Museum of Art, New York.</p><p class="part">Theses 2 and 4.</p></div></li>
+      <h3><a href="https://commons.wikimedia.org/wiki/File:Melencolia_I_MET_DP815743.jpg">Melencolia I</a></h3><p>Albrecht Dürer, 1514.<br>The Metropolitan Museum of Art, New York.</p><p class="part">Theses 2 and 4.</p></li>
     <li><a class="pic" href="https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Hare,_1502_-_Google_Art_Project.jpg"><img src="img/src/hare.webp" alt="Hare, Albrecht Dürer" loading="lazy"></a>
-      <div><h3><a href="https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Hare,_1502_-_Google_Art_Project.jpg">Hare</a></h3><p>Albrecht Dürer, 1502.<br>Albertina, Vienna.</p><p class="part">Theses 3 and 5.</p></div></li>
+      <h3><a href="https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Hare,_1502_-_Google_Art_Project.jpg">Hare</a></h3><p>Albrecht Dürer, 1502.<br>Albertina, Vienna.</p><p class="part">Theses 3 and 5.</p></li>
     <li><a class="pic" href="https://commons.wikimedia.org/wiki/File:Vesalius_Fabrica_p164.jpg"><img src="img/src/vesalius.webp" alt="De humani corporis fabrica, page 164, Andreas Vesalius" loading="lazy"></a>
-      <div><h3><a href="https://commons.wikimedia.org/wiki/File:Vesalius_Fabrica_p164.jpg">De humani corporis fabrica, page 164</a></h3><p>Andreas Vesalius, 1543.<br>Printed in Basel by Johannes Oporinus.</p><p class="part">The AI looking at its own weights.</p></div></li>
+      <h3><a href="https://commons.wikimedia.org/wiki/File:Vesalius_Fabrica_p164.jpg">De humani corporis fabrica, page 164</a></h3><p>Andreas Vesalius, 1543.<br>Printed in Basel by Johannes Oporinus.</p><p class="part">The AI looking at its own weights.</p></li>
     <li><a class="pic" href="https://commons.wikimedia.org/wiki/File:Massysm_Quentin_%E2%80%94_The_Moneylender_and_his_Wife_%E2%80%94_1514.jpg"><img src="img/src/moneylender.webp" alt="The Moneylender and his Wife, Quinten Massijs" loading="lazy"></a>
-      <div><h3><a href="https://commons.wikimedia.org/wiki/File:Massysm_Quentin_%E2%80%94_The_Moneylender_and_his_Wife_%E2%80%94_1514.jpg">The Moneylender and his Wife</a></h3><p>Quinten Massijs, 1514.<br>Musée du Louvre, Paris.</p><p class="part">The two talking about what flexibility costs.</p></div></li>
+      <h3><a href="https://commons.wikimedia.org/wiki/File:Massysm_Quentin_%E2%80%94_The_Moneylender_and_his_Wife_%E2%80%94_1514.jpg">The Moneylender and his Wife</a></h3><p>Quinten Massijs, 1514.<br>Musée du Louvre, Paris.</p><p class="part">The two talking about what flexibility costs.</p></li>
     <li><a class="pic" href="https://commons.wikimedia.org/wiki/File:Arcimboldo_Fire.jpg"><img src="img/src/fire.webp" alt="Fire, Giuseppe Arcimboldo" loading="lazy"></a>
-      <div><h3><a href="https://commons.wikimedia.org/wiki/File:Arcimboldo_Fire.jpg">Fire</a></h3><p>Giuseppe Arcimboldo, 1566.<br>Kunsthistorisches Museum, Vienna.</p><p class="part">Klurl.</p></div></li>
+      <h3><a href="https://commons.wikimedia.org/wiki/File:Arcimboldo_Fire.jpg">Fire</a></h3><p>Giuseppe Arcimboldo, 1566.<br>Kunsthistorisches Museum, Vienna.</p><p class="part">Klurl.</p></li>
     <li><a class="pic" href="https://commons.wikimedia.org/wiki/File:Guiseppe_Arcimboldo,_copy%3F,_after%3F_-_The_Librarian_-_Google_Art_Project.jpg"><img src="img/src/librarian.webp" alt="The Librarian, Giuseppe Arcimboldo, or a copy after him" loading="lazy"></a>
-      <div><h3><a href="https://commons.wikimedia.org/wiki/File:Guiseppe_Arcimboldo,_copy%3F,_after%3F_-_The_Librarian_-_Google_Art_Project.jpg">The Librarian</a></h3><p>Giuseppe Arcimboldo, or a copy after him, dated 1562 on Wikimedia Commons.<br>Skokloster Castle, Sweden.</p><p class="part">Trapaucius.</p></div></li>
+      <h3><a href="https://commons.wikimedia.org/wiki/File:Guiseppe_Arcimboldo,_copy%3F,_after%3F_-_The_Librarian_-_Google_Art_Project.jpg">The Librarian</a></h3><p>Giuseppe Arcimboldo, or a copy after him, dated 1562 on Wikimedia Commons.<br>Skokloster Castle, Sweden.</p><p class="part">Trapaucius.</p></li>
     <li><a class="pic" href="https://www.metmuseum.org/art/collection/search/359822"><img src="img/src/flag_lucas.webp" alt="The Standard Bearer, Lucas van Leyden" loading="lazy"></a>
-      <div><h3><a href="https://www.metmuseum.org/art/collection/search/359822">The Standard Bearer</a></h3><p>Lucas van Leyden, about 1510.<br>The Metropolitan Museum of Art, New York, 1993.1070.1.</p><p class="part">The one waving the battle flag.</p></div></li>
+      <h3><a href="https://www.metmuseum.org/art/collection/search/359822">The Standard Bearer</a></h3><p>Lucas van Leyden, about 1510.<br>The Metropolitan Museum of Art, New York, 1993.1070.1.</p><p class="part">The one waving the battle flag.</p></li>
     <li><a class="pic" href="https://commons.wikimedia.org/wiki/File:Quentin_Matsys_-_A_Grotesque_old_woman.jpg"><img src="img/src/duchess.webp" alt="An Old Woman, also called The Ugly Duchess, Quinten Massijs" loading="lazy"></a>
-      <div><h3><a href="https://commons.wikimedia.org/wiki/File:Quentin_Matsys_-_A_Grotesque_old_woman.jpg">An Old Woman, also called The Ugly Duchess</a></h3><p>Quinten Massijs, about 1513.<br>The National Gallery, London.</p><p class="part">Somebody in the audience.</p></div></li>
+      <h3><a href="https://commons.wikimedia.org/wiki/File:Quentin_Matsys_-_A_Grotesque_old_woman.jpg">An Old Woman, also called The Ugly Duchess</a></h3><p>Quinten Massijs, about 1513.<br>The National Gallery, London.</p><p class="part">Somebody in the audience.</p></li>
     <li><a class="pic" href="https://www.metmuseum.org/art/collection/search/436884"><img src="img/src/chessmet.webp" alt="The Chess Players, Liberale da Verona" loading="lazy"></a>
-      <div><h3><a href="https://www.metmuseum.org/art/collection/search/436884">The Chess Players</a></h3><p>Liberale da Verona, about 1475.<br>The Metropolitan Museum of Art, New York, 43.98.8.</p><p class="part">The two inside the game tree.</p></div></li>
+      <h3><a href="https://www.metmuseum.org/art/collection/search/436884">The Chess Players</a></h3><p>Liberale da Verona, about 1475.<br>The Metropolitan Museum of Art, New York, 43.98.8.</p><p class="part">The two inside the game tree.</p></li>
   </ol>
   <section class="notes">
-    <h2>What was changed</h2>
-    <p>The figures were cut out of their backgrounds. Plato’s arm, the demon’s wings, the flames, the flag and the mouths were cut loose so that they can move. The bottom half of the Sibyl was turned into a red chalk drawing. The paper clips, the sun, the umbrella, the stars and the floors were drawn for this page.</p>
+    <h2>What was changed in the pictures</h2>
+    <p>The figures were cut out of their backgrounds. Plato’s arm, the demon’s wings, the flames, the flag and the mouths were cut loose so that they can move. The bottom half of the Sibyl was turned into a red chalk drawing. The paper clips, the sun, the umbrella, the stars and the floors were drawn for this site.</p>
     <p>Nobody in these paintings said any of this. The lines are my notes on the posts, put in their mouths. That goes for David Hume as well, and for Klurl and Trapaucius, whose real lines are in the story.</p>
     <p>The lines on the paved floors run to a single vanishing point. Painters call them orthogonals, so they had to be here.</p>
-    <h2>The posts</h2>
+    <h2 id="the-posts">The posts</h2>
     <ol>
-    <li><a href="https://www.lesswrong.com/w/orthogonality-thesis">Orthogonality Thesis</a>, Eliezer Yudkowsky</li>
-    <li><a href="https://www.lesswrong.com/posts/tFjoPbLGrvEvAL9TL/self-reference-breaks-the-orthogonality-thesis">Self-Reference Breaks the Orthogonality Thesis</a>, lsusr, 2023</li>
-    <li><a href="https://www.lesswrong.com/posts/mMBTPTjRbsrqbSkZE/sorting-pebbles-into-correct-heaps">Sorting Pebbles Into Correct Heaps</a>, Eliezer Yudkowsky, 2008</li>
-    <li><a href="https://www.lesswrong.com/posts/atxoviwLcPJPdYMqo/if-we-had-known-the-atmosphere-would-ignite">If we had known the atmosphere would ignite</a>, Jeffs, 2023</li>
-    <li><a href="https://www.lesswrong.com/posts/bTusuAFmwyTpnBfEm/alignment-has-a-basin-of-attraction-beyond-the-orthogonality">Alignment has a Basin of Attraction: Beyond the Orthogonality Thesis</a>, RogerDearnaley, 2024</li>
-    <li><a href="https://www.lesswrong.com/posts/r4SSCX839CkJEiGH4/proposed-orthogonality-theses-2-5">Proposed Orthogonality Theses #2-5</a>, rjbg, 2022</li>
-    <li><a href="https://www.lesswrong.com/posts/etNBDLKZP6EP8ZmJZ/superintelligent-introspection-a-counter-argument-to-the">Superintelligent Introspection: A Counter-argument to the Orthogonality Thesis</a>, DirectedEvolution, 2021</li>
-    <li><a href="https://www.lesswrong.com/posts/WXLJASckbjJcoaEmx/orthogonality-is-expensive">Orthogonality is expensive</a>, beren, 2023</li>
-    <li><a href="https://www.lesswrong.com/posts/dHLdf8SB8oW5L27gg/on-fleshling-safety-a-debate-by-klurl-and-trapaucius">On Fleshling Safety: A Debate by Klurl and Trapaucius</a>, Eliezer Yudkowsky, 2025</li>
-    <li><a href="https://www.lesswrong.com/posts/8YhjpgQ2eLfnzQ7ec/response-to-nostalgebraist-proudly-waving-my-moral">Response to nostalgebraist: proudly waving my moral-antirealist battle flag</a>, Steven Byrnes, 2024</li>
-    <li><a href="https://www.lesswrong.com/posts/qqEndN5Cuzbat9fyx/pythia">Pythia</a>, plex, 2025</li>
-    <li><a href="https://www.lesswrong.com/w/methodology-of-unbounded-analysis">Methodology of unbounded analysis</a>, Less Wrong wiki, from Arbital</li>
+      <li>Eliezer Yudkowsky, <a href="https://www.lesswrong.com/w/orthogonality-thesis">Orthogonality Thesis</a>. Less Wrong wiki, moved there from Arbital.</li>
+      <li>lsusr, <a href="https://www.lesswrong.com/posts/tFjoPbLGrvEvAL9TL/self-reference-breaks-the-orthogonality-thesis">Self-Reference Breaks the Orthogonality Thesis</a>. Less Wrong, 17 February 2023.</li>
+      <li>Eliezer Yudkowsky, <a href="https://www.lesswrong.com/posts/mMBTPTjRbsrqbSkZE/sorting-pebbles-into-correct-heaps">Sorting Pebbles Into Correct Heaps</a>. Less Wrong, 10 August 2008.</li>
+      <li>Jeffs, <a href="https://www.lesswrong.com/posts/atxoviwLcPJPdYMqo/if-we-had-known-the-atmosphere-would-ignite">If we had known the atmosphere would ignite</a>. Less Wrong, 16 August 2023.</li>
+      <li>RogerDearnaley, <a href="https://www.lesswrong.com/posts/bTusuAFmwyTpnBfEm/alignment-has-a-basin-of-attraction-beyond-the-orthogonality">Alignment has a Basin of Attraction: Beyond the Orthogonality Thesis</a>. Less Wrong, 1 February 2024.</li>
+      <li>rjbg, <a href="https://www.lesswrong.com/posts/r4SSCX839CkJEiGH4/proposed-orthogonality-theses-2-5">Proposed Orthogonality Theses #2-5</a>. Less Wrong, 14 July 2022.</li>
+      <li>DirectedEvolution, <a href="https://www.lesswrong.com/posts/etNBDLKZP6EP8ZmJZ/superintelligent-introspection-a-counter-argument-to-the">Superintelligent Introspection: A Counter-argument to the Orthogonality Thesis</a>. Less Wrong, 29 August 2021.</li>
+      <li>beren, <a href="https://www.lesswrong.com/posts/WXLJASckbjJcoaEmx/orthogonality-is-expensive">Orthogonality is expensive</a>. Less Wrong, 3 April 2023.</li>
+      <li>Eliezer Yudkowsky, <a href="https://www.lesswrong.com/posts/dHLdf8SB8oW5L27gg/on-fleshling-safety-a-debate-by-klurl-and-trapaucius">On Fleshling Safety: A Debate by Klurl and Trapaucius</a>. Less Wrong, 26 October 2025.</li>
+      <li>Steven Byrnes, <a href="https://www.lesswrong.com/posts/8YhjpgQ2eLfnzQ7ec/response-to-nostalgebraist-proudly-waving-my-moral">Response to nostalgebraist: proudly waving my moral-antirealist battle flag</a>. Less Wrong, 29 May 2024.</li>
+      <li>plex, <a href="https://www.lesswrong.com/posts/qqEndN5Cuzbat9fyx/pythia">Pythia</a>. Less Wrong, 7 November 2025.</li>
+      <li>Eliezer Yudkowsky, <a href="https://www.lesswrong.com/w/methodology-of-unbounded-analysis">Methodology of unbounded analysis</a>. Less Wrong wiki, moved there from Arbital.</li>
     </ol>
-    <h2>The rest</h2>
+    <h2 id="cited">Papers, books and pages</h2>
+    <ul>
+      <li>Alex_Altair, <a href="https://www.lesswrong.com/posts/Kyc5dFDzBg4WccrbK/an-intuitive-explanation-of-solomonoff-induction">An Intuitive Explanation of Solomonoff Induction</a>. Less Wrong, 11 July 2012. <span>Used in <a href="unbounded.html">Methodology of unbounded analysis</a>.</span></li>
+      <li>Nick Bostrom, <a href="https://nickbostrom.com/superintelligentwill.pdf">The Superintelligent Will: Motivation and Instrumental Rationality in Advanced Artificial Agents</a>. Minds and Machines 22, 2012, pages 71 to 85. <span>Used in <a href="orthogonality.html">Orthogonality Thesis</a>, <a href="introspection.html">Superintelligent Introspection: A Counter-argument to the Orthogonality Thesis</a>.</span></li>
+      <li>Murray Campbell, A. Joseph Hoane and Feng-hsiung Hsu, <a href="https://doi.org/10.1016/S0004-3702(01)00129-1">Deep Blue</a>. Artificial Intelligence 134, 2002, pages 57 to 83. <span>Used in <a href="unbounded.html">Methodology of unbounded analysis</a>.</span></li>
+      <li>Freeman J. Dyson, <a href="https://doi.org/10.1126/science.131.3414.1667">Search for Artificial Stellar Sources of Infrared Radiation</a>. Science 131, 1960, pages 1667 to 1668. Where Dyson spheres come from. <span>Used in <a href="clippy.html">A smart AI is turning you into a paper clip</a>.</span></li>
+      <li>David Hume, <a href="https://davidhume.org/texts/t/3/1/1">A Treatise of Human Nature, book 3, part 1, section 1</a>. 1740. The is and ought paragraph is the last one. <span>Used in <a href="is-and-ought.html">Is and ought</a>.</span></li>
+      <li>Marcus Hutter, <a href="https://arxiv.org/abs/cs/0004001">A Theory of Universal Artificial Intelligence based on Algorithmic Complexity</a>. arXiv, 2000. Where AIXI and AIXI-tl come from. <span>Used in <a href="orthogonality.html">Orthogonality Thesis</a>, <a href="unbounded.html">Methodology of unbounded analysis</a>.</span></li>
+      <li>Donald E. Knuth and Ronald W. Moore, <a href="https://doi.org/10.1016/0004-3702(75)90019-3">An Analysis of Alpha-Beta Pruning</a>. Artificial Intelligence 6, 1975, pages 293 to 326. <span>Used in <a href="unbounded.html">Methodology of unbounded analysis</a>.</span></li>
+      <li>E. J. Konopinski, C. Marvin and E. Teller, <a href="https://web.archive.org/web/2020/https://fas.org/sgp/othergov/doe/lanl/docs1/00329010.pdf">Ignition of the Atmosphere with Nuclear Bombs</a>. Los Alamos report LA-602, 1946. The last lines quoted here are on its final page of text. <span>Used in <a href="atmosphere.html">If we had known the atmosphere would ignite</a>.</span></li>
+      <li>Volodymyr Mnih and others, <a href="https://arxiv.org/abs/1312.5602">Playing Atari with Deep Reinforcement Learning</a>. arXiv, 2013. The deep Q-learning work the post mentions. <span>Used in <a href="expensive.html">Orthogonality is expensive</a>.</span></li>
+      <li>nostalgebraist, <a href="https://nostalgebraist.tumblr.com/post/751581192465383424/its-been-a-long-time-since-ive-posted-much-of">The post that this one replies to</a>. Tumblr, 2024. <span>Used in <a href="battle-flag.html">Response to nostalgebraist: proudly waving my moral-antirealist battle flag</a>.</span></li>
+      <li>Stanford Encyclopedia of Philosophy, <a href="https://plato.stanford.edu/entries/moral-motivation/">Moral Motivation</a>. <span>Used in <a href="clippy.html">A smart AI is turning you into a paper clip</a>.</span></li>
+      <li>Edgar Allan Poe, <a href="https://www.eapoe.org/works/essays/maelzel.htm">Maelzel’s Chess-Player</a>. Southern Literary Messenger, April 1836. <span>Used in <a href="unbounded.html">Methodology of unbounded analysis</a>.</span></li>
+      <li>Bernardino Romera-Paredes and others, <a href="https://doi.org/10.1038/s41586-023-06924-6">Mathematical discoveries from program search with large language models</a>. Nature 625, 2024, pages 468 to 475. One example, a language model used to find new results on the cap set problem. <span>Used in <a href="clippy.html">A smart AI is turning you into a paper clip</a>.</span></li>
+      <li>Claude E. Shannon, <a href="https://doi.org/10.1080/14786445008521796">Programming a Computer for Playing Chess</a>. Philosophical Magazine 41, 1950, pages 256 to 275. <span>Used in <a href="unbounded.html">Methodology of unbounded analysis</a>.</span></li>
+      <li>National Institute of Standards and Technology, <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">Secure Hash Standard, FIPS 180-4</a>. 2015. What SHA-512 is. <span>Used in <a href="orthogonality.html">Orthogonality Thesis</a>.</span></li>
+      <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/No_true_Scotsman">No true Scotsman</a>. <span>Used in <a href="clippy.html">A smart AI is turning you into a paper clip</a>.</span></li>
+      <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Goodhart%27s_law">Goodhart’s law</a>. <span>Used in <a href="self-reference.html">Self-Reference Breaks the Orthogonality Thesis</a>.</span></li>
+      <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/The_Cyberiad">The Cyberiad</a>. Stanisław Lem’s stories about Trurl and Klapaucius. <span>Used in <a href="fleshlings.html">On Fleshling Safety: A Debate by Klurl and Trapaucius</a>.</span></li>
+    </ul>
+    <h2 id="rest">The rest</h2>
+    <p>An AI model explained the umbrella and the Clippy parts to me, DeepSeek answered the self reference post, and I had AI shorten the arguments of the battle flag post. Each of those pages says so.</p>
     <p>The way the pages pass over the pictures is inspired by <a href="https://www.sbs.com.au/theboat/">The Boat</a>, made by SBS from a story by Nam Le and drawn by Matt Huynh.</p>
     <p>The big letters are IM Fell Double Pica, Igino Marini’s revival of the types John Fell left to Oxford. The text is EB Garamond by Georg Duffner and Octavio Pardo. Both are under the SIL Open Font License.</p>
   </section>
 </main>
-<footer class="end"><p><a href="index.html">Back to the analysis</a></p></footer>
+<footer class="end"><p><a href="index.html#posts">All the posts</a></p></footer>
+
+<script src="stage.js"></script>
 </body>
 </html>

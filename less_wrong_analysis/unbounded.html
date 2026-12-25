@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methodology of unbounded analysis, Less Wrong analysis</title>
+<meta name="description" content="How to play perfect chess, if you had forever.">
+<meta name="theme-color" content="#1f8f8a">
+<meta property="og:title" content="Methodology of unbounded analysis, Less Wrong analysis">
+<meta property="og:description" content="How to play perfect chess, if you had forever.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mukullight.github.io/random/less_wrong_analysis/unbounded.html">
+<meta property="og:image" content="https://mukullight.github.io/random/less_wrong_analysis/img/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="figures.css">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('still')==='1')document.documentElement.classList.add('still')}catch{}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="clip" viewBox="0 0 120 300"><path d="M104 96V230a44 44 0 0 1-88 0V64a32 32 0 0 1 64 0V216a20 20 0 0 1-40 0V96"/></symbol></svg>
+<nav class="bar" aria-label="Site">
+  <a href="index.html#posts">All posts</a>
+  <a href="sources.html">Sources</a>
+  <button id="roll" type="button" aria-pressed="false">Roll</button>
+  <button id="still" type="button" aria-pressed="false">Hold still</button>
+</nav>
+<main>
+<article class="act right" id="unbounded" data-act style="--c:#1f8f8a;--on:#fff;--tile:#fff;--peek:.5">
+  <div class="scene" aria-hidden="true">
+<svg class="tree" viewBox="0 0 1600 900" preserveAspectRatio="xMinYMax slice"></svg>
+<div class="puppet p-chess L" data-who="chess" style="--h:72;--x:2vw;--xm:-6vw;--hm:44"><img src="img/chess.webp" alt="" loading="lazy"></div>
+  </div>
+  <div class="tell">
+    <header class="title"><h1>Methodology of unbounded analysis</h1><p>by Eliezer Yudkowsky, <a href="https://www.lesswrong.com/w/methodology-of-unbounded-analysis">read it on Less Wrong</a></p></header>
+<div class="card">
+  <p>An unbounded solution is one that works if you have unlimited computing power. A bounded solution works on a computer that you can actually build.<sup><a href="#ref-1" aria-label="Source 1">1</a></sup></p>
+</div>
+<p class="say" data-by="chess"><b>One player</b><span>If I move here, what will you do?</span></p>
+<p class="say r" data-by="chess"><b>The other player</b><span>Whatever I want.</span></p>
+<div class="card">
+  <p>In 1836 there was a machine touring around that beat humans at chess, the Mechanical Turk. Edgar Allan Poe wrote that a human operator must be residing inside it.<sup><a href="#ref-2" aria-label="Source 2">2</a></sup> He was right about that.</p>
+  <p>But he also said that no machine could ever do it, and his argument goes like this. In an algebraical problem each step follows from the previous step by necessity, so it can be done by the wheels and gears of Charles Babbage’s proposed computing engine. In chess your opponent can do what they want. Nothing follows by necessity, so gears can’t play it.</p>
+  <p>He put his finger on the part that is computationally difficult, and he was still wrong.</p>
+</div>
+<p class="say" data-by="chess"><b>One player</b><span>Then I will look at everything you could want.</span></p>
+<div class="card">
+  <p>That is the unbounded solution, and it came from Claude Shannon in 1950.<sup><a href="#ref-3" aria-label="Source 3">3</a></sup> Go through the whole tree of possibilities for the chess game, every move and every answer to it, down to the end. It plays perfect chess, and nobody can run it.</p>
+  <p>Then he went to the bounded case. Stop in the middle of the game, score the position, and pick the best score.</p>
+  <p>It took 47 more years, and new ideas like alpha-beta pruning,<sup><a href="#ref-4" aria-label="Source 4">4</a></sup> until Deep Blue beat a man at chess in 1997.<sup><a href="#ref-5" aria-label="Source 5">5</a></sup> The man was Garry Kasparov.</p>
+</div>
+<div class="card">
+  <h2>Two kinds of unbounded</h2>
+  <p>One is having unlimited computing power. The other is living in an unrealistic world. An agent like that has the following characteristics.</p>
+  <ul>
+    <li>It knows its environment perfectly.</li>
+    <li>It can fully simulate the environment.</li>
+    <li>It operates in turn based, discrete time.</li>
+    <li>It is a Cartesian agent, separated from the environment except for sensory inputs and motor outputs.</li>
+  </ul>
+  <p>What you learn from the second kind may not generalize to the realistic one.</p>
+</div>
+<div class="card">
+  <h2>So why go in the unbounded direction?</h2>
+  <p>Nobody knows how to write down a nice AI, even for a computer of unlimited size. So the author wants to start there.</p>
+  <h3>Attack the confusion in the simplest setting</h3>
+  <p>If we do not know how to solve a problem even with all the resources, then we are confused about the nature of the problem. If we know how to solve it but don’t know which is the right solution, then it becomes a question of what we are trying to do!</p>
+  <p>It would not have helped Poe to see the code of Deep Blue. Shannon’s tree would have helped him. It is like dropping a prehistoric person into modern society, it might be hard for them to adapt. A person from the 1700s who lands in the 1800s might be able to adjust.</p>
+</div>
+<div class="card">
+  <h3>Say exactly what you mean</h3>
+  <p>Realistic complications make it difficult to have a cooperative discourse, because anybody can say “that is not what I meant”. A formal specification helps avoid this ambiguity. AIXI was written down exactly,<sup><a href="#ref-6" aria-label="Source 6">6</a></sup> so people could point at it and show that it would try to take over its own reward.</p>
+  <h3>Smarter agents are less strange</h3>
+  <p>Increasing the cognitive power of an agent may sometimes move its behavior closer to the ideal. Early chess programs had weird habits. Modern ones just make good moves.</p>
+</div>
+<div class="take"><img class="hand" src="img/hand.webp" alt="" loading="lazy"><div class="sheet"><h2>What I think</h2>
+  <p>Exploring the possible search spaces is important, and so is finding out what is realistic and bounded enough for us to pursue. Having an influential voice can bring more traction to these concepts.</p>
+  <p>Next up, an intuitive explanation of Solomonoff induction.<sup><a href="#ref-7" aria-label="Source 7">7</a></sup></p>
+</div></div>
+  </div>
+</article>
+<section class="cite" id="sources" aria-labelledby="src-h">
+  <div>
+    <h2 id="src-h">Sources</h2>
+    <ol>
+      <li id="ref-1">Eliezer Yudkowsky, <a href="https://www.lesswrong.com/w/methodology-of-unbounded-analysis">Methodology of unbounded analysis</a>. Less Wrong wiki, moved there from Arbital.</li>
+      <li id="ref-2">Edgar Allan Poe, <a href="https://www.eapoe.org/works/essays/maelzel.htm">Maelzel’s Chess-Player</a>. Southern Literary Messenger, April 1836.</li>
+      <li id="ref-3">Claude E. Shannon, <a href="https://doi.org/10.1080/14786445008521796">Programming a Computer for Playing Chess</a>. Philosophical Magazine 41, 1950, pages 256 to 275.</li>
+      <li id="ref-4">Donald E. Knuth and Ronald W. Moore, <a href="https://doi.org/10.1016/0004-3702(75)90019-3">An Analysis of Alpha-Beta Pruning</a>. Artificial Intelligence 6, 1975, pages 293 to 326.</li>
+      <li id="ref-5">Murray Campbell, A. Joseph Hoane and Feng-hsiung Hsu, <a href="https://doi.org/10.1016/S0004-3702(01)00129-1">Deep Blue</a>. Artificial Intelligence 134, 2002, pages 57 to 83.</li>
+      <li id="ref-6">Marcus Hutter, <a href="https://arxiv.org/abs/cs/0004001">A Theory of Universal Artificial Intelligence based on Algorithmic Complexity</a>. arXiv, 2000. Where AIXI and AIXI-tl come from.</li>
+      <li id="ref-7">Alex_Altair, <a href="https://www.lesswrong.com/posts/Kyc5dFDzBg4WccrbK/an-intuitive-explanation-of-solomonoff-induction">An Intuitive Explanation of Solomonoff Induction</a>. Less Wrong, 11 July 2012.</li>
+    </ol>
+  </div>
+  <div>
+    <h3>Pictures on this page</h3>
+    <ul class="thumbs">
+      <li><a href="https://www.metmuseum.org/art/collection/search/436884"><img src="img/src/chessmet.webp" alt="" loading="lazy"></a><p><a href="https://www.metmuseum.org/art/collection/search/436884">The Chess Players</a>, Liberale da Verona, about 1475. The Metropolitan Museum of Art, New York, 43.98.8.</p></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg"><img src="img/src/adam.webp" alt="" loading="lazy"></a><p><a href="https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg">The Creation of Adam</a>, Michelangelo, about 1511. Sistine Chapel, Vatican.</p></li>
+    </ul>
+  </div>
+</section>
+</main>
+<nav class="turn" aria-label="Next page">
+  <a class="band f-hand" href="sources.html" style="--c:#ffd83d;--on:#16120f"><span class="box"><span class="t"><small>That was the last one</small><strong>Where everything came from</strong><em>Every painting, post and paper, in one place.</em></span><img src="img/hand.webp" alt="" loading="lazy"></span></a>
+  <p><a href="pythia.html">Back to Pythia</a><a href="index.html#posts">All the posts</a></p>
+</nav>
+<script src="stage.js"></script>
+</body>
+</html>

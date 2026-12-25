@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorting Pebbles Into Correct Heaps, Less Wrong analysis</title>
+<meta name="description" content="A strange little species, and a war over 1957 pebbles.">
+<meta name="theme-color" content="#3c8f4f">
+<meta property="og:title" content="Sorting Pebbles Into Correct Heaps, Less Wrong analysis">
+<meta property="og:description" content="A strange little species, and a war over 1957 pebbles.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mukullight.github.io/random/less_wrong_analysis/pebbles.html">
+<meta property="og:image" content="https://mukullight.github.io/random/less_wrong_analysis/img/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="figures.css">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('still')==='1')document.documentElement.classList.add('still')}catch{}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="clip" viewBox="0 0 120 300"><path d="M104 96V230a44 44 0 0 1-88 0V64a32 32 0 0 1 64 0V216a20 20 0 0 1-40 0V96"/></symbol></svg>
+<nav class="bar" aria-label="Site">
+  <a href="index.html#posts">All posts</a>
+  <a href="sources.html">Sources</a>
+  <button id="roll" type="button" aria-pressed="false">Roll</button>
+  <button id="still" type="button" aria-pressed="false">Hold still</button>
+</nav>
+<main>
+<article class="act " id="pebbles" data-act style="--c:#3c8f4f;--on:#fff;--tile:#fff;--peek:.5">
+  <div class="scene" aria-hidden="true">
+<div class="hill"></div>
+<div id="field">
+<div class="puppet p-k_two kid" data-who="k_two" style="--h:34;--x:1vw;--b:3vh;--d:-.3s"><img src="img/k_two.webp" alt="" loading="lazy"></div>
+<div class="puppet p-k_bones kid" data-who="k_bones" style="--h:33;--x:12vw;--b:24vh;--d:-.9s"><img src="img/k_bones.webp" alt="" loading="lazy"></div>
+<div class="puppet p-k_red kid" data-who="k_red" style="--h:36;--x:22vw;--b:2vh;--d:-1.2s"><img src="img/k_red.webp" alt="" loading="lazy"></div>
+<div class="puppet p-k_warL kid pull" data-who="k_warL" style="--h:36;--x:2vw;--b:49vh"><img src="img/k_warL.webp" alt="" loading="lazy"></div>
+<div class="puppet p-k_warR kid pull" data-who="k_warR" style="--h:34;--x:72vw;--b:49vh;--d:-.6s"><img src="img/k_warR.webp" alt="" loading="lazy"></div>
+<div class="puppet p-k_drum kid" data-who="k_drum" style="--h:38;--x:71vw;--b:17vh;--d:-.5s"><img src="img/k_drum.webp" alt="" loading="lazy"></div>
+<div class="puppet p-k_kneel kid" data-who="k_kneel" style="--h:29;--x:79vw;--b:2vh;--d:-1.4s"><img src="img/k_kneel.webp" alt="" loading="lazy"></div>
+<div class="puppet p-k_bend kid" data-who="k_bend" style="--h:28;--x:88vw;--b:25vh;--d:-.8s"><img src="img/k_bend.webp" alt="" loading="lazy"></div>
+</div>
+  </div>
+  <div class="tell">
+    <header class="title"><h1>Sorting Pebbles Into Correct Heaps</h1><p>by Eliezer Yudkowsky, <a href="https://www.lesswrong.com/posts/mMBTPTjRbsrqbSkZE/sorting-pebbles-into-correct-heaps">read it on Less Wrong</a></p></header>
+<div class="card">
+  <p>The story goes like this.<sup><a href="#ref-1" aria-label="Source 1">1</a></sup> I cannot just copy paste it here, but I will try and replicate what I can get from it. A fascinating read. Stories are always better to say the stuff you wanna say.</p>
+</div>
+<div class="card">
+  <p>There is a strange little species who likes sorting pebbles into heaps. Some of the heaps are right and some are wrong, and they could not tell you why. But one vote is unanimous. Destroy the wrong heaps, keep the right ones.</p>
+  <p>Why did they care? No one knows.</p>
+</div>
+<p class="say" data-by="k_bones"><b>Pebble sorter</b><span>Eat, mate, shit, all for the pebbles.</span></p>
+<p class="say r" data-by="k_drum"><b>Another pebble sorter</b><span>All for the pebbles!</span></p>
+<div class="card">
+  <p>Well, they all wanna sort pebbles, but they can’t agree on how. In the old days the heaps were small, with a count of 23 or 29, and those were fine. Then a great leader made a heap of 91 and said it is right. It took them centuries to find out that it is not.</p>
+  <p>As the civilization progressed they fought wars, built nukes and spent time arguing about what sort of heaps are right. They were divided and messy and had their own agendas, but all of them about the right way to sort bloody pebbles!!!</p>
+  <p>The big one was the war of 1957, over heaps of 1957 pebbles. It ended when a philosopher put a heap of 103 and a heap of 19 next to each other.</p>
+</div>
+<div class="card" id="sorter">
+  <p>Try it yourself. What makes a heap right?</p>
+  <svg class="heap" id="heap" viewBox="0 0 460 230" aria-hidden="true"></svg>
+  <p class="verdict" id="verdict" aria-live="polite">23 pebbles. Right heap, keep it.</p>
+  <div class="row"><button type="button" id="more">Add a pebble</button><button type="button" id="less">Take one away</button></div>
+  <details><summary>I give up, tell me</summary>
+    <p>A heap is right when the number is prime. 91 is 7 × 13. And 1957 is 19 × 103, which is what the philosopher was showing them. The pebble sorters can feel it, but they never work it out.</p>
+  </details>
+</div>
+<div class="card">
+  <p>Times change. The pebble sorters became more advanced, and now they are building a machine that is smarter than they are. A few of them are worried. What if the machine likes heaps of 8?</p>
+</div>
+<p class="say" data-by="k_two"><b>Pebble sorter</b><span>Heaps of 8? Something that smart would see at a glance what is right.</span></p>
+<p class="say r" data-by="k_kneel"><b>Another pebble sorter</b><span>Smarter minds make smarter heaps. Why would that stop?</span></p>
+<div class="card">
+  <p>Now read it again, and put good and evil where the pebbles are. We say the same thing about our own machine.</p>
+</div>
+<div class="take"><img class="hand" src="img/hand.webp" alt="" loading="lazy"><div class="sheet"><h2>What I think</h2>
+  <p>Absolutely wonderful story!!!! The parallels between the Cold War and the war of 1957 were really nice, and the way they named the species is adorable!!!</p>
+  <p>And the ridiculousness of the act of sorting pebbles. Maybe this is how God looks at us, if he exists!!</p>
+</div></div>
+  </div>
+</article>
+<section class="cite" id="sources" aria-labelledby="src-h">
+  <div>
+    <h2 id="src-h">Sources</h2>
+    <ol>
+      <li id="ref-1">Eliezer Yudkowsky, <a href="https://www.lesswrong.com/posts/mMBTPTjRbsrqbSkZE/sorting-pebbles-into-correct-heaps">Sorting Pebbles Into Correct Heaps</a>. Less Wrong, 10 August 2008.</li>
+    </ol>
+  </div>
+  <div>
+    <h3>Pictures on this page</h3>
+    <ul class="thumbs">
+      <li><a href="https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Children%E2%80%99s_Games_-_Google_Art_Project.jpg"><img src="img/src/games.webp" alt="" loading="lazy"></a><p><a href="https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Children%E2%80%99s_Games_-_Google_Art_Project.jpg">Children’s Games</a>, Pieter Bruegel the Elder, 1560. Kunsthistorisches Museum, Vienna.</p></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg"><img src="img/src/adam.webp" alt="" loading="lazy"></a><p><a href="https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg">The Creation of Adam</a>, Michelangelo, about 1511. Sistine Chapel, Vatican.</p></li>
+    </ul>
+  </div>
+</section>
+</main>
+<nav class="turn" aria-label="Next page">
+  <a class="band f-kratzer" href="atmosphere.html" style="--c:#b3321c;--on:#fff"><span class="box"><span class="t"><small>Next</small><strong>If we had known the atmosphere would ignite</strong><em>What if nobody does the calculation?</em></span><img src="img/kratzer.webp" alt="" loading="lazy"></span></a>
+  <p><a href="self-reference.html">Back to Self-Reference Breaks the Orthogonality Thesis</a><a href="index.html#posts">All the posts</a></p>
+</nav>
+<script src="stage.js"></script>
+</body>
+</html>

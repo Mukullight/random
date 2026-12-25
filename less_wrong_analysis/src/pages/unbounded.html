@@ -1,0 +1,49 @@
+side: right
+-----
+<svg class="tree" viewBox="0 0 1600 900" preserveAspectRatio="xMinYMax slice"></svg>
+<puppet who="chess" class="L" style="--h:72;--x:2vw;--xm:-6vw;--hm:44"/>
+-----
+<div class="card">
+  <p>An unbounded solution is one that works if you have unlimited computing power. A bounded solution works on a computer that you can actually build.[[unbounded]]</p>
+</div>
+<p class="say" data-by="chess"><b>One player</b><span>If I move here, what will you do?</span></p>
+<p class="say r" data-by="chess"><b>The other player</b><span>Whatever I want.</span></p>
+<div class="card">
+  <p>In 1836 there was a machine touring around that beat humans at chess, the Mechanical Turk. Edgar Allan Poe wrote that a human operator must be residing inside it.[[poe]] He was right about that.</p>
+  <p>But he also said that no machine could ever do it, and his argument goes like this. In an algebraical problem each step follows from the previous step by necessity, so it can be done by the wheels and gears of Charles Babbage's proposed computing engine. In chess your opponent can do what they want. Nothing follows by necessity, so gears can't play it.</p>
+  <p>He put his finger on the part that is computationally difficult, and he was still wrong.</p>
+</div>
+<p class="say" data-by="chess"><b>One player</b><span>Then I will look at everything you could want.</span></p>
+<div class="card">
+  <p>That is the unbounded solution, and it came from Claude Shannon in 1950.[[shannon]] Go through the whole tree of possibilities for the chess game, every move and every answer to it, down to the end. It plays perfect chess, and nobody can run it.</p>
+  <p>Then he went to the bounded case. Stop in the middle of the game, score the position, and pick the best score.</p>
+  <p>It took 47 more years, and new ideas like alpha-beta pruning,[[alphabeta]] until Deep Blue beat a man at chess in 1997.[[deepblue]] The man was Garry Kasparov.</p>
+</div>
+<div class="card">
+  <h2>Two kinds of unbounded</h2>
+  <p>One is having unlimited computing power. The other is living in an unrealistic world. An agent like that has the following characteristics.</p>
+  <ul>
+    <li>It knows its environment perfectly.</li>
+    <li>It can fully simulate the environment.</li>
+    <li>It operates in turn based, discrete time.</li>
+    <li>It is a Cartesian agent, separated from the environment except for sensory inputs and motor outputs.</li>
+  </ul>
+  <p>What you learn from the second kind may not generalize to the realistic one.</p>
+</div>
+<div class="card">
+  <h2>So why go in the unbounded direction?</h2>
+  <p>Nobody knows how to write down a nice AI, even for a computer of unlimited size. So the author wants to start there.</p>
+  <h3>Attack the confusion in the simplest setting</h3>
+  <p>If we do not know how to solve a problem even with all the resources, then we are confused about the nature of the problem. If we know how to solve it but don't know which is the right solution, then it becomes a question of what we are trying to do!</p>
+  <p>It would not have helped Poe to see the code of Deep Blue. Shannon's tree would have helped him. It is like dropping a prehistoric person into modern society, it might be hard for them to adapt. A person from the 1700s who lands in the 1800s might be able to adjust.</p>
+</div>
+<div class="card">
+  <h3>Say exactly what you mean</h3>
+  <p>Realistic complications make it difficult to have a cooperative discourse, because anybody can say "that is not what I meant". A formal specification helps avoid this ambiguity. AIXI was written down exactly,[[hutter]] so people could point at it and show that it would try to take over its own reward.</p>
+  <h3>Smarter agents are less strange</h3>
+  <p>Increasing the cognitive power of an agent may sometimes move its behavior closer to the ideal. Early chess programs had weird habits. Modern ones just make good moves.</p>
+</div>
+<take>
+  <p>Exploring the possible search spaces is important, and so is finding out what is realistic and bounded enough for us to pursue. Having an influential voice can bring more traction to these concepts.</p>
+  <p>Next up, an intuitive explanation of Solomonoff induction.[[solomonoff]]</p>
+</take>

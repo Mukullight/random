@@ -1,0 +1,29 @@
+-----
+<puppet who="man" class="L sway" style="--h:70;--x:-5vw;--xm:-20vw;--hm:38;--dip:-7vh"/>
+<puppet who="woman" class="R sway b" style="--h:88;--x:-3vw;--xm:-14vw;--hm:46;--dip:-14vh"/>
+-----
+<div class="card">
+  <p>This one splits orthogonality in two.[[expensive]]</p>
+  <dl class="two">
+    <div><dt>In design</dt><dd>You can design an AGI that optimizes for any goal.</dd></div>
+    <div><dt>At run time</dt><dd>The AGI can switch between goals while operating.</dd></div>
+  </dl>
+  <p>The post is really about the second one, and what you have to pay for it.</p>
+</div>
+<p class="say" data-by="man"><b>Counting the cost</b><span>A world model, a planner and a reward. Three separate components.</span></p>
+<p class="say r" data-by="woman"><b>Not looking at her book</b><span>So I can take out the reward and put in another one.</span></p>
+<p class="say" data-by="man"><b>Counting the cost</b><span>And it goes after something else, just as well as before.</span></p>
+<div class="card">
+  <p>That is the pre deep learning thinking of AGI. The world model says what will happen, the reward says how good that is, and the planner takes the best one. You can replace anything.</p>
+  <p>When it comes to deep learning models it is different. Modern model-free RL learns policies or value functions directly, and there is no planner in between.[[dqn]] The goal ends up inside the weights with everything else. A policy that it learned for reward A may be really bad for reward B.</p>
+</div>
+<p class="say r" data-by="woman"><b>Not looking at her book</b><span>Then why would anybody build it like that?</span></p>
+<p class="say" data-by="man"><b>Counting the cost</b><span>Because planning every single step is extremely expensive.</span></p>
+<div class="card">
+  <p>So you pay for the planning once, in training, and the agent just acts. It is much more efficient and much less flexible. If you only have one job for it, that is a good trade.</p>
+  <p>To stay fully flexible it would have to keep everything it ever learned, just in case some other goal needs it one day. Full orthogonality is possible, but the author says we should not expect it, because you pay for it all the time and use it rarely.</p>
+</div>
+<take>
+  <p>I will come back to this essay a little later. It is a good thought experiment.</p>
+  <p>The focus on reinforcement learning is deeply personal to me, so I might be a bit biased in holding the work in high regard. I might not be a good person to write a review.</p>
+</take>

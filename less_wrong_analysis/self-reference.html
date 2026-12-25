@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-Reference Breaks the Orthogonality Thesis, Less Wrong analysis</title>
+<meta name="description" content="An AI that has itself in the picture.">
+<meta name="theme-color" content="#8fb6cf">
+<meta property="og:title" content="Self-Reference Breaks the Orthogonality Thesis, Less Wrong analysis">
+<meta property="og:description" content="An AI that has itself in the picture.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mukullight.github.io/random/less_wrong_analysis/self-reference.html">
+<meta property="og:image" content="https://mukullight.github.io/random/less_wrong_analysis/img/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="figures.css">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('still')==='1')document.documentElement.classList.add('still')}catch{}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="clip" viewBox="0 0 120 300"><path d="M104 96V230a44 44 0 0 1-88 0V64a32 32 0 0 1 64 0V216a20 20 0 0 1-40 0V96"/></symbol></svg>
+<nav class="bar" aria-label="Site">
+  <a href="index.html#posts">All posts</a>
+  <a href="sources.html">Sources</a>
+  <button id="roll" type="button" aria-pressed="false">Roll</button>
+  <button id="still" type="button" aria-pressed="false">Hold still</button>
+</nav>
+<main>
+<article class="act right" id="self-reference" data-act style="--c:#8fb6cf;--on:#16120f;--tile:#16120f;--peek:.36">
+  <div class="scene" aria-hidden="true">
+<div class="puppet p-mirror" data-who="mirror" id="mirror"><img src="img/mirror.webp" alt=""><img class="jaw mouth" src="img/mirror-jaw.webp" alt=""><img class="jaw" src="img/mirror-jaw.webp" alt="">
+  <div class="again" data-who="mirror2"><div class="p-mirror2"><img src="img/mirror.webp" alt=""><img class="jaw mouth" src="img/mirror-jaw.webp" alt=""><img class="jaw" src="img/mirror-jaw.webp" alt=""></div></div></div>
+  </div>
+  <div class="tell">
+    <header class="title"><h1><span style="white-space:nowrap">Self-Reference</span> Breaks the Orthogonality Thesis</h1><p>by lsusr, <a href="https://www.lesswrong.com/posts/tFjoPbLGrvEvAL9TL/self-reference-breaks-the-orthogonality-thesis">read it on Less Wrong</a></p></header>
+<div class="card">
+  <p>Some lsusr posted this. It starts with a self reference.<sup><a href="#ref-1" aria-label="Source 1">1</a></sup></p>
+  <p>Take an AI that plays chess. The board is over there and the AI is over here. Now take an AI that optimizes the whole world. It resides in the natural world itself, so it is part of the thing that it is optimizing. The AI has to consider itself.</p>
+</div>
+<p class="say" data-by="mirror"><b>An AI in the world</b><span>My world model must include a self reference pointing at me.</span></p>
+<p class="say r" data-by="mirror2"><b>The AI in its world model</b><span>Then where does orthogonality fit in here?</span></p>
+<div class="card">
+  <p>That is the question. The post says a strategic world optimizer has three components.</p>
+  <ol>
+    <li>A robust, self-correcting, causal model of the Universe.</li>
+    <li>A value function which prioritizes some Universe states over other states.</li>
+    <li>A search function which uses the other two to select what action to take.</li>
+  </ol>
+  <p>The model wants its picture to match the world. The search wants the world to match the values. If the model is much smarter than the search, it can trick the search into changing the world until its own wrong predictions come true. If the search is much smarter, it can break the model.</p>
+  <p>So you have to put “don’t break the world model” into the values. And if there is one thing it has to want, then it can’t want just anything. That is the hole in the thesis.</p>
+</div>
+<div class="card">
+  <p>Is this some form of Goodhart’s law,<sup><a href="#ref-2" aria-label="Source 2">2</a></sup> where the observation in and of itself changes it? Close. Goodhart is about a measure that stops working once you aim for it. Here it is a prediction that changes the thing it predicts.</p>
+  <p>Then the AI turns into a freaking vegetable. If all it wants is to be right about what it sees next, it can cut off its own inputs and sit there, the same way a meditating yogi does. Nothing comes in, so nothing surprises it. To stop that you have to reward it for looking for new things. The post says this is why food tastes so good after you meditate.</p>
+  <p>Halfway through, the post also asks you if all of this is just trolling.</p>
+</div>
+<div class="card">
+  <p>I asked DeepSeek what it thinks about this. According to DeepSeek the argument mixes up two different components. The world model is the agent’s picture of the universe, including its own location in it. The terminal goal is the thing that ranks one state of the universe over another.</p>
+  <p>So the AI can have itself in the picture, and that doesn’t tell it what to want.</p>
+</div>
+<div class="take"><img class="hand" src="img/hand.webp" alt="" loading="lazy"><div class="sheet"><h2>What I think</h2>
+  <p>I am moving on to the next post and I will come back to this later. I am not very interested in this topic, I am exploring it.</p>
+</div></div>
+  </div>
+</article>
+<section class="cite" id="sources" aria-labelledby="src-h">
+  <div>
+    <h2 id="src-h">Sources</h2>
+    <ol>
+      <li id="ref-1">lsusr, <a href="https://www.lesswrong.com/posts/tFjoPbLGrvEvAL9TL/self-reference-breaks-the-orthogonality-thesis">Self-Reference Breaks the Orthogonality Thesis</a>. Less Wrong, 17 February 2023.</li>
+      <li id="ref-2">Wikipedia, <a href="https://en.wikipedia.org/wiki/Goodhart%27s_law">Goodhart’s law</a>.</li>
+    </ol>
+    <p>I also asked DeepSeek about this one. What it said is on the page, and it says so there.</p>
+  </div>
+  <div>
+    <h3>Pictures on this page</h3>
+    <ul class="thumbs">
+      <li><a href="https://commons.wikimedia.org/wiki/File:Parmigianino_Selfportrait.jpg"><img src="img/src/parmigianino.webp" alt="" loading="lazy"></a><p><a href="https://commons.wikimedia.org/wiki/File:Parmigianino_Selfportrait.jpg">Self-portrait in a Convex Mirror</a>, Parmigianino, about 1523 to 1524. Kunsthistorisches Museum, Vienna.</p></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg"><img src="img/src/adam.webp" alt="" loading="lazy"></a><p><a href="https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg">The Creation of Adam</a>, Michelangelo, about 1511. Sistine Chapel, Vatican.</p></li>
+    </ul>
+  </div>
+</section>
+</main>
+<nav class="turn" aria-label="Next page">
+  <a class="band f-k_two" href="pebbles.html" style="--c:#3c8f4f;--on:#fff"><span class="box"><span class="t"><small>Next</small><strong>Sorting Pebbles Into Correct Heaps</strong><em>A strange little species, and a war over 1957 pebbles.</em></span><img src="img/k_two.webp" alt="" loading="lazy"></span></a>
+  <p><a href="clippy.html">Back to A smart AI is turning you into a paper clip</a><a href="index.html#posts">All the posts</a></p>
+</nav>
+<script src="stage.js"></script>
+</body>
+</html>

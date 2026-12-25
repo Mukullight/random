@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orthogonality is expensive, Less Wrong analysis</title>
+<meta name="description" content="You can swap the goal, but you pay for it.">
+<meta name="theme-color" content="#a7c4a0">
+<meta property="og:title" content="Orthogonality is expensive, Less Wrong analysis">
+<meta property="og:description" content="You can swap the goal, but you pay for it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mukullight.github.io/random/less_wrong_analysis/expensive.html">
+<meta property="og:image" content="https://mukullight.github.io/random/less_wrong_analysis/img/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="figures.css">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('still')==='1')document.documentElement.classList.add('still')}catch{}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="clip" viewBox="0 0 120 300"><path d="M104 96V230a44 44 0 0 1-88 0V64a32 32 0 0 1 64 0V216a20 20 0 0 1-40 0V96"/></symbol></svg>
+<nav class="bar" aria-label="Site">
+  <a href="index.html#posts">All posts</a>
+  <a href="sources.html">Sources</a>
+  <button id="roll" type="button" aria-pressed="false">Roll</button>
+  <button id="still" type="button" aria-pressed="false">Hold still</button>
+</nav>
+<main>
+<article class="act " id="expensive" data-act style="--c:#a7c4a0;--on:#16120f;--tile:#fff;--peek:.5">
+  <div class="scene" aria-hidden="true">
+<div class="puppet p-man L sway" data-who="man" style="--h:70;--x:-5vw;--xm:-20vw;--hm:38;--dip:-7vh"><img src="img/man.webp" alt="" loading="lazy"><img class="jaw mouth" src="img/man-jaw.webp" alt="" loading="lazy"><img class="jaw" src="img/man-jaw.webp" alt="" loading="lazy"></div>
+<div class="puppet p-woman R sway b" data-who="woman" style="--h:88;--x:-3vw;--xm:-14vw;--hm:46;--dip:-14vh"><img src="img/woman.webp" alt="" loading="lazy"><img class="jaw mouth" src="img/woman-jaw.webp" alt="" loading="lazy"><img class="jaw" src="img/woman-jaw.webp" alt="" loading="lazy"></div>
+  </div>
+  <div class="tell">
+    <header class="title"><h1>Orthogonality is expensive</h1><p>by beren, <a href="https://www.lesswrong.com/posts/WXLJASckbjJcoaEmx/orthogonality-is-expensive">read it on Less Wrong</a></p></header>
+<div class="card">
+  <p>This one splits orthogonality in two.<sup><a href="#ref-1" aria-label="Source 1">1</a></sup></p>
+  <dl class="two">
+    <div><dt>In design</dt><dd>You can design an AGI that optimizes for any goal.</dd></div>
+    <div><dt>At run time</dt><dd>The AGI can switch between goals while operating.</dd></div>
+  </dl>
+  <p>The post is really about the second one, and what you have to pay for it.</p>
+</div>
+<p class="say" data-by="man"><b>Counting the cost</b><span>A world model, a planner and a reward. Three separate components.</span></p>
+<p class="say r" data-by="woman"><b>Not looking at her book</b><span>So I can take out the reward and put in another one.</span></p>
+<p class="say" data-by="man"><b>Counting the cost</b><span>And it goes after something else, just as well as before.</span></p>
+<div class="card">
+  <p>That is the pre deep learning thinking of AGI. The world model says what will happen, the reward says how good that is, and the planner takes the best one. You can replace anything.</p>
+  <p>When it comes to deep learning models it is different. Modern model-free RL learns policies or value functions directly, and there is no planner in between.<sup><a href="#ref-2" aria-label="Source 2">2</a></sup> The goal ends up inside the weights with everything else. A policy that it learned for reward A may be really bad for reward B.</p>
+</div>
+<p class="say r" data-by="woman"><b>Not looking at her book</b><span>Then why would anybody build it like that?</span></p>
+<p class="say" data-by="man"><b>Counting the cost</b><span>Because planning every single step is extremely expensive.</span></p>
+<div class="card">
+  <p>So you pay for the planning once, in training, and the agent just acts. It is much more efficient and much less flexible. If you only have one job for it, that is a good trade.</p>
+  <p>To stay fully flexible it would have to keep everything it ever learned, just in case some other goal needs it one day. Full orthogonality is possible, but the author says we should not expect it, because you pay for it all the time and use it rarely.</p>
+</div>
+<div class="take"><img class="hand" src="img/hand.webp" alt="" loading="lazy"><div class="sheet"><h2>What I think</h2>
+  <p>I will come back to this essay a little later. It is a good thought experiment.</p>
+  <p>The focus on reinforcement learning is deeply personal to me, so I might be a bit biased in holding the work in high regard. I might not be a good person to write a review.</p>
+</div></div>
+  </div>
+</article>
+<section class="cite" id="sources" aria-labelledby="src-h">
+  <div>
+    <h2 id="src-h">Sources</h2>
+    <ol>
+      <li id="ref-1">beren, <a href="https://www.lesswrong.com/posts/WXLJASckbjJcoaEmx/orthogonality-is-expensive">Orthogonality is expensive</a>. Less Wrong, 3 April 2023.</li>
+      <li id="ref-2">Volodymyr Mnih and others, <a href="https://arxiv.org/abs/1312.5602">Playing Atari with Deep Reinforcement Learning</a>. arXiv, 2013. The deep Q-learning work the post mentions.</li>
+    </ol>
+  </div>
+  <div>
+    <h3>Pictures on this page</h3>
+    <ul class="thumbs">
+      <li><a href="https://commons.wikimedia.org/wiki/File:Massysm_Quentin_%E2%80%94_The_Moneylender_and_his_Wife_%E2%80%94_1514.jpg"><img src="img/src/moneylender.webp" alt="" loading="lazy"></a><p><a href="https://commons.wikimedia.org/wiki/File:Massysm_Quentin_%E2%80%94_The_Moneylender_and_his_Wife_%E2%80%94_1514.jpg">The Moneylender and his Wife</a>, Quinten Massijs, 1514. Musée du Louvre, Paris.</p></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg"><img src="img/src/adam.webp" alt="" loading="lazy"></a><p><a href="https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg">The Creation of Adam</a>, Michelangelo, about 1511. Sistine Chapel, Vatican.</p></li>
+    </ul>
+  </div>
+</section>
+</main>
+<nav class="turn" aria-label="Next page">
+  <a class="band f-fire" href="fleshlings.html" style="--c:#15245c;--on:#fff"><span class="box"><span class="t"><small>Next</small><strong>On Fleshling Safety: A Debate by Klurl and Trapaucius</strong><em>Two machines have a drink and worry about us.</em></span><img src="img/fire.webp" alt="" loading="lazy"></span></a>
+  <p><a href="introspection.html">Back to Superintelligent Introspection: A Counter-argument to the Orthogonality Thesis</a><a href="index.html#posts">All the posts</a></p>
+</nav>
+<script src="stage.js"></script>
+</body>
+</html>
