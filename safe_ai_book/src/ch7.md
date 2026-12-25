@@ -1,6 +1,6 @@
 Suppose it works. Suppose the systems described in this book do what their makers hope, and nobody is harmed on purpose. Three questions are still open, and they are much older than computers. What do we owe one another? Who answers for the damage? Who gets the money?
 
-This chapter takes them in that order: ethics, law, then work and wealth. In the middle it stops to ask what follows if the machines themselves turn out to matter. Some figures below use measured data, some use textbook models, and some use numbers invented to show a mechanism. Each one says which.
+This chapter takes them in that order: ethics, law, then work and wealth. In the middle it stops to ask what follows if the machines themselves turn out to matter. A few of the figures below use measured data, and the text beside them names the source. All the others are textbook models or simulations, with numbers chosen to show a mechanism and not to forecast anything.
 
 # 7.1 AI Ethics
 
@@ -867,7 +867,7 @@ For goods $\theta$ is stubbornly near one. Distance here means more than miles. 
 
 Richard Baldwin foresaw telemigrants, people in one country working in an office in another. He may have been right about the office and wrong about the people. If advice can be produced by a machine, it need not come from a cheaper country. It can come from wherever the machine is, and the profit goes to wherever its owners are.
 
-!fig 7.7.2 When distance shrinks | Trade in services between fifteen cities, drawn from the gravity formula. Reduce the weight of distance and watch local ties give way to a few large hubs. Then let the hubs sell machine-made services as well.
+!fig 7.7.2 When distance shrinks | Trade in services between fifteen cities, drawn from the gravity formula. Reduce the weight of distance and watch short local ties give way to long ones between the largest cities. Then let three cities sell machine-made services as well, and see where the selling is done.
 
 ## 7.7.3 Model weights as goods
 
