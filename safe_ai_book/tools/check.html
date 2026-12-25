@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>Figure check</title>
+<!-- ?ch=2 checks every figure in a chapter at two widths; add &show=2.1.,2.2.&t=5&n=3&w=700 for a contact sheet -->
+<link rel="stylesheet" href="../assets/book.css"><style>body{background:var(--bg);background-image:none!important}#g{display:grid;gap:8px;grid-template-columns:repeat(var(--n,3),1fr);padding:8px}#g .fig{margin:0}pre{font:13px monospace;padding:1rem;white-space:pre-wrap}</style>
+<body><pre id="out"></pre><div id="g"></div>
+<script src="../assets/fig.js"></script><script>
+const q = new URLSearchParams(location.search), ch = q.get('ch'); document.body.className = 'ch' + ch; document.documentElement.dataset.theme = q.get('theme') || { 4: 'dark', 5: 'dark', 8: 'dark', 1: 'dark' }[ch] || 'light';
+document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?' + ({ 2: 'family=Libre+Franklin:wght@400;600', 3: 'family=Space+Grotesk:wght@400;600&family=JetBrains+Mono', 4: 'family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono', 5: 'family=Plus+Jakarta+Sans:wght@400;600&family=DM+Mono', 6: 'family=Public+Sans:wght@400;600&family=Source+Code+Pro', 7: 'family=Work+Sans:wght@400;600&family=Spline+Sans+Mono', 8: 'family=Alegreya+Sans:wght@400;700', 1: 'family=Inter:wght@400;600&family=JetBrains+Mono' }[ch]) + '"><script src="../figs/ch' + ch + '.js"><\/script>');
+</script><script>
+const show = q.get('show'), g = document.getElementById('g'), out = [];
+const make = (id, w) => { const f = document.createElement('figure'); f.className = 'fig'; f.dataset.fig = id; if (w) f.style.width = w + 'px'; f.innerHTML = `<div class="fig-head"><span class="fig-no">${id}</span></div><div class="fig-stage"><canvas></canvas></div><div class="fig-ctl"></div><div class="fig-read"></div>`; g.append(f); return f; };
+const run = () => { const ids = Object.keys(FIGS);
+  if (show != null) { g.style.setProperty('--n', q.get('n') || 3); const pre = show.split(','), T = +(q.get('t') || 5); ids.filter(i => pre.some(p => i.startsWith(p))).forEach(i => make(i)); mountFigs(g, true).forEach(f => { f.start(); for (let k = 0; k < T * 30; k++) f.tick(1 / 30); f.paint(); }); return; }
+  for (const w of [716, 336]) { g.style.display = 'block'; g.innerHTML = ''; ids.forEach(i => make(i, w)); const figs = mountFigs(g, true).filter(f => g.contains(f.el));
+    for (const f of figs) { const seen = new Set(), note = s => { if (!seen.has(s)) { seen.add(s); out.push(`${f.id} @${w} ${s}`); } };
+      try { f.start(); let n = 0; for (const T of [.05, .9, 2.4, 4.6, 7.5, 11]) { while (f.t < T && n < 600) { f.tick(1 / 20); n++; if (f.sp.loop && f.t < T - 3 && n > 400) break; } f.g.log = []; f.paint(); const L = f.g.log; f.g.log = null; if (/NaN|undefined/.test(f.read.innerHTML)) note('bad readout: ' + f.read.textContent.slice(0, 60));
+          L.forEach((a, i) => { if (/NaN|undefined|∞/.test(a.s)) note('bad text "' + a.s + '"'); if (a.x < -1 || a.x + a.w > f.g.W + 1 || a.y < -2 || a.y + a.h > f.g.H + 2) note(`clipped "${a.s}" x ${a.x.toFixed(0)}..${(a.x + a.w).toFixed(0)} of ${f.g.W} y ${a.y.toFixed(0)} of ${f.g.H}`); if (isNaN(a.x + a.y)) note('NaN position "' + a.s + '"'); L.slice(i + 1).forEach(b => { const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y); if (ox > 3 && oy > 3.5 && !(a.s === b.s && ox > a.w * .9)) note(`overlap "${a.s}" / "${b.s}"`); }); }); }
+        const c = f.g.c.getImageData(0, 0, f.cv.width, f.cv.height).data; let ink = 0; for (let i = 3; i < c.length; i += 64) if (c[i] > 20) ink++; if (ink < 60) note('looks empty'); } catch (e) { note('ERROR ' + e.message + ' ' + (e.stack || '').split('\n')[1]); } } }
+  g.innerHTML = ''; document.getElementById('out').textContent = `${ids.length} figures, ${out.length} notes\n` + out.join('\n'); };
+onerror = (m, s, l) => { document.getElementById('out').textContent += `\nSCRIPT ERROR ${m} line ${l}`; };
+Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(() => setTimeout(run, 60));
+</script></body>

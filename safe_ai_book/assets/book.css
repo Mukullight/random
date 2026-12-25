@@ -1,0 +1,132 @@
+/* Shared structure, then one design per chapter. Colours for the figures are the --f-* values. */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.09rem;line-height:1.72;overflow-x:clip}
+a{color:var(--link,var(--acc));text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:4rem;z-index:99;background:var(--bg);padding:.5rem 1rem}
+#prog{position:fixed;inset:0 auto auto 0;height:3px;width:0;background:var(--acc);z-index:60}
+.bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:1.4rem;height:50px;padding:0 clamp(1rem,3vw,2.5rem);background:var(--barbg,var(--bg));border-bottom:1px solid var(--rule);font-family:var(--ui);font-size:.82rem}
+.bar a{text-decoration:none;white-space:nowrap}.bar a:hover{text-decoration:underline}
+.bar-title{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.bar-time{color:var(--mute);white-space:nowrap}
+#theme{background:none;border:1px solid var(--rule);border-radius:3px;padding:.25rem .7rem}
+.hero-in{max-width:1240px;margin:0 auto;padding:clamp(2.2rem,5vw,4.5rem) clamp(1rem,3vw,2.5rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.hero p{margin:0}.hero-series,.hero-ch{font-family:var(--ui);font-size:.85rem;color:var(--mute)}
+.hero h1{font-family:var(--head);font-size:clamp(2.6rem,6vw,4.9rem);line-height:1.02;margin:.6rem 0 1.1rem;text-wrap:balance}
+.hero .hero-sub{font-size:1.16rem;line-height:1.6;max-width:36rem;color:var(--ink2)}
+.hero-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1.6rem;margin:1.8rem 0 0;padding-top:1.2rem;border-top:1px solid var(--rule);font-family:var(--ui);font-size:.88rem}
+.hero-meta dt{color:var(--mute);font-size:.78rem}.hero-meta dd{margin:0;font-weight:600}
+.layout{max-width:1240px;margin:0 auto;padding:0 clamp(1rem,3vw,2.5rem);display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(2rem,4vw,4.5rem)}
+main{max-width:800px;padding-bottom:5rem;min-width:0}
+.toc{position:sticky;top:50px;align-self:start;max-height:calc(100vh - 50px);overflow-y:auto;padding:2.4rem .6rem 2.4rem 0;font-family:var(--ui);font-size:.84rem;line-height:1.4;scrollbar-width:thin}
+.toc summary{font-weight:700;margin-bottom:.8rem;cursor:pointer}.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:.28rem 0 .28rem .8rem;border-left:2px solid transparent;color:var(--ink2);text-decoration:none}
+.toc a:hover{color:var(--acc)}.toc li ol{display:none}.toc li.on>ol{display:block}.toc li ol a{padding-left:1.6rem;color:var(--mute);font-size:.8rem}
+.toc a.on{color:var(--acc);border-left-color:var(--acc)}
+.opening{padding-top:2.6rem;font-size:1.16rem}
+.sec{padding-top:3.4rem;margin-top:3rem}
+.sec-head h2{font-family:var(--head);font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.12;margin:.2rem 0 1rem;text-wrap:balance}
+.sec-no{font-family:var(--mono);color:var(--acc)}
+.sub{padding-top:1.6rem;margin-top:1.6rem}
+.sub h3{font-family:var(--head);font-size:clamp(1.28rem,2.4vw,1.6rem);line-height:1.25;margin:0 0 .8rem;text-wrap:balance}
+.sub-no{font-family:var(--mono);font-size:.62em;font-weight:500;color:var(--acc);vertical-align:.18em;margin-right:.35em}
+main p{margin:0 0 1.15rem}main ul,main ol{padding-left:1.3rem;margin:0 0 1.2rem}main li{margin-bottom:.4rem}
+code{font-family:var(--mono);font-size:.86em;background:var(--bg2);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--bg2);padding:1rem 1.2rem;overflow-x:auto;font-size:.88rem;line-height:1.55;border:1px solid var(--rule)}pre code{background:none;padding:0}
+blockquote{margin:1.8rem 0;padding:0 0 0 1.4rem;border-left:3px solid var(--acc);font-family:var(--quote,var(--body));font-style:italic;font-size:1.14em;line-height:1.55}
+blockquote p{margin:0 0 .3rem}blockquote cite{font-family:var(--ui);font-style:normal;font-size:.8rem;color:var(--mute)}
+.eq{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;margin:0 0 1.15rem}.katex{font-size:1.06em}
+.tbl{overflow-x:auto;margin:1.5rem 0 1.7rem}table{border-collapse:collapse;width:100%;font-family:var(--ui);font-size:.9rem;line-height:1.45}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:.5rem .8rem .5rem 0;vertical-align:bottom}td{border-bottom:1px solid var(--rule);padding:.6rem .8rem .6rem 0;vertical-align:top}
+.box{margin:1.7rem 0;padding:1.15rem 1.35rem .25rem;background:var(--bg2);font-size:.98em}
+.box-label{display:block;font-family:var(--ui);font-weight:700;font-size:.86rem;color:var(--acc);margin-bottom:.4rem}
+.box-scene{background:none;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-style:italic}.box-scene .box-label{font-style:normal}
+.fig{margin:1.9rem 0 2.2rem;background:var(--f-bg);border:1px solid var(--rule);min-width:0}
+.fig-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .9rem;padding:.75rem 1rem .45rem;font-family:var(--ui);font-size:.9rem;line-height:1.35}
+.fig-no{color:var(--acc);font-family:var(--mono);font-size:.8rem;white-space:nowrap}.fig-title{font-weight:600;flex:1 1 12rem}
+.fig-btns{display:flex;gap:.35rem}.fig-btns button,.ctl-set button{background:none;border:1px solid var(--rule);border-radius:3px;padding:.2rem .65rem;font-size:.8rem;font-family:var(--ui);min-height:28px}
+.fig-btns button:hover,.ctl-set button:hover{border-color:var(--acc)}
+.fig-stage{padding:0 .5rem;min-width:0}.fig-stage canvas{display:block;width:100%;touch-action:pan-y}
+.fig-ctl{display:flex;flex-wrap:wrap;gap:.7rem 1.4rem;padding:.5rem 1rem .3rem;font-family:var(--ui);font-size:.84rem;align-items:end}
+.fig-ctl label{display:grid;grid-template-columns:1fr auto;gap:.1rem .8rem;flex:1 1 170px;max-width:290px}.fig-ctl output{font-family:var(--mono);font-size:.8rem}
+.fig-ctl input{grid-column:1/-1;width:100%;accent-color:var(--acc);height:24px}
+.ctl-set{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}.ctl-set span{margin-right:.3rem}.ctl-set button[aria-pressed=true]{background:var(--acc);color:var(--onacc,var(--bg));border-color:var(--acc)}
+.fig-read{padding:.15rem 1rem 0;font-family:var(--ui);font-size:.88rem;line-height:1.5;color:var(--ink2)}.fig-read:empty{display:none}.fig-read b{color:var(--ink);font-variant-numeric:tabular-nums}
+.fig figcaption{padding:.65rem 1rem .95rem;font-size:.88rem;line-height:1.55;color:var(--mute);font-family:var(--cap,var(--ui))}
+.hero-fig{margin:0;border:0;background:none}.hero-fig .fig-stage{padding:0}
+.fig-missing{display:none}
+.refs ul,.refs ol{font-size:.94rem;line-height:1.55}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--rule);font-family:var(--ui)}.pager a{text-decoration:none;font-weight:600;max-width:46%}.pager small{display:block;font-weight:400;color:var(--mute)}.pg.next{text-align:right}
+.foot{border-top:1px solid var(--rule);padding:1.4rem clamp(1rem,3vw,2.5rem);display:flex;flex-wrap:wrap;gap:.4rem 1rem;justify-content:space-between;font-family:var(--ui);font-size:.82rem;color:var(--mute)}
+@media(max-width:1023px){.layout{grid-template-columns:minmax(0,1fr);gap:0}.toc{position:static;max-height:none;padding:1.4rem 0 0}main{max-width:none}.hero-in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:1.04rem}.bar-time{display:none}.bar{gap:.9rem}.fig{margin-left:-.5rem;margin-right:-.5rem}.hero-fig{margin:0}.fig-stage{padding:0 .25rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 2. Human Misery: an old newspaper archive */
+.ch2{--head:'Playfair Display',Georgia,serif;--body:'Source Serif 4',Georgia,serif;--ui:'Libre Franklin',system-ui,sans-serif;--mono:'Libre Franklin',system-ui,sans-serif;--cap:'Source Serif 4',Georgia,serif;--f-font:'Libre Franklin',system-ui,sans-serif;--f-mono:'Libre Franklin',system-ui,sans-serif;
+--bg:#e6e4df;--bg2:#d9d6cf;--ink:#131211;--ink2:#33302d;--mute:#5d5852;--rule:#a9a49b;--acc:#9c1c13;--onacc:#fff;--f-bg:#dedbd4;--f-panel:#ece9e3;--f-ink:#131211;--f-mute:#5a554f;--f-grid:#c6c2b9;--f-a:#9c1c13;--f-b:#27485a;--f-c:#b07a14;--f-d:#6d665d;--f-bad:#c2281b;--f-ok:#3f6b46}
+[data-theme=dark] .ch2{--bg:#171513;--bg2:#24211e;--ink:#ece7de;--ink2:#cfc8bd;--mute:#a09888;--rule:#4a453e;--acc:#ee6a57;--onacc:#171513;--f-bg:#1e1b18;--f-panel:#2a2622;--f-ink:#ece7de;--f-mute:#a79f91;--f-grid:#38332e;--f-a:#ee6a57;--f-b:#7fb0c6;--f-c:#dfae4e;--f-d:#a0988a;--f-bad:#ff6550;--f-ok:#83b88b}
+.ch2 .hero{border-bottom:6px double var(--ink)}.ch2 .hero-in{grid-template-columns:minmax(0,1fr);text-align:center;gap:1.4rem;padding-bottom:1.6rem}.ch2 .hero-text{display:contents}
+.ch2 .hero h1{font-weight:900;font-size:clamp(3.4rem,12vw,9rem);line-height:.92;margin:0;order:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:.12em 0 .16em}.ch2 .hero .hero-sub{margin:0 auto;font-size:1.3rem;max-width:46rem}
+.ch2 .hero-fig{order:4}.ch2 .hero-meta{order:5;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;text-align:left}
+.ch2 .opening>p:first-child::first-letter{font-family:var(--head);font-weight:900;font-size:4.6em;line-height:.8;float:left;margin:.06em .08em 0 0;color:var(--acc)}
+.ch2 .sec{border-top:6px double var(--ink);padding-top:1.2rem}.ch2 .sec-head{text-align:center;border-bottom:1px solid var(--ink);margin-bottom:1.5rem}.ch2 .sec-head h2{font-weight:900;font-size:clamp(2.2rem,5vw,3.5rem)}
+.ch2 .sub{border-top:1px solid var(--rule)}.ch2 .sub h3{font-weight:700;font-size:clamp(1.45rem,2.6vw,1.85rem)}.ch2 .fig{border:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}.ch2 .fig figcaption{font-style:italic;font-size:.95rem}.ch2 .box{border-left:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+@media(max-width:600px){.ch2 .hero-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 3. Scaling Laws and Singularity: logarithmic graph paper */
+.ch3{--head:'Space Grotesk',system-ui,sans-serif;--body:'STIX Two Text',Georgia,serif;--ui:'Space Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--f-font:'Space Grotesk',system-ui,sans-serif;--f-mono:'JetBrains Mono',monospace;
+--bg:#f4f8fd;--bg2:#e3edf8;--ink:#0a1b3a;--ink2:#2b3d5e;--mute:#56698a;--rule:#b9cbe2;--acc:#d63b12;--onacc:#fff;--line:rgba(38,98,186,.13);--line2:rgba(38,98,186,.24);--f-bg:#fcfdff;--f-panel:#eaf1fa;--f-ink:#0a1b3a;--f-mute:#56698a;--f-grid:#d8e4f2;--f-a:#d63b12;--f-b:#1b5fc9;--f-c:#0c8a7b;--f-d:#8b4bc4;--f-bad:#c4231a;--f-ok:#0c8a5c}
+[data-theme=dark] .ch3{--bg:#071226;--bg2:#10203c;--ink:#e6eefb;--ink2:#bccbe6;--mute:#8fa3c6;--rule:#28416a;--acc:#ff7a4d;--onacc:#071226;--line:rgba(116,164,240,.1);--line2:rgba(116,164,240,.2);--f-bg:#0b1930;--f-panel:#152746;--f-ink:#e6eefb;--f-mute:#93a7ca;--f-grid:#1e335a;--f-a:#ff7a4d;--f-b:#6ea4ff;--f-c:#4ed0bd;--f-d:#c08cf0;--f-bad:#ff6257;--f-ok:#53d19a}
+.ch3 .hero,.ch3 .sec-head{background-image:linear-gradient(90deg,var(--line2) 1px,transparent 1px),linear-gradient(0deg,var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px),linear-gradient(0deg,var(--line) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.ch3 .hero{border-bottom:2px solid var(--ink)}.ch3 .hero h1{font-weight:700;letter-spacing:-.035em}.ch3 .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.ch3 .sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.4rem;align-items:end;border:2px solid var(--ink);padding:1.6rem 1.4rem 1rem;margin-bottom:1.5rem;background-color:var(--f-bg)}.ch3 .sec-head h2{margin:0;font-weight:700;letter-spacing:-.02em}.ch3 .sec-no{font-size:2.6rem;line-height:1}
+.ch3 .sub h3{font-weight:700;letter-spacing:-.015em;border-bottom:1px solid var(--rule);padding-bottom:.45rem}.ch3 .fig{border:1.5px solid var(--ink)}.ch3 .fig-head{border-bottom:1px solid var(--rule);margin-bottom:.6rem}.ch3 .box{border:1.5px solid var(--rule);background:var(--f-bg)}
+
+/* 4. Agentic AI Systems: a blueprint */
+.ch4{--head:'Saira Condensed',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--ui:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',monospace;--f-font:'IBM Plex Sans',system-ui,sans-serif;--f-mono:'IBM Plex Mono',monospace;
+--bg:#f3f7fb;--bg2:#dfeaf5;--ink:#0d2c54;--ink2:#2a4a73;--mute:#54708f;--rule:#9db8d4;--acc:#0b63c4;--onacc:#fff;--line:rgba(13,80,160,.1);--f-bg:#fafcff;--f-panel:#e6eff9;--f-ink:#0d2c54;--f-mute:#54708f;--f-grid:#d2e0ee;--f-a:#0b63c4;--f-b:#d1560b;--f-c:#0b8370;--f-d:#7a4ba8;--f-bad:#c92a2a;--f-ok:#1c7d4a}
+[data-theme=dark] .ch4{--bg:#0d3b78;--bg2:#0a3067;--ink:#f3f9ff;--ink2:#d3e5fa;--mute:#a9c8ec;--rule:#5587c4;--acc:#ffd84d;--onacc:#0a2a5a;--link:#ffe37d;--line:rgba(255,255,255,.075);--f-bg:#0b3369;--f-panel:#154685;--f-ink:#f3f9ff;--f-mute:#a9c8ec;--f-grid:#24569a;--f-a:#ffd84d;--f-b:#7fe0ff;--f-c:#ff9d6b;--f-d:#d6b8ff;--f-bad:#ff8080;--f-ok:#8ff0b0}
+.ch4{background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px),linear-gradient(0deg,var(--line) 1px,transparent 1px);background-size:32px 32px}
+.ch4 .hero-in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.ch4 .hero{border-bottom:1px solid var(--rule)}.ch4 .hero h1{font-weight:700;font-size:clamp(3.2rem,8vw,6.4rem);line-height:.92}
+.ch4 .hero-text{border:1px solid var(--ink);padding:1.6rem 1.8rem;outline:1px solid var(--rule);outline-offset:6px}
+.ch4 .sec-head{display:flex;align-items:center;gap:1.1rem;border:1px solid var(--ink);padding:.9rem 1.2rem;outline:1px solid var(--rule);outline-offset:5px;margin-bottom:1.8rem}.ch4 .sec-head h2{margin:0;font-weight:700;font-size:clamp(2rem,4.4vw,3.1rem);line-height:1}.ch4 .sec-no{font-size:1.3rem;border-right:1px solid var(--rule);padding-right:1.1rem}
+.ch4 .sub h3{font-weight:700;font-size:clamp(1.5rem,2.9vw,1.95rem);line-height:1.1}.ch4 .fig{border:1px solid var(--ink);position:relative}.ch4 .fig figcaption{border-top:1px solid var(--rule);margin-top:.7rem;padding-top:.75rem}.ch4 .box{border:1px dashed var(--ink)}
+
+/* 5. Safe AI and Evaluation: the look of the interpretability chapter */
+.ch5{--head:'Newsreader',Georgia,serif;--body:'Plus Jakarta Sans',system-ui,sans-serif;--ui:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'DM Mono',monospace;--quote:'Newsreader',Georgia,serif;--f-font:'Plus Jakarta Sans',system-ui,sans-serif;--f-mono:'DM Mono',monospace;
+--bg:#f7f8fd;--bg2:#eaedf8;--ink:#141a2e;--ink2:#38415c;--mute:#5f6986;--rule:#ccd3e6;--acc:#3f4fc9;--onacc:#fff;--f-bg:#ffffff;--f-panel:#eef1fb;--f-ink:#141a2e;--f-mute:#5f6986;--f-grid:#e1e6f3;--f-a:#3f4fc9;--f-b:#b46a06;--f-c:#0f8f66;--f-d:#c0347b;--f-bad:#cc3333;--f-ok:#0f8f66}
+[data-theme=dark] .ch5{--bg:#070b14;--bg2:#0f1626;--ink:#e6ebf5;--ink2:#b3bfd3;--mute:#8492b0;--rule:#232d45;--acc:#8b9fff;--onacc:#070b14;--f-bg:#0b1120;--f-panel:#151e33;--f-ink:#dde3ed;--f-mute:#8492b0;--f-grid:#1a2338;--f-a:#8b9fff;--f-b:#e2a44b;--f-c:#6ee7b7;--f-d:#f472b6;--f-bad:#ff7070;--f-ok:#6ee7b7}
+.ch5 main{font-weight:300;color:var(--ink2)}.ch5 main strong{color:var(--ink);font-weight:600}.ch5 .hero h1{font-weight:300;letter-spacing:-.015em}.ch5 .hero h1 em{color:var(--acc)}
+.ch5 .sec-head{display:block}.ch5 .sec-head h2{font-weight:300;color:var(--ink);font-size:clamp(2.1rem,4.4vw,3.1rem)}.ch5 .sub h3{font-weight:400;font-style:italic;color:var(--ink);font-size:clamp(1.4rem,2.6vw,1.75rem)}.ch5 .sub-no{font-style:normal}
+.ch5 .fig{border-radius:9px;overflow:hidden}.ch5 .fig-head{border-bottom:1px solid var(--rule);margin-bottom:.6rem;padding-bottom:.7rem}.ch5 .box{border-radius:9px;border:1px solid var(--rule)}.ch5 .hero{border-bottom:1px solid var(--rule)}
+
+/* 6. AI Governance: an official gazette */
+.ch6{--head:'Libre Caslon Text',Georgia,serif;--body:'Public Sans',system-ui,sans-serif;--ui:'Public Sans',system-ui,sans-serif;--mono:'Source Code Pro',monospace;--quote:'Libre Caslon Text',Georgia,serif;--f-font:'Public Sans',system-ui,sans-serif;--f-mono:'Source Code Pro',monospace;
+--bg:#ffffff;--bg2:#eef4ef;--ink:#10231a;--ink2:#30463a;--mute:#566b5f;--rule:#b7cabd;--acc:#0b5a38;--onacc:#fff;--f-bg:#f8fbf8;--f-panel:#e6efe8;--f-ink:#10231a;--f-mute:#566b5f;--f-grid:#dbe6dd;--f-a:#0b5a38;--f-b:#a8740a;--f-c:#1f5f9c;--f-d:#8c3b2e;--f-bad:#b3261e;--f-ok:#2d7f46}
+[data-theme=dark] .ch6{--bg:#0a1a13;--bg2:#12281e;--ink:#e8f2ea;--ink2:#c3d5c8;--mute:#93ab9b;--rule:#2c4a3a;--acc:#62c08e;--onacc:#0a1a13;--f-bg:#0e2119;--f-panel:#183427;--f-ink:#e8f2ea;--f-mute:#97ae9f;--f-grid:#1f3a2d;--f-a:#62c08e;--f-b:#e0b04c;--f-c:#79b4ec;--f-d:#e08d7c;--f-bad:#f2766b;--f-ok:#7fce96}
+.ch6 .hero{background:var(--herobg,#0b4a30);color:#fff;--ink:#fff;--ink2:#dcebe1;--mute:#b2d0bf;--rule:rgba(255,255,255,.3);--f-ink:#fff;--f-mute:#c0d9ca;--f-grid:rgba(255,255,255,.2);--f-panel:#17603f;--f-bg:#0b4a30;--f-a:#f0c75e;--f-b:#8fd6b0;--f-c:#a9d2f5;--f-d:#f2a48f}.ch6 .hero h1{font-weight:400}
+.ch6 .sec-head{border-top:4px solid var(--acc);padding-top:1rem}.ch6 .sec-no::before{content:'Part '}.ch6 .sec-no{font-family:var(--ui);font-weight:700}.ch6 .sub-no::before{content:'§ '}.ch6 .sub-no{font-family:var(--ui)}
+.ch6 .sec-head h2{font-weight:400}.ch6 .sub h3{font-weight:700;font-size:clamp(1.2rem,2.2vw,1.42rem)}
+@media(min-width:1024px){.ch6 .sub{display:grid;grid-template-columns:minmax(0,1fr);border-left:1px solid var(--rule);padding-left:1.8rem;margin-left:-1.8rem}}.ch6 .fig{border:1px solid var(--rule);border-top:4px solid var(--acc)}.ch6 .box{border-left:4px solid #c8931a}
+
+/* 7. AI Economics, Law and Ethics: the pink financial pages */
+.ch7{--head:'Frank Ruhl Libre',Georgia,serif;--body:'Frank Ruhl Libre',Georgia,serif;--ui:'Work Sans',system-ui,sans-serif;--mono:'Spline Sans Mono',monospace;--f-font:'Work Sans',system-ui,sans-serif;--f-mono:'Spline Sans Mono',monospace;
+--bg:#fdebdd;--bg2:#f6d9c6;--ink:#23191b;--ink2:#4a3a3b;--mute:#745d5a;--rule:#dcb9a5;--acc:#8d1740;--onacc:#fff;--f-bg:#fff6ef;--f-panel:#fae3d4;--f-ink:#23191b;--f-mute:#745d5a;--f-grid:#f0d8c8;--f-a:#8d1740;--f-b:#0b6b74;--f-c:#c77700;--f-d:#3e4f94;--f-bad:#c01f2e;--f-ok:#2d7a4b}
+[data-theme=dark] .ch7{--bg:#201519;--bg2:#322127;--ink:#fae9df;--ink2:#e0c8bf;--mute:#bc9d96;--rule:#523840;--acc:#ff8fae;--onacc:#201519;--f-bg:#291b20;--f-panel:#3a272e;--f-ink:#fae9df;--f-mute:#c2a49c;--f-grid:#432e36;--f-a:#ff8fae;--f-b:#5fc6cf;--f-c:#f3b14b;--f-d:#a5b4f5;--f-bad:#ff6f75;--f-ok:#7fcf9c}
+.ch7{font-size:1.17rem}.ch7 .hero{border-bottom:1px solid var(--ink)}.ch7 .hero-in{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.ch7 .hero h1{font-weight:900;letter-spacing:-.02em}
+.ch7 .sec-head{border-top:1px solid var(--ink);padding-top:.2rem;position:relative}.ch7 .sec-head::before{content:'';display:block;width:84px;height:9px;background:var(--ink);margin-bottom:.9rem}.ch7 .sec-head h2{font-weight:900;font-size:clamp(2.1rem,4.4vw,3.2rem)}.ch7 .sub h3{font-weight:700;font-size:clamp(1.4rem,2.6vw,1.8rem)}
+.ch7 .fig{border:0;border-top:1px solid var(--ink)}.ch7 .fig::before{content:'';display:block;width:46px;height:6px;background:var(--acc)}.ch7 .box{border-top:4px solid var(--f-b)}
+
+/* 8. AI Diplomacy and Democracy: a night atlas */
+.ch8{--head:'Marcellus',Georgia,serif;--body:'Alegreya',Georgia,serif;--ui:'Alegreya Sans',system-ui,sans-serif;--mono:'Alegreya Sans',system-ui,sans-serif;--f-font:'Alegreya Sans',system-ui,sans-serif;--f-mono:'Alegreya Sans',system-ui,sans-serif;
+--bg:#eaf0ea;--bg2:#d8e3dc;--ink:#12303a;--ink2:#34505a;--mute:#54707a;--rule:#a6bfc0;--acc:#b0452c;--onacc:#fff;--f-bg:#e0eae6;--f-panel:#f1f5ef;--f-ink:#12303a;--f-mute:#4d6973;--f-grid:#c6d6d2;--f-a:#b0452c;--f-b:#1f6f83;--f-c:#a37512;--f-d:#6b5a94;--f-bad:#c03221;--f-ok:#3a7a4e}
+[data-theme=dark] .ch8{--bg:#0a2029;--bg2:#12303b;--ink:#f2ead6;--ink2:#d3cdb9;--mute:#9db2b0;--rule:#2f5460;--acc:#efb64f;--onacc:#0a2029;--f-bg:#0d2833;--f-panel:#183f4c;--f-ink:#f2ead6;--f-mute:#a3b8b6;--f-grid:#1c414d;--f-a:#efb64f;--f-b:#6fc6d2;--f-c:#ef7f63;--f-d:#b5a8e6;--f-bad:#ff7f66;--f-ok:#86d19b}
+.ch8{font-size:1.18rem}.ch8 .hero h1{font-weight:400}.ch8 .hero-in{grid-template-columns:minmax(0,1fr)}.ch8 .hero-fig{order:-1}.ch8 .hero-text{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 3rem;align-items:start}.ch8 .hero-series,.ch8 .hero-ch,.ch8 .hero h1{grid-column:1}.ch8 .hero .hero-sub{grid-column:2;grid-row:1/4}.ch8 .hero-meta{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ch8 .sec-head{text-align:left;border-bottom:1px solid var(--acc);padding-bottom:.4rem}.ch8 .sec-head h2{font-weight:400;font-size:clamp(2.2rem,4.8vw,3.4rem)}.ch8 .sub h3{font-weight:400;font-size:clamp(1.5rem,2.8vw,1.95rem)}.ch8 .sec-no,.ch8 .sub-no{font-weight:700}
+.ch8 .fig{border:1px solid var(--acc);outline:1px solid var(--rule);outline-offset:4px}.ch8 .box{border:1px solid var(--rule)}
+@media(max-width:760px){.ch8 .hero-text{display:block}.ch8 .hero-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1023px){.ch3 .hero-in,.ch4 .hero-in,.ch7 .hero-in{grid-template-columns:minmax(0,1fr)}}
