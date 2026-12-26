@@ -8,7 +8,7 @@
 
 **Still short:** nothing. 1.3 (3,109 words) is the author's own text and was left alone.
 
-**1.1, extended on 26 December 2026.** The author's 804 words come first and are unchanged. After them, §1 to §8 follow Turing's typescript and take the argument further (about 7,000 words in all, figures 1.1.1 to 1.1.4). Everything is in `src/ch1-page.html`; the references were checked against publisher records. `typewriter.html` is a copy of `../heretical_typewriter/index.html`: change it there and copy it here. The page shows it as `typewriter.html#embed`. `tools/split1.py` now numbers citations by each page's own list.
+**1.1 and 1.2, revised on 26 December 2026 from the author's dictated notes.** 1.1 is an introduction: statements, history, and why AI safety matters. It must have no graphs, formulas or tables; the typewriter is its only figure. Sections 3 to 7 of 1.1 are kept in words until the author sends a draft for them. 1.2 opens with why evolution should not be copied, what may not cross over (figure 1.2.1) and the four drives. All of it is in `src/ch1-page.html`. `typewriter.html` is a copy of `../heretical_typewriter/index.html`: change it there and copy it here. The page shows it as `typewriter.html#embed`. `tools/split1.py` numbers citations by each page's own list.
 
 **Worth doing next, if wanted**
 - Proofread from start to end; no one has read the whole book in one go.
