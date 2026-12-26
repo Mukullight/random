@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brain scans behind a language decoder: exploring OpenNeuro ds004510</title>
+<meta name="description" content="What is in the fMRI dataset used to test a semantic language decoder, how clean it is, and what the signals show.">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+<h1>Brain scans behind a language decoder</h1>
+<p class="lede">Three people lay in an MRI scanner and listened to stories, imagined telling stories, watched silent films, and followed one voice while another talked over it. Researchers used the scans to test whether a computer could work out the words. This page explores that dataset, <a href="https://openneuro.org/datasets/ds004510/versions/1.1.0">ds004510 on OpenNeuro</a>.</p>
+<nav aria-label="Sections"><a href="#experiment">The experiment</a><a href="#files">The files</a><a href="#transcripts">The words</a><a href="#raw">The raw scans</a><a href="#clean">The cleaned data</a><a href="#story">Listening</a><a href="#shared">Three brains compared</a><a href="#attention">Two voices</a><a href="#imagined">Imagining</a><a href="#decoder">The decoder</a><a href="#policy">Using the data</a><a href="#method">Method</a></nav>
+</header>
+<main>
+<!--SUMMARY-->
+
+<h2 id="experiment">The experiment</h2>
+<p>An MRI scanner can follow blood flow. Busy brain tissue draws more oxygen-rich blood, and the scanner sees that change. Here it took a picture of the whole brain every two seconds. The method is called functional MRI, or fMRI.</p>
+<p>Blood flow is slow. One burst of activity makes the signal rise and fall over about ten seconds, and English speakers say more than two words a second, so more than 20 words can affect a single picture. That is why reading language from fMRI is hard.</p>
+<p>Each person did four things in the scanner:</p>
+<div class="tasks">
+<div class="card"><h3>Listen</h3><p>One ten-minute story, &ldquo;Where There&rsquo;s Smoke&rdquo; by Jenifer Hixson, from The Moth Radio Hour.</p></div>
+<div class="card"><h3>Follow one voice</h3><p>Two stories played at once, one told by a woman and one by a man. It was played twice: once following her, once following him.</p></div>
+<div class="card"><h3>Imagine</h3><p>Five one-minute stories learned by heart and told silently, twice each. A code word (alpha, bravo, charlie, delta, echo) said which one to tell.</p></div>
+<div class="card"><h3>Watch</h3><p>Clips of four to six minutes from La Luna, Presto, Partly Cloudy and Sintel, with no sound. Nobody was asked to describe them.</p></div>
+</div>
+<p>The three people are called UTS01 (26, female), UTS02 (36, male) and UTS03 (23, male). Each of them had also listened to 16 hours of other stories, which trained the decoder. That larger set is published separately as <a href="https://openneuro.org/datasets/ds003020">ds003020</a>.</p>
+
+<h2 id="files">What is in the files</h2>
+<p>The download is 98 files and 5.9 GB, in three parts.</p>
+<div class="card scroll"><table>
+<thead><tr><th>Part</th><th>Files</th><th class="n">Size</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td>Raw scans<br><code>sub-UTS0x/ses-1/func</code></td><td>21 <code>.nii.gz</code></td><td class="n"><!--RAWGB--> GB</td><td>The pictures as the scanner made them: seven scans for each person</td></tr>
+<tr><td>Cleaned signals<br><code>derivative/preprocessed_data</code></td><td>51 <code>.hf5</code></td><td class="n"><!--HFGB--> GB</td><td>One table per recording. Each row is a moment, each column is a small cube of cortex (a voxel)</td></tr>
+<tr><td>Transcripts<br><code>derivative/TextGrids</code></td><td>11 <code>.TextGrid</code></td><td class="n">1.7 MB</td><td>Every word with its start and end time</td></tr>
+</tbody></table></div>
+<p>This is what each task comes with:</p>
+<div class="card scroll"><table>
+<thead><tr><th>Task</th><th>Raw scan</th><th>Cleaned signals</th><th>Transcript</th></tr></thead>
+<tbody>
+<tr><td>Story</td><td>Missing here; it is in ds003020</td><td>Yes</td><td>Words and speech sounds</td></tr>
+<tr><td>Two voices</td><td>Yes</td><td>Yes</td><td>One for each speaker</td></tr>
+<tr><td>Imagined stories</td><td>Yes, all ten tellings in one scan</td><td>Yes, one file per telling</td><td>Spoken aloud later, outside the scanner</td></tr>
+<tr><td>La Luna, Presto, Partly Cloudy</td><td>Yes</td><td>Yes</td><td>Audio description for blind viewers</td></tr>
+<tr><td>Sintel</td><td>Yes</td><td>Yes</td><td>Missing</td></tr>
+</tbody></table></div>
+<h3>What you would have to find elsewhere</h3>
+<ul>
+<li>There are no settings files beside the scans and no event files. The imagined-speech scan does not say when each story was cued, so its timing can only be taken from the cleaned files.</li>
+<li>There is no structural scan of each brain, and nothing says which part of the brain each column of the cleaned tables came from. The companion dataset has both. Its brain masks have 81,126, 94,251 and 95,556 voxels, exactly the column counts here, and the maps on this page depend on that match.</li>
+<li>The cleaned data sits in a folder named <code>derivative</code>. The BIDS standard expects <code>derivatives</code>, so standard tools may pass over it.</li>
+</ul>
+
+<h2 id="transcripts">The words</h2>
+<p>The transcripts give the time of every word. The heard story is by far the longest. The film texts were never played in the scanner. They describe what is on screen, and the researchers used them to check whether decoded words matched the film.</p>
+<div class="card"><h3>Words in each transcript</h3><div id="words"></div></div>
+<p>The male speaker in the two-voice recording talks much faster than the female speaker, 3.2 words a second against 2.2. The two streams are not equally dense, which matters when comparing the two conditions.</p>
+
+<!--RAW-->
+<!--CLEAN-->
+<!--STORY-->
+<!--SHARED-->
+<!--ATTENTION-->
+<!--IMAGINED-->
+
+<h2 id="decoder">How the decoder uses this</h2>
+<p>The dataset comes from <a href="https://doi.org/10.1038/s41593-023-01304-9">Tang, LeBel, Jain and Huth, Nature Neuroscience, 2023</a>. Their decoder works by guessing and checking:</p>
+<ol>
+<li>From 16 hours of listening, a model learned how one person&rsquo;s brain responds to the meaning of phrases.</li>
+<li>When activity in speech areas suggests that new words have occurred, a language model proposes several ways to continue the sentence.</li>
+<li>The brain model predicts the scan that each candidate would cause. The candidates whose predictions best fit the real scan are kept, and the search moves on.</li>
+</ol>
+<p>The output tends to carry the gist, not the exact words. The authors report that decoded text matched the story, the imagined stories and the films better than chance. In the two-voice task it matched the followed speaker more than the ignored one. A decoder trained on other people performed barely above chance, and people could spoil the decoding by silently naming animals.</p>
+<p>This page does not rerun the decoder. That needs the 16 hours of training scans and the trained models. The checks above are simpler and look only at whether the signals the decoder depends on are visible in the test data.</p>
+
+<h2 id="policy">Using the data</h2>
+<p>OpenNeuro&rsquo;s <a href="https://docs.openneuro.org/policy/general.html">general policy</a> sets the terms for everything on the site. For this dataset they come to this:</p>
+<ul>
+<li><strong>Free to reuse.</strong> The data is released under CC0, so it can be copied, changed and republished without permission. Citing the paper is still good practice.</li>
+<li><strong>No guarantees.</strong> Data is provided &ldquo;as-is&rdquo;, and OpenNeuro makes no promise that files are usable or easy to understand. The gaps listed above are an example.</li>
+<li><strong>Fixed versions.</strong> A published version is kept for the lifetime of the repository, with checksums. Version 1.0.0 (February 2023) had the raw scans, and 1.1.0 (May 2023) added the cleaned data and transcripts. Name the version when you cite it.</li>
+<li><strong>Privacy.</strong> Uploads must not violate the privacy of the people scanned. Participants appear only by code, age and sex.</li>
+</ul>
+
+<!--METHOD-->
+</main>
+<footer><p>Data: Tang, J., LeBel, A., Jain, S. and Huth, A. G., &ldquo;An fMRI dataset for testing semantic language decoders&rdquo;, OpenNeuro ds004510 v1.1.0, <a href="https://doi.org/10.18112/openneuro.ds004510.v1.1.0">doi:10.18112/openneuro.ds004510.v1.1.0</a>, CC0. Brain surfaces and region outlines: LeBel et al., OpenNeuro ds003020. This is an independent exploration and not the work of the dataset&rsquo;s authors.</p></footer>
+<div id="tip" role="status"></div>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*CHARTS*/
+/*PAGE*/</script>
+</body>
+</html>
