@@ -95,6 +95,15 @@ footer{margin-top:50px;font-size:14px;color:var(--soft)}
   </ol>
   <div class="note">The notebook and the weights are private to the Kaggle account that made them, so this button only works for that account until they are made public on Kaggle. Kaggle gives GPUs only to phone-verified accounts. Without one, the notebook still runs on CPU; the 77M models answer in a few seconds there, and the 360M retrofit takes longer.</div>
 
+  <h2>Chat with them on a Databricks GPU</h2>
+  <p>A Databricks App with a chat page. Press <b>Start GPU</b> there and Databricks starts a free A10G that loads all six models in about a minute and a half. After that, replies come back in one to four seconds. Chat with one model or all six side by side, continue a piece of text, or score a sentence. The GPU shuts itself down after 20 minutes without messages.</p>
+  <div class="launch">
+    <a class="btn" id="chat" href="#" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16v11H8l-4 4z"/></svg>Open chat</a>
+    <button class="btn ghost" id="chatset" type="button">Set app address</button>
+  </div>
+  <p class="soft" id="chatnote">The app sits behind your Databricks login, and its address contains your workspace ID, so it is not written into this public page. Paste it once (Databricks → Compute → Apps → gram-chat) and this browser remembers it.</p>
+
   <h2>What's in it</h2>
   <p class="soft">Bars show how much nuclear knowledge each model has left, measured as a compute ratio (1.00 = same as the baseline). The retrofit has no compute ratio, so its cards show nuclear loss instead: lower means more nuclear knowledge.</p>
   <div class="grid" id="grid"></div>
@@ -129,6 +138,12 @@ for(const m of M){
 const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(!e.isIntersecting)return;
   const c=e.target;setTimeout(()=>{c.classList.add("in");const f=c.querySelector(".fill");f.style.width=f.dataset.w+"%"},i*90);io.unobserve(c)}),{threshold:.3});
 document.querySelectorAll(".card").forEach(c=>io.observe(c));
+const KEY="gram-chat-url",chat=document.getElementById("chat");
+function askUrl(){const u=prompt("Paste the gram-chat app address (https://gram-chat-….databricksapps.com):",localStorage.getItem(KEY)||"");
+  if(u&&/^https:\/\/[^\s]+\.databricksapps\.com\/?$/.test(u.trim())){localStorage.setItem(KEY,u.trim());return u.trim()}
+  if(u)alert("That doesn't look like a Databricks App address.");return null}
+chat.onclick=e=>{e.preventDefault();const u=localStorage.getItem(KEY)||askUrl();if(u)window.open(u,"_blank","noopener")};
+document.getElementById("chatset").onclick=askUrl;
 document.querySelectorAll(".copy").forEach(b=>b.onclick=()=>{
   const t=document.getElementById(b.dataset.for).innerText.replace(/^copy\n?/,"");
   navigator.clipboard.writeText(t).then(()=>{b.textContent="copied";setTimeout(()=>b.textContent="copy",1500)})});

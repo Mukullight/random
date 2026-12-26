@@ -1,0 +1,4 @@
+databricks-sdk
+fastapi
+uvicorn
+pydantic

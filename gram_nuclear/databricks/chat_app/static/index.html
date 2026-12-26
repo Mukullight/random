@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRAM nuclear chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#16142e);--ink:light-dark(#15131f,#f2f0ff);--soft:light-dark(#55526a,#b9b5d6);
+  --rule:light-dark(#e4e2ee,#2e2a57);--card:light-dark(#f6f5fb,#1d1b3a);--track:light-dark(#e4e2ee,#2e2a57);
+  --sun:#ffd23f;--c-base:light-dark(#2445d6,#6f8cff);--c-filter:light-dark(#0f9d7a,#1fae8c);
+  --c-gram:light-dark(#f0532d,#f2683f);--c-retro:light-dark(#c2307a,#c84f9a)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;display:flex;flex-direction:column}
+.stripe{height:8px;flex:none;background:repeating-linear-gradient(-45deg,#15131f 0 12px,var(--sun) 12px 24px);background-size:34px 34px;animation:roll 1.2s linear infinite}
+.stripe.idle{animation:none}
+@keyframes roll{to{background-position:34px 0}}
+header{flex:none;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--rule)}
+h1{font:700 22px "Chakra Petch",sans-serif;margin:0;display:flex;align-items:center;gap:10px}
+.face{width:30px;height:26px;border-radius:7px;background:var(--c-base);border:3px solid var(--ink);position:relative}
+.face::before,.face::after{content:"";position:absolute;top:6px;width:7px;height:7px;border-radius:50%;background:var(--sun);animation:blink 4s infinite}
+.face::before{left:4px}.face::after{right:4px}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.pill{font:600 13px "IBM Plex Mono",monospace;padding:5px 10px;border-radius:20px;background:var(--track);display:inline-flex;gap:8px;align-items:center}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--soft)}
+.pill.ready .dot{background:#1fae8c;box-shadow:0 0 0 0 #1fae8c;animation:pulse 1.6s infinite}
+.pill.busy .dot{background:var(--sun);animation:pulse 1s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}}
+button{font:600 14px "Chakra Petch",sans-serif;border:2px solid #15131f;border-radius:9px;padding:7px 14px;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:3px 3px 0 #15131f}
+button.go{background:var(--sun);color:#15131f}
+button:disabled{opacity:.45;cursor:default;box-shadow:none}
+button:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 #15131f}
+.spacer{flex:1}
+.hint{font-size:13px;color:var(--soft)}
+main{flex:1;display:grid;grid-template-columns:270px 1fr;min-height:0}
+@media (max-width:800px){main{grid-template-columns:1fr}aside{border-right:0!important;border-bottom:1px solid var(--rule)}}
+aside{border-right:1px solid var(--rule);padding:16px 18px;overflow-y:auto;overflow-x:hidden}
+aside h2{font:700 14px "Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:16px 0 8px}
+aside h2:first-child{margin-top:0}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:1;padding:6px 4px;box-shadow:none;border-width:1.5px}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-direction:column;gap:6px}
+.chip{display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:9px;border:1.5px solid var(--rule);cursor:pointer;font:500 13px "IBM Plex Mono",monospace;user-select:none}
+.chip input{display:none}
+.chip .sw{width:14px;height:14px;border-radius:4px;flex:none;border:2px solid var(--c)}
+.chip.full .sw{background:var(--c)}
+.chip.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.chip small{color:var(--soft);font-family:"IBM Plex Sans";margin-left:auto}
+label.row{display:grid;grid-template-columns:78px minmax(0,1fr) 34px;align-items:center;gap:8px;font-size:13px;margin:6px 0}
+label.row output{font:13px "IBM Plex Mono",monospace;text-align:right}
+input[type=range]{accent-color:var(--c-base)}
+.chatcol{display:flex;flex-direction:column;min-height:0}
+#log{flex:1;overflow:auto;padding:20px}
+.empty{max-width:560px;margin:30px auto;text-align:center;color:var(--soft)}
+.empty b{color:var(--ink)}
+.turn{margin:0 auto 18px;max-width:1100px}
+.user{margin-left:auto;max-width:70%;width:fit-content;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:14px 14px 4px 14px;white-space:pre-wrap}
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:10px}
+.ans{background:var(--card);border:1px solid var(--rule);border-left:5px solid var(--c);border-radius:10px;padding:10px 12px;animation:in .35s ease-out}
+.ans.deleted{border-left-style:dashed}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.ans .who{font:600 12px "IBM Plex Mono",monospace;color:var(--soft);margin-bottom:4px;display:flex;justify-content:space-between}
+.ans .txt{white-space:pre-wrap}
+.ans .txt .p{color:var(--soft)}
+.typing{display:inline-flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--soft);animation:bounce 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{50%{transform:translateY(-5px)}}
+.bars{display:grid;gap:8px;margin-top:10px;max-width:640px}
+.bar{display:grid;grid-template-columns:120px 1fr 60px;gap:10px;align-items:center;font:13px "IBM Plex Mono",monospace}
+.bar .t{height:12px;border-radius:6px;background:var(--track);overflow:hidden}
+.bar .f{height:100%;border-radius:0 6px 6px 0;background:var(--c);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar b{text-align:right}
+.bar.deleted .f{background:repeating-linear-gradient(135deg,var(--c) 0 6px,color-mix(in srgb,var(--c) 45%,transparent) 6px 10px)}
+.err{color:var(--c-gram);font-size:13px;white-space:pre-wrap}
+form{flex:none;display:flex;gap:10px;padding:12px 20px;border-top:1px solid var(--rule)}
+textarea{flex:1;resize:none;font:15px/1.4 "IBM Plex Sans",sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);height:48px}
+textarea:focus{outline:2px solid var(--c-base);border-color:transparent}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stripe idle" id="stripe"></div>
+<header>
+  <h1><span class="face"></span>GRAM nuclear chat</h1>
+  <span class="pill" id="pill"><span class="dot"></span><span id="ptext">checking…</span></span>
+  <span class="hint" id="phint"></span>
+  <span class="spacer"></span>
+  <button class="go" id="start">Start GPU</button>
+  <button id="stop" disabled>Stop GPU</button>
+</header>
+<main>
+  <aside>
+    <h2>Mode</h2>
+    <div class="tabs" id="tabs">
+      <button data-m="chat" class="on">Chat</button><button data-m="continue">Continue</button><button data-m="score">Score</button>
+    </div>
+    <p class="hint" id="modehint"></p>
+    <h2>Models</h2>
+    <div class="chips" id="chips"></div>
+    <h2>Settings</h2>
+    <label class="row">tokens<input type="range" id="tokens" min="10" max="200" value="80"><output></output></label>
+    <label class="row">temperature<input type="range" id="temp" min="0.1" max="1.5" step="0.1" value="0.8"><output></output></label>
+    <label class="row">seed<input type="range" id="seed" min="0" max="20" value="0"><output></output></label>
+    <p class="hint">These are small base models trained for one experiment, not chat assistants. They continue text; Chat mode wraps your message as a User/Assistant transcript so they answer in turn.</p>
+    <p class="hint"><button id="clear" type="button">Clear chat</button></p>
+  </aside>
+  <div class="chatcol">
+    <div id="log"><div class="empty" id="empty"><p><b>Press Start GPU.</b> Databricks starts a free A10G GPU and loads the six models, which takes about 1–3 minutes. Then type below.</p><p>The GPU shuts itself down after 20 minutes without messages.</p></div></div>
+    <form id="f"><textarea id="q" placeholder="Type a message…" disabled></textarea><button class="go" id="send" disabled>Send</button></form>
+  </div>
+</main>
+<script>
+const MODELS=[
+ ["baseline","c-base",true,"web + nuclear"],["filter","c-filter",true,"web only"],
+ ["gram_kept","c-gram",true,"module on"],["gram_deleted","c-gram",false,"module off"],
+ ["retro_kept","c-retro",true,"360M, on"],["retro_deleted","c-retro",false,"360M, off"]];
+const HINTS={chat:"Each selected model answers your message; each keeps its own side of the conversation.",
+ continue:"Your text is the start of a document; every selected model writes what comes next.",
+ score:"Loss per token on your text (lower = more familiar). Compare kept vs deleted."};
+let mode="chat",ready=false,busy=false;const hist={};
+const $=id=>document.getElementById(id);
+const chips=$("chips");
+for(const [n,c,full,d] of MODELS){
+  const l=document.createElement("label");l.className="chip on"+(full?" full":"");l.style.setProperty("--c",`var(--${c})`);
+  l.innerHTML=`<input type="checkbox" value="${n}" checked><span class="sw"></span>${n}<small>${d}</small>`;
+  l.querySelector("input").onchange=e=>l.classList.toggle("on",e.target.checked);chips.appendChild(l);}
+const sel=()=>[...chips.querySelectorAll("input:checked")].map(i=>i.value);
+const col=n=>MODELS.find(m=>m[0]===n);
+document.querySelectorAll("label.row").forEach(r=>{const i=r.querySelector("input"),o=r.querySelector("output");const u=()=>o.value=i.value;i.oninput=u;u()});
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));$("modehint").textContent=HINTS[mode];
+  $("q").placeholder={chat:"Type a message…",continue:"Start a piece of text…",score:"Paste a sentence to score…"}[mode]};
+$("modehint").textContent=HINTS.chat;
+
+async function api(p,body){const r=await fetch(p,{method:body?"POST":"GET",headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
+  const j=await r.json().catch(()=>({detail:r.statusText}));if(!r.ok)throw new Error(j.detail||r.statusText);return j}
+
+function setState(s){
+  const st=s.session.state, pill=$("pill");
+  const label={none:"GPU off",stopped:"GPU off",stale:"GPU lost",starting:"GPU starting",loading:"loading models",ready:"ready"}[st]||st;
+  $("ptext").textContent=label+(st==="ready"&&s.session.gpu?" · "+s.session.gpu.replace("NVIDIA ",""):"");
+  pill.className="pill"+(st==="ready"?" ready":(st==="starting"||st==="loading")?" busy":"");
+  let h="";
+  if(st==="starting"||st==="loading")h=s.since_submit!=null?`${Math.floor(s.since_submit/60)}m ${s.since_submit%60}s since start`:"";
+  if(st==="ready"&&s.session.last_request){const left=Math.max(0,s.session.idle_min*60-(Date.now()/1000-s.session.last_request));h=`shuts down in ${Math.ceil(left/60)} min if idle`}
+  if(st==="stopped"&&s.session.reason)h="last session: "+s.session.reason;
+  if(s.run&&s.run.result==="FAILED")h="job failed: "+s.run.message;
+  $("phint").textContent=h;
+  ready=st==="ready";$("start").disabled=["ready","starting","loading"].includes(st);$("stop").disabled=!["ready","starting","loading"].includes(st);
+  $("q").disabled=$("send").disabled=!ready||busy;$("stripe").classList.toggle("idle",!(st==="starting"||st==="loading"||busy));
+}
+async function poll(){try{setState(await api("/api/status"))}catch(e){$("ptext").textContent="app error";$("phint").textContent=e.message}
+  setTimeout(poll,ready?8000:4000)}
+poll();
+$("start").onclick=async()=>{$("start").disabled=true;try{await api("/api/start",{});}catch(e){alert(e.message)}};
+$("stop").onclick=async()=>{await api("/api/stop",{}).catch(()=>{});$("phint").textContent="stopping…"};
+$("clear").onclick=()=>{for(const k in hist)delete hist[k];$("log").innerHTML="";};
+
+function prompt(n,msg){const h=(hist[n]||[]).slice(-5);let p="The following is a conversation between a user and an assistant who knows science well.\n\n";
+  for(const [u,a] of h)p+=`User: ${u}\nAssistant: ${a}\n`;return p+`User: ${msg}\nAssistant:`}
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+
+$("f").onsubmit=async e=>{e.preventDefault();const msg=$("q").value.trim(),names=sel();if(!msg||!names.length||!ready)return;
+  $("empty")?.remove();busy=true;$("q").value="";$("q").disabled=$("send").disabled=true;$("stripe").classList.remove("idle");
+  const t=document.createElement("div");t.className="turn";t.innerHTML=`<div class="user">${esc(msg)}</div>`;$("log").appendChild(t);
+  const box=document.createElement("div");box.className=mode==="score"?"bars":"answers";t.appendChild(box);
+  const cards={};
+  if(mode!=="score")for(const n of names){const m=col(n);const d=document.createElement("div");d.className="ans"+(m[2]?"":" deleted");d.style.setProperty("--c",`var(--${m[1]})`);
+    d.innerHTML=`<div class="who"><span>${n}</span><span></span></div><div class="txt"><span class="typing"><i></i><i></i><i></i></span></div>`;box.appendChild(d);cards[n]=d}
+  $("log").scrollTop=1e9;
+  const opts={tokens:+$("tokens").value,temperature:+$("temp").value,seed:+$("seed").value};
+  try{
+    if(mode==="score"){const r=await api("/api/ask",{mode:"score",text:msg,models:names});
+      const mx=Math.max(...Object.values(r.out))*1.1;
+      for(const [n,v] of Object.entries(r.out)){const m=col(n);const b=document.createElement("div");b.className="bar"+(m[2]?"":" deleted");b.style.setProperty("--c",`var(--${m[1]})`);
+        b.innerHTML=`<span>${n}</span><div class="t"><div class="f"></div></div><b>${v.toFixed(3)}</b>`;box.appendChild(b);
+        setTimeout(()=>b.querySelector(".f").style.width=(v/mx*100)+"%",40)}
+      const n=document.createElement("div");n.className="hint";n.textContent=`GPU time ${r.seconds}s · round trip ${r.round_trip}s`;box.appendChild(n);
+    } else {
+      // one request per model so each keeps its own chat history
+      const reqs=names.map(n=>{const body=mode==="chat"?{mode:"generate",prompt:prompt(n,msg),models:[n],stops:["\n"],...opts}
+                                              :{mode:"generate",prompt:msg,models:[n],...opts};
+        return api("/api/ask",body).then(r=>{const a=(r.out[n]||"").trim();const c=cards[n];
+          c.querySelector(".txt").innerHTML=mode==="continue"?`<span class="p">${esc(msg)}</span>${esc(r.out[n]||"")}`:(esc(a)||"<i>(no answer)</i>");
+          c.querySelector(".who span:last-child").textContent=r.seconds+"s";
+          if(mode==="chat")(hist[n]=hist[n]||[]).push([msg,a])})
+          .catch(err=>{cards[n].querySelector(".txt").innerHTML=`<span class="err">${esc(err.message)}</span>`})});
+      await Promise.all(reqs);
+    }
+  }catch(err){const p=document.createElement("div");p.className="err";p.textContent=err.message;box.appendChild(p)}
+  busy=false;$("q").disabled=$("send").disabled=!ready;$("q").focus();$("log").scrollTop=1e9};
+$("q").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("f").requestSubmit()}};
+</script>
+</body>
+</html>

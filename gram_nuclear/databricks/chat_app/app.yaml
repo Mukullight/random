@@ -1,0 +1,6 @@
+command: ["python", "app.py"]
+env:
+  - name: GRAM_VOL
+    value: /Volumes/workspace/default/myvolume/gram_nuclear
+  - name: GRAM_NOTEBOOK
+    value: /Workspace/Shared/gram_chat/gpu_chat

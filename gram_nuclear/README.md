@@ -82,3 +82,16 @@ The Databricks scheduler uses the CLI's own login (OAuth, profile `newproject`).
 The Kaggle key for the old route is in `~/.config/gram-nuclear/kaggle_token`
 (mode 600); delete that file when the run is over. No Hugging Face token is
 needed: every model and dataset used is public.
+
+## Chat app (Databricks GPU)
+
+`databricks/chat_app/` is a Databricks App (`gram-chat`) with a chat page. Its Start GPU button submits `databricks/gpu_chat.py` as a serverless GPU job (A10G, free tier). The job loads all six variants and answers requests that the app passes through `<vol>/chat/` with the Files API. It stops after 20 idle minutes, after 2 hours, or when Stop GPU is pressed.
+
+Setup, done once:
+- upload `playground/kaggle_dataset/{playground.py,neo_tok,smol}` to `<vol>/chat/assets/`
+- import the notebook to `/Workspace/Shared/gram_chat/gpu_chat` and the app folder to `/Workspace/Shared/gram_chat/app`
+- `databricks apps create gram-chat`
+- give the app's service principal USE_CATALOG, USE_SCHEMA, READ_VOLUME and WRITE_VOLUME, plus CAN_READ on `/Workspace/Shared/gram_chat`
+- `databricks apps deploy gram-chat --source-code-path /Workspace/Shared/gram_chat/app`
+
+To stop the app itself: `databricks apps stop gram-chat`.
