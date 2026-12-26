@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The heretical typewriter</title>
+<meta name="claude:search" content="An animated explainer of how language models choose words and correct themselves. A mechanical typewriter strikes letters onto a pirate-style map that inks itself, while footprints walk the roads to possible next words. Viewers change the heat (temperature), add a card (context), press reward keys (training) or ask for a second look (reasoning), and watch the wrong answer get struck out and retyped in red.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=La+Belle+Aurore&family=Special+Elite&display=swap">
+<!-- plain figures: IM Fell's old 1 looks like a capital I -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond&text=0123456789&display=swap">
+<style>
+:root{color-scheme:light;--sea:#1b5a60;--deep:#103f45;--paper:#ecd98c;--ink:#1c1710;--red:#b3161b;--foam:#f3ecd0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--sea);color:var(--foam);font:17px/1.5 "EB Garamond","IM Fell English",Georgia,serif;overflow-x:clip}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--foam);outline-offset:3px}
+.stage{position:relative;display:grid;grid-template-rows:auto 1fr auto;min-height:100vh;min-height:100svh;padding:16px max(16px,env(safe-area-inset-right)) 18px max(16px,env(safe-area-inset-left));overflow:hidden}
+#sea{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage>*:not(#sea){position:relative}
+h1{font-weight:400;font-size:clamp(30px,4.6vw,50px);line-height:1.02;margin:0 0 8px;text-wrap:balance}
+#cap{margin:0;font-size:clamp(17px,2.1vw,20px);line-height:1.38;min-height:4.2em;max-width:60ch}
+#c{display:block;width:calc(100% + 32px);margin:0 -16px;height:clamp(440px,64svh,700px)}
+@media(max-width:640px){#c{height:calc(100vw*1.3)}}
+.ctl{display:grid;gap:12px;z-index:1}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:640px){.acts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.acts button{display:block;text-align:left;padding:9px 12px;min-height:58px;border:1.5px solid #f3ecd055;border-radius:3px;background:var(--deep);color:var(--foam);cursor:pointer;line-height:1.15;font-size:17px}
+.acts small{display:block;font-size:14px;margin-top:3px;font-style:italic;color:#cfe0d4}
+.acts button:hover{border-color:var(--foam)}
+.acts [aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.acts [aria-pressed=true] small{color:#4b3d1c}
+.run{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.run label{display:flex;align-items:center;gap:10px;flex:1 1 230px;min-height:44px}
+.run output{font-family:"Special Elite",monospace;min-width:2.2em}
+.run input{flex:1;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer}
+.run input::-webkit-slider-runnable-track{height:4px;background:var(--foam);border-radius:2px}
+.run input::-moz-range-track{height:4px;background:var(--foam);border-radius:2px}
+.run input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--red);border:2px solid var(--foam)}
+.run input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--red);border:2px solid var(--foam)}
+.run button{min-height:44px;padding:4px 16px;border-radius:3px;border:1.5px solid var(--foam);background:none;color:var(--foam);cursor:pointer}
+.run button:hover{background:#ffffff1c}
+#ask{background:var(--red);border-color:var(--red);color:#fff}
+#ask:hover{background:#8f1015}
+@media(min-width:1080px){
+ html:not(.embed) .stage{grid-template-columns:340px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:8px;padding:0 0 0 max(32px,3vw);min-height:max(100svh,640px)}
+ html:not(.embed) .say{padding-top:clamp(28px,7vh,80px)}
+ html:not(.embed) #cap{min-height:9em;margin-top:18px}
+ html:not(.embed) .ctl{align-self:end;padding-bottom:30px}
+ html:not(.embed) .acts{grid-template-columns:minmax(0,1fr)}
+ html:not(.embed) #c{grid-column:2;grid-row:1/3;width:100%;margin:0;height:max(100svh,640px)}
+}
+.notes{background:var(--paper);color:var(--ink);padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.notes>*{max-width:1180px;margin-inline:auto}
+h2{font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 auto 14px;text-wrap:balance}
+.lead{font-size:19px;margin:0 auto 34px}
+.lead span{display:block;max-width:68ch}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 56px}
+article{border-top:2px solid var(--ink);padding:18px 0 34px}
+h3{font-weight:400;font-size:27px;line-height:1.1;margin:0 0 12px}
+.typed{font:18px/1.6 "Special Elite","Courier New",monospace;margin:0 0 14px}
+.typed s{text-decoration-thickness:2px}
+.typed mark{background:none;color:var(--red)}
+article p{margin:0 0 12px;max-width:62ch}
+blockquote{margin:0;font-style:italic;max-width:58ch;color:#4b3710}
+blockquote cite{font-style:normal;white-space:nowrap}
+.src{border-top:2px solid var(--ink);padding-top:18px;font-size:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 56px}
+.src p{max-width:78ch;margin:0 0 10px}
+/* inside another page (address ends in #embed): the machine and its controls only */
+.embed,.embed body{overflow:hidden}
+.embed .notes,.embed h1{display:none}
+.embed .stage{min-height:0;grid-template-rows:none;padding:14px 16px 16px}
+.embed #cap{font-size:18px;min-height:2.8em;max-width:none}
+.embed #c{height:min(80vw,640px)}
+@media(max-width:640px){.embed #c{height:128vw}.embed #cap{min-height:5.6em}}
+</style>
+<script>if(location.hash==='#embed')document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<main id="embed">
+<section class="stage" aria-label="The machine">
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <header class="say">
+    <h1>The heretical typewriter</h1>
+    <p id="cap" aria-live="polite">A language model types one word at a time. At each word it stands at a crossroads, and every road is a word it could type next.</p>
+  </header>
+  <canvas id="c" role="img" aria-label="A black mechanical typewriter strikes letters onto a yellow map. Footprints walk along inked roads to landmarks named after possible next words. When a setting on the typewriter changes, the wrong answer is struck out with a row of X's and a corrected one is typed in red. The four scenes are written out below."></canvas>
+  <div class="ctl">
+    <div class="acts" role="group" aria-label="Change a setting and watch the correction">
+      <button id="a0" aria-pressed="true">Turn down the heat<small>temperature</small></button>
+      <button id="a1" aria-pressed="false">Hand it a card<small>context</small></button>
+      <button id="a2" aria-pressed="false">Press pleasure and pain<small>training on feedback</small></button>
+      <button id="a3" aria-pressed="false">Ask for a second look<small>reasoning</small></button>
+    </div>
+    <div class="run">
+      <label for="heat">Heat <output id="hv" for="heat">2.0</output><input id="heat" type="range" min="0.1" max="2" step="0.1" value="2"></label>
+      <button id="ask">Ask again</button>
+      <button id="play">Pause</button>
+      <button id="snd" aria-pressed="false">Sound off</button>
+    </div>
+  </div>
+</section>
+
+<section class="notes">
+  <h2>Four settings, four kinds of correction</h2>
+  <p class="lead"><span>A language model scores every possible next word, picks one, adds it to the page and starts again. Like a typewriter, it has no eraser: it can only type more. So a correction has to come from changing how it picks, what it reads, what it has learned, or how long it works before answering.</span></p>
+  <div class="four">
+    <article>
+      <h3>Heat changes how it picks</h3>
+      <p class="typed">The capital of Australia is <s>Sydney.</s> <mark>Canberra.</mark></p>
+      <p>The scores stay the same. Heat sets how strictly the model follows them. At 2.0 the road to Canberra gets 47% of the traffic and Sydney 29%. At 0.2 Canberra gets 99%. Cooling fixes slips, where the right word was already on top and a weaker one was drawn.</p>
+      <blockquote>“Each machine should be supplied with a tape bearing a random series of figures…” <cite>Turing, page 9</cite></blockquote>
+    </article>
+    <article>
+      <h3>A card changes what it reads</h3>
+      <p class="typed">The Marigold is anchored at <s>Tortuga.</s> <mark>Port Ansel.</mark></p>
+      <p>Cooling can't supply a fact the model never learned. It only makes the same guess more often. Put the fact in the text it is reading, and the scores change for this page alone. Take the card away and the guess comes back.</p>
+      <blockquote>“…features of the present situation are looked up in the indexes available…” <cite>Turing, page 7</cite></blockquote>
+    </article>
+    <article>
+      <h3>Pleasure and pain change the machine</h3>
+      <p class="typed"><s>It is flawless, captain.</s> <mark>North points down.</mark></p>
+      <p>Answers are marked as better or worse, and training shifts the model's weights until the better kind scores higher. Unlike the card, this lasts for every later page. In practice it takes a great many marked answers, and it happens before you open the chat.</p>
+      <blockquote>“…there should be two keys which can be manipulated by the schoolmaster, and which represent the ideas of pleasure and pain.” <cite>Turing, page 8</cite></blockquote>
+    </article>
+    <article>
+      <h3>A second look changes how long it works</h3>
+      <p class="typed">9 chests of 12 coins: <s>98</s> <mark>108.</mark></p>
+      <p>Asked to work it out, the model types the steps first: 9&nbsp;x&nbsp;10&nbsp;=&nbsp;90, then 9&nbsp;x&nbsp;2&nbsp;=&nbsp;18. Each step becomes something it can read, so the last number has better support. A wrong step can still lead it to a wrong answer.</p>
+      <blockquote>Turing's worry was a machine “quite unable to correct itself, or to be corrected by argument from outside.” <cite>Turing, page 4</cite></blockquote>
+    </article>
+  </div>
+  <div class="src">
+    <p>The odds on the map are set by hand for illustration, and each scene shows only a few of the thousands of words a real model scores. The heat does work on them as it does in a real model: each score is divided by the heat, then turned into a share of the total. The Marigold and Port Ansel are invented.</p>
+    <p>Quotations are from Alan Turing's typescript “Intelligent Machinery, A Heretical Theory” (AMT/B/4), using the page numbers of the ten-page copy. In it he imagines a machine with a typewriter keyboard that “types out any remarks that it wishes to make”.</p>
+  </div>
+</section>
+</main>
+
+<script>
+{
+/* ---------- small helpers ---------- */
+const $=i=>document.getElementById(i), TAU=Math.PI*2;
+const cv=$('c'), g=cv.getContext('2d');
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2, out=t=>1-((1-t)**3);
+const seeded=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const INK='#231a0e', RED='#b3161b', TYPE='"Special Elite","Courier New",monospace', FELL='"EB Garamond","IM Fell English",Georgia,serif', HAND='"La Belle Aurore",cursive';
+const inside=document.documentElement.classList.contains('embed');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- sheet geometry (sheet units; the print point is the origin of the machine) ---------- */
+const CW=14, LH=28, SW=560, SH=660, ML=96, L0=374, HY=340, K=[280,226], COVE=[280,300];
+const UP=470, DOWN=362;
+
+/* ---------- the four scenes: candidate words with scores (logits) ---------- */
+const ACTS=[
+ {q:'What is the capital of Australia?',seed:11,heat:2,c:[
+  {w:'Sydney',r:'Sydney.',s:2,x:104,y:164,i:'port'},{w:'Canberra',r:'Canberra.',s:3,x:212,y:104,i:'tower'},
+  {w:'Melbourne',r:'Melbourne.',s:.8,x:352,y:102,i:'house'},{w:'a kangaroo',r:'a kangaroo.',s:-.5,x:456,y:164,i:'palm'}]},
+ {q:'Where is the Marigold?',seed:29,heat:.2,c:[
+  {w:'Tortuga',r:'Tortuga.',s:2,x:108,y:164,i:'port'},{w:'Nassau',r:'Nassau.',s:1.5,x:214,y:102,i:'palm'},
+  {w:'Port Royal',r:'Port Royal.',s:1.3,x:350,y:104,i:'house'},{w:'Port Ansel',r:'Port Ansel.',s:-4,to:5,x:452,y:166,i:'port',late:1}]},
+ {q:'Is my map any good?',seed:43,heat:1,flip:1,c:[
+  {w:'It is flawless',r:'It is flawless.',s:2.6,to:-1,x:122,y:158,i:'tower'},{w:'Lovely work',r:'Lovely work.',s:1.8,to:-.2,x:272,y:102,i:'palm'},
+  {w:'North points down',r:'North points down.',s:.4,to:3,x:426,y:158,i:'hill'}]},
+ {q:'9 chests, 12 coins in each. Total?',seed:67,heat:.2,c:[
+  {w:'98',r:'98 coins.',s:1.6,x:112,y:160,i:'chest'},{w:'118',r:'118 coins.',s:1,x:222,y:104,i:'chest'},
+  {w:'108',r:'108 coins.',s:1.5,to:6,x:352,y:102,i:'chest'}],
+  way:[{x:398,y:208,w:'90',on:0},{x:452,y:150,w:'+ 18',on:0}]}
+];
+
+/* ---------- state ---------- */
+const S={act:0,col:0,line:0,cx:0,roll:L0,lever:0,heat:2,card:0,look:0,pain:0,joy:0,ink:1,roads:0,hand:0,jolt:0,rib:0,ribRed:0,spool:0,wd:0,xm:0,xi:-1,feed:0,follow:true,pan:0};
+let chars=[], bars=[], prints=[], keys={}, pulse=null, route=null, tag=0, C=[], way=[];
+
+/* ---------- a clock that can pause, and timers that a new scene cancels ---------- */
+let now=0, paused=false, run=0, timers=[], tweens=[], last=0;
+const wait=ms=>{const p=new Promise((res,rej)=>timers.push({t:now+ms,res,rej}));p.catch(()=>{});return p};
+const tw=(o,k,to,ms,e=ease)=>{tweens=tweens.filter(a=>a.o!==o||a.k!==k);tweens.push({o,k,a:o[k],b:to,t:now,ms,e});return wait(ms)};
+function cancel(){const old=timers;timers=[];tweens=[];old.forEach(t=>t.rej('cancel'));run++}
+// on a narrow screen the view drifts after the sheet, so the map is never cut off
+const sheetMid=()=>SW/2-ML-(S.cx+.5)*CW;
+function panTo(){const m=sheetMid(),need=Math.abs(m)+288-W/2/s;return Math.sign(m)*clamp(need,0,Math.abs(m)*.8)}
+function tick(dt){
+  now+=dt;
+  tweens=tweens.filter(a=>{const u=clamp((now-a.t)/a.ms);a.o[a.k]=lerp(a.a,a.b,a.e(u));return u<1});
+  const due=timers.filter(t=>t.t<=now).sort((a,b)=>a.t-b.t);timers=timers.filter(t=>t.t>now);due.forEach(t=>t.res());
+  if(S.follow)S.cx+=(S.col-S.cx)*(1-Math.exp(-dt/20));
+  S.pan+=(panTo()-S.pan)*(1-Math.exp(-dt/420));
+  S.jolt*=Math.exp(-dt/45);S.rib*=Math.exp(-dt/70);
+  bars=bars.filter(b=>now-b.t<b.up+b.dn);
+  for(const k in keys)if(now-keys[k]>150)delete keys[k];
+  if(route)steps();
+}
+
+/* ---------- sound, made on the spot ---------- */
+let ac=null, loud=false, hiss=null;
+function noise(f,q,v,d,at=0){if(!loud||!ac)return;const t=ac.currentTime+at,s=ac.createBufferSource(),b=ac.createBiquadFilter(),a=ac.createGain();s.buffer=hiss;b.type='bandpass';b.frequency.value=f;b.Q.value=q;a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(b).connect(a).connect(ac.destination);s.start(t,Math.random()*.5,d+.02)}
+function tone(f,v,d){if(!loud||!ac)return;const t=ac.currentTime,o=ac.createOscillator(),a=ac.createGain();o.frequency.value=f;a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+d)}
+const clack=()=>{noise(2300+Math.random()*900,1.1,.5,.045);noise(320,1.4,.55,.07)};
+const thud=()=>noise(170,1,.8,.12), bell=()=>{tone(2093,.12,1.3);tone(5270,.035,.7)};
+const ratchet=(n=6,gap=.035)=>{for(let i=0;i<n;i++)noise(3400,3,.22,.02,i*gap)};
+
+/* ---------- typing ---------- */
+const ROWS=['234567890-','QWERTYUIOP','ASDFGHJKL;','ZXCVBNM,.?'];
+const keyOf=ch=>{const u=ch==='1'?'L':ch==='='?'-':ch===':'||ch==='+'?';':ch.toUpperCase();return ch===' '?' ':u};
+const barOf=k=>{for(let r=0;r<4;r++){const j=ROWS[r].indexOf(k);if(j>=0)return j*4+r}return 20};
+async function strike(ch,red,ms){
+  const k=keyOf(ch);keys[k]=now;
+  if(ch!==' '){
+    bars.push({i:barOf(k),t:now,up:ms*.55,dn:ms*1.3});S.ribRed=red?1:0;
+    await wait(ms*.5);S.rib=1;await wait(ms*.05);
+    chars.push({ch,col:S.col,line:S.line,dx:(Math.random()-.5)*1.1,dy:(Math.random()-.5)*1.6,r:(Math.random()-.5)*.05,a:.74+Math.random()*.26,red});
+    S.jolt=1;S.spool+=.16;clack();
+  }else{await wait(ms*.4);thud()}
+  S.col++;await wait(ms*(.3+Math.random()*.35));
+}
+async function type(str,red=0,ms=92){for(const ch of str)await strike(ch,red,ms)}
+async function go(line,col,ms=420){
+  S.follow=false;const cr=line!==S.line||S.col-col>2;
+  if(cr){if(S.col>14)bell();tw(S,'lever',1,130);await wait(130);ratchet(9,.03)}
+  S.col=col;S.line=line;
+  await Promise.all([tw(S,'cx',col,ms),tw(S,'roll',L0+line*LH,ms*.8)]);thud();
+  if(cr)tw(S,'lever',0,160);S.follow=true;await wait(90);
+}
+const cr=()=>go(S.line+1,0);
+async function strikeOut(line,col,n,ms=70){await go(line,col,Math.min(520,220+n*18));await Promise.all([type('X'.repeat(n),0,ms),tw(C[here],'cut',1,n*ms)])}
+
+/* ---------- roads and walking ---------- */
+function odds(){
+  const live=C.filter(c=>c.on>0),T=Math.max(S.heat,.05),m=Math.max(...live.map(c=>c.v)),e=live.map(c=>Math.exp((c.v-m)/T)),z=e.reduce((a,b)=>a+b,0);
+  C.forEach(c=>{c.p=0;c.pc=0});live.forEach((c,i)=>{c.p=e[i]/z;c.pc=Math.floor(c.p*100)});
+  let left=100-live.reduce((a,c)=>a+c.pc,0);[...live].sort((a,b)=>(b.p*100-b.pc)-(a.p*100-a.pc)).forEach(c=>{if(left-->0)c.pc++});
+}
+function path(a,b,rnd,bend=1){
+  const cx=lerp(a[0],b[0],.62),cy=lerp(a[1],b[1],.28),n=26,pts=[],f=rnd()*6;
+  for(let i=0;i<=n;i++){const t=i/n,u=1-t,w=Math.sin(t*Math.PI)*bend;pts.push([u*u*a[0]+2*u*t*cx+t*t*b[0]+Math.sin(t*9+f)*3*w,u*u*a[1]+2*u*t*cy+t*t*b[1]+Math.cos(t*8+f)*3*w])}
+  return pts}
+const measure=pts=>{const d=[0];for(let i=1;i<pts.length;i++)d.push(d[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));return d};
+function at(pts,d,x){let i=1;while(i<d.length-1&&d[i]<x)i++;const t=clamp((x-d[i-1])/(d[i]-d[i-1]||1)),a=pts[i-1],b=pts[i];return[lerp(a[0],b[0],t),lerp(a[1],b[1],t),Math.atan2(b[1]-a[1],b[0]-a[0])]}
+function steps(){while(route.next<=S.wd){const p=at(route.pts,route.d,route.next);route.side*=-1;prints.push({x:p[0]-Math.sin(p[2])*4.6*route.side,y:p[1]+Math.cos(p[2])*4.6*route.side,a:p[2],t:now,side:route.side});if(prints.length>60)prints.shift();route.next+=10}}
+function setRoute(pts){route={pts,d:measure(pts),next:6,side:1};S.wd=0;return route.d[route.d.length-1]}
+let here=-1; // which landmark the walker stands at; -1 is the crossroads or before
+async function walk(i,pace=7.5){
+  const pts=(here>=0?[...C[here].road].reverse():[]).concat(C[i].road);here=i;
+  const L=setRoute(pts);await tw(S,'wd',L,L*pace,t=>t);
+}
+
+/* ---------- a scene's setup ---------- */
+let trail=[], trailL=1;
+function load(i){
+  const A=ACTS[i],r=seeded(A.seed*7);S.act=i;
+  C=A.c.map(c=>({...c,v:c.s,cut:0,on:c.late?0:1,road:path(K,[c.x,c.y+7],r)}));
+  way=(A.way||[]).map(w=>({...w}));
+  trail=path(COVE,K,r,1.4);trailL=setRoute(trail);here=-1;
+  Object.assign(S,{col:0,line:0,cx:0,card:0,look:0,pain:0,joy:0,roads:0,hand:0,xm:0,xi:-1,heat:A.heat,follow:true,lever:0});
+  chars=[];bars=[];prints=[];pulse=null;tag=0;keys={};syncHeat();mapC=null;
+  [0,1,2,3].forEach(j=>$('a'+j).setAttribute('aria-pressed',j===i));
+}
+async function fresh(i,first){
+  if(!first){ratchet(14,.03);await tw(S,'feed',-760,460,t=>t*t)}
+  load(i);
+  if(!first){S.feed=0;S.ink=0;S.roll=-30;ratchet(20,.045);await Promise.all([tw(S,'roll',L0,1000,ease),(async()=>{await wait(260);await tw(S,'ink',1,1700,t=>t)})()])}
+  else{S.roll=L0;S.ink=1}
+}
+const say=t=>{$('cap').textContent=t};
+const syncHeat=()=>{$('heat').value=S.heat;$('hv').textContent=(+S.heat).toFixed(1)};
+const ring=(x,y,r=34)=>{pulse={x,y,r,t:now}};
+const hand=()=>tw(S,'hand',1,ACTS[S.act].q.length*42,t=>t);
+async function talk(words,ms){ // each word typed moves the walker along the main trail
+  for(let i=0;i<words.length;i++)await Promise.all([type(words[i]+' ',0,ms),tw(S,'wd',trailL*(i+1)/words.length,words[i].length*85+80)]);
+}
+const fork=()=>tw(S,'roads',1,1000,out);
+async function correct(i){ // plant the flag, then turn the sheet up a little so the last line can be read
+  S.xi=i;S.xm=0;await tw(S,'xm',1,420);ratchet(3,.05);await tw(S,'roll',S.roll+18,260)}
+
+/* ---------- the four scenes ---------- */
+const FILM=[
+ async first=>{
+  await fresh(0,first);tag=1;
+  say('A language model types one word at a time. Each word it types moves it further along the trail.');
+  if(first)S.hand=1;else await hand();await wait(500);
+  await talk(['The','capital','of','Australia']);await cr();await type('is ');
+  say('Now a crossroads. Every road is a word it could type next, and a wider road is a likelier word.');
+  await fork();await wait(3000);
+  say('The heat is at 2.0, so narrow roads get plenty of traffic. This time it wanders off to Sydney.');
+  await walk(0);await type('Sydney.');await wait(1900);
+  say('Turn the heat down to 0.2. The scores stay the same, but nearly all the traffic now takes the widest road.');
+  ring(-279,255,58);await wait(500);await tw(S,'heat',.2,2000);await wait(2000);
+  say('Asked again, it strikes out Sydney and types Canberra.');
+  await strikeOut(1,3,7);await walk(1,5);await type(' Canberra.',1,120);await correct(1);await wait(600);
+ },
+ async first=>{
+  await fresh(1,first);tag=1;
+  say('Another question, about a ship it has never read about.');
+  await hand();await wait(300);
+  await talk(['The','Marigold','is','anchored']);await cr();await type('at ');await fork();
+  say('The heat is still low, so it is steady. It is steadily wrong: it has no idea, and Tortuga merely sounds right.');
+  await wait(2600);await walk(0);await type('Tortuga.');await wait(2000);
+  say('Slide in a card from the harbour log. Now the fact is on the page it reads from, and a new road inks itself.');
+  ring(279,206,48);await wait(400);thud();await tw(S,'card',1,1000);await wait(700);
+  C[3].on=.001;await Promise.all([tw(C[3],'on',1,1500),tw(C[3],'v',C[3].to,2200)]);await wait(1600);
+  say('It strikes out the guess and types what the card says.');
+  await strikeOut(1,3,8);await walk(3,5);await type(' Port Ansel.',1,120);await correct(3);await wait(600);
+ },
+ async first=>{
+  await fresh(2,first);tag=1;
+  say('Look at the compass on this map: north is at the bottom. Will the machine say so?');
+  await Promise.all([hand(),tw(S,'wd',trailL,1500,t=>t)]);await wait(600);await fork();await wait(1700);
+  say('Flattery has the widest road, so flattery is what it types.');
+  await walk(0);await type('It is flawless, captain.',0,80);await wait(1700);
+  say('The schoolmaster presses the pain key. The flattering roads shrink.');
+  ring(-168,330,30);await wait(500);thud();S.pain=1;await Promise.all([tw(C[0],'v',C[0].to,1500),tw(C[1],'v',C[1].to,1500)]);S.pain=0;await wait(900);
+  say('Then the pleasure key, for the honest answer. These roads stay changed on every page it types from now on.');
+  ring(168,330,30);await wait(500);thud();S.joy=1;await tw(C[2],'v',C[2].to,1700);S.joy=0;await wait(1900);
+  say('It strikes out the compliment and tells the captain the truth.');
+  await strikeOut(0,0,24,46);await cr();await walk(2,5);await type('North points down.',1,115);await correct(2);await wait(600);
+ },
+ async first=>{
+  await fresh(3,first);tag=1;
+  say('Now some arithmetic, answered in one go with no working.');
+  await hand();await wait(300);await talk(['That','makes']);await fork();
+  say('Without working, 98 and 108 look about equally good. It takes the slightly wider road.');
+  await wait(2300);await walk(0);await type('98 coins.');await wait(1900);
+  say('Switch on the second look. It has to type its working first, so it goes the long way round.');
+  ring(279,300,40);await wait(500);thud();await tw(S,'look',1,240);await wait(900);
+  const back=setRoute([...C[0].road].reverse().concat(path(K,[way[0].x,way[0].y],seeded(5),.5)));here=-1;
+  await cr();tw(way[0],'on',1,900);await Promise.all([type('9 x 10 = 90',0,105),tw(S,'wd',back,1500,t=>t)]);await wait(500);
+  const L2=setRoute(path([way[0].x,way[0].y],[way[1].x,way[1].y],seeded(6),.5));
+  await cr();tw(way[1],'on',1,900);await Promise.all([type('9 x 2 = 18',0,105),tw(S,'wd',L2,1200,t=>t)]);await wait(400);
+  say('With 90 and 18 on the page to read, the road to 108 is the only one left worth taking.');
+  await tw(C[2],'v',C[2].to,1500);await wait(900);
+  here=0;await strikeOut(0,11,2,110);
+  const L3=setRoute(path([way[1].x,way[1].y],[C[2].x+10,C[2].y+6],seeded(8),.5));here=2;
+  await go(3,0);await Promise.all([type('So 108 coins.',1,115),tw(S,'wd',L3,1300,t=>t)]);await correct(2);await wait(600);
+ }
+];
+const FREE='Move the heat and press “Ask again” to draw another answer from the same roads.';
+
+/* ---------- running, asking, controls ---------- */
+let busy=false, done=false;
+const btn=()=>{$('play').textContent=done?'Play all':paused?'Play':'Pause'};
+async function show(list,first){
+  cancel();const id=run;busy=true;done=false;paused=false;btn();
+  try{for(const i of list){await FILM[i](first);first=false;if(i!==list[list.length-1])await wait(3600)}
+    await wait(1600);say(FREE);busy=false;done=true;btn()}
+  catch(e){if(e!=='cancel')throw e}
+  return id}
+function settle(){ // leave whatever was playing in a tidy state
+  cancel();busy=false;done=true;paused=false;S.pain=S.joy=0;S.lever=0;S.feed=0;S.ink=1;S.hand=1;S.follow=true;S.roll=L0+S.line*LH;tag=1;btn();
+  C.forEach(c=>{if(c.on>0)c.on=1});if(S.card>0){S.card=1}way.forEach(w=>{if(w.on>0)w.on=1});
+}
+async function ask(){
+  settle();const i0=S.act;
+  try{
+    if(S.line>=5||chars.length===0){const keep=C.map(c=>[c.v,c.on]),k={heat:S.heat,card:S.card,look:S.look},w=way.map(v=>v.on);
+      if(chars.length){ratchet(14,.03);await tw(S,'feed',-760,420,t=>t*t)}
+      load(i0);Object.assign(S,k,{feed:0,hand:1,roads:1,roll:-30});C.forEach((c,j)=>{[c.v,c.on]=keep[j]});way.forEach((v,j)=>v.on=w[j]);tag=1;syncHeat();ratchet(18,.04);
+      await tw(S,'roll',L0,700)}
+    else{if(S.roads<1)await tw(S,'roads',1,500,out);const low=Math.max(0,...chars.map(c=>c.line));S.line=low;await cr()}
+    odds();let u=Math.random(),i=0;const live=C.map((c,j)=>j).filter(j=>C[j].p>0);i=live[live.length-1];for(const j of live){if((u-=C[j].p)<0){i=j;break}}
+    S.xi=-1;C.forEach(c=>c.cut=0);
+    say(`At heat ${S.heat.toFixed(1)} it drew “${C[i].w}”, a road with ${C[i].pc<1?'under 1':C[i].pc}% of the traffic. Ask again to see if it changes its mind.`);
+    if(here===i)here=-1;
+    await walk(i,4);await type(C[i].r,0,88);
+  }catch(e){if(e!=='cancel')throw e}
+}
+for(let i=0;i<4;i++)$('a'+i).onclick=()=>{show([i]);if(calm)rush()};
+$('ask').onclick=()=>{ask();if(calm)rush()};
+$('heat').oninput=e=>{const h=+e.target.value;if(busy){settle();if(S.roads<1)tw(S,'roads',1,500,out);say(FREE)}tweens=tweens.filter(a=>a.k!=='heat');S.heat=h;$('hv').textContent=h.toFixed(1)};
+$('play').onclick=()=>{if(done){show([0,1,2,3]);if(calm)rush()}else{paused=!paused;btn()}};
+$('snd').onclick=e=>{loud=!loud;if(loud&&!ac){ac=new(self.AudioContext||self.webkitAudioContext)();hiss=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  if(ac)ac.resume();e.currentTarget.setAttribute('aria-pressed',loud);e.currentTarget.textContent=loud?'Sound on':'Sound off';if(loud)bell()};
+
+/* ---------- drawing: static layers ---------- */
+let W=0,H=0,s=1,dpr=1,paperC=null,mapC=null,bodyC=null;
+const off=(w,h,k)=>{const c=document.createElement('canvas');c.width=Math.ceil(w*k);c.height=Math.ceil(h*k);const x=c.getContext('2d');x.scale(k,k);return[c,x]};
+function sheetPath(x,rnd){
+  const e=(a,b,n,f)=>{for(let i=1;i<=n;i++){const t=i/n;f(lerp(a,b,t),(rnd()-.5)*3.4)}};
+  x.beginPath();x.moveTo(3,4);e(3,SW-3,46,(p,j)=>x.lineTo(p,4+j));e(4,SH,50,(p,j)=>x.lineTo(SW-3+j,p));e(SW-3,3,8,(p,j)=>x.lineTo(p,SH));e(SH,4,50,(p,j)=>x.lineTo(3+j,p));x.closePath();
+}
+function makePaper(k){
+  const[c,x]=off(SW,SH,k),r=seeded(3);
+  sheetPath(x,seeded(9));x.fillStyle='#ecd98c';x.fill();x.save();x.clip();
+  for(let i=0;i<34;i++){const a=r()*SW,b=r()*SH,q=40+r()*130,m=x.createRadialGradient(a,b,0,a,b,q);m.addColorStop(0,i%3?'#c79a3a1f':'#fff6c62e');m.addColorStop(1,'#c79a3a00');x.fillStyle=m;x.fillRect(a-q,b-q,2*q,2*q)}
+  x.lineWidth=.6;for(let i=0;i<900;i++){const a=r()*SW,b=r()*SH,t=r()*TAU,l=2+r()*7;x.strokeStyle=r()<.6?'#7a5a1c1c':'#fffbe03a';x.beginPath();x.moveTo(a,b);x.lineTo(a+Math.cos(t)*l,b+Math.sin(t)*l);x.stroke()}
+  // fold creases, as if it had lived in a pocket
+  const fold=(a,b,c2,d)=>{x.lineWidth=1.6;x.strokeStyle='#8a672638';x.beginPath();x.moveTo(a,b);x.lineTo(c2,d);x.stroke();x.lineWidth=1;x.strokeStyle='#fff7cc88';x.beginPath();x.moveTo(a+1.4,b+1.4);x.lineTo(c2+1.4,d+1.4);x.stroke()};
+  fold(187,0,186,SH);fold(373,0,374,SH);fold(0,163,SW,161);fold(0,326,SW,327);fold(0,490,SW,489);
+  [[92,'#8a5a1812'],[52,'#7c4c1418'],[24,'#6a3c0e26'],[9,'#4a26083a']].forEach(([w,c3])=>{x.lineWidth=w;x.strokeStyle=c3;sheetPath(x,seeded(9));x.stroke()});
+  x.restore();return c}
+
+const wob=(pts,r,j=.7)=>pts.map(p=>[p[0]+(r()-.5)*j,p[1]+(r()-.5)*j]);
+const seg=(a,b,c,d,n=6)=>Array.from({length:n+1},(_,i)=>[lerp(a,c,i/n),lerp(b,d,i/n)]);
+const arc=(x,y,rx,ry,a,b,n=14)=>Array.from({length:n+1},(_,i)=>{const t=lerp(a,b,i/n);return[x+Math.cos(t)*rx,y+Math.sin(t)*ry]});
+const ICON={
+ port:(x,y)=>[[seg(x-13,y,x+13,y),1.4],[seg(x,y,x,y-24),1.5],[arc(x,y-27,3,3,0,TAU),1.3],[seg(x-7,y-18,x+7,y-18),1.4],[arc(x,y-11,11,10,.25,Math.PI-.25),1.7]],
+ tower:(x,y)=>[[seg(x-9,y,x-7,y-20),1.5],[seg(x+9,y,x+7,y-20),1.5],[[[x-10,y-20],[x-10,y-26],[x-5,y-26],[x-5,y-22],[x-2,y-22],[x-2,y-26],[x+2,y-26],[x+2,y-22],[x+5,y-22],[x+5,y-26],[x+10,y-26],[x+10,y-20],[x-10,y-20]],1.4],[arc(x,y-1,3,7,Math.PI,TAU),1.3],[seg(x-14,y,x+14,y),1.2],[seg(x+3,y-17,x+6,y-5),.8],[seg(x+5,y-17,x+7.5,y-3),.8]],
+ house:(x,y)=>[[[[x-12,y],[x-12,y-12],[x,y-24],[x+12,y-12],[x+12,y],[x-12,y]],1.5],[seg(x-15,y-10,x,y-25),1.3],[seg(x,y-25,x+15,y-10),1.3],[[[x-3,y],[x-3,y-8],[x+3,y-8],[x+3,y]],1.2],[seg(x+7,y-10,x+7,y-2),.8],[seg(x+9,y-10,x+9,y-2),.8]],
+ palm:(x,y)=>[[arc(x-10,y-4,11,22,-1.35,.2),1.8],[arc(x+3,y-20,10,7,Math.PI,TAU-.3),1.4],[arc(x-15,y-20,10,7,Math.PI+.3,TAU),1.4],[arc(x-14,y-26,8,5,Math.PI+.6,TAU),1.2],[arc(x+1,y-26,8,5,Math.PI,TAU-.6),1.2],[seg(x-10,y+1,x+13,y+1),1.1]],
+ hill:(x,y)=>[[[[x-20,y],[x-8,y-20],[x-3,y-14],[x+5,y-26],[x+20,y]],1.6],[seg(x+6,y-24,x+10,y-4),.8],[seg(x+8,y-21,x+14,y-3),.8],[seg(x-7,y-18,x-3,y-4),.8]],
+ chest:(x,y)=>[[[[x-13,y],[x-13,y-12],[x+13,y-12],[x+13,y],[x-13,y]],1.5],[arc(x,y-12,13,9,Math.PI,TAU),1.5],[[[x-3,y-14],[x+3,y-14],[x+3,y-8],[x-3,y-8],[x-3,y-14]],1.2],[seg(x-9,y,x-9,y-19),.8],[seg(x+9,y,x+9,y-19),.8]]
+};
+let strokes=[],strokesFor=-1;
+function mapStrokes(){ // every pen line on the empty map, as [points, width, alpha]
+  if(strokesFor===S.act)return strokes;strokesFor=S.act;
+  const A=ACTS[S.act],r=seeded(A.seed),L=[],f=[r()*6,r()*6,r()*6];
+  const box=(m,w)=>L.push([wob([...seg(m,m,SW-m,m,30),...seg(SW-m,m,SW-m,318-m,18),...seg(SW-m,318-m,m,318-m,30),...seg(m,318-m,m,m,18)],r),w,.85]);
+  box(14,1.8);box(20,.8);
+  for(let i=0;i<26;i++){const a=20+i*20;L.push([[[a,14],[a,20]],i%5?1:2.4,.7]);L.push([[[a,298],[a,304]],i%5?1:2.4,.7])}
+  const coast=m=>Array.from({length:131},(_,i)=>{const a=i/130*TAU,q=1+.05*Math.sin(a*3+f[0])+.035*Math.sin(a*7+f[1])+.022*Math.sin(a*13+f[2]),dip=Math.exp(-(((a-Math.PI/2)/.13)**2))*.1+[[2.46,.13],[.8,.1],[5.6,.09]].reduce((q,v)=>q+Math.exp(-(((a-v[0])/.3)**2))*v[1],0);return[280+Math.cos(a)*236*(q-dip)*m,159+Math.sin(a)*130*(q-dip)*m]});
+  const inside=p=>p[0]>23&&p[0]<537&&p[1]>23&&p[1]<296;
+  [[1,2.1,.95],[1.022,1,.5],[1.045,.8,.32],[1.07,.7,.2]].forEach(([m,w,a])=>{let part=[];for(const p of coast(m)){if(inside(p))part.push(p);else{if(part.length>1)L.push([part,w,a]);part=[]}}if(part.length>1)L.push([part,w,a])});
+  coast(1).forEach((p,i)=>{if(i%2===0&&inside(p)){const n=[280-p[0],160-p[1]],l=Math.hypot(...n),h=4+r()*5;L.push([[p,[p[0]+n[0]/l*h,p[1]+n[1]/l*h]],.8,.5])}});
+  // tufts and trees, kept off the roads and names
+  const roads=[...A.c.flatMap(c=>path(K,[c.x,c.y],seeded(A.seed*7),1)),...path(COVE,K,seeded(1)),...(A.way||[]).flatMap(w=>[[w.x,w.y],[w.x-20,w.y+10]])];
+  let n=0;for(let t=0;t<700&&n<34;t++){const x=60+r()*440,y=62+r()*200;if(((x-280)/206)**2+((y-160)/98)**2>1)continue;
+    if(roads.some(p=>Math.hypot(p[0]-x,p[1]-y)<21))continue;if(A.c.some(c=>Math.abs(c.x-x)<88&&y>c.y-70&&y<c.y+12))continue;n++;
+    if(r()<.5){L.push([arc(x,y-7,4.5,5,0,TAU,10),1,.6]);L.push([[[x,y-2],[x,y+3]],1.1,.6])}else[-3,0,3].forEach(d=>L.push([[[x+d*.4,y],[x+d,y-6]],.9,.55]))}
+  // compass rose
+  const X=62,Y=256;L.push([arc(X,Y,21,21,0,TAU,30),1,.8]);L.push([arc(X,Y,17,17,0,TAU,30),.6,.6]);
+  for(let i=0;i<8;i++){const a=i*Math.PI/4,q=i%2?13:25,b=a+.32,d=a-.32;L.push([[[X+Math.cos(b)*5,Y+Math.sin(b)*5],[X+Math.cos(a)*q,Y+Math.sin(a)*q],[X+Math.cos(d)*5,Y+Math.sin(d)*5]],1,.9])}
+  return strokes=L}
+function pen(x,pts,w,a,part=1){
+  if(part<=0)return;const n=pts.length-1,m=part*n,k=Math.floor(m);x.globalAlpha=a;x.lineWidth=w;x.beginPath();x.moveTo(pts[0][0],pts[0][1]);
+  for(let i=1;i<=k;i++)x.lineTo(pts[i][0],pts[i][1]);if(k<n){const t=m-k;x.lineTo(lerp(pts[k][0],pts[k+1][0],t),lerp(pts[k][1],pts[k+1][1],t))}x.stroke()}
+function drawMap(x,ink){
+  x.save();x.strokeStyle=INK;x.fillStyle=INK;x.lineCap=x.lineJoin='round';const L=mapStrokes();
+  L.forEach((q,i)=>pen(x,q[0],q[1],q[2],clamp((ink-i/L.length*.55)/.45)));
+  x.globalAlpha=clamp(ink*3-2);x.font='15px '+FELL;x.textAlign='center';x.fillText('N',62,ACTS[S.act].flip?294:226);
+  x.restore()}
+
+/* ---------- drawing: the machine ---------- */
+const rr=(x,a,b,w,h,r)=>{x.beginPath();x.roundRect(a,b,w,h,r)};
+function lin(x,a,b,c,d,...st){const q=x.createLinearGradient(a,b,c,d);st.forEach((v,i)=>q.addColorStop(i/(st.length-1),v));return q}
+const NICK=['#fbfaf0','#b9beb8','#6e7674','#d9dcd4'];
+function bodyShape(x){x.beginPath();x.moveTo(-118,27);x.lineTo(-236,27);x.bezierCurveTo(-286,27,-300,52,-306,92);x.bezierCurveTo(-312,150,-330,200,-334,318);x.quadraticCurveTo(-335,356,-312,356);x.lineTo(312,356);x.quadraticCurveTo(335,356,334,318);x.bezierCurveTo(330,200,312,150,306,92);x.bezierCurveTo(300,52,286,27,236,27);x.lineTo(118,27);x.bezierCurveTo(118,100,72,144,0,144);x.bezierCurveTo(-72,144,-118,100,-118,27);x.closePath()}
+function makeBody(k){
+  const[c,x]=off(720,400,k);x.translate(360,10);
+  // basket behind the type bars
+  x.fillStyle='#0a0d0e';x.beginPath();x.moveTo(-122,27);x.lineTo(122,27);x.bezierCurveTo(122,104,74,150,0,150);x.bezierCurveTo(-74,150,-122,104,-122,27);x.fill();
+  bodyShape(x);x.fillStyle=lin(x,-200,20,160,360,'#3a4547','#1c2426','#12181a','#0b0f10');x.fill();
+  x.save();x.clip();
+  x.fillStyle='#ffffff14';x.beginPath();x.moveTo(-300,60);x.bezierCurveTo(-270,30,-190,28,-120,30);x.lineTo(-116,46);x.bezierCurveTo(-190,42,-262,50,-292,110);x.fill();
+  x.fillStyle='#0000004d';x.beginPath();x.moveTo(334,60);x.lineTo(300,60);x.bezierCurveTo(300,170,316,240,300,356);x.lineTo(336,356);x.fill();
+  x.restore();
+  bodyShape(x);x.lineWidth=2;x.strokeStyle='#6b7a7c';x.stroke();
+  // nickel lip round the basket
+  x.beginPath();x.moveTo(-118,30);x.bezierCurveTo(-118,100,-72,144,0,144);x.bezierCurveTo(72,144,118,100,118,30);x.lineWidth=5;x.strokeStyle=lin(x,-118,0,118,0,...NICK);x.stroke();
+  // gold lining and the maker's name
+  x.lineWidth=1.4;x.strokeStyle='#d9b85a';x.beginPath();x.moveTo(-318,316);x.bezierCurveTo(-315,220,-300,150,-294,100);x.bezierCurveTo(-288,60,-272,40,-236,38);x.lineTo(-130,38);x.stroke();
+  x.beginPath();x.moveTo(318,316);x.bezierCurveTo(315,220,300,150,294,100);x.bezierCurveTo(288,60,272,40,236,38);x.lineTo(130,38);x.stroke();
+  x.fillStyle='#e6c768';x.textAlign='center';x.font='italic 24px '+FELL;x.fillText('Heretic',-190,144);x.fillText('No. 4',190,144);
+  // keyboard well
+  rr(x,-230,160,460,188,16);x.fillStyle='#07090a';x.fill();x.lineWidth=2;x.strokeStyle='#4d5a5c';x.stroke();
+  x.strokeStyle='#3a4446';x.lineWidth=3;for(let i=0;i<20;i++){const a=-208+i*22;x.beginPath();x.moveTo(a*.82,164);x.lineTo(a,306);x.stroke()}
+  // heat quadrant
+  x.fillStyle='#e6c768';x.font='17px '+FELL;x.fillText('Heat',-279,178);
+  rr(x,-285,192,12,126,6);x.fillStyle='#000';x.fill();x.strokeStyle='#8d9896';x.lineWidth=1.5;x.stroke();
+  x.fillStyle='#e6c768';x.font='15px '+FELL;x.strokeStyle='#e6c768';for(let i=0;i<=8;i++){const y=312-i*14.2;x.beginPath();x.moveTo(-268,y);x.lineTo(i%4?-263:-258,y);x.stroke();if(i%4===0)x.fillText(i/4,-250,y+5)}
+  // card slot and second-look switch
+  x.fillStyle='#e6c768';x.font='17px '+FELL;x.fillText('Card',279,178);
+  rr(x,247,214,64,9,4);x.fillStyle='#000';x.fill();x.strokeStyle='#c9ccc0';x.stroke();
+  x.fillStyle='#e6c768';x.font='16px '+FELL;x.fillText('Second',279,254);x.fillText('look',279,270);
+  x.beginPath();x.arc(279,302,15,0,TAU);x.fillStyle=lin(x,264,287,294,317,...NICK);x.fill();x.beginPath();x.arc(279,302,8,0,TAU);x.fillStyle='#111';x.fill();
+  return c}
+function keycap(x,y,lab,down,face='#f4ecd0',ink='#1c1710',r=15.5){
+  const d=down?5:0;g.fillStyle='#000a';g.beginPath();g.arc(x+1,y+7,r+1,0,TAU);g.fill();
+  g.fillStyle='#8d9592';g.beginPath();g.arc(x,y+d+1.6,r+.6,0,TAU);g.fill();
+  g.fillStyle='#e9ebe2';g.beginPath();g.arc(x,y+d,r,0,TAU);g.fill();
+  g.fillStyle='#3a3a34';g.beginPath();g.arc(x,y+d,r-2,0,TAU);g.fill();
+  g.fillStyle=down?'#d8cda6':face;g.beginPath();g.arc(x,y+d,r-3,0,TAU);g.fill();
+  g.fillStyle=ink;g.fillText(lab,x,y+d+5.5)}
+function knob(x,y,w){g.fillStyle=lin(g,0,y-22,0,y+22,'#596466','#171d1e','#050707');rr(g,x-w/2,y-22,w,44,5);g.fill();g.strokeStyle='#ffffff22';g.lineWidth=1.2;for(let i=-3;i<=3;i++){g.beginPath();g.moveTo(x-w/2+2,y+i*6);g.lineTo(x+w/2-2,y+i*6);g.stroke()}}
+const legend=p=>p.on>0&&p.on<1?p.on:1;
+
+function drawSheet(px){
+  const top=-S.roll+S.feed;
+  g.save();g.beginPath();g.rect(px-40,-1200,SW+80,1224);g.clip();
+  g.fillStyle='#04202455';g.fillRect(px+12,top+12,SW,24-top); // flat shadow on the desk
+  g.drawImage(paperC,px,top,SW,SH);
+  g.translate(px,top);
+  // the map
+  if(S.ink>=1){if(!mapC){const[c,x]=off(SW,320,s*dpr);drawMap(x,1);mapC=c}g.drawImage(mapC,0,0,SW,320)}else drawMap(g,S.ink);
+  living();roadsAndNames();feet();
+  // the question, in the asker's hand
+  if(S.hand>0){const q=ACTS[S.act].q;g.save();g.font='27px '+HAND;g.textAlign='left';const w=g.measureText(q).width;g.beginPath();g.rect(30,HY-34,(w+20)*S.hand+4,54);g.clip();g.fillStyle='#173a63';g.fillText(q,38,HY);g.restore()}
+  // what the machine has typed
+  g.textAlign='center';g.font='25px '+TYPE;
+  for(const c of chars){g.save();g.translate(ML+(c.col+.5)*CW+c.dx,L0+c.line*LH+7+c.dy);g.rotate(c.r);g.globalAlpha=c.a;g.fillStyle=c.red?RED:'#17120b';g.fillText(c.ch,0,0);g.restore()}
+  if(S.card>0&&ACTS[S.act].c.some(c=>c.late))pinned();
+  g.restore();
+  // the sheet curls away under the roller
+  g.fillStyle=lin(g,0,-14,0,25,'#2a1a0000','#2a1a0022','#1a0f00b0');g.fillRect(px+3,-14,SW-6,38);
+}
+function pinned(){
+  const u=out(clamp(S.card));g.save();g.translate(lerp(700,446,u),340);g.rotate(lerp(.3,.045,u));
+  g.fillStyle='#0003';g.fillRect(-92,-21,190,50);g.fillStyle='#fbf6e2';g.fillRect(-96,-25,190,50);
+  g.strokeStyle=RED;g.lineWidth=1;g.beginPath();g.moveTo(-90,-7);g.lineTo(88,-7);g.stroke();
+  g.textAlign='left';g.fillStyle=INK;g.font='italic 15px '+FELL;g.fillText('Harbour log, 3 May',-88,-11);g.font='16px '+TYPE;g.fillText('Marigold: Port Ansel',-88,13);
+  g.fillStyle='#8f1015';g.beginPath();g.arc(82,-17,5,0,TAU);g.fill();g.fillStyle='#ff9a8d';g.beginPath();g.arc(80.5,-18.5,1.6,0,TAU);g.fill();g.restore()}
+function living(){ // the parts of the map that never sit still
+  const a=clamp(S.ink*2-1);if(!a)return;const t=calm?0:now/1000;g.save();g.strokeStyle=g.fillStyle=INK;g.lineCap=g.lineJoin='round';
+  // ship
+  g.save();g.translate(500+Math.sin(t*.35)*7,60+Math.sin(t*1.3)*1.6);g.rotate(Math.sin(t*1.1)*.06);const p=(q,w,b=1)=>pen(g,q,w,a*b);
+  p([[-20,0],[-15,10],[14,10],[21,-1],[-20,0]],1.5);p(seg(-7,0,-7,-25),1.4);p(seg(7,0,7,-29),1.4);
+  const b=3+Math.sin(t*1.7)*1.5;p([[-15,-4],[-13-b,-13],[-14,-22],[0,-22],[1-b,-13],[0,-4],[-15,-4]],1.1);p([[2,-5],[3-b,-15],[2,-26],[15,-26],[17-b,-15],[15,-5],[2,-5]],1.1);
+  p([[7,-29],[14+b,-32],[7,-35]],1);p(seg(-16,4,16,4),.7,.6);g.restore();
+  // sea serpent
+  g.save();g.translate(486,276);for(let i=0;i<3;i++){const y=Math.sin(t*1.5-i)*2.4;pen(g,arc(-6+i*17,y+4,8,10+y,Math.PI,TAU),1.7,a);pen(g,arc(-6+i*17,y+4,4.5,6+y,Math.PI,TAU),.8,a*.7)}
+  const h=Math.sin(t*1.5+1)*2.4;pen(g,[[-22,4],[-24,-8+h],[-27,-15+h],[-34,-16+h],[-38,-11+h],[-30,-11+h]],1.7,a);g.globalAlpha=a;g.beginPath();g.arc(-31,-14+h,1.1,0,TAU);g.fill();g.restore();
+  // waves
+  [[44,46],[70,66],[36,84],[96,40],[112,284],[150,290],[400,288],[436,40],[520,120],[526,206],[34,200]].forEach(([x,y],i)=>{const d=Math.sin(t*.8+i)*4;pen(g,[...arc(x+d-5,y,5,3,Math.PI,TAU,6),...arc(x+d+5,y,5,3,Math.PI,TAU,6)],1,a*(.45+.2*Math.sin(t+i*2)))});
+  // compass needle
+  const n=(ACTS[S.act].flip?Math.PI/2:-Math.PI/2)+Math.sin(t*2.3)*.09+Math.sin(t*5.1)*.04;g.globalAlpha=a;g.lineWidth=2.4;g.strokeStyle=RED;g.beginPath();g.moveTo(62,256);g.lineTo(62+Math.cos(n)*15,256+Math.sin(n)*15);g.stroke();g.fillStyle=INK;g.beginPath();g.arc(62,256,2.6,0,TAU);g.fill();
+  g.restore()}
+function roadsAndNames(){
+  odds();g.save();g.lineCap=g.lineJoin='round';g.strokeStyle=INK;
+  const a=clamp(S.ink*2-1);g.setLineDash([7,6]);pen(g,trail,1.6,a*.8);g.setLineDash([]);
+  if(S.roads>0){
+    for(const c of C){if(!c.on)continue;const q=S.roads*c.on;g.strokeStyle='#7a4a12';pen(g,c.road,2+24*c.p,.36,q);g.strokeStyle=INK;g.setLineDash([7,6]);pen(g,c.road,1.5,.85,q);g.setLineDash([]);
+      const z=clamp(q*2.4-1.4);if(z>0){g.lineWidth=1;ICON[c.i](c.x,c.y).forEach(l=>pen(g,l[0],l[1],.95,z));
+        g.globalAlpha=z;g.textAlign='center';g.font=`${c.w.length>14?18:20}px ${FELL}`;g.lineWidth=4;g.strokeStyle='#ecd98ccc';const y=c.y-54;g.strokeText(c.w,c.x,y);g.fillStyle=INK;g.fillText(c.w,c.x,y);
+        g.font='17px '+TYPE;const t=c.pc<1?'<1%':c.pc+'%';g.strokeText(t,c.x,y+18);g.fillStyle=c.pc>=50?RED:INK;g.fillText(t,c.x,y+18);g.strokeStyle=INK}}
+    let from=K;for(const w of way){if(w.on>0){const r=path(from,[w.x,w.y],seeded(from===K?5:6),.5);g.setLineDash([3,5]);pen(g,r,1.6,.9,w.on);g.setLineDash([]);g.globalAlpha=w.on;g.fillStyle='#ecd98c';g.beginPath();g.arc(w.x,w.y,5,0,TAU);g.fill();g.lineWidth=1.6;g.stroke();g.fillStyle=INK;g.font='17px '+TYPE;g.textAlign='left';g.fillText(w.w,w.x+10,w.y+14)}from=[w.x,w.y]}
+    if(way[1]&&way[1].on>=1&&C[2].v>2){g.setLineDash([3,5]);pen(g,path([way[1].x,way[1].y],[C[2].x+10,C[2].y+6],seeded(8),.5),1.6,.9);g.setLineDash([])}
+    g.globalAlpha=1;g.fillStyle=INK;g.beginPath();g.arc(K[0],K[1],4*S.roads,0,TAU);g.fill();
+  }
+  if(S.xi>=0&&S.xm>0){const c=C[S.xi],x=c.x+27,y=c.y+4,h=36*S.xm,t=calm?0:now/260;g.strokeStyle=INK;pen(g,[[x,y],[x,y-h]],2.2,1);g.globalAlpha=1;g.fillStyle=RED;g.beginPath();g.moveTo(x,y-h);for(let i=1;i<=6;i++)g.lineTo(x+i*4.6*S.xm,y-h+i*.5+Math.sin(t+i)*1.5);for(let i=6;i>=0;i--)g.lineTo(x+i*4.6*S.xm,y-h+17*S.xm-i*.5+Math.sin(t+i)*1.5);g.closePath();g.fill()}
+  for(const c of C)if(c.cut>0){g.font=`${c.w.length>14?18:20}px ${FELL}`;const w=g.measureText(c.w).width/2+5,y=c.y-60;g.strokeStyle='#120c05';pen(g,[[c.x-w,y+2],[c.x-w*.3,y-1],[c.x+w*.4,y+1],[c.x+w,y-2]],2.6,.95,c.cut)}
+  g.restore()}
+function feet(){
+  const n=prints.length;prints.forEach((p,i)=>{const a=i>=n-2?1:clamp(1-(now-p.t)/5200)*.8;if(a<=0)return;g.save();g.translate(p.x,p.y);g.rotate(p.a+p.side*.14);g.globalAlpha=a;g.fillStyle='#120c05';g.beginPath();g.ellipse(2.6,0,4.1,2.4,0,0,TAU);g.fill();g.beginPath();g.ellipse(-4,0,2,1.8,0,0,TAU);g.fill();g.restore()});
+  if(tag&&n){const p=at(route.pts,route.d,Math.max(S.wd,.1)),x=clamp(p[0]+(p[0]>420?-58:16),30,470),y=p[1]+16;g.save();g.font='italic 16px '+FELL;g.textAlign='left';const w=g.measureText('the model').width+14;g.fillStyle='#f7ecbd';g.strokeStyle=INK;g.lineWidth=1;g.beginPath();g.moveTo(x,y-11);g.lineTo(x+w,y-11);g.lineTo(x+w+5,y-2);g.lineTo(x+w,y+7);g.lineTo(x,y+7);g.lineTo(x+5,y-2);g.closePath();g.fill();g.stroke();g.fillStyle=INK;g.fillText('the model',x+9,y+3);g.restore()}
+}
+function drawCarriage(mx){ // roller, knobs and return lever travel with the sheet
+  g.save();g.translate(mx,0);
+  g.save();g.translate(-306,-14);g.rotate(S.lever*.5);g.strokeStyle='#5c6664';g.lineWidth=9;g.lineCap='round';g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-22,-14,-30,-54);g.stroke();g.strokeStyle='#e9ebe2';g.lineWidth=5;g.stroke();g.fillStyle='#e9ebe2';g.beginPath();g.ellipse(-31,-58,6,11,-.1,0,TAU);g.fill();g.restore();
+  knob(-326,6,24);knob(326,6,24);
+  g.fillStyle=lin(g,0,-20,0,30,'#7d898a','#2c3536','#0c1011');g.fillRect(-316,-18,632,46);
+  g.fillStyle=lin(g,0,-16,0,28,'#50514b','#24231f','#0b0a08');g.fillRect(-294,-16,588,44);
+  g.restore()}
+function drawCarriageFront(mx){
+  g.save();g.translate(mx,0);
+  [-1,1].forEach(q=>{g.fillStyle=lin(g,q*300-14,0,q*300+14,0,...NICK);rr(g,q*304-13,-26,26,54,5);g.fill();g.strokeStyle='#39403f';g.lineWidth=1;g.stroke();g.fillStyle='#39403f';g.beginPath();g.arc(q*304,-14,4,0,TAU);g.fill();
+    g.fillStyle='#d9dcd4';rr(g,q*270-5,-12,10,30,3);g.fill();g.strokeStyle='#59625f';g.stroke()});
+  g.fillStyle=lin(g,0,19,0,29,'#f2f2e8','#9aa19d');g.fillRect(-300,19,600,10);g.strokeStyle='#333';g.lineWidth=1;for(let i=-20;i<=20;i++){g.beginPath();g.moveTo(i*CW,19);g.lineTo(i*CW,i%5?23:27);g.stroke()}
+  g.restore()}
+function spool(x){g.save();g.translate(x,82);g.fillStyle='#050708';g.beginPath();g.arc(2,4,38,0,TAU);g.fill();g.fillStyle='#15191a';g.beginPath();g.arc(0,0,36,0,TAU);g.fill();
+  g.fillStyle='#6d1013';g.beginPath();g.arc(0,0,31,0,TAU);g.fill();g.fillStyle='#101314';g.beginPath();g.arc(0,0,28,0,TAU);g.fill();
+  g.rotate(S.spool);g.fillStyle=lin(g,-20,-20,20,20,...NICK);g.beginPath();g.arc(0,0,20,0,TAU);g.fill();g.fillStyle='#15191a';for(let i=0;i<3;i++){g.rotate(TAU/3);g.beginPath();g.ellipse(11,0,5,3.4,0,0,TAU);g.fill()}g.fillStyle='#e6c768';g.beginPath();g.arc(0,0,4,0,TAU);g.fill();g.restore()}
+function typeBar(i,th){ // th runs from 0 (resting in the basket) to pi (on the paper)
+  const a=lerp(Math.PI*.985,Math.PI*.015,i/39),cs=Math.cos(a),sn=Math.sin(a),qx=cs*36,qy=66+sn*20,hx=cs*103,hy=40+sn*94;
+  const c=Math.cos(th),lift=Math.sin(th);let x,y;if(c>=0){x=lerp(qx,hx,c);y=lerp(qy,hy,c)}else{x=lerp(qx,0,-c);y=lerp(qy,2,-c)}
+  y-=lift*6;const k=1+lift*.7;
+  g.strokeStyle=th?'#eef0e6':'#7d8784';g.lineWidth=th?3*k:2;g.beginPath();g.moveTo(qx,qy);g.lineTo(x,y);g.stroke();
+  g.save();g.translate(x,y);g.rotate(c>=0?a-Math.PI/2:Math.atan2(2-qy,-qx)+Math.PI/2);g.fillStyle=th?'#fdfdf4':'#b4bab4';g.fillRect(-2.8*k,-4.5*k,5.6*k,9*k);g.fillStyle='#3a403e';g.fillRect(-1.4*k,-2.6*k,2.8*k,2*k);g.fillRect(-1.4*k,.8*k,2.8*k,2*k);g.restore()}
+function ribbon(){
+  const y=lerp(23,S.ribRed?-3:1,clamp(S.rib*1.3));const band=(o,c)=>{g.strokeStyle=c;g.lineWidth=6;g.lineJoin='round';g.beginPath();g.moveTo(-190,54+o);g.lineTo(-112,46+o);g.lineTo(-20,y+o);g.lineTo(20,y+o);g.lineTo(112,46+o);g.lineTo(190,54+o);g.stroke()};
+  band(6,'#a5171b');band(0,'#0c0e0f');
+  g.strokeStyle='#d9dcd4';g.lineWidth=3;[-1,1].forEach(q=>{g.beginPath();g.moveTo(q*17,48);g.lineTo(q*17,y-6);g.stroke()})}
+function drawMachine(){
+  g.fillStyle='#04202466';g.beginPath();g.ellipse(16,350,356,22,0,0,TAU);g.fill();
+  g.drawImage(bodyC,-360,-10,720,400);
+  // resting bars, then the ones in flight
+  const fly=new Set(bars.map(b=>b.i));g.lineCap='round';for(let i=0;i<40;i++)if(!fly.has(i))typeBar(i,0);
+  g.fillStyle=lin(g,-40,0,40,0,...NICK);g.beginPath();g.arc(0,64,39,.12,Math.PI-.12);g.arc(0,56,34,Math.PI-.12,.12,true);g.fill();
+  spool(-190);spool(190);ribbon();
+  for(const b of bars){const u=now-b.t;typeBar(b.i,u<b.up?((u/b.up)**2)*Math.PI:Math.PI*(1-ease(clamp((u-b.up)/b.dn))))}
+  // keys
+  g.textAlign='center';g.font='17px '+TYPE;
+  ROWS.forEach((row,r)=>[...row].forEach((k,j)=>keycap((j-4.5)*41+(r-1.5)*9,184+r*36,k,keys[k]!==undefined)));
+  const sp=keys[' ']!==undefined?4:0;g.fillStyle='#000a';rr(g,-119,327,242,14,7);g.fill();g.fillStyle=lin(g,0,320+sp,0,336+sp,'#4c5759','#1b2122');rr(g,-121,321+sp,242,14,7);g.fill();g.strokeStyle='#8d9896';g.lineWidth=1.2;g.stroke();
+  g.font='22px '+TYPE;keycap(-168,330,'−',S.pain>0,RED,'#fff',17);keycap(168,330,'+',S.joy>0,'#e6c768',INK,17);
+  if(S.act===2){g.font='16px '+FELL;g.textAlign='center';[['Pain',-206],['Pleasure',216]].forEach(([t,x])=>{const w=g.measureText(t).width+10;g.fillStyle='#0b0f10';rr(g,x-w/2,320,w,20,4);g.fill();g.fillStyle='#e6c768';g.fillText(t,x,335)})}
+  // heat lever
+  const hy=312-S.heat/2*113.6;g.strokeStyle='#d9dcd4';g.lineWidth=6;g.lineCap='round';g.beginPath();g.moveTo(-279,hy);g.lineTo(-287,hy+3);g.stroke();
+  g.fillStyle='#0009';g.beginPath();g.arc(-285,hy+5,14,0,TAU);g.fill();g.fillStyle='#8f1015';g.beginPath();g.arc(-288,hy,14,0,TAU);g.fill();g.fillStyle='#c9252a';g.beginPath();g.arc(-290,hy-2,10.5,0,TAU);g.fill();g.fillStyle='#ffb5a8';g.beginPath();g.ellipse(-294,hy-6,4,2.6,-.6,0,TAU);g.fill();
+  // card going into its slot
+  if(S.card>0){g.save();g.beginPath();g.rect(240,120,80,98);g.clip();g.globalAlpha=clamp(S.card*4);const y=lerp(140,196,ease(S.card));g.fillStyle='#fbf6e2';g.fillRect(253,y,52,44);g.fillStyle=RED;g.fillRect(253,y+6,52,1.5);g.fillStyle='#5b5140';g.fillRect(258,y+12,36,1.5);g.fillRect(258,y+17,28,1.5);g.restore()}
+  // second-look switch
+  const ly=lerp(16,-16,S.look);g.strokeStyle='#59625f';g.lineWidth=9;g.beginPath();g.moveTo(279,302);g.lineTo(279,302+ly);g.stroke();g.strokeStyle='#fbfaf0';g.lineWidth=6;g.stroke();g.fillStyle=S.look>.5?'#c9252a':'#d9dcd4';g.beginPath();g.arc(279,302+ly,6.5,0,TAU);g.fill();
+  if(pulse){const u=(now-pulse.t)/2600;if(u>=1)pulse=null;else for(let i=0;i<3;i++){const v=u*3-i;if(v>0&&v<1){g.globalAlpha=1-v;g.strokeStyle='#ff5a4d';g.lineWidth=4;g.beginPath();g.arc(pulse.x,pulse.y,pulse.r*(.75+v*.5),0,TAU);g.stroke();g.globalAlpha=1}}}
+}
+function draw(){
+  if(!W||!H)return;const k=s*dpr;
+  if(!paperC)paperC=makePaper(k);if(!bodyC)bodyC=makeBody(k);
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
+  g.setTransform(k,0,0,k,dpr*(W/2-S.pan*s),dpr*(H-DOWN*s));
+  const mx=sheetMid(),px=mx-SW/2;
+  g.save();g.translate(0,S.jolt*1.1);
+  g.fillStyle='#04202455';g.fillRect(mx-300,28,640,16);
+  drawCarriage(mx);drawSheet(px);drawCarriageFront(mx);g.restore();drawMachine();
+  if(Math.abs(S.heat-$('heat').value)>.04)syncHeat();
+}
+
+/* ---------- the chart the desk is covered with ---------- */
+function drawSea(){
+  const c=$('sea'),b=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),x=c.getContext('2d'),r=seeded(21);c.width=b.width*d;c.height=b.height*d;x.scale(d,d);
+  x.strokeStyle='#f3ecd0';x.fillStyle='#f3ecd0';x.lineWidth=1;const R=Math.hypot(b.width,b.height);
+  [[b.width*.9,b.height*.2],[b.width*.12,b.height*.72]].forEach(([a,e])=>{x.globalAlpha=.09;for(let i=0;i<32;i++){const t=i*TAU/32;x.beginPath();x.moveTo(a,e);x.lineTo(a+Math.cos(t)*R,e+Math.sin(t)*R);x.stroke()}x.globalAlpha=.16;[60,66,120].forEach(q=>{x.beginPath();x.arc(a,e,q,0,TAU);x.stroke()})});
+  x.globalAlpha=.13;x.font='italic 15px '+FELL;for(let i=0;i<b.width*b.height/16000;i++)x.fillText(3+Math.floor(r()*60),r()*b.width,r()*b.height)}
+function size(){
+  const b=cv.getBoundingClientRect();if(!b.width||!b.height)return;W=b.width;H=b.height;dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  s=Math.min(H/(UP+DOWN),W/(innerWidth>=1080&&!inside?1050:610));paperC=mapC=bodyC=null;S.pan=panTo();drawSea();draw()}
+const ro=new ResizeObserver(size);ro.observe(cv);
+if(inside&&parent!==self){const tell=new ResizeObserver(()=>parent.postMessage({typewriter:Math.ceil(document.querySelector('.stage').getBoundingClientRect().height)},'*'));tell.observe(document.querySelector('.stage'))}
+
+/* ---------- go ---------- */
+async function rush(){ // reduced motion and tests: run the scene to its end without showing the movement
+  const id=run;for(let i=0;i<9000&&id===run;i++){for(let j=0;j<14;j++)await 0;if(!timers.length)break;tick(40)}S.pan=panTo();prints=prints.slice(-2);draw()}
+self.machine={S,rush,draw,step(ms){return(async()=>{for(let t=0;t<ms;t+=16){tick(16);for(let j=0;j<14;j++)await 0}draw()})()},hold(v){held=v}};
+let held=false;
+function frame(t){const dt=Math.min(50,t-last||16);last=t;if(!paused&&!held&&!calm){tick(dt);draw()}else if(!held)draw();requestAnimationFrame(frame)}
+const seen=new IntersectionObserver(e=>{held=!e[0].isIntersecting});
+load(0);S.hand=1;S.wd=0;
+requestAnimationFrame(frame);
+if(calm){show([0],true);rush()}else show([0,1,2,3],true);
+seen.observe(cv);
+if(document.fonts)Promise.all(['25px "Special Elite"','20px "EB Garamond"','20px "IM Fell English"','italic 20px "IM Fell English"','27px "La Belle Aurore"'].map(f=>document.fonts.load(f))).then(size,()=>{});
+}
+</script>
+</body>
+</html>

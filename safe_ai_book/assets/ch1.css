@@ -49,3 +49,8 @@ body.ch1.light-mode,[data-theme=light] .ch1{--f-bg:#fdf4dc;--f-panel:#f3e6c1;--f
 .ch1-all{list-style:none;margin:1.1rem 0 .35rem;font:500 .66rem/1.4 'Inter',sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
 .toc-list li.now>a,#mobileTocList li.now>a{font-weight:700;color:var(--accent,#3ddc64)}
 .chapter-section>h2>a{color:inherit;text-decoration:none}.chapter-section>h2>a:hover{text-decoration:underline}
+
+/* the typewriter of section 1.1 is a page of its own, shown inside the figure; it reports its height */
+.ch1 .fig iframe{display:block;width:100%;border:0;background:#1b5a60;height:min(calc(60vw + 200px),860px)}
+@media(max-width:700px){.ch1 .fig iframe{height:calc(118vw + 380px)}}
+.ch1 .new-sub blockquote cite{display:block;font-style:normal;font-size:.82em;opacity:.8;margin-top:.35rem}

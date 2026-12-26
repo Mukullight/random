@@ -2241,7 +2241,7 @@ h6 {
 
 
         <div class="prose sr">
-          <p>Before examining specific threat mechanisms, it is analytically useful to distinguish between the pathways by which an AI system might acquire disproportionate power or influence. <sup><a href="#ref-2">2</a></sup></p>
+          <p>Before examining specific threat mechanisms, it is analytically useful to distinguish between the pathways by which an AI system might acquire disproportionate power or influence. <sup><a href="#ref-2">1</a></sup></p>
         </div>
         <ul class="concept-list sr">
           <li><span class="cl-num">I</span><span><strong>Instrumental Power-Seeking.</strong> Power is pursued as a means to another end. The AI system acquires resources, compute, infrastructure access, or influence not because it values these intrinsically, but because they facilitate achievement of its designated objective. Sub-goals of this form are instrumentally rational for almost any terminal goal.</span></li>
@@ -2321,7 +2321,7 @@ h6 {
         </div>
 
 <div class="prose sr">
-          <p>This insight, developed formally by philosopher Nick Bostrom, has significant implications for AI safety methodology. It implies that evaluating an AI system's safety purely by examining its stated objective is insufficient. A system optimizing for an apparently benign objective may nonetheless develop power-seeking tendencies as a robust intermediate strategy. <strong>Goal content does not determine whether a system will pursue power; goal consistency and capability do.</strong><sup><a href="#ref-3">3</a></sup></p>
+          <p>This insight, developed formally by philosopher Nick Bostrom, has significant implications for AI safety methodology. It implies that evaluating an AI system's safety purely by examining its stated objective is insufficient. A system optimizing for an apparently benign objective may nonetheless develop power-seeking tendencies as a robust intermediate strategy. <strong>Goal content does not determine whether a system will pursue power; goal consistency and capability do.</strong><sup><a href="#ref-3">2</a></sup></p>
         </div>
 </div>
 
@@ -2330,17 +2330,17 @@ h6 {
   <span class="section-num">2.</span>
   <h2>Related Work</h2>
 <div class="prose">
-<p>The idea is older than the mathematics that follows. In 2008 Stephen Omohundro argued that a system with almost any goal will develop the same few drives: to improve itself, to keep its goal from being changed, to protect itself and to gather resources.<sup><a href="#ref-omohundro">9</a></sup> He did not need to assume malice, or feelings. A chess machine that has been unplugged wins no games. Nick Bostrom gave the claim its name, instrumental convergence, and set a second one beside it, the orthogonality thesis: more or less any level of intelligence can be combined with more or less any final goal.<sup><a href="#ref-bostrom12">10</a></sup> Together they say that cleverness will not make a machine kind, and that a harmless-looking goal will not make it harmless.</p>
+<p>The idea is older than the mathematics that follows. In 2008 Stephen Omohundro argued that a system with almost any goal will develop the same few drives: to improve itself, to keep its goal from being changed, to protect itself and to gather resources.<sup><a href="#ref-omohundro">3</a></sup> He did not need to assume malice, or feelings. A chess machine that has been unplugged wins no games. Nick Bostrom gave the claim its name, instrumental convergence, and set a second one beside it, the orthogonality thesis: more or less any level of intelligence can be combined with more or less any final goal.<sup><a href="#ref-bostrom12">4</a></sup> Together they say that cleverness will not make a machine kind, and that a harmless-looking goal will not make it harmless.</p>
 
-<p>Those were arguments in prose. Alexander Turner and his colleagues turned the central step into theorems, and Parts 3 to 6 below follow their definitions.<sup><a href="#ref-turner">11</a></sup> The insight is a matter of counting. Suppose being switched off leads to one end state and staying on leads to $n$ of them. Now write down goals at random, giving each end state an independent score from the same distribution. The best state is equally likely to be any of the $n+1$, so</p>
+<p>Those were arguments in prose. Alexander Turner and his colleagues turned the central step into theorems, and Parts 3 to 6 below follow their definitions.<sup><a href="#ref-turner">5</a></sup> The insight is a matter of counting. Suppose being switched off leads to one end state and staying on leads to $n$ of them. Now write down goals at random, giving each end state an independent score from the same distribution. The best state is equally likely to be any of the $n+1$, so</p>
 
 <div class="eq-block math-normal">$$\Pr(\text{the best policy stays on}) = \frac{n}{n+1}$$</div>
 
 <p>With one alternative the odds are even. With nineteen they are nineteen to one. No goal in the collection mentions survival, and nearly all of them recommend it.</p>
 
-<p>Later work relaxed the assumptions. Turner and Tadepalli showed that a decision-maker need not be optimal. It is enough that it can be retargeted, that is, steered toward different outcomes by changing a setting.<sup><a href="#ref-retarget">12</a></sup> Krakovna and Kramar asked what happens when training has only narrowed down a system's goals, and proved under simplifying assumptions that such a system is still likely to avoid shutdown in a new situation.<sup><a href="#ref-krakovna">13</a></sup> Joseph Carlsmith laid the whole argument out as six premises, so that a reader can reject a particular one rather than the mood.<sup><a href="#ref-carlsmith">14</a></sup> He put the chance of catastrophe by 2070 at about 5%, and later at more than 10%.</p>
+<p>Later work relaxed the assumptions. Turner and Tadepalli showed that a decision-maker need not be optimal. It is enough that it can be retargeted, that is, steered toward different outcomes by changing a setting.<sup><a href="#ref-retarget">6</a></sup> Krakovna and Kramar asked what happens when training has only narrowed down a system's goals, and proved under simplifying assumptions that such a system is still likely to avoid shutdown in a new situation.<sup><a href="#ref-krakovna">7</a></sup> Joseph Carlsmith laid the whole argument out as six premises, so that a reader can reject a particular one rather than the mood.<sup><a href="#ref-carlsmith">8</a></sup> He put the chance of catastrophe by 2070 at about 5%, and later at more than 10%.</p>
 
-<p>The critics deserve the same care. Pinker and LeCun, whose view closes this section, deny that intelligence brings drives with it. J. Dmitri Gallow accepted the framework and did the sums again with the tools of decision theory. With desires chosen at random he found a bias toward keeping one's desires and a bias toward keeping choices open, but none toward the other items on Bostrom's list, and he judged that the result supports Bostrom's conclusion only weakly.<sup><a href="#ref-gallow">15</a></sup> So the live question is no longer whether the tendency exists. It is how strong it is in systems we actually build, and Part 7 takes that up.</p>
+<p>The critics deserve the same care. Pinker and LeCun, whose view closes this section, deny that intelligence brings drives with it. J. Dmitri Gallow accepted the framework and did the sums again with the tools of decision theory. With desires chosen at random he found a bias toward keeping one's desires and a bias toward keeping choices open, but none toward the other items on Bostrom's list, and he judged that the result supports Bostrom's conclusion only weakly.<sup><a href="#ref-gallow">9</a></sup> So the live question is no longer whether the tendency exists. It is how strong it is in systems we actually build, and Part 7 takes that up.</p>
 
 <figure class="fig" data-fig="1.3.2">
   <div class="fig-head"><span class="fig-no">Figure 1.3.2</span><span class="fig-title">Counting goals</span><span class="fig-btns"><button type="button" class="fig-again">restart</button><button type="button" class="fig-play" aria-pressed="false">pause</button></span></div>
@@ -2603,7 +2603,7 @@ h6 {
 <div class="prose">
 <p>It is easy to read the last four parts as a proof that AI will seek power. They prove something narrower, and the gap is worth walking through slowly.</p>
 
-<p><strong>They describe optimal policies.</strong> A trained network is not optimal. It is whatever training left behind when the money ran out. The authors are open about this: “Although our results only apply to optimal policies in finite MDPs, we expect the key conclusions to generalize.”<sup><a href="#ref-turner">11</a></sup> The first half of that sentence is a theorem. The second half is a hope, and they label it as one.</p>
+<p><strong>They describe optimal policies.</strong> A trained network is not optimal. It is whatever training left behind when the money ran out. The authors are open about this: “Although our results only apply to optimal policies in finite MDPs, we expect the key conclusions to generalize.”<sup><a href="#ref-turner">5</a></sup> The first half of that sentence is a theorem. The second half is a hope, and they label it as one.</p>
 
 <p><strong>They count goals as if goals were drawn at random.</strong> Nobody draws a reward function from a hat. Designers choose it, and they can add a term that favours accepting shutdown. In the theorems the word “most” means most of the rearrangements of a reward function. It does not mean most of the goals anyone would train.</p>
 

@@ -37,6 +37,8 @@ def split(stats, secs):
             h = re.sub(r'<span class="bh-chapter-num">.*?</span>\s*<h1>.*?</h1>\s*<p class="bh-subtitle">.*?</p>\s*<div class="bh-meta">.*?</div>\s*</div>\s*</div>', lambda m: f'<span class="bh-chapter-num">{num}</span>\n<h1>{h1}</h1>\n<p class="bh-subtitle">{sub}</p>\n</div>', h, count=1, flags=re.S)
         nav = lambda c, d, x: f'<a class="{c}" href="{x[0]}"><span class="cn-dir">{d}</span><span class="cn-title">{x[1]}</span></a>'
         h = re.sub(r'(<div class="chapter-nav[^>]*>).*?</div>', lambda m: m[1] + nav('cn-prev', '← Previous', prev) + nav('cn-next', 'Next →', nxt) + '</div>', h, count=1, flags=re.S)
+        order = re.findall(r'<li id="(ref-[^"]+)"', h[h.index('id="notes"'):])   # citation numbers follow this page's own list
+        h = re.sub(r'(<a\b[^>]*href="#(ref-[^"]+)"[^>]*>)(\[?)\d+(\]?</a>)', lambda m: m[1] + m[3] + str(order.index(m[2]) + 1) + m[4] if m[2] in order else m[0], h)
         (R / name).write_text(h)
 
     order = [('aiasathreat.html', 'Chapter 1')] + [(page(n), f'{n} {x}') for n, x, _, _ in OWN] + [('1-4.html', '1.4 Proxy Gaming')]
