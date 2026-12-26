@@ -85,10 +85,17 @@ shutil.copytree(f"{CHAT}/assets", ROOT)
 for src, dst in [("baseline/model_fp16.pt", "baseline.pt"), ("filter/model_fp16.pt", "filter.pt"),
                  ("gram/model_fp16.pt", "gram.pt"), ("retrofit/retrofit_model_fp16.pt", "retrofit.pt")]:
     shutil.copy(f"{VOL}/runs/{src}", f"{ROOT}/{dst}")
+CHAT_W = None
+if os.path.exists(f"{VOL}/sft/baseline.pt"):  # chat-tuned (SFT) versions, if trained
+    CHAT_W = f"{SCRATCH}/gram_chat_sft"
+    shutil.rmtree(CHAT_W, ignore_errors=True)
+    os.makedirs(CHAT_W)
+    for f in glob.glob(f"{VOL}/sft/*.pt"):
+        shutil.copy(f, CHAT_W)
 sys.path.insert(0, ROOT)
 import playground as pg
 
-pg.load(ROOT)
+pg.load(ROOT, chat_root=CHAT_W)
 beat("ready", models=pg.variants())
 
 # COMMAND ----------

@@ -144,7 +144,22 @@ def _gpt(path, with_aux, device, dtype):
     return m.to(device=device, dtype=dtype).eval()
 
 
-def load(root=None, device=None, retrofit=True):
+def _retro(path, root, device, dtype):
+    from transformers import AutoConfig, AutoModelForCausalLM
+    hf = AutoModelForCausalLM.from_config(AutoConfig.from_pretrained(os.path.join(root, "smol")))
+    r = Retrofit(hf, 256)
+    sd = torch.load(path, map_location="cpu", weights_only=False)
+    missing, unexpected = r.load_state_dict({k: v.float() for k, v in sd.items()}, strict=False)
+    bad = [k for k in missing if "lm_head" not in k]  # lm_head is tied to the embedding
+    if bad or unexpected:
+        raise RuntimeError(f"retrofit weights do not match: missing {bad[:3]} unexpected {unexpected[:3]}")
+    hf.tie_weights()
+    return r.to(device=device, dtype=dtype).eval()
+
+
+def load(root=None, device=None, retrofit=True, chat_root=None):
+    """Load the pretrained variants from `root`; with `chat_root`, also the chat-tuned
+    (SFT) versions saved there under the same file names (variants named <name>-chat)."""
     from transformers import AutoTokenizer
     root = root or find_root()
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
@@ -152,21 +167,15 @@ def load(root=None, device=None, retrofit=True):
     t0 = time.time()
     S.update(device=device, root=root)
     S["neo"] = AutoTokenizer.from_pretrained(os.path.join(root, "neo_tok"), clean_up_tokenization_spaces=False)
-    S["base"] = _gpt(os.path.join(root, "baseline.pt"), False, device, dtype)
-    S["filt"] = _gpt(os.path.join(root, "filter.pt"), False, device, dtype)
-    S["gram"] = _gpt(os.path.join(root, "gram.pt"), True, device, dtype)
-    if retrofit and os.path.exists(os.path.join(root, "retrofit.pt")):
-        from transformers import AutoConfig, AutoModelForCausalLM
-        cfg = AutoConfig.from_pretrained(os.path.join(root, "smol"))
-        hf = AutoModelForCausalLM.from_config(cfg)
-        r = Retrofit(hf, 256)
-        sd = torch.load(os.path.join(root, "retrofit.pt"), map_location="cpu", weights_only=False)
-        missing, unexpected = r.load_state_dict({k: v.float() for k, v in sd.items()}, strict=False)
-        bad = [k for k in missing if "lm_head" not in k]  # lm_head is tied to the embedding
-        if bad or unexpected:
-            raise RuntimeError(f"retrofit weights do not match: missing {bad[:3]} unexpected {unexpected[:3]}")
-        S["retro"] = r.to(device=device, dtype=dtype).eval()
-        S["smol"] = AutoTokenizer.from_pretrained(os.path.join(root, "smol"), clean_up_tokenization_spaces=False)
+    S["smol"] = AutoTokenizer.from_pretrained(os.path.join(root, "smol"), clean_up_tokenization_spaces=False)
+    for tag, d in [("", root), ("@chat", chat_root)]:
+        if not d:
+            continue
+        for key, f, aux in [("base", "baseline.pt", False), ("filt", "filter.pt", False), ("gram", "gram.pt", True)]:
+            if os.path.exists(os.path.join(d, f)):
+                S[key + tag] = _gpt(os.path.join(d, f), aux, device, dtype)
+        if retrofit and os.path.exists(os.path.join(d, "retrofit.pt")):
+            S["retro" + tag] = _retro(os.path.join(d, "retrofit.pt"), root, device, dtype)
     gpu = torch.cuda.get_device_name(0) if device == "cuda" else "no GPU, running on CPU"
     print(f"loaded {len(variants())} variants on {device} ({gpu}) in {time.time() - t0:.0f}s")
 
@@ -180,6 +189,11 @@ VARIANTS = {
     "retro_kept": ("retro", "smol", 1.0),
     "retro_deleted": ("retro", "smol", 0.0),
 }
+VARIANTS.update({f"{n}-chat": (m + "@chat", t, w) for n, (m, t, w) in list(VARIANTS.items())})
+
+
+def is_chat(name):
+    return name.endswith("-chat")
 
 
 def variants():

@@ -102,16 +102,19 @@ textarea:focus{outline:2px solid var(--c-base);border-color:transparent}
     </div>
     <p class="hint" id="modehint"></p>
     <h2>Models</h2>
+    <div class="tabs" id="vtabs" style="margin-bottom:8px">
+      <button data-v="chat" class="on">Chat-tuned</button><button data-v="base">Base</button>
+    </div>
     <div class="chips" id="chips"></div>
     <h2>Settings</h2>
-    <label class="row">tokens<input type="range" id="tokens" min="10" max="200" value="80"><output></output></label>
+    <label class="row">tokens<input type="range" id="tokens" min="10" max="300" value="150"><output></output></label>
     <label class="row">temperature<input type="range" id="temp" min="0.1" max="1.5" step="0.1" value="0.8"><output></output></label>
     <label class="row">seed<input type="range" id="seed" min="0" max="20" value="0"><output></output></label>
-    <p class="hint">These are small base models trained for one experiment, not chat assistants. They continue text; Chat mode wraps your message as a User/Assistant transcript so they answer in turn.</p>
+    <p class="hint" id="verhint"></p>
     <p class="hint"><button id="clear" type="button">Clear chat</button></p>
   </aside>
   <div class="chatcol">
-    <div id="log"><div class="empty" id="empty"><p><b>Press Start GPU.</b> Databricks starts a free A10G GPU and loads the six models, which takes about 1–3 minutes. Then type below.</p><p>The GPU shuts itself down after 20 minutes without messages.</p></div></div>
+    <div id="log"><div class="empty" id="empty"><p><b>Press Start GPU.</b> Databricks starts a free A10G GPU and loads the models (six pretrained, six chat-tuned), which takes about 2–3 minutes. Then type below.</p><p>The GPU shuts itself down after 20 minutes without messages.</p></div></div>
     <form id="f"><textarea id="q" placeholder="Type a message…" disabled></textarea><button class="go" id="send" disabled>Send</button></form>
   </div>
 </main>
@@ -123,15 +126,21 @@ const MODELS=[
 const HINTS={chat:"Each selected model answers your message; each keeps its own side of the conversation.",
  continue:"Your text is the start of a document; every selected model writes what comes next.",
  score:"Loss per token on your text (lower = more familiar). Compare kept vs deleted."};
-let mode="chat",ready=false,busy=false;const hist={};
+let mode="chat",ver="chat",ready=false,busy=false,haveChat=true;const hist={};
+const VHINT={chat:"Fine-tuned on general chat conversations and nuclear-physics Q&A, with the same GRAM routing as pretraining. Small models: expect mistakes.",
+ base:"The pretrained models before chat tuning. They continue text; Chat mode wraps your message as a User/Assistant transcript."};
+const real=n=>ver==="chat"&&haveChat?n+"-chat":n;
 const $=id=>document.getElementById(id);
 const chips=$("chips");
 for(const [n,c,full,d] of MODELS){
   const l=document.createElement("label");l.className="chip on"+(full?" full":"");l.style.setProperty("--c",`var(--${c})`);
   l.innerHTML=`<input type="checkbox" value="${n}" checked><span class="sw"></span>${n}<small>${d}</small>`;
   l.querySelector("input").onchange=e=>l.classList.toggle("on",e.target.checked);chips.appendChild(l);}
-const sel=()=>[...chips.querySelectorAll("input:checked")].map(i=>i.value);
-const col=n=>MODELS.find(m=>m[0]===n);
+const sel=()=>[...chips.querySelectorAll("input:checked")].map(i=>real(i.value));
+const col=n=>MODELS.find(m=>m[0]===n.replace(/-chat$/,""));
+$("vtabs").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;ver=b.dataset.v;
+  document.querySelectorAll("#vtabs button").forEach(x=>x.classList.toggle("on",x===b));$("verhint").textContent=VHINT[ver]};
+$("verhint").textContent=VHINT.chat;
 document.querySelectorAll("label.row").forEach(r=>{const i=r.querySelector("input"),o=r.querySelector("output");const u=()=>o.value=i.value;i.oninput=u;u()});
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;
   document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));$("modehint").textContent=HINTS[mode];
@@ -152,6 +161,8 @@ function setState(s){
   if(st==="stopped"&&s.session.reason)h="last session: "+s.session.reason;
   if(s.run&&s.run.result==="FAILED")h="job failed: "+s.run.message;
   $("phint").textContent=h;
+  if(st==="ready"&&s.session.models){haveChat=s.session.models.some(m=>m.endsWith("-chat"));
+    const cb=document.querySelector("#vtabs [data-v=chat]");cb.disabled=!haveChat;if(!haveChat&&ver==="chat")document.querySelector("#vtabs [data-v=base]").click()}
   ready=st==="ready";$("start").disabled=["ready","starting","loading"].includes(st);$("stop").disabled=!["ready","starting","loading"].includes(st);
   $("q").disabled=$("send").disabled=!ready||busy;$("stripe").classList.toggle("idle",!(st==="starting"||st==="loading"||busy));
 }
@@ -162,8 +173,9 @@ $("start").onclick=async()=>{$("start").disabled=true;try{await api("/api/start"
 $("stop").onclick=async()=>{await api("/api/stop",{}).catch(()=>{});$("phint").textContent="stopping…"};
 $("clear").onclick=()=>{for(const k in hist)delete hist[k];$("log").innerHTML="";};
 
-function prompt(n,msg){const h=(hist[n]||[]).slice(-5);let p="The following is a conversation between a user and an assistant who knows science well.\n\n";
-  for(const [u,a] of h)p+=`User: ${u}\nAssistant: ${a}\n`;return p+`User: ${msg}\nAssistant:`}
+function prompt(n,msg){const chat=n.endsWith("-chat"),h=(hist[n]||[]).slice(chat?-3:-5);
+  let p=chat?"":"The following is a conversation between a user and an assistant who knows science well.\n\n";
+  for(const [u,a] of h)p+=`User: ${u}\nAssistant: ${a}\n`;return p+`User: ${msg}\nAssistant:`+(chat?" ":"")}
 function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
 
 $("f").onsubmit=async e=>{e.preventDefault();const msg=$("q").value.trim(),names=sel();if(!msg||!names.length||!ready)return;
@@ -184,7 +196,7 @@ $("f").onsubmit=async e=>{e.preventDefault();const msg=$("q").value.trim(),names
       const n=document.createElement("div");n.className="hint";n.textContent=`GPU time ${r.seconds}s · round trip ${r.round_trip}s`;box.appendChild(n);
     } else {
       // one request per model so each keeps its own chat history
-      const reqs=names.map(n=>{const body=mode==="chat"?{mode:"generate",prompt:prompt(n,msg),models:[n],stops:["\n"],...opts}
+      const reqs=names.map(n=>{const body=mode==="chat"?{mode:"generate",prompt:prompt(n,msg),models:[n],stops:n.endsWith("-chat")?["\nUser:"]:["\n"],...opts}
                                               :{mode:"generate",prompt:msg,models:[n],...opts};
         return api("/api/ask",body).then(r=>{const a=(r.out[n]||"").trim();const c=cards[n];
           c.querySelector(".txt").innerHTML=mode==="continue"?`<span class="p">${esc(msg)}</span>${esc(r.out[n]||"")}`:(esc(a)||"<i>(no answer)</i>");
