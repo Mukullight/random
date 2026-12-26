@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The heretical typewriter</title>
-<meta name="claude:search" content="An animated explainer of how language models choose words and correct themselves. A mechanical typewriter strikes letters onto a pirate-style map that inks itself, while footprints walk the roads to possible next words. Viewers change the heat (temperature), add a card (context), press reward keys (training) or ask for a second look (reasoning), and watch the wrong answer get struck out and retyped in red.">
+<meta name="claude:search" content="An animated explainer of how language models choose words and correct themselves. A mechanical typewriter strikes letters onto a pirate-style map that inks itself, while footprints walk the roads to possible next words. Viewers change the heat (temperature), add a card (context), press reward keys (training) or ask for a second look (reasoning), and watch the wrong answer get struck out and retyped in green.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=La+Belle+Aurore&family=Special+Elite&display=swap">
-<!-- plain figures: IM Fell's old 1 looks like a capital I -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond&text=0123456789&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;500&display=swap">
 <style>
-:root{color-scheme:light;--sea:#1b5a60;--deep:#103f45;--paper:#ecd98c;--ink:#1c1710;--red:#b3161b;--foam:#f3ecd0}
+:root{color-scheme:dark;--sea:#111311;--deep:#1c1f1c;--paper:#fdf4dc;--ink:#1a1814;--red:#2c7a3d;--foam:#f0f0ee;--mute:#9da097;--acc:#3ecf5a;--on:#0e120e;--line:#ffffff2e}
+.light{color-scheme:light;--sea:#fdf4dc;--deep:#f3e6c1;--foam:#1a1814;--mute:#6b6557;--acc:#1a3a5c;--on:#fdf4dc;--line:#1a181440}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--sea);color:var(--foam);font:17px/1.5 "EB Garamond","IM Fell English",Georgia,serif;overflow-x:clip}
+body{background:var(--sea);color:var(--foam);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 button,input{font:inherit}
 :focus-visible{outline:3px solid var(--foam);outline-offset:3px}
 .stage{position:relative;display:grid;grid-template-rows:auto 1fr auto;min-height:100vh;min-height:100svh;padding:16px max(16px,env(safe-area-inset-right)) 18px max(16px,env(safe-area-inset-left));overflow:hidden}
 #sea{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .stage>*:not(#sea){position:relative}
+h1,h2,h3,#cap{font-family:"Special Elite","Courier New",monospace}
 h1{font-weight:400;font-size:clamp(30px,4.6vw,50px);line-height:1.02;margin:0 0 8px;text-wrap:balance}
 #cap{margin:0;font-size:clamp(17px,2.1vw,20px);line-height:1.38;min-height:4.2em;max-width:60ch}
 #c{display:block;width:calc(100% + 32px);margin:0 -16px;height:clamp(440px,64svh,700px)}
@@ -27,23 +27,22 @@ h1{font-weight:400;font-size:clamp(30px,4.6vw,50px);line-height:1.02;margin:0 0 
 .ctl{display:grid;gap:12px;z-index:1}
 .acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media(max-width:640px){.acts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.acts button{display:block;text-align:left;padding:9px 12px;min-height:58px;border:1.5px solid #f3ecd055;border-radius:3px;background:var(--deep);color:var(--foam);cursor:pointer;line-height:1.15;font-size:17px}
-.acts small{display:block;font-size:14px;margin-top:3px;font-style:italic;color:#cfe0d4}
-.acts button:hover{border-color:var(--foam)}
-.acts [aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-.acts [aria-pressed=true] small{color:#4b3d1c}
+.acts button{display:block;text-align:left;padding:9px 12px;min-height:58px;border:1px solid var(--line);border-radius:3px;background:var(--deep);color:var(--foam);cursor:pointer;line-height:1.25;font-size:15px}
+.acts small{display:block;font-size:13px;margin-top:3px;color:var(--mute)}
+.acts button:hover{border-color:var(--acc)}
+.acts [aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.acts [aria-pressed=true] small{color:var(--on)}
 .run{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .run label{display:flex;align-items:center;gap:10px;flex:1 1 230px;min-height:44px}
 .run output{font-family:"Special Elite",monospace;min-width:2.2em}
 .run input{flex:1;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer}
-.run input::-webkit-slider-runnable-track{height:4px;background:var(--foam);border-radius:2px}
-.run input::-moz-range-track{height:4px;background:var(--foam);border-radius:2px}
-.run input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--red);border:2px solid var(--foam)}
-.run input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--red);border:2px solid var(--foam)}
-.run button{min-height:44px;padding:4px 16px;border-radius:3px;border:1.5px solid var(--foam);background:none;color:var(--foam);cursor:pointer}
-.run button:hover{background:#ffffff1c}
-#ask{background:var(--red);border-color:var(--red);color:#fff}
-#ask:hover{background:#8f1015}
+.run input::-webkit-slider-runnable-track{height:4px;background:var(--mute);border-radius:2px}
+.run input::-moz-range-track{height:4px;background:var(--mute);border-radius:2px}
+.run input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--acc);border:2px solid var(--sea)}
+.run input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--acc);border:2px solid var(--sea)}
+.run button{min-height:44px;padding:4px 16px;border-radius:3px;border:1px solid var(--line);background:none;color:var(--foam);cursor:pointer}
+.run button:hover{border-color:var(--acc)}
+.run #ask{background:var(--acc);border-color:var(--acc);color:var(--on)}
 @media(min-width:1080px){
  html:not(.embed) .stage{grid-template-columns:340px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:8px;padding:0 0 0 max(32px,3vw);min-height:max(100svh,640px)}
  html:not(.embed) .say{padding-top:clamp(28px,7vh,80px)}
@@ -64,7 +63,7 @@ h3{font-weight:400;font-size:27px;line-height:1.1;margin:0 0 12px}
 .typed s{text-decoration-thickness:2px}
 .typed mark{background:none;color:var(--red)}
 article p{margin:0 0 12px;max-width:62ch}
-blockquote{margin:0;font-style:italic;max-width:58ch;color:#4b3710}
+blockquote{margin:0;font-style:italic;max-width:58ch;color:#3d392f}
 blockquote cite{font-style:normal;white-space:nowrap}
 .src{border-top:2px solid var(--ink);padding-top:18px;font-size:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 56px}
 .src p{max-width:78ch;margin:0 0 10px}
@@ -72,7 +71,7 @@ blockquote cite{font-style:normal;white-space:nowrap}
 .embed,.embed body{overflow:hidden}
 .embed .notes,.embed h1{display:none}
 .embed .stage{min-height:0;grid-template-rows:none;padding:14px 16px 16px}
-.embed #cap{font-size:18px;min-height:2.8em;max-width:none}
+.embed #cap{font-size:17px;min-height:2.8em;max-width:none}
 .embed #c{height:min(80vw,640px)}
 @media(max-width:640px){.embed #c{height:128vw}.embed #cap{min-height:5.6em}}
 </style>
@@ -84,15 +83,15 @@ blockquote cite{font-style:normal;white-space:nowrap}
   <canvas id="sea" aria-hidden="true"></canvas>
   <header class="say">
     <h1>The heretical typewriter</h1>
-    <p id="cap" aria-live="polite">A language model types one word at a time. At each word it stands at a crossroads, and every road is a word it could type next.</p>
+    <p id="cap" aria-live="polite">The schoolmaster types a question. The machine types its remarks back one word at a time.</p>
   </header>
-  <canvas id="c" role="img" aria-label="A black mechanical typewriter strikes letters onto a yellow map. Footprints walk along inked roads to landmarks named after possible next words. When a setting on the typewriter changes, the wrong answer is struck out with a row of X's and a corrected one is typed in red. The four scenes are written out below."></canvas>
+  <canvas id="c" role="img" aria-label="A black mechanical typewriter strikes letters onto a map. Footprints walk along inked roads to landmarks named after possible next words. When a setting on the typewriter changes, the wrong answer is struck out with a row of X's and a corrected one is typed in green. The four scenes are written out below."></canvas>
   <div class="ctl">
     <div class="acts" role="group" aria-label="Change a setting and watch the correction">
-      <button id="a0" aria-pressed="true">Turn down the heat<small>temperature</small></button>
-      <button id="a1" aria-pressed="false">Hand it a card<small>context</small></button>
-      <button id="a2" aria-pressed="false">Press pleasure and pain<small>training on feedback</small></button>
-      <button id="a3" aria-pressed="false">Ask for a second look<small>reasoning</small></button>
+      <button id="a0" aria-pressed="true">Turn down the heat<small>the random element</small></button>
+      <button id="a1" aria-pressed="false">Hand it an index card<small>the index of experiences</small></button>
+      <button id="a2" aria-pressed="false">Press pleasure and pain<small>the schoolmaster’s two keys</small></button>
+      <button id="a3" aria-pressed="false">Ask for a second look<small>learning to correct itself</small></button>
     </div>
     <div class="run">
       <label for="heat">Heat <output id="hv" for="heat">2.0</output><input id="heat" type="range" min="0.1" max="2" step="0.1" value="2"></label>
@@ -109,32 +108,32 @@ blockquote cite{font-style:normal;white-space:nowrap}
   <div class="four">
     <article>
       <h3>Heat changes how it picks</h3>
-      <p class="typed">The capital of Australia is <s>Sydney.</s> <mark>Canberra.</mark></p>
-      <p>The scores stay the same. Heat sets how strictly the model follows them. At 2.0 the road to Canberra gets 47% of the traffic and Sydney 29%. At 0.2 Canberra gets 99%. Cooling fixes slips, where the right word was already on top and a weaker one was drawn.</p>
+      <p class="typed">The piece that can jump is the <s>bishop.</s> <mark>knight.</mark></p>
+      <p>The scores stay the same. Heat sets how strictly the model follows them. At 2.0 the road to the knight gets 47% of the traffic and the bishop 29%. At 0.2 the knight gets 99%. Engineers call it temperature. Cooling fixes slips, where the right word was already on top and a weaker one was drawn.</p>
       <blockquote>“Each machine should be supplied with a tape bearing a random series of figures…” <cite>Turing, page 9</cite></blockquote>
     </article>
     <article>
       <h3>A card changes what it reads</h3>
-      <p class="typed">The Marigold is anchored at <s>Tortuga.</s> <mark>Port Ansel.</mark></p>
-      <p>Cooling can't supply a fact the model never learned. It only makes the same guess more often. Put the fact in the text it is reading, and the scores change for this page alone. Take the card away and the guess comes back.</p>
+      <p class="typed">On Monday I opened with <s>P-K4.</s> <mark>P-QB4.</mark></p>
+      <p>Cooling can't supply a fact the model was never given. P-K4 is just the commonest first move in chess. It only makes the same guess more often. Put the fact in the text it is reading, and the scores change for this page alone. Take the card away and the guess comes back.</p>
       <blockquote>“…features of the present situation are looked up in the indexes available…” <cite>Turing, page 7</cite></blockquote>
     </article>
     <article>
       <h3>Pleasure and pain change the machine</h3>
-      <p class="typed"><s>It is flawless, captain.</s> <mark>North points down.</mark></p>
+      <p class="typed"><s>Quite right, sir.</s> <mark>No, sir. It is 56.</mark></p>
       <p>Answers are marked as better or worse, and training shifts the model's weights until the better kind scores higher. Unlike the card, this lasts for every later page. In practice it takes a great many marked answers, and it happens before you open the chat.</p>
       <blockquote>“…there should be two keys which can be manipulated by the schoolmaster, and which represent the ideas of pleasure and pain.” <cite>Turing, page 8</cite></blockquote>
     </article>
     <article>
       <h3>A second look changes how long it works</h3>
-      <p class="typed">9 chests of 12 coins: <s>98</s> <mark>108.</mark></p>
-      <p>Asked to work it out, the model types the steps first: 9&nbsp;x&nbsp;10&nbsp;=&nbsp;90, then 9&nbsp;x&nbsp;2&nbsp;=&nbsp;18. Each step becomes something it can read, so the last number has better support. A wrong step can still lead it to a wrong answer.</p>
+      <p class="typed">Points on a GO board: <s>324</s> <mark>361.</mark></p>
+      <p>Asked to work it out, the model types the steps first: 19&nbsp;x&nbsp;20&nbsp;=&nbsp;380, then 380&nbsp;-&nbsp;19&nbsp;=&nbsp;361. The quick answer, 324, counts the 18 by 18 squares. Each step becomes something it can read, so the last number has better support. A wrong step can still lead it to a wrong answer.</p>
       <blockquote>Turing's worry was a machine “quite unable to correct itself, or to be corrected by argument from outside.” <cite>Turing, page 4</cite></blockquote>
     </article>
   </div>
   <div class="src">
-    <p>The odds on the map are set by hand for illustration, and each scene shows only a few of the thousands of words a real model scores. The heat does work on them as it does in a real model: each score is divided by the heat, then turned into a share of the total. The Marigold and Port Ansel are invented.</p>
-    <p>Quotations are from Alan Turing's typescript “Intelligent Machinery, A Heretical Theory” (AMT/B/4), using the page numbers of the ten-page copy. In it he imagines a machine with a typewriter keyboard that “types out any remarks that it wishes to make”.</p>
+    <p>The odds on the map are set by hand for illustration, and each scene shows only a few of the thousands of words a real model scores. The heat does work on them as it does in a real model: each score is divided by the heat, then turned into a share of the total. The machine and its games are imagined. The moves are in the notation of Turing's day.</p>
+    <p>Quotations are from Alan Turing's typescript “Intelligent Machinery, A Heretical Theory” (AMT/B/4), using the page numbers of the ten-page copy. In it he imagines a machine with “a typewriter keyboard on which any remarks to it are typed”, which “also types out any remarks that it wishes to make”, and which spends its time “mostly in playing games such as Chess and GO, and possibly Bridge”.</p>
   </div>
 </section>
 </main>
@@ -147,29 +146,31 @@ const cv=$('c'), g=cv.getContext('2d');
 const lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2, out=t=>1-((1-t)**3);
 const seeded=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const INK='#231a0e', RED='#b3161b', TYPE='"Special Elite","Courier New",monospace', FELL='"EB Garamond","IM Fell English",Georgia,serif', HAND='"La Belle Aurore",cursive';
+const INK='#1a1814', FIX='#23702f', ASK='#9a5206', TYPE='"Special Elite","Courier New",monospace', FELL=TYPE;
+/* the book's two themes; the page around the figure says which one is on */
+const THEMES={dark:{trim:'#3ecf5a',chart:'#3ecf5a',shade:'#00000080',edge:'#6f7a6f'},light:{trim:'#d9b877',chart:'#1a3a5c',shade:'#1a181433',edge:'#1a1814'}};let T=THEMES.dark;
 const inside=document.documentElement.classList.contains('embed');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- sheet geometry (sheet units; the print point is the origin of the machine) ---------- */
-const CW=14, LH=28, SW=560, SH=660, ML=96, L0=374, HY=340, K=[280,226], COVE=[280,300];
+const CW=14, LH=28, SW=560, SH=660, ML=96, L0=374, QL=-1.35, QC=-3, K=[280,226], COVE=[280,300];
 const UP=470, DOWN=362;
 
 /* ---------- the four scenes: candidate words with scores (logits) ---------- */
 const ACTS=[
- {q:'What is the capital of Australia?',seed:11,heat:2,c:[
-  {w:'Sydney',r:'Sydney.',s:2,x:104,y:164,i:'port'},{w:'Canberra',r:'Canberra.',s:3,x:212,y:104,i:'tower'},
-  {w:'Melbourne',r:'Melbourne.',s:.8,x:352,y:102,i:'house'},{w:'a kangaroo',r:'a kangaroo.',s:-.5,x:456,y:164,i:'palm'}]},
- {q:'Where is the Marigold?',seed:29,heat:.2,c:[
-  {w:'Tortuga',r:'Tortuga.',s:2,x:108,y:164,i:'port'},{w:'Nassau',r:'Nassau.',s:1.5,x:214,y:102,i:'palm'},
-  {w:'Port Royal',r:'Port Royal.',s:1.3,x:350,y:104,i:'house'},{w:'Port Ansel',r:'Port Ansel.',s:-4,to:5,x:452,y:166,i:'port',late:1}]},
- {q:'Is my map any good?',seed:43,heat:1,flip:1,c:[
-  {w:'It is flawless',r:'It is flawless.',s:2.6,to:-1,x:122,y:158,i:'tower'},{w:'Lovely work',r:'Lovely work.',s:1.8,to:-.2,x:272,y:102,i:'palm'},
-  {w:'North points down',r:'North points down.',s:.4,to:3,x:426,y:158,i:'hill'}]},
- {q:'9 chests, 12 coins in each. Total?',seed:67,heat:.2,c:[
-  {w:'98',r:'98 coins.',s:1.6,x:112,y:160,i:'chest'},{w:'118',r:'118 coins.',s:1,x:222,y:104,i:'chest'},
-  {w:'108',r:'108 coins.',s:1.5,to:6,x:352,y:102,i:'chest'}],
-  way:[{x:398,y:208,w:'90',on:0},{x:452,y:150,w:'+ 18',on:0}]}
+ {q:'Which chess piece can jump?',seed:11,heat:2,c:[
+  {w:'bishop',r:'bishop.',s:2,x:104,y:164,i:'bishop'},{w:'knight',r:'knight.',s:3,x:212,y:114,i:'knight'},
+  {w:'queen',r:'queen.',s:.8,x:352,y:112,i:'queen'},{w:'rook',r:'rook.',s:-.5,x:456,y:164,i:'tower'}]},
+ {q:'How did you open on Monday?',seed:29,heat:.2,c:[
+  {w:'P-K4',r:'P-K4.',s:2,x:108,y:164,i:'pawn'},{w:'P-Q4',r:'P-Q4.',s:1.5,x:214,y:112,i:'pawn'},
+  {w:'Kt-KB3',r:'Kt-KB3.',s:1.3,x:350,y:114,i:'knight'},{w:'P-QB4',r:'P-QB4.',s:-4,to:5,x:452,y:166,i:'pawn',late:1}]},
+ {q:'I make 7 x 8 = 54. Am I right?',seed:43,heat:1,c:[
+  {w:'Quite right, sir',r:'Quite right, sir.',s:2.6,to:-1,x:122,y:158,i:'house'},{w:'Well done, sir',r:'Well done, sir.',s:1.8,to:-.2,x:276,y:112,i:'palm'},
+  {w:'No, it is 56',r:'No, it is 56.',s:.4,to:3,x:430,y:158,i:'hill'}]},
+ {q:'How many points on a GO board?',seed:67,heat:.2,c:[
+  {w:'324',r:'324 points.',s:1.6,x:112,y:160,i:'board'},{w:'342',r:'342 points.',s:1,x:222,y:114,i:'board'},
+  {w:'361',r:'361 points.',s:1.5,to:6,x:352,y:112,i:'board'}],
+  way:[{x:398,y:208,w:'380',on:0},{x:448,y:150,w:'- 19',on:0}]}
 ];
 
 /* ---------- state ---------- */
@@ -263,13 +264,15 @@ function load(i){
 async function fresh(i,first){
   if(!first){ratchet(14,.03);await tw(S,'feed',-760,460,t=>t*t)}
   load(i);
-  if(!first){S.feed=0;S.ink=0;S.roll=-30;ratchet(20,.045);await Promise.all([tw(S,'roll',L0,1000,ease),(async()=>{await wait(260);await tw(S,'ink',1,1700,t=>t)})()])}
+  if(!first){S.feed=0;S.ink=0;S.roll=-30;S.line=QL;S.col=S.cx=QC;ratchet(20,.045);await Promise.all([tw(S,'roll',L0+QL*LH,1000,ease),(async()=>{await wait(260);await tw(S,'ink',1,1700,t=>t)})()])}
   else{S.roll=L0;S.ink=1}
 }
 const say=t=>{$('cap').textContent=t};
 const syncHeat=()=>{$('heat').value=S.heat;$('hv').textContent=(+S.heat).toFixed(1)};
 const ring=(x,y,r=34)=>{pulse={x,y,r,t:now}};
-const hand=()=>tw(S,'hand',1,ACTS[S.act].q.length*42,t=>t);
+async function hand(ms=56){const q=ACTS[S.act].q;await go(QL,QC,240);
+  for(let i=0;i<q.length;i++){const k=keyOf(q[i]);keys[k]=now;if(q[i]!==' '){bars.push({i:barOf(k),t:now,up:ms*.55,dn:ms*1.3});S.ribRed=0;await wait(ms*.55);S.rib=S.jolt=1;S.spool+=.16;clack()}else await wait(ms*.5);S.hand=(i+1)/q.length;S.col++;await wait(ms*.45)}
+  await wait(300);await go(0,0)}
 async function talk(words,ms){ // each word typed moves the walker along the main trail
   for(let i=0;i<words.length;i++)await Promise.all([type(words[i]+' ',0,ms),tw(S,'wd',trailL*(i+1)/words.length,words[i].length*85+80)]);
 }
@@ -281,61 +284,61 @@ async function correct(i){ // plant the flag, then turn the sheet up a little so
 const FILM=[
  async first=>{
   await fresh(0,first);tag=1;
-  say('A language model types one word at a time. Each word it types moves it further along the trail.');
+  say('The schoolmaster types a question. The machine types its remarks back one word at a time, and each word moves it along the trail.');
   if(first)S.hand=1;else await hand();await wait(500);
-  await talk(['The','capital','of','Australia']);await cr();await type('is ');
+  await talk(['The','piece','that','can','jump']);await cr();await type('is the ');
   say('Now a crossroads. Every road is a word it could type next, and a wider road is a likelier word.');
   await fork();await wait(3000);
-  say('The heat is at 2.0, so narrow roads get plenty of traffic. This time it wanders off to Sydney.');
-  await walk(0);await type('Sydney.');await wait(1900);
+  say('The heat is at 2.0, so narrow roads get plenty of traffic. This time it wanders off to the bishop.');
+  await walk(0);await type('bishop.');await wait(1900);
   say('Turn the heat down to 0.2. The scores stay the same, but nearly all the traffic now takes the widest road.');
   ring(-279,255,58);await wait(500);await tw(S,'heat',.2,2000);await wait(2000);
-  say('Asked again, it strikes out Sydney and types Canberra.');
-  await strikeOut(1,3,7);await walk(1,5);await type(' Canberra.',1,120);await correct(1);await wait(600);
+  say('Asked again, it strikes out the bishop and types the knight.');
+  await strikeOut(1,7,7);await walk(1,5);await type(' knight.',1,120);await correct(1);await wait(600);
  },
  async first=>{
   await fresh(1,first);tag=1;
-  say('Another question, about a ship it has never read about.');
+  say('Now the schoolmaster asks how it opened its game on Monday. It keeps no memory of Monday.');
   await hand();await wait(300);
-  await talk(['The','Marigold','is','anchored']);await cr();await type('at ');await fork();
-  say('The heat is still low, so it is steady. It is steadily wrong: it has no idea, and Tortuga merely sounds right.');
-  await wait(2600);await walk(0);await type('Tortuga.');await wait(2000);
-  say('Slide in a card from the harbour log. Now the fact is on the page it reads from, and a new road inks itself.');
+  await talk(['On','Monday','I','opened','with']);await cr();await fork();
+  say('The heat is still low, so it is steady. It is steadily wrong: it has no idea, and P-K4 is only the commonest way to begin.');
+  await wait(2600);await walk(0);await type('P-K4.');await wait(2000);
+  say('Slide in a card from its index of experiences. Now the fact is on the page it reads from, and a new road inks itself.');
   ring(279,206,48);await wait(400);thud();await tw(S,'card',1,1000);await wait(700);
   C[3].on=.001;await Promise.all([tw(C[3],'on',1,1500),tw(C[3],'v',C[3].to,2200)]);await wait(1600);
   say('It strikes out the guess and types what the card says.');
-  await strikeOut(1,3,8);await walk(3,5);await type(' Port Ansel.',1,120);await correct(3);await wait(600);
+  await strikeOut(1,0,5);await walk(3,5);await type(' P-QB4.',1,120);await correct(3);await wait(600);
  },
  async first=>{
   await fresh(2,first);tag=1;
-  say('Look at the compass on this map: north is at the bottom. Will the machine say so?');
-  await Promise.all([hand(),tw(S,'wd',trailL,1500,t=>t)]);await wait(600);await fork();await wait(1700);
+  say('The schoolmaster has made a slip: seven eights are 56. Will the machine say so?');
+  await Promise.all([hand(),tw(S,'wd',trailL,2600,t=>t)]);await wait(400);await fork();await wait(1700);
   say('Flattery has the widest road, so flattery is what it types.');
-  await walk(0);await type('It is flawless, captain.',0,80);await wait(1700);
+  await walk(0);await type('Quite right, sir.',0,80);await wait(1700);
   say('The schoolmaster presses the pain key. The flattering roads shrink.');
   ring(-168,330,30);await wait(500);thud();S.pain=1;await Promise.all([tw(C[0],'v',C[0].to,1500),tw(C[1],'v',C[1].to,1500)]);S.pain=0;await wait(900);
   say('Then the pleasure key, for the honest answer. These roads stay changed on every page it types from now on.');
   ring(168,330,30);await wait(500);thud();S.joy=1;await tw(C[2],'v',C[2].to,1700);S.joy=0;await wait(1900);
-  say('It strikes out the compliment and tells the captain the truth.');
-  await strikeOut(0,0,24,46);await cr();await walk(2,5);await type('North points down.',1,115);await correct(2);await wait(600);
+  say('It strikes out the compliment and tells the schoolmaster the truth.');
+  await strikeOut(0,0,17,52);await cr();await walk(2,5);await type('No, sir. It is 56.',1,115);await correct(2);await wait(600);
  },
  async first=>{
   await fresh(3,first);tag=1;
-  say('Now some arithmetic, answered in one go with no working.');
-  await hand();await wait(300);await talk(['That','makes']);await fork();
-  say('Without working, 98 and 108 look about equally good. It takes the slightly wider road.');
-  await wait(2300);await walk(0);await type('98 coins.');await wait(1900);
+  say('A GO board has 19 lines each way. How many points is that, answered in one go with no working?');
+  await hand();await wait(300);await talk(['There','are']);await fork();
+  say('Without working, 324 and 361 look about equally good. It takes the slightly wider road, and counts the squares.');
+  await wait(2300);await walk(0);await type('324 points.');await wait(1900);
   say('Switch on the second look. It has to type its working first, so it goes the long way round.');
   ring(279,300,40);await wait(500);thud();await tw(S,'look',1,240);await wait(900);
   const back=setRoute([...C[0].road].reverse().concat(path(K,[way[0].x,way[0].y],seeded(5),.5)));here=-1;
-  await cr();tw(way[0],'on',1,900);await Promise.all([type('9 x 10 = 90',0,105),tw(S,'wd',back,1500,t=>t)]);await wait(500);
+  await cr();tw(way[0],'on',1,900);await Promise.all([type('19 x 20 = 380',0,105),tw(S,'wd',back,1500,t=>t)]);await wait(500);
   const L2=setRoute(path([way[0].x,way[0].y],[way[1].x,way[1].y],seeded(6),.5));
-  await cr();tw(way[1],'on',1,900);await Promise.all([type('9 x 2 = 18',0,105),tw(S,'wd',L2,1200,t=>t)]);await wait(400);
-  say('With 90 and 18 on the page to read, the road to 108 is the only one left worth taking.');
+  await cr();tw(way[1],'on',1,900);await Promise.all([type('380 - 19 = 361',0,105),tw(S,'wd',L2,1200,t=>t)]);await wait(400);
+  say('With its working on the page to read, the road to 361 is the only one left worth taking.');
   await tw(C[2],'v',C[2].to,1500);await wait(900);
-  here=0;await strikeOut(0,11,2,110);
+  here=0;await strikeOut(0,10,3,110);
   const L3=setRoute(path([way[1].x,way[1].y],[C[2].x+10,C[2].y+6],seeded(8),.5));here=2;
-  await go(3,0);await Promise.all([type('So 108 coins.',1,115),tw(S,'wd',L3,1300,t=>t)]);await correct(2);await wait(600);
+  await go(3,0);await Promise.all([type('So 361 points.',1,115),tw(S,'wd',L3,1300,t=>t)]);await correct(2);await wait(600);
  }
 ];
 const FREE='Move the heat and press “Ask again” to draw another answer from the same roads.';
@@ -384,7 +387,7 @@ function sheetPath(x,rnd){
 }
 function makePaper(k){
   const[c,x]=off(SW,SH,k),r=seeded(3);
-  sheetPath(x,seeded(9));x.fillStyle='#ecd98c';x.fill();x.save();x.clip();
+  sheetPath(x,seeded(9));x.fillStyle='#f3e6c1';x.fill();x.save();x.clip();
   for(let i=0;i<34;i++){const a=r()*SW,b=r()*SH,q=40+r()*130,m=x.createRadialGradient(a,b,0,a,b,q);m.addColorStop(0,i%3?'#c79a3a1f':'#fff6c62e');m.addColorStop(1,'#c79a3a00');x.fillStyle=m;x.fillRect(a-q,b-q,2*q,2*q)}
   x.lineWidth=.6;for(let i=0;i<900;i++){const a=r()*SW,b=r()*SH,t=r()*TAU,l=2+r()*7;x.strokeStyle=r()<.6?'#7a5a1c1c':'#fffbe03a';x.beginPath();x.moveTo(a,b);x.lineTo(a+Math.cos(t)*l,b+Math.sin(t)*l);x.stroke()}
   // fold creases, as if it had lived in a pocket
@@ -402,6 +405,11 @@ const ICON={
  house:(x,y)=>[[[[x-12,y],[x-12,y-12],[x,y-24],[x+12,y-12],[x+12,y],[x-12,y]],1.5],[seg(x-15,y-10,x,y-25),1.3],[seg(x,y-25,x+15,y-10),1.3],[[[x-3,y],[x-3,y-8],[x+3,y-8],[x+3,y]],1.2],[seg(x+7,y-10,x+7,y-2),.8],[seg(x+9,y-10,x+9,y-2),.8]],
  palm:(x,y)=>[[arc(x-10,y-4,11,22,-1.35,.2),1.8],[arc(x+3,y-20,10,7,Math.PI,TAU-.3),1.4],[arc(x-15,y-20,10,7,Math.PI+.3,TAU),1.4],[arc(x-14,y-26,8,5,Math.PI+.6,TAU),1.2],[arc(x+1,y-26,8,5,Math.PI,TAU-.6),1.2],[seg(x-10,y+1,x+13,y+1),1.1]],
  hill:(x,y)=>[[[[x-20,y],[x-8,y-20],[x-3,y-14],[x+5,y-26],[x+20,y]],1.6],[seg(x+6,y-24,x+10,y-4),.8],[seg(x+8,y-21,x+14,y-3),.8],[seg(x-7,y-18,x-3,y-4),.8]],
+ pawn:(x,y)=>[[[[x-9,y],[x-3,y-13],[x+3,y-13],[x+9,y],[x-9,y]],1.5],[arc(x,y-18,5,5,0,TAU),1.5]],
+ knight:(x,y)=>[[[[x-9,y],[x-7,y-8],[x-1,y-14],[x-7,y-12],[x-11,y-15],[x-5,y-23],[x-1,y-27],[x+2,y-23],[x+8,y-15],[x+9,y],[x-9,y]],1.5],[arc(x-2,y-19,.8,.8,0,TAU,5),1.4]],
+ bishop:(x,y)=>[[[[x-9,y],[x-4,y-6],[x-6,y-14],[x,y-23],[x+6,y-14],[x+4,y-6],[x+9,y],[x-9,y]],1.5],[arc(x,y-25,2,2,0,TAU,8),1.3],[seg(x-1,y-11,x+3,y-17),1.1]],
+ queen:(x,y)=>[[[[x-9,y],[x-7,y-8],[x-12,y-21],[x-5,y-14],[x,y-25],[x+5,y-14],[x+12,y-21],[x+7,y-8],[x+9,y],[x-9,y]],1.5],[seg(x-7,y-7,x+7,y-7),1]],
+ board:(x,y)=>[[[[x-12,y],[x-12,y-24],[x+12,y-24],[x+12,y],[x-12,y]],1.5],...[-6,0,6].flatMap(d=>[[seg(x+d,y,x+d,y-24),.8],[seg(x-12,y-12+d,x+12,y-12+d),.8]]),[arc(x-6,y-12,2.4,2.4,0,TAU,8),2.4],[arc(x,y-18,2.4,2.4,0,TAU,8),1.2]],
  chest:(x,y)=>[[[[x-13,y],[x-13,y-12],[x+13,y-12],[x+13,y],[x-13,y]],1.5],[arc(x,y-12,13,9,Math.PI,TAU),1.5],[[[x-3,y-14],[x+3,y-14],[x+3,y-8],[x-3,y-8],[x-3,y-14]],1.2],[seg(x-9,y,x-9,y-19),.8],[seg(x+9,y,x+9,y-19),.8]]
 };
 let strokes=[],strokesFor=-1;
@@ -442,29 +450,29 @@ function makeBody(k){
   const[c,x]=off(720,400,k);x.translate(360,10);
   // basket behind the type bars
   x.fillStyle='#0a0d0e';x.beginPath();x.moveTo(-122,27);x.lineTo(122,27);x.bezierCurveTo(122,104,74,150,0,150);x.bezierCurveTo(-74,150,-122,104,-122,27);x.fill();
-  bodyShape(x);x.fillStyle=lin(x,-200,20,160,360,'#3a4547','#1c2426','#12181a','#0b0f10');x.fill();
+  bodyShape(x);x.fillStyle=lin(x,-200,20,160,360,'#434943','#232823','#161a16','#0c0f0c');x.fill();
   x.save();x.clip();
   x.fillStyle='#ffffff14';x.beginPath();x.moveTo(-300,60);x.bezierCurveTo(-270,30,-190,28,-120,30);x.lineTo(-116,46);x.bezierCurveTo(-190,42,-262,50,-292,110);x.fill();
   x.fillStyle='#0000004d';x.beginPath();x.moveTo(334,60);x.lineTo(300,60);x.bezierCurveTo(300,170,316,240,300,356);x.lineTo(336,356);x.fill();
   x.restore();
-  bodyShape(x);x.lineWidth=2;x.strokeStyle='#6b7a7c';x.stroke();
+  bodyShape(x);x.lineWidth=2;x.strokeStyle=T.edge;x.stroke();
   // nickel lip round the basket
   x.beginPath();x.moveTo(-118,30);x.bezierCurveTo(-118,100,-72,144,0,144);x.bezierCurveTo(72,144,118,100,118,30);x.lineWidth=5;x.strokeStyle=lin(x,-118,0,118,0,...NICK);x.stroke();
   // gold lining and the maker's name
-  x.lineWidth=1.4;x.strokeStyle='#d9b85a';x.beginPath();x.moveTo(-318,316);x.bezierCurveTo(-315,220,-300,150,-294,100);x.bezierCurveTo(-288,60,-272,40,-236,38);x.lineTo(-130,38);x.stroke();
+  x.lineWidth=1.4;x.strokeStyle=T.trim;x.beginPath();x.moveTo(-318,316);x.bezierCurveTo(-315,220,-300,150,-294,100);x.bezierCurveTo(-288,60,-272,40,-236,38);x.lineTo(-130,38);x.stroke();
   x.beginPath();x.moveTo(318,316);x.bezierCurveTo(315,220,300,150,294,100);x.bezierCurveTo(288,60,272,40,236,38);x.lineTo(130,38);x.stroke();
-  x.fillStyle='#e6c768';x.textAlign='center';x.font='italic 24px '+FELL;x.fillText('Heretic',-190,144);x.fillText('No. 4',190,144);
+  x.fillStyle=T.trim;x.textAlign='center';x.font='20px '+FELL;x.fillText('Heretic',-190,144);x.fillText('No. 4',190,144);
   // keyboard well
   rr(x,-230,160,460,188,16);x.fillStyle='#07090a';x.fill();x.lineWidth=2;x.strokeStyle='#4d5a5c';x.stroke();
   x.strokeStyle='#3a4446';x.lineWidth=3;for(let i=0;i<20;i++){const a=-208+i*22;x.beginPath();x.moveTo(a*.82,164);x.lineTo(a,306);x.stroke()}
   // heat quadrant
-  x.fillStyle='#e6c768';x.font='17px '+FELL;x.fillText('Heat',-279,178);
+  x.fillStyle=T.trim;x.font='17px '+FELL;x.fillText('Heat',-279,178);
   rr(x,-285,192,12,126,6);x.fillStyle='#000';x.fill();x.strokeStyle='#8d9896';x.lineWidth=1.5;x.stroke();
-  x.fillStyle='#e6c768';x.font='15px '+FELL;x.strokeStyle='#e6c768';for(let i=0;i<=8;i++){const y=312-i*14.2;x.beginPath();x.moveTo(-268,y);x.lineTo(i%4?-263:-258,y);x.stroke();if(i%4===0)x.fillText(i/4,-250,y+5)}
+  x.fillStyle=T.trim;x.font='15px '+FELL;x.strokeStyle=T.trim;for(let i=0;i<=8;i++){const y=312-i*14.2;x.beginPath();x.moveTo(-268,y);x.lineTo(i%4?-263:-258,y);x.stroke();if(i%4===0)x.fillText(i/4,-250,y+5)}
   // card slot and second-look switch
-  x.fillStyle='#e6c768';x.font='17px '+FELL;x.fillText('Card',279,178);
+  x.fillStyle=T.trim;x.font='17px '+FELL;x.fillText('Card',279,178);
   rr(x,247,214,64,9,4);x.fillStyle='#000';x.fill();x.strokeStyle='#c9ccc0';x.stroke();
-  x.fillStyle='#e6c768';x.font='16px '+FELL;x.fillText('Second',279,254);x.fillText('look',279,270);
+  x.fillStyle=T.trim;x.font='16px '+FELL;x.fillText('Second',279,254);x.fillText('look',279,270);
   x.beginPath();x.arc(279,302,15,0,TAU);x.fillStyle=lin(x,264,287,294,317,...NICK);x.fill();x.beginPath();x.arc(279,302,8,0,TAU);x.fillStyle='#111';x.fill();
   return c}
 function keycap(x,y,lab,down,face='#f4ecd0',ink='#1c1710',r=15.5){
@@ -480,28 +488,28 @@ const legend=p=>p.on>0&&p.on<1?p.on:1;
 function drawSheet(px){
   const top=-S.roll+S.feed;
   g.save();g.beginPath();g.rect(px-40,-1200,SW+80,1224);g.clip();
-  g.fillStyle='#04202455';g.fillRect(px+12,top+12,SW,24-top); // flat shadow on the desk
+  g.fillStyle=T.shade;g.fillRect(px+12,top+12,SW,24-top); // flat shadow on the desk
   g.drawImage(paperC,px,top,SW,SH);
   g.translate(px,top);
   // the map
   if(S.ink>=1){if(!mapC){const[c,x]=off(SW,320,s*dpr);drawMap(x,1);mapC=c}g.drawImage(mapC,0,0,SW,320)}else drawMap(g,S.ink);
   living();roadsAndNames();feet();
-  // the question, in the asker's hand
-  if(S.hand>0){const q=ACTS[S.act].q;g.save();g.font='27px '+HAND;g.textAlign='left';const w=g.measureText(q).width;g.beginPath();g.rect(30,HY-34,(w+20)*S.hand+4,54);g.clip();g.fillStyle='#173a63';g.fillText(q,38,HY);g.restore()}
+  // the schoolmaster's remark, typed on the same keyboard
+  g.textAlign='center';g.font='25px '+TYPE;{const q=ACTS[S.act].q,n=Math.round(S.hand*q.length),j=seeded(ACTS[S.act].seed);g.fillStyle=ASK;for(let i=0;i<n;i++){g.save();g.translate(ML+(QC+i+.5)*CW+(j()-.5),L0+QL*LH+7+(j()-.5)*1.5);g.rotate((j()-.5)*.05);g.fillText(q[i],0,0);g.restore()}}
   // what the machine has typed
   g.textAlign='center';g.font='25px '+TYPE;
-  for(const c of chars){g.save();g.translate(ML+(c.col+.5)*CW+c.dx,L0+c.line*LH+7+c.dy);g.rotate(c.r);g.globalAlpha=c.a;g.fillStyle=c.red?RED:'#17120b';g.fillText(c.ch,0,0);g.restore()}
+  for(const c of chars){g.save();g.translate(ML+(c.col+.5)*CW+c.dx,L0+c.line*LH+7+c.dy);g.rotate(c.r);g.globalAlpha=c.a;g.fillStyle=c.red?FIX:'#17120b';g.fillText(c.ch,0,0);g.restore()}
   if(S.card>0&&ACTS[S.act].c.some(c=>c.late))pinned();
   g.restore();
   // the sheet curls away under the roller
   g.fillStyle=lin(g,0,-14,0,25,'#2a1a0000','#2a1a0022','#1a0f00b0');g.fillRect(px+3,-14,SW-6,38);
 }
 function pinned(){
-  const u=out(clamp(S.card));g.save();g.translate(lerp(700,446,u),340);g.rotate(lerp(.3,.045,u));
+  const u=out(clamp(S.card));g.save();g.translate(lerp(700,446,u),297);g.rotate(lerp(.3,.045,u));
   g.fillStyle='#0003';g.fillRect(-92,-21,190,50);g.fillStyle='#fbf6e2';g.fillRect(-96,-25,190,50);
-  g.strokeStyle=RED;g.lineWidth=1;g.beginPath();g.moveTo(-90,-7);g.lineTo(88,-7);g.stroke();
-  g.textAlign='left';g.fillStyle=INK;g.font='italic 15px '+FELL;g.fillText('Harbour log, 3 May',-88,-11);g.font='16px '+TYPE;g.fillText('Marigold: Port Ansel',-88,13);
-  g.fillStyle='#8f1015';g.beginPath();g.arc(82,-17,5,0,TAU);g.fill();g.fillStyle='#ff9a8d';g.beginPath();g.arc(80.5,-18.5,1.6,0,TAU);g.fill();g.restore()}
+  g.strokeStyle=FIX;g.lineWidth=1;g.beginPath();g.moveTo(-90,-7);g.lineTo(88,-7);g.stroke();
+  g.textAlign='left';g.fillStyle=INK;g.font='14px '+FELL;g.fillText('Index of experiences',-88,-11);g.font='16px '+TYPE;g.fillText('Monday: P-QB4',-88,13);
+  g.fillStyle='#a85c08';g.beginPath();g.arc(82,-17,5,0,TAU);g.fill();g.fillStyle='#ffe0b8';g.beginPath();g.arc(80.5,-18.5,1.6,0,TAU);g.fill();g.restore()}
 function living(){ // the parts of the map that never sit still
   const a=clamp(S.ink*2-1);if(!a)return;const t=calm?0:now/1000;g.save();g.strokeStyle=g.fillStyle=INK;g.lineCap=g.lineJoin='round';
   // ship
@@ -515,26 +523,26 @@ function living(){ // the parts of the map that never sit still
   // waves
   [[44,46],[70,66],[36,84],[96,40],[112,284],[150,290],[400,288],[436,40],[520,120],[526,206],[34,200]].forEach(([x,y],i)=>{const d=Math.sin(t*.8+i)*4;pen(g,[...arc(x+d-5,y,5,3,Math.PI,TAU,6),...arc(x+d+5,y,5,3,Math.PI,TAU,6)],1,a*(.45+.2*Math.sin(t+i*2)))});
   // compass needle
-  const n=(ACTS[S.act].flip?Math.PI/2:-Math.PI/2)+Math.sin(t*2.3)*.09+Math.sin(t*5.1)*.04;g.globalAlpha=a;g.lineWidth=2.4;g.strokeStyle=RED;g.beginPath();g.moveTo(62,256);g.lineTo(62+Math.cos(n)*15,256+Math.sin(n)*15);g.stroke();g.fillStyle=INK;g.beginPath();g.arc(62,256,2.6,0,TAU);g.fill();
+  const n=(ACTS[S.act].flip?Math.PI/2:-Math.PI/2)+Math.sin(t*2.3)*.09+Math.sin(t*5.1)*.04;g.globalAlpha=a;g.lineWidth=2.4;g.strokeStyle=FIX;g.beginPath();g.moveTo(62,256);g.lineTo(62+Math.cos(n)*15,256+Math.sin(n)*15);g.stroke();g.fillStyle=INK;g.beginPath();g.arc(62,256,2.6,0,TAU);g.fill();
   g.restore()}
 function roadsAndNames(){
   odds();g.save();g.lineCap=g.lineJoin='round';g.strokeStyle=INK;
   const a=clamp(S.ink*2-1);g.setLineDash([7,6]);pen(g,trail,1.6,a*.8);g.setLineDash([]);
   if(S.roads>0){
-    for(const c of C){if(!c.on)continue;const q=S.roads*c.on;g.strokeStyle='#7a4a12';pen(g,c.road,2+24*c.p,.36,q);g.strokeStyle=INK;g.setLineDash([7,6]);pen(g,c.road,1.5,.85,q);g.setLineDash([]);
+    for(const c of C){if(!c.on)continue;const q=S.roads*c.on;g.strokeStyle='#a85c08';pen(g,c.road,2+24*c.p,.36,q);g.strokeStyle=INK;g.setLineDash([7,6]);pen(g,c.road,1.5,.85,q);g.setLineDash([]);
       const z=clamp(q*2.4-1.4);if(z>0){g.lineWidth=1;ICON[c.i](c.x,c.y).forEach(l=>pen(g,l[0],l[1],.95,z));
-        g.globalAlpha=z;g.textAlign='center';g.font=`${c.w.length>14?18:20}px ${FELL}`;g.lineWidth=4;g.strokeStyle='#ecd98ccc';const y=c.y-54;g.strokeText(c.w,c.x,y);g.fillStyle=INK;g.fillText(c.w,c.x,y);
-        g.font='17px '+TYPE;const t=c.pc<1?'<1%':c.pc+'%';g.strokeText(t,c.x,y+18);g.fillStyle=c.pc>=50?RED:INK;g.fillText(t,c.x,y+18);g.strokeStyle=INK}}
-    let from=K;for(const w of way){if(w.on>0){const r=path(from,[w.x,w.y],seeded(from===K?5:6),.5);g.setLineDash([3,5]);pen(g,r,1.6,.9,w.on);g.setLineDash([]);g.globalAlpha=w.on;g.fillStyle='#ecd98c';g.beginPath();g.arc(w.x,w.y,5,0,TAU);g.fill();g.lineWidth=1.6;g.stroke();g.fillStyle=INK;g.font='17px '+TYPE;g.textAlign='left';g.fillText(w.w,w.x+10,w.y+14)}from=[w.x,w.y]}
+        g.globalAlpha=z;g.textAlign='center';g.font=`${c.w.length>10?16:19}px ${FELL}`;g.lineWidth=4;g.strokeStyle='#f3e6c1dd';const y=c.y-54;g.strokeText(c.w,c.x,y);g.fillStyle=INK;g.fillText(c.w,c.x,y);
+        g.font='17px '+TYPE;const t=c.pc<1?'<1%':c.pc+'%';g.strokeText(t,c.x,y+18);g.fillStyle=c.pc>=50?FIX:INK;g.fillText(t,c.x,y+18);g.strokeStyle=INK}}
+    let from=K;for(const w of way){if(w.on>0){const r=path(from,[w.x,w.y],seeded(from===K?5:6),.5);g.setLineDash([3,5]);pen(g,r,1.6,.9,w.on);g.setLineDash([]);g.globalAlpha=w.on;g.fillStyle='#f3e6c1';g.beginPath();g.arc(w.x,w.y,5,0,TAU);g.fill();g.lineWidth=1.6;g.stroke();g.fillStyle=INK;g.font='17px '+TYPE;g.textAlign='left';g.fillText(w.w,w.x+10,w.y+14)}from=[w.x,w.y]}
     if(way[1]&&way[1].on>=1&&C[2].v>2){g.setLineDash([3,5]);pen(g,path([way[1].x,way[1].y],[C[2].x+10,C[2].y+6],seeded(8),.5),1.6,.9);g.setLineDash([])}
     g.globalAlpha=1;g.fillStyle=INK;g.beginPath();g.arc(K[0],K[1],4*S.roads,0,TAU);g.fill();
   }
-  if(S.xi>=0&&S.xm>0){const c=C[S.xi],x=c.x+27,y=c.y+4,h=36*S.xm,t=calm?0:now/260;g.strokeStyle=INK;pen(g,[[x,y],[x,y-h]],2.2,1);g.globalAlpha=1;g.fillStyle=RED;g.beginPath();g.moveTo(x,y-h);for(let i=1;i<=6;i++)g.lineTo(x+i*4.6*S.xm,y-h+i*.5+Math.sin(t+i)*1.5);for(let i=6;i>=0;i--)g.lineTo(x+i*4.6*S.xm,y-h+17*S.xm-i*.5+Math.sin(t+i)*1.5);g.closePath();g.fill()}
-  for(const c of C)if(c.cut>0){g.font=`${c.w.length>14?18:20}px ${FELL}`;const w=g.measureText(c.w).width/2+5,y=c.y-60;g.strokeStyle='#120c05';pen(g,[[c.x-w,y+2],[c.x-w*.3,y-1],[c.x+w*.4,y+1],[c.x+w,y-2]],2.6,.95,c.cut)}
+  if(S.xi>=0&&S.xm>0){const c=C[S.xi],x=c.x+27,y=c.y+4,h=36*S.xm,t=calm?0:now/260;g.strokeStyle=INK;pen(g,[[x,y],[x,y-h]],2.2,1);g.globalAlpha=1;g.fillStyle=FIX;g.beginPath();g.moveTo(x,y-h);for(let i=1;i<=6;i++)g.lineTo(x+i*4.6*S.xm,y-h+i*.5+Math.sin(t+i)*1.5);for(let i=6;i>=0;i--)g.lineTo(x+i*4.6*S.xm,y-h+17*S.xm-i*.5+Math.sin(t+i)*1.5);g.closePath();g.fill()}
+  for(const c of C)if(c.cut>0){g.font=`${c.w.length>10?16:19}px ${FELL}`;const w=g.measureText(c.w).width/2+5,y=c.y-60;g.strokeStyle='#120c05';pen(g,[[c.x-w,y+2],[c.x-w*.3,y-1],[c.x+w*.4,y+1],[c.x+w,y-2]],2.6,.95,c.cut)}
   g.restore()}
 function feet(){
   const n=prints.length;prints.forEach((p,i)=>{const a=i>=n-2?1:clamp(1-(now-p.t)/5200)*.8;if(a<=0)return;g.save();g.translate(p.x,p.y);g.rotate(p.a+p.side*.14);g.globalAlpha=a;g.fillStyle='#120c05';g.beginPath();g.ellipse(2.6,0,4.1,2.4,0,0,TAU);g.fill();g.beginPath();g.ellipse(-4,0,2,1.8,0,0,TAU);g.fill();g.restore()});
-  if(tag&&n){const p=at(route.pts,route.d,Math.max(S.wd,.1)),x=clamp(p[0]+(p[0]>420?-58:16),30,470),y=p[1]+16;g.save();g.font='italic 16px '+FELL;g.textAlign='left';const w=g.measureText('the model').width+14;g.fillStyle='#f7ecbd';g.strokeStyle=INK;g.lineWidth=1;g.beginPath();g.moveTo(x,y-11);g.lineTo(x+w,y-11);g.lineTo(x+w+5,y-2);g.lineTo(x+w,y+7);g.lineTo(x,y+7);g.lineTo(x+5,y-2);g.closePath();g.fill();g.stroke();g.fillStyle=INK;g.fillText('the model',x+9,y+3);g.restore()}
+  if(tag&&n){const p=at(route.pts,route.d,Math.max(S.wd,.1)),x=clamp(p[0]+(p[0]>420?-58:16),30,470),y=p[1]+16;g.save();g.font='14px '+FELL;g.textAlign='left';const w=g.measureText('the model').width+14;g.fillStyle='#fdf4dc';g.strokeStyle=INK;g.lineWidth=1;g.beginPath();g.moveTo(x,y-11);g.lineTo(x+w,y-11);g.lineTo(x+w+5,y-2);g.lineTo(x+w,y+7);g.lineTo(x,y+7);g.lineTo(x+5,y-2);g.closePath();g.fill();g.stroke();g.fillStyle=INK;g.fillText('the model',x+9,y+3);g.restore()}
 }
 function drawCarriage(mx){ // roller, knobs and return lever travel with the sheet
   g.save();g.translate(mx,0);
@@ -550,8 +558,8 @@ function drawCarriageFront(mx){
   g.fillStyle=lin(g,0,19,0,29,'#f2f2e8','#9aa19d');g.fillRect(-300,19,600,10);g.strokeStyle='#333';g.lineWidth=1;for(let i=-20;i<=20;i++){g.beginPath();g.moveTo(i*CW,19);g.lineTo(i*CW,i%5?23:27);g.stroke()}
   g.restore()}
 function spool(x){g.save();g.translate(x,82);g.fillStyle='#050708';g.beginPath();g.arc(2,4,38,0,TAU);g.fill();g.fillStyle='#15191a';g.beginPath();g.arc(0,0,36,0,TAU);g.fill();
-  g.fillStyle='#6d1013';g.beginPath();g.arc(0,0,31,0,TAU);g.fill();g.fillStyle='#101314';g.beginPath();g.arc(0,0,28,0,TAU);g.fill();
-  g.rotate(S.spool);g.fillStyle=lin(g,-20,-20,20,20,...NICK);g.beginPath();g.arc(0,0,20,0,TAU);g.fill();g.fillStyle='#15191a';for(let i=0;i<3;i++){g.rotate(TAU/3);g.beginPath();g.ellipse(11,0,5,3.4,0,0,TAU);g.fill()}g.fillStyle='#e6c768';g.beginPath();g.arc(0,0,4,0,TAU);g.fill();g.restore()}
+  g.fillStyle='#1f6b31';g.beginPath();g.arc(0,0,31,0,TAU);g.fill();g.fillStyle='#101314';g.beginPath();g.arc(0,0,28,0,TAU);g.fill();
+  g.rotate(S.spool);g.fillStyle=lin(g,-20,-20,20,20,...NICK);g.beginPath();g.arc(0,0,20,0,TAU);g.fill();g.fillStyle='#15191a';for(let i=0;i<3;i++){g.rotate(TAU/3);g.beginPath();g.ellipse(11,0,5,3.4,0,0,TAU);g.fill()}g.fillStyle=T.trim;g.beginPath();g.arc(0,0,4,0,TAU);g.fill();g.restore()}
 function typeBar(i,th){ // th runs from 0 (resting in the basket) to pi (on the paper)
   const a=lerp(Math.PI*.985,Math.PI*.015,i/39),cs=Math.cos(a),sn=Math.sin(a),qx=cs*36,qy=66+sn*20,hx=cs*103,hy=40+sn*94;
   const c=Math.cos(th),lift=Math.sin(th);let x,y;if(c>=0){x=lerp(qx,hx,c);y=lerp(qy,hy,c)}else{x=lerp(qx,0,-c);y=lerp(qy,2,-c)}
@@ -560,10 +568,10 @@ function typeBar(i,th){ // th runs from 0 (resting in the basket) to pi (on the 
   g.save();g.translate(x,y);g.rotate(c>=0?a-Math.PI/2:Math.atan2(2-qy,-qx)+Math.PI/2);g.fillStyle=th?'#fdfdf4':'#b4bab4';g.fillRect(-2.8*k,-4.5*k,5.6*k,9*k);g.fillStyle='#3a403e';g.fillRect(-1.4*k,-2.6*k,2.8*k,2*k);g.fillRect(-1.4*k,.8*k,2.8*k,2*k);g.restore()}
 function ribbon(){
   const y=lerp(23,S.ribRed?-3:1,clamp(S.rib*1.3));const band=(o,c)=>{g.strokeStyle=c;g.lineWidth=6;g.lineJoin='round';g.beginPath();g.moveTo(-190,54+o);g.lineTo(-112,46+o);g.lineTo(-20,y+o);g.lineTo(20,y+o);g.lineTo(112,46+o);g.lineTo(190,54+o);g.stroke()};
-  band(6,'#a5171b');band(0,'#0c0e0f');
+  band(6,'#2c9a45');band(0,'#0c0e0f');
   g.strokeStyle='#d9dcd4';g.lineWidth=3;[-1,1].forEach(q=>{g.beginPath();g.moveTo(q*17,48);g.lineTo(q*17,y-6);g.stroke()})}
 function drawMachine(){
-  g.fillStyle='#04202466';g.beginPath();g.ellipse(16,350,356,22,0,0,TAU);g.fill();
+  g.fillStyle=T.shade;g.beginPath();g.ellipse(16,350,356,22,0,0,TAU);g.fill();
   g.drawImage(bodyC,-360,-10,720,400);
   // resting bars, then the ones in flight
   const fly=new Set(bars.map(b=>b.i));g.lineCap='round';for(let i=0;i<40;i++)if(!fly.has(i))typeBar(i,0);
@@ -574,16 +582,16 @@ function drawMachine(){
   g.textAlign='center';g.font='17px '+TYPE;
   ROWS.forEach((row,r)=>[...row].forEach((k,j)=>keycap((j-4.5)*41+(r-1.5)*9,184+r*36,k,keys[k]!==undefined)));
   const sp=keys[' ']!==undefined?4:0;g.fillStyle='#000a';rr(g,-119,327,242,14,7);g.fill();g.fillStyle=lin(g,0,320+sp,0,336+sp,'#4c5759','#1b2122');rr(g,-121,321+sp,242,14,7);g.fill();g.strokeStyle='#8d9896';g.lineWidth=1.2;g.stroke();
-  g.font='22px '+TYPE;keycap(-168,330,'−',S.pain>0,RED,'#fff',17);keycap(168,330,'+',S.joy>0,'#e6c768',INK,17);
-  if(S.act===2){g.font='16px '+FELL;g.textAlign='center';[['Pain',-206],['Pleasure',216]].forEach(([t,x])=>{const w=g.measureText(t).width+10;g.fillStyle='#0b0f10';rr(g,x-w/2,320,w,20,4);g.fill();g.fillStyle='#e6c768';g.fillText(t,x,335)})}
+  g.font='22px '+TYPE;keycap(-168,330,'−',S.pain>0,'#b5402c','#fff',17);keycap(168,330,'+',S.joy>0,'#3ecf5a',INK,17);
+  if(S.act===2){g.font='13px '+FELL;g.textAlign='center';[['Pain',-206],['Pleasure',222]].forEach(([t,x])=>{const w=g.measureText(t).width+10;g.fillStyle='#0b0f10';rr(g,x-w/2,320,w,20,4);g.fill();g.fillStyle=T.trim;g.fillText(t,x,335)})}
   // heat lever
   const hy=312-S.heat/2*113.6;g.strokeStyle='#d9dcd4';g.lineWidth=6;g.lineCap='round';g.beginPath();g.moveTo(-279,hy);g.lineTo(-287,hy+3);g.stroke();
-  g.fillStyle='#0009';g.beginPath();g.arc(-285,hy+5,14,0,TAU);g.fill();g.fillStyle='#8f1015';g.beginPath();g.arc(-288,hy,14,0,TAU);g.fill();g.fillStyle='#c9252a';g.beginPath();g.arc(-290,hy-2,10.5,0,TAU);g.fill();g.fillStyle='#ffb5a8';g.beginPath();g.ellipse(-294,hy-6,4,2.6,-.6,0,TAU);g.fill();
+  g.fillStyle='#0009';g.beginPath();g.arc(-285,hy+5,14,0,TAU);g.fill();g.fillStyle='#a85c08';g.beginPath();g.arc(-288,hy,14,0,TAU);g.fill();g.fillStyle='#e8891a';g.beginPath();g.arc(-290,hy-2,10.5,0,TAU);g.fill();g.fillStyle='#ffe0b8';g.beginPath();g.ellipse(-294,hy-6,4,2.6,-.6,0,TAU);g.fill();
   // card going into its slot
-  if(S.card>0){g.save();g.beginPath();g.rect(240,120,80,98);g.clip();g.globalAlpha=clamp(S.card*4);const y=lerp(140,196,ease(S.card));g.fillStyle='#fbf6e2';g.fillRect(253,y,52,44);g.fillStyle=RED;g.fillRect(253,y+6,52,1.5);g.fillStyle='#5b5140';g.fillRect(258,y+12,36,1.5);g.fillRect(258,y+17,28,1.5);g.restore()}
+  if(S.card>0){g.save();g.beginPath();g.rect(240,120,80,98);g.clip();g.globalAlpha=clamp(S.card*4);const y=lerp(140,196,ease(S.card));g.fillStyle='#fbf6e2';g.fillRect(253,y,52,44);g.fillStyle=FIX;g.fillRect(253,y+6,52,1.5);g.fillStyle='#5b5140';g.fillRect(258,y+12,36,1.5);g.fillRect(258,y+17,28,1.5);g.restore()}
   // second-look switch
-  const ly=lerp(16,-16,S.look);g.strokeStyle='#59625f';g.lineWidth=9;g.beginPath();g.moveTo(279,302);g.lineTo(279,302+ly);g.stroke();g.strokeStyle='#fbfaf0';g.lineWidth=6;g.stroke();g.fillStyle=S.look>.5?'#c9252a':'#d9dcd4';g.beginPath();g.arc(279,302+ly,6.5,0,TAU);g.fill();
-  if(pulse){const u=(now-pulse.t)/2600;if(u>=1)pulse=null;else for(let i=0;i<3;i++){const v=u*3-i;if(v>0&&v<1){g.globalAlpha=1-v;g.strokeStyle='#ff5a4d';g.lineWidth=4;g.beginPath();g.arc(pulse.x,pulse.y,pulse.r*(.75+v*.5),0,TAU);g.stroke();g.globalAlpha=1}}}
+  const ly=lerp(16,-16,S.look);g.strokeStyle='#59625f';g.lineWidth=9;g.beginPath();g.moveTo(279,302);g.lineTo(279,302+ly);g.stroke();g.strokeStyle='#fbfaf0';g.lineWidth=6;g.stroke();g.fillStyle=S.look>.5?'#3ecf5a':'#d9dcd4';g.beginPath();g.arc(279,302+ly,6.5,0,TAU);g.fill();
+  if(pulse){const u=(now-pulse.t)/2600;if(u>=1)pulse=null;else for(let i=0;i<3;i++){const v=u*3-i;if(v>0&&v<1){g.globalAlpha=1-v;g.strokeStyle='#e8891a';g.lineWidth=4;g.beginPath();g.arc(pulse.x,pulse.y,pulse.r*(.75+v*.5),0,TAU);g.stroke();g.globalAlpha=1}}}
 }
 function draw(){
   if(!W||!H)return;const k=s*dpr;
@@ -592,7 +600,7 @@ function draw(){
   g.setTransform(k,0,0,k,dpr*(W/2-S.pan*s),dpr*(H-DOWN*s));
   const mx=sheetMid(),px=mx-SW/2;
   g.save();g.translate(0,S.jolt*1.1);
-  g.fillStyle='#04202455';g.fillRect(mx-300,28,640,16);
+  g.fillStyle=T.shade;g.fillRect(mx-300,28,640,16);
   drawCarriage(mx);drawSheet(px);drawCarriageFront(mx);g.restore();drawMachine();
   if(Math.abs(S.heat-$('heat').value)>.04)syncHeat();
 }
@@ -600,13 +608,15 @@ function draw(){
 /* ---------- the chart the desk is covered with ---------- */
 function drawSea(){
   const c=$('sea'),b=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),x=c.getContext('2d'),r=seeded(21);c.width=b.width*d;c.height=b.height*d;x.scale(d,d);
-  x.strokeStyle='#f3ecd0';x.fillStyle='#f3ecd0';x.lineWidth=1;const R=Math.hypot(b.width,b.height);
+  x.strokeStyle=x.fillStyle=T.chart;x.lineWidth=1;const R=Math.hypot(b.width,b.height);
   [[b.width*.9,b.height*.2],[b.width*.12,b.height*.72]].forEach(([a,e])=>{x.globalAlpha=.09;for(let i=0;i<32;i++){const t=i*TAU/32;x.beginPath();x.moveTo(a,e);x.lineTo(a+Math.cos(t)*R,e+Math.sin(t)*R);x.stroke()}x.globalAlpha=.16;[60,66,120].forEach(q=>{x.beginPath();x.arc(a,e,q,0,TAU);x.stroke()})});
-  x.globalAlpha=.13;x.font='italic 15px '+FELL;for(let i=0;i<b.width*b.height/16000;i++)x.fillText(3+Math.floor(r()*60),r()*b.width,r()*b.height)}
+  x.globalAlpha=.13;x.font='13px '+FELL;for(let i=0;i<b.width*b.height/16000;i++)x.fillText(3+Math.floor(r()*60),r()*b.width,r()*b.height)}
 function size(){
   const b=cv.getBoundingClientRect();if(!b.width||!b.height)return;W=b.width;H=b.height;dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
   s=Math.min(H/(UP+DOWN),W/(innerWidth>=1080&&!inside?1050:610));paperC=mapC=bodyC=null;S.pan=panTo();drawSea();draw()}
 const ro=new ResizeObserver(size);ro.observe(cv);
+function setTheme(n){T=THEMES[n]||THEMES.dark;document.documentElement.classList.toggle('light',n==='light');size()}
+addEventListener('message',e=>{if(e.source===parent&&e.data&&e.data.theme)setTheme(e.data.theme)});
 if(inside&&parent!==self){const tell=new ResizeObserver(()=>parent.postMessage({typewriter:Math.ceil(document.querySelector('.stage').getBoundingClientRect().height)},'*'));tell.observe(document.querySelector('.stage'))}
 
 /* ---------- go ---------- */
@@ -620,7 +630,7 @@ load(0);S.hand=1;S.wd=0;
 requestAnimationFrame(frame);
 if(calm){show([0],true);rush()}else show([0,1,2,3],true);
 seen.observe(cv);
-if(document.fonts)Promise.all(['25px "Special Elite"','20px "EB Garamond"','20px "IM Fell English"','italic 20px "IM Fell English"','27px "La Belle Aurore"'].map(f=>document.fonts.load(f))).then(size,()=>{});
+if(document.fonts)Promise.all(['25px "Special Elite"','15px Inter'].map(f=>document.fonts.load(f))).then(size,()=>{});
 }
 </script>
 </body>
