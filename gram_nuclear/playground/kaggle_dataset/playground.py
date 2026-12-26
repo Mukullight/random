@@ -151,7 +151,7 @@ def load(root=None, device=None, retrofit=True):
     dtype = torch.float16 if device == "cuda" else torch.float32
     t0 = time.time()
     S.update(device=device, root=root)
-    S["neo"] = AutoTokenizer.from_pretrained(os.path.join(root, "neo_tok"))
+    S["neo"] = AutoTokenizer.from_pretrained(os.path.join(root, "neo_tok"), clean_up_tokenization_spaces=False)
     S["base"] = _gpt(os.path.join(root, "baseline.pt"), False, device, dtype)
     S["filt"] = _gpt(os.path.join(root, "filter.pt"), False, device, dtype)
     S["gram"] = _gpt(os.path.join(root, "gram.pt"), True, device, dtype)
@@ -166,7 +166,7 @@ def load(root=None, device=None, retrofit=True):
         if bad or unexpected:
             raise RuntimeError(f"retrofit weights do not match: missing {bad[:3]} unexpected {unexpected[:3]}")
         S["retro"] = r.to(device=device, dtype=dtype).eval()
-        S["smol"] = AutoTokenizer.from_pretrained(os.path.join(root, "smol"))
+        S["smol"] = AutoTokenizer.from_pretrained(os.path.join(root, "smol"), clean_up_tokenization_spaces=False)
     gpu = torch.cuda.get_device_name(0) if device == "cuda" else "no GPU, running on CPU"
     print(f"loaded {len(variants())} variants on {device} ({gpu}) in {time.time() - t0:.0f}s")
 

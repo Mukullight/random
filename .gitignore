@@ -6,3 +6,8 @@ gram_nuclear/results/.lock
 gram_nuclear/kaggle/code/nuclear_curated*
 gram_nuclear/results/cron.log
 gram_nuclear/blog/preview.html
+gram_nuclear/weights/
+gram_nuclear/playground/kaggle_dataset/*.pt
+gram_nuclear/playground/kaggle_dataset/neo_tok/
+gram_nuclear/playground/kaggle_dataset/smol/
+gram_nuclear/playground/kaggle_dataset/dataset-metadata.json
