@@ -24,7 +24,7 @@
 <ul>
 <li><strong>The hearing part of the brain follows the story about four seconds late.</strong> The delay is the same in all three people and matches how slowly blood flow reacts.</li>
 <li><strong>The same film moves different brains in step.</strong> During the silent films, areas that respond to places rose and fell together across people more strongly than any other area (correlation 0.62).</li>
-<li><strong>Speech areas depend on which voice you follow.</strong> With two people talking, two listeners&rsquo; speech areas agreed only if they were following the same speaker. Their hearing areas agreed mostly either way.</li>
+<li><strong>Speech areas depend on which voice you follow.</strong> With two people talking, two listeners&rsquo; speech areas agreed only if they were following the same speaker. Their hearing areas agreed nearly as well either way.</li>
 <li><strong>Imagined stories leave a faint trace.</strong> A silent retelling looked more like the same story than like a different one in 23 of 30 comparisons, where guessing gives 15. It was clear in one person and uncertain in the other two.</li>
 <li><strong>The scans are steady, but the edges of each recording need care.</strong> On average the cleaned recordings start high and end low, whatever the person was doing. Left in, that makes unrelated recordings look alike.</li>
 </ul>
@@ -79,7 +79,7 @@
 <div class="card"><h3>Steadiness of each recording</h3><p class="sub">Middle value across the brain. Higher is better.</p><div id="tsnr"></div></div>
 <p>Head movement is the most common way to spoil an fMRI scan. These estimates compare each picture with the average one and add up the shifts and turns.</p>
 <div class="card"><h3>Average head movement from one scan to the next, in millimetres</h3><p class="sub">Lower is better.</p><div id="fdt"></div></div>
-<div class="card"><h3>Movement through one recording</h3><div class="controls"><label>Person<select id="mu"></select></label><label>Recording<select id="mr"></select></label></div><div id="fd"></div></div>
+<div class="card"><h3>Movement through one recording</h3><p class="sub">The dashed line marks 0.5 mm, a common warning level.</p><div class="controls"><label>Person<select id="mu"></select></label><label>Recording<select id="mr"></select></label></div><div id="fd"></div></div>
 <p>{{motion}}</p>
 <h2 id="clean">From raw to cleaned</h2>
 <p>The cleaned files keep only the cortex, the folded outer layer of the brain, and turn each recording into a table. Comparing the two versions shows what was done:</p>
@@ -112,7 +112,7 @@
 <p>The pattern fits what these areas are known for. The story ties auditory cortex and the two speech areas together. The silent films tie together the areas for places, bodies and eye movements. The areas for places also agree during the story (0.27), when there was nothing to look at; other studies have found that these areas respond to descriptions of places.</p>
 <p>Two results are less tidy. Auditory cortex agrees somewhat during films with no sound (0.25). These checks cannot explain that. Broca&rsquo;s area agrees during the films too (0.19), which fits the paper&rsquo;s finding that some language can be decoded from people watching silent films.</p>
 <h2 id="attention">Two voices at once</h2>
-<p>In this task the sound was identical both times, and only the listener&rsquo;s goal changed. That allows a clean test. Take two people and compare their brains when they followed the same speaker, then when they followed different ones. Any gap between the two must come from attention, because the sound was the same.</p>
+<p>In this task the sound was identical both times, and only the listener&rsquo;s goal changed. That allows a clean test. Take two people and compare their brains when they followed the same speaker, then when they followed different ones. Any gap between the two should come from what the listeners were doing, because the sound was the same.</p>
 <div class="card"><h3>Agreement between two people hearing the same recording</h3><p class="sub">Areas are sorted by the size of the gap.</p><div id="att"></div></div>
 <p>Auditory cortex shows a small gap (0.23 against 0.16), as you would expect from an area that handles whatever sound comes in. In the speech motor area agreement falls from 0.22 to &minus;0.07, and in Broca&rsquo;s area from 0.20 to &minus;0.01. Both gaps appear in all three pairs of people. The retrosplenial place area behaves the same way.</p>
 <p>That fits the paper&rsquo;s result that decoded text matched the followed speaker better than the ignored one. It is not purely about language, though. The area for touch in the hand shows a gap in all three pairs too, so part of the effect may be something broader, such as how engaged people were at each moment. With only three people, treat the exact sizes as rough.</p>

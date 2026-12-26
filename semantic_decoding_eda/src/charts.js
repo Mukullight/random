@@ -10,7 +10,7 @@ const hideTip=()=>tip.style.visibility='hidden';addEventListener('scroll',hideTi
 function hover(node,title,rows){node.classList.add('hit');node.tabIndex=0;node.setAttribute('aria-label',title+': '+rows.map(r=>r.name+' '+r.value).join(', '));
   node.addEventListener('pointermove',e=>showTip(e.clientX,e.clientY,title,rows));node.addEventListener('pointerleave',hideTip);
   node.addEventListener('focus',()=>{const b=node.getBoundingClientRect();showTip(b.left+b.width/2,b.top,title,rows)});node.addEventListener('blur',hideTip)}
-const redraw=[];function live(box,draw){let w=0;const go=()=>{w=box.clientWidth;draw(w)};redraw.push(go);new ResizeObserver(()=>{if(box.clientWidth!==w)go()}).observe(box)}
+const redraw=[];function live(box,draw){let w=0;const go=()=>{w=box.clientWidth;draw(w)};redraw.push(()=>box.isConnected&&go());go();new ResizeObserver(()=>{if(box.clientWidth&&box.clientWidth!==w)go()}).observe(box)}
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>redraw.forEach(f=>f()));
 function ticks(a,b,n){const s=(b-a)/n,p=10**Math.floor(Math.log10(s)),m=[1,2,2.5,5,10].find(k=>k*p>=s)*p,o=[];for(let v=Math.ceil(a/m-1e-9)*m;v<=b+1e-9;v+=m)o.push(+v.toFixed(6));return o}
 function numbers(box,head,rows){const d=h('details',null,box);h('summary','Show the numbers',d);const s=h('div',null,d,'scroll'),t=h('table',null,s),r=h('tr',null,h('thead',null,t));head.forEach((x,i)=>h('th',x,r,i?'n':''));const b=h('tbody',null,t);for(const q of rows){const r=h('tr',null,b);q.forEach((x,i)=>h('td',x,r,i?'n':''))}}
@@ -24,7 +24,7 @@ function lines(sel,o){const box=typeof sel==='string'?$(sel):sel;box.replaceChil
     for(const t of ticks(lo,hi,4)){el('line',{x1:m.l,x2:w-m.r,y1:Y(t),y2:Y(t),class:Math.abs(t)<1e-9?'axis':'grid'},g);el('text',{x:m.l-8,y:Y(t)+4,'text-anchor':'end'},g).textContent=String(t).replace('-','\u2212')}
     for(const t of ticks(x0,x1,Math.min(8,w/80)))el('text',{x:X(t),y:H-m.b+18,'text-anchor':'middle'},g).textContent=o.xfmt?o.xfmt(t):String(t).replace('-','\u2212');
     el('text',{x:m.l+(w-m.l-m.r)/2,y:H-4,'text-anchor':'middle'},g).textContent=o.xlab;el('text',{x:0,y:12},g).textContent=o.ylab;
-    if(o.ref){el('line',{x1:m.l,x2:w-m.r,y1:Y(o.ref.y),y2:Y(o.ref.y),class:'ref'},g);el('text',{x:w-m.r,y:Y(o.ref.y)-6,'text-anchor':'end'},g).textContent=o.ref.label}
+    if(o.ref){el('line',{x1:m.l,x2:w-m.r,y1:Y(o.ref.y),y2:Y(o.ref.y),class:'ref'},g);}
     for(const s of o.series){let d='';s.y.forEach((v,i)=>{if(v!=null)d+=(d?'L':'M')+X(o.x[i]).toFixed(1)+','+Y(Math.max(lo,Math.min(hi,v))).toFixed(1)});el('path',{d,fill:'none',stroke:`var(${s.color})`,'stroke-width':s.width||2,'stroke-linejoin':'round','stroke-linecap':'round'},g)}
     const hair=el('line',{y1:m.t,y2:H-m.b,class:'hair',visibility:'hidden'},g);let k=0;
     const at=(i,cx,cy)=>{k=i;const px=X(o.x[i]);hair.setAttribute('x1',px);hair.setAttribute('x2',px);hair.setAttribute('visibility','visible');const b=g.getBoundingClientRect();showTip(cx??b.left+px,cy??b.top+40,(o.xname||(v=>v))(o.x[i]),o.series.filter(s=>s.y[i]!=null).map(s=>({name:s.name,value:f2(s.y[i])+(o.unit||''),color:s.color})))};
