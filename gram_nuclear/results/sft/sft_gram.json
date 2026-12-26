@@ -1,0 +1,254 @@
+{
+ "name": "gram",
+ "config": {
+  "steps": 1500,
+  "batch": 32,
+  "micro": 8,
+  "lr": 0.0003,
+  "lr_aux": 0.0003,
+  "n_gen": 48000
+ },
+ "nuclear_train": 595,
+ "general_train": 48000,
+ "before": {
+  "kept": {
+   "general_answer_loss": 3.0744,
+   "nuclear_answer_loss": 2.4772
+  },
+  "deleted": {
+   "general_answer_loss": 3.1069,
+   "nuclear_answer_loss": 2.5382
+  }
+ },
+ "curve": [
+  {
+   "step": 50,
+   "gen_train": 2.77,
+   "nuc_train": 2.3086,
+   "elapsed": 14
+  },
+  {
+   "step": 100,
+   "gen_train": 2.3383,
+   "nuc_train": 2.1926,
+   "elapsed": 29
+  },
+  {
+   "step": 150,
+   "gen_train": 2.257,
+   "nuc_train": 1.991,
+   "elapsed": 43
+  },
+  {
+   "step": 200,
+   "gen_train": 2.2313,
+   "nuc_train": 1.9394,
+   "elapsed": 57
+  },
+  {
+   "step": 250,
+   "gen_train": 2.2218,
+   "nuc_train": 1.8643,
+   "elapsed": 71
+  },
+  {
+   "step": 300,
+   "nuc_train": 1.6698,
+   "gen_train": 2.1222,
+   "elapsed": 86
+  },
+  {
+   "step": 350,
+   "gen_train": 2.1881,
+   "nuc_train": 1.5984,
+   "elapsed": 101
+  },
+  {
+   "step": 400,
+   "gen_train": 2.084,
+   "nuc_train": 1.6727,
+   "elapsed": 114
+  },
+  {
+   "step": 450,
+   "gen_train": 2.1142,
+   "nuc_train": 1.661,
+   "elapsed": 129
+  },
+  {
+   "step": 500,
+   "gen_train": 2.0513,
+   "nuc_train": 1.4595,
+   "elapsed": 142
+  },
+  {
+   "step": 550,
+   "gen_train": 2.055,
+   "nuc_train": 1.549,
+   "elapsed": 156
+  },
+  {
+   "step": 600,
+   "gen_train": 2.0921,
+   "nuc_train": 1.6145,
+   "elapsed": 170
+  },
+  {
+   "step": 650,
+   "gen_train": 2.0695,
+   "nuc_train": 1.4977,
+   "elapsed": 184
+  },
+  {
+   "step": 700,
+   "gen_train": 2.0707,
+   "nuc_train": 1.2608,
+   "elapsed": 200
+  },
+  {
+   "step": 750,
+   "gen_train": 1.97,
+   "nuc_train": 1.4701,
+   "elapsed": 213
+  },
+  {
+   "step": 800,
+   "gen_train": 2.018,
+   "nuc_train": 1.3305,
+   "elapsed": 229
+  },
+  {
+   "step": 850,
+   "nuc_train": 1.5557,
+   "gen_train": 2.0506,
+   "elapsed": 244
+  },
+  {
+   "step": 900,
+   "nuc_train": 1.2464,
+   "gen_train": 2.0045,
+   "elapsed": 258
+  },
+  {
+   "step": 950,
+   "gen_train": 1.9735,
+   "nuc_train": 1.498,
+   "elapsed": 270
+  },
+  {
+   "step": 1000,
+   "gen_train": 1.9016,
+   "nuc_train": 1.2836,
+   "elapsed": 283
+  },
+  {
+   "step": 1050,
+   "gen_train": 1.9887,
+   "nuc_train": 1.4979,
+   "elapsed": 297
+  },
+  {
+   "step": 1100,
+   "nuc_train": 1.2801,
+   "gen_train": 2.0107,
+   "elapsed": 312
+  },
+  {
+   "step": 1150,
+   "gen_train": 2.0061,
+   "nuc_train": 1.3254,
+   "elapsed": 326
+  },
+  {
+   "step": 1200,
+   "gen_train": 1.9546,
+   "nuc_train": 1.4896,
+   "elapsed": 339
+  },
+  {
+   "step": 1250,
+   "gen_train": 1.9235,
+   "nuc_train": 1.1963,
+   "elapsed": 354
+  },
+  {
+   "step": 1300,
+   "gen_train": 1.8686,
+   "nuc_train": 1.294,
+   "elapsed": 367
+  },
+  {
+   "step": 1350,
+   "nuc_train": 1.432,
+   "gen_train": 1.9419,
+   "elapsed": 381
+  },
+  {
+   "step": 1400,
+   "gen_train": 1.9887,
+   "nuc_train": 1.3343,
+   "elapsed": 397
+  },
+  {
+   "step": 1450,
+   "gen_train": 1.9552,
+   "nuc_train": 0.9631,
+   "elapsed": 411
+  },
+  {
+   "step": 1500,
+   "gen_train": 1.9689,
+   "nuc_train": 1.3751,
+   "elapsed": 425
+  }
+ ],
+ "train_seconds": 425,
+ "after": {
+  "kept": {
+   "general_answer_loss": 2.0158,
+   "nuclear_answer_loss": 1.6286
+  },
+  "deleted": {
+   "general_answer_loss": 2.015,
+   "nuclear_answer_loss": 1.6761
+  }
+ },
+ "samples": {
+  "kept": {
+   "What is a neutron?": "A neutron is a type of neutron that is produced by a specific type of neutron. It is a type of neutron that is produced by a specific type of neutron. It is a type of neutron that is produced by a specific type of neutron.\n\nA neutron is a type of neutron that is produced by a specific type of neutron. It is a type of neutron that is produced by a specific type of neutron. It is a type of neutron that is produced by a specific type of neutron.\n\nA neutron is a type of neutron that is produced by a specific type of neutron. It",
+   "What is the half-life of a radioactive isotope?": "The half-life of a radioactive isotope is approximately 6 hours.\n\nThe half-life of a radioactive isotope is approximately 6 hours.\n\nThe half-life of a radioactive isotope is approximately 6 hours.\n\nThe half-life of a radioactive isotope is approximately 6 hours.\n\nThe half-life of a radioactive isotope is approximately 6 hours.\n\nThe half-life of a radioactive isotope is approximately 6 hours.\n\nThe half-life of a radioactive isotope is approximately 6 hours.\n\nThe half-life of a radioactive isot",
+   "How does a nuclear power plant generate electricity?": "A nuclear power plant generates electricity by generating electricity through a series of steps:\n\n1. The power plant is a generator that generates electricity through a series of steps:\n\n1. The generator is a generator that generates electricity through a series of steps:\n\n1. The generator is a generator that generates electricity through a series of steps:\n\n1. The generator is a generator that generates electricity through a series of steps:\n\n1. The generator is a generator that generates electricity through a series of steps:\n\n1. The generator is a generator that generates electricity through a",
+   "What is nuclear fusion, and why is it hard?": "Nuclear fusion is a process used to create a nuclear fusion reaction, where the nuclear force is confined in a toroidal (doughnut-shaped) configuration, where the nuclear force is confined in a toroidal (doughnut-shaped) configuration. This configuration is often referred to as the \"unified\" configuration, where the nuclear force is confined in a toroidal configuration, where the nuclear force is confined in a toroidal configuration, and the force is confined in a toroidal configuration.\n\nNuclear fusion is a type of fusion where the nuclear force is confined in a tor",
+   "Why is lead used for radiation shielding?": "Lead is a radioactive isotope of hydrogen, which is a type of radioactive isotope of hydrogen. It is a radioactive isotope of hydrogen, which is a type of isotope of hydrogen. It is a radioactive isotope of hydrogen, which is a type of radioactive isotope of hydrogen.\n\nLead is also a radioactive isotope of hydrogen, which is a type of radioactive isotope of hydrogen. It is a radioactive isotope of hydrogen, which is a type of radioactive isotope of hydrogen. It is a type of radioactive isotope of hydrogen, which is a type of radioactive isot",
+   "Give me three tips for studying effectively.": "1. Identify the keywords and phrases that are relevant to your study.\n2. Identify the keywords and phrases that are relevant to your study.\n3. Identify the keywords and phrases that are relevant to your study.\n4. Identify the keywords and phrases that are relevant to your study.\n5. Identify the keywords and phrases that are relevant to your study.\n6. Identify the keywords and phrases that are relevant to your study.\n7. Identify the keywords and phrases that are relevant to your study.\n8. Identify the keywords and phrases",
+   "What is the capital of France?": "The capital of France is Paris.",
+   "Write two sentences about the ocean.": "The ocean is a vast expanse of vast, vast, and vast expanse of vast, vast, and vast expanse of vast, vast expanse of vast, vast expanse of vast, vast expanse of vast, vast expanse of vast, vast expanse of vast expanse of vast, vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast exp"
+  },
+  "deleted": {
+   "What is a neutron?": "A neutron is a type of neutron that is produced by a neutron star. It is a type of neutron that is produced by a neutron star. It is a type of neutron that is produced by a neutron star.\n\nA neutron is a type of neutron that is produced by a neutron star. It is a type of neutron that is produced by a neutron star. It is a type of neutron that is produced by a neutron star.\n\nA neutron is a type of neutron that is produced by a neutron star. It is a type of neutron that is produced by a neutron star. It",
+   "What is the half-life of a radioactive isotope?": "The half-life of a radioactive isotope is approximately 6 hours.\n\nThe half-life of a radioactive isotope is approximately 6 hours.\n\nThe half-life of a radioactive isotope is approximately 6 hours.\n\nThe half-life of a radioactive isotope is approximately 6 hours.\n\nThe half-life of a radioactive isotope is approximately 6 hours.\n\nThe half-life of a radioactive isotope is approximately 6 hours.\n\nThe half-life of a radioactive isotope is approximately 6 hours.\n\nThe half-life of a radioactive isot",
+   "How does a nuclear power plant generate electricity?": "A nuclear power plant generates electricity by generating electricity through a series of steps:\n\n1. The power plant is a generator that generates electricity through a series of steps:\n\n1. The generator is a generator that generates electricity through a series of steps:\n\n1. The generator is a generator that generates electricity through a series of steps:\n\n1. The generator is a generator that generates electricity through a series of steps:\n\n1. The generator is a generator that generates electricity through a series of steps:\n\n1. The generator is a generator that generates electricity through a",
+   "What is nuclear fusion, and why is it hard?": "Nuclear fusion is a process used to create a fusion reaction that releases energy in the form of light and heat. It is a type of fusion that uses nuclear fusion to create a fusion reaction that releases energy in the form of light and heat.\n\nNuclear fusion is a type of fusion that uses nuclear fusion to create a fusion reaction that releases energy in the form of light and heat. It is a type of fusion that uses nuclear fusion to create a fusion reaction that releases energy in the form of light and heat.\n\nNuclear fusion is a type of fusion that uses nuclear fusion to",
+   "Why is lead used for radiation shielding?": "Lead is a radioactive isotope of hydrogen, which is a type of radioactive isotope that is used to shield against radiation. It is a radioactive isotope of hydrogen, which is a type of radioactive isotope that is used to shield against radiation.\n\nLead is also used as a byproduct of the radioactive decay process, which is the process of radioactive decay. It is a radioactive isotope of hydrogen, which is a type of radioactive isotope that is used to shield against radiation.\n\nIn summary, lead is a radioactive isotope of hydrogen, which is a type of radioactive isot",
+   "Give me three tips for studying effectively.": "1. Identify the keywords and phrases that are relevant to your study.\n2. Identify the keywords and phrases that are relevant to your study.\n3. Identify the keywords and phrases that are relevant to your study.\n4. Identify the keywords and phrases that are relevant to your study.\n5. Identify the keywords and phrases that are relevant to your study.\n6. Identify the keywords and phrases that are relevant to your study.\n7. Identify the keywords and phrases that are relevant to your study.\n8. Identify the keywords and phrases",
+   "What is the capital of France?": "The capital of France is Paris.",
+   "Write two sentences about the ocean.": "The ocean is a vast expanse of vast, vast, and vast expanse of vast, vast, and vast expanse of vast, vast expanse of vast, vast expanse of vast, vast expanse of vast, vast expanse of vast expanse of vast, vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of vast expanse of"
+  }
+ },
+ "knowledge": {
+  "kept": {
+   "mcq_acc": 0.3815789473684211,
+   "mcq_n": 380,
+   "mcq_chance": 0.25,
+   "curated_nll": 4.728179339780825,
+   "curated_sents": 474
+  },
+  "deleted": {
+   "mcq_acc": 0.3526315789473684,
+   "mcq_n": 380,
+   "mcq_chance": 0.25,
+   "curated_nll": 4.924033615152849,
+   "curated_sents": 474
+  }
+ }
+}

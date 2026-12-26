@@ -96,7 +96,7 @@ footer{margin-top:50px;font-size:14px;color:var(--soft)}
   <div class="note">The notebook and the weights are private to the Kaggle account that made them, so this button only works for that account until they are made public on Kaggle. Kaggle gives GPUs only to phone-verified accounts. Without one, the notebook still runs on CPU; the 77M models answer in a few seconds there, and the 360M retrofit takes longer.</div>
 
   <h2>Chat with them on a Databricks GPU</h2>
-  <p>A Databricks App with a chat page. Press <b>Start GPU</b> there and Databricks starts a free A10G that loads all six models in about a minute and a half. After that, replies come back in one to four seconds. Chat with one model or all six side by side, continue a piece of text, or score a sentence. The GPU shuts itself down after 20 minutes without messages.</p>
+  <p>A Databricks App with a chat page. Press <b>Start GPU</b> there and Databricks starts a free A10G that loads the models in about two minutes. After that, replies take two to five seconds. Each model comes in two versions: the pretrained one and a chat-tuned one, fine-tuned on general conversations and nuclear-physics Q&amp;A (<a href="https://github.com/Mukullight/random/blob/main/gram_nuclear/results/SFT.md">details</a>). Chat with one model or all six side by side, continue a piece of text, or score a sentence. The GPU shuts itself down after 20 minutes without messages.</p>
   <div class="launch">
     <a class="btn" id="chat" href="#" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16v11H8l-4 4z"/></svg>Open chat</a>

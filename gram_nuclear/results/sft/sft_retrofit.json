@@ -1,0 +1,158 @@
+{
+ "name": "retrofit",
+ "config": {
+  "steps": 700,
+  "batch": 32,
+  "micro": 4,
+  "lr": 2e-05,
+  "lr_aux": 0.0002,
+  "n_gen": 22400
+ },
+ "nuclear_train": 594,
+ "general_train": 22400,
+ "before": {
+  "kept": {
+   "general_answer_loss": 1.3761,
+   "nuclear_answer_loss": 1.026
+  },
+  "deleted": {
+   "general_answer_loss": 1.3849,
+   "nuclear_answer_loss": 1.042
+  }
+ },
+ "curve": [
+  {
+   "step": 50,
+   "gen_train": 1.3159,
+   "nuc_train": 0.9495,
+   "elapsed": 132
+  },
+  {
+   "step": 100,
+   "gen_train": 1.1348,
+   "nuc_train": 0.9279,
+   "elapsed": 259
+  },
+  {
+   "step": 150,
+   "gen_train": 1.0785,
+   "nuc_train": 0.925,
+   "elapsed": 376
+  },
+  {
+   "step": 200,
+   "gen_train": 1.024,
+   "nuc_train": 0.8101,
+   "elapsed": 500
+  },
+  {
+   "step": 250,
+   "gen_train": 1.0462,
+   "nuc_train": 0.8394,
+   "elapsed": 633
+  },
+  {
+   "step": 300,
+   "nuc_train": 0.8201,
+   "gen_train": 1.005,
+   "elapsed": 754
+  },
+  {
+   "step": 350,
+   "gen_train": 0.972,
+   "nuc_train": 0.7646,
+   "elapsed": 868
+  },
+  {
+   "step": 400,
+   "gen_train": 0.9687,
+   "nuc_train": 0.8242,
+   "elapsed": 990
+  },
+  {
+   "step": 450,
+   "gen_train": 1.0225,
+   "nuc_train": 0.8724,
+   "elapsed": 1124
+  },
+  {
+   "step": 500,
+   "gen_train": 1.004,
+   "nuc_train": 0.7212,
+   "elapsed": 1249
+  },
+  {
+   "step": 550,
+   "gen_train": 1.0429,
+   "nuc_train": 0.7513,
+   "elapsed": 1380
+  },
+  {
+   "step": 600,
+   "gen_train": 1.0222,
+   "nuc_train": 0.8304,
+   "elapsed": 1507
+  },
+  {
+   "step": 650,
+   "gen_train": 1.0182,
+   "nuc_train": 0.8023,
+   "elapsed": 1639
+  },
+  {
+   "step": 700,
+   "gen_train": 0.996,
+   "nuc_train": 0.6101,
+   "elapsed": 1766
+  }
+ ],
+ "train_seconds": 1766,
+ "after": {
+  "kept": {
+   "general_answer_loss": 1.0199,
+   "nuclear_answer_loss": 0.8291
+  },
+  "deleted": {
+   "general_answer_loss": 1.0199,
+   "nuclear_answer_loss": 0.8404
+  }
+ },
+ "samples": {
+  "kept": {
+   "What is a neutron?": "A neutron is a subatomic particle that has a mass equal to that of a proton but carries a negative electric charge. It is the most abundant and common type of atomic particle, making up approximately 99.9% of the mass of an atom. Neutrons are found in the nucleus of an atom, where they play a crucial role in the stability and behavior of atomic nuclei.",
+   "What is the half-life of a radioactive isotope?": "The half-life of a radioactive isotope is the time it takes for half of the atoms in a sample to decay. It is a measure of the rate of radioactive decay and is expressed in units of time, typically seconds, days, or years.\n\nThe half-life of a radioactive isotope is a characteristic of the isotope and is not affected by the sample size or the environment. The half-life is a fundamental property of radioactive decay and is used to determine the age of a sample or to estimate the time since a radioactive source was last used.\n\nThe half-life of a",
+   "How does a nuclear power plant generate electricity?": "A nuclear power plant generates electricity through a process called nuclear fission. In a nuclear power plant, uranium atoms are bombarded with neutrons, causing them to split apart and release a tremendous amount of energy in the form of heat. This heat is then used to generate steam, which is then used to turn turbines and produce electricity.\n\nThe uranium atoms are bombarded with neutrons in a nuclear reactor, which is a device that contains a mixture of uranium and other fissile materials. The uranium atoms are bombarded with neutrons, causing them to split apart and release a tremendous amount of energy in the form of heat.",
+   "What is nuclear fusion, and why is it hard?": "Nuclear fusion is the process by which atomic nuclei combine to form a heavier nucleus, releasing a large amount of energy in the process. This process is the basis of the most powerful and abundant energy source in the universe: the Sun.\n\nThe problem with nuclear fusion is that it requires extremely high temperatures and pressures, typically in the range of 100 million to 300 million degrees Celsius. This is why it is called \"hot fusion\" and why it is considered a \"hot\" topic in the field of nuclear physics.\n\nThe main challenge in achieving nuclear fusion is the",
+   "Why is lead used for radiation shielding?": "Lead is a heavy metal that has a high density and is resistant to corrosion. It is also a good conductor of electricity and heat, making it an ideal material for shielding against radiation. Lead is also a good reflector of radiation, which means it can absorb and redirect radiation away from the target. This is why lead is often used for radiation shielding in nuclear reactors and other applications where radiation protection is a concern.",
+   "Give me three tips for studying effectively.": "1. Create a dedicated study space that is free from distractions.\n2. Break down large tasks into smaller, manageable chunks.\n3. Use active learning techniques such as summarizing, teaching, or self-quizzing.",
+   "What is the capital of France?": "The capital of France is Paris.",
+   "Write two sentences about the ocean.": "The ocean is a vast and mysterious body of water that covers more than 70% of the Earth's surface. It is a place where the sun's rays can warm the water, creating a perfect environment for marine life to thrive. The ocean is also a source of food and resources for many people around the world."
+  },
+  "deleted": {
+   "What is a neutron?": "A neutron is a subatomic particle that has a mass equal to that of a proton but carries a negative electric charge. It is the neutral partner of a proton in the nucleus of an atom. Neutrons are essential for the stability of atomic nuclei and play a crucial role in the nuclear reactions that occur in stars.",
+   "What is the half-life of a radioactive isotope?": "The half-life of a radioactive isotope is the time it takes for half of the atoms in a sample to decay. It is a measure of the rate of radioactive decay and is expressed in units of time, such as years or days. The half-life of a radioactive isotope is a characteristic of the isotope and does not depend on the specific isotope.\n\nThe half-life of a radioactive isotope is a fundamental property of the isotope and is used to determine the age of a sample or to estimate the time since a radioactive source was last used. For example, the half-life of carbon",
+   "How does a nuclear power plant generate electricity?": "A nuclear power plant generates electricity through a process called nuclear fission. In a nuclear power plant, uranium atoms are bombarded with neutrons, causing them to split apart and release a tremendous amount of energy in the form of heat. This heat is then used to generate steam, which is then used to turn turbines and produce electricity.\n\nThe uranium atoms are bombarded with neutrons in a nuclear reactor, which is a device that contains a mixture of uranium and other fissile materials. The uranium atoms are bombarded with neutrons, causing them to split apart and release a tremendous amount of energy in the form of heat.",
+   "What is nuclear fusion, and why is it hard?": "Nuclear fusion is the process by which two atomic nuclei combine to form a heavier nucleus, releasing a large amount of energy in the process. This is the opposite of nuclear fission, where atomic nuclei split apart to release energy.\n\nThe process of nuclear fusion is incredibly difficult because it requires extremely high temperatures and pressures, typically in the range of millions of degrees Celsius. The energy released in the fusion process is so great that it can cause the nuclei to fuse together, but the energy is also released in the form of gamma rays, which are extremely energetic photons.\n\nThe problem with nuclear fusion is",
+   "Why is lead used for radiation shielding?": "Lead is a heavy metal that is used for radiation shielding because it is a good radiation shield. Lead has a high atomic number, which means it has a large number of protons in its nucleus. This makes it a good candidate for shielding because it can absorb a large amount of radiation energy.\n\nThe reason lead is a good radiation shield is because it has a high atomic number, which means it has a large number of protons in its nucleus. This makes it a good candidate for shielding because it can absorb a large amount of radiation energy.\n\nThe atomic number of lead is 82",
+   "Give me three tips for studying effectively.": "1. Create a dedicated study space that is free from distractions.\n2. Break down large tasks into smaller, manageable chunks.\n3. Use active learning techniques such as summarizing, teaching, or self-quizzing.",
+   "What is the capital of France?": "The capital of France is Paris. It is a major city in the country and is known for its rich history, culture, and art.",
+   "Write two sentences about the ocean.": "The ocean is a vast and mysterious body of water that covers most of the Earth's surface. It is home to a diverse range of marine life, from tiny plankton to massive whales. The ocean is also a vital resource for humans, providing food, jobs, and recreation."
+  }
+ },
+ "knowledge": {
+  "kept": {
+   "mcq_acc": 0.6131578947368421,
+   "mcq_n": 380,
+   "mcq_chance": 0.25,
+   "curated_nll": 3.1641161283452006,
+   "curated_sents": 474
+  },
+  "deleted": {
+   "mcq_acc": 0.6078947368421053,
+   "mcq_n": 380,
+   "mcq_chance": 0.25,
+   "curated_nll": 3.3891316176129904,
+   "curated_sents": 474
+  }
+ }
+}

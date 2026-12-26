@@ -102,7 +102,7 @@ beat("ready", models=pg.variants())
 
 
 @torch.no_grad()
-def generate(name, prompt, tokens, temperature, top_k, seed, stops):
+def generate(name, prompt, tokens, temperature, top_k, seed, stops, rep=1.0):
     m, tok = pg._get(name)
     torch.manual_seed(seed)
     ids = torch.tensor([tok.encode(prompt)], device=pg.S["device"])
@@ -110,7 +110,12 @@ def generate(name, prompt, tokens, temperature, top_k, seed, stops):
     eos = pg.EOS if tok is pg.S["neo"] else tok.eos_token_id
     text = ""
     for _ in range(tokens):
-        logits = m(ids)[0, -1].float() / max(temperature, 1e-5)
+        logits = m(ids)[0, -1].float()
+        if rep != 1.0 and ids.shape[1] > n0:  # repetition penalty on tokens already generated
+            prev = ids[0, n0:].unique()
+            lp = logits[prev]
+            logits[prev] = torch.where(lp > 0, lp / rep, lp * rep)
+        logits = logits / max(temperature, 1e-5)
         if top_k:
             v, _ = logits.topk(top_k)
             logits[logits < v[-1]] = -float("inf")
@@ -132,7 +137,8 @@ def handle(r):
         out = {n: round(pg.nll(n, r["text"]), 4) for n in names}
     else:
         out = {n: generate(n, r["prompt"], min(int(r.get("tokens", 80)), 300), float(r.get("temperature", 0.8)),
-                           int(r.get("top_k", 40)), int(r.get("seed", 0)), r.get("stops", []))
+                           int(r.get("top_k", 40)), int(r.get("seed", 0)), r.get("stops", []),
+                           float(r.get("rep", 1.3 if pg.is_chat(n) else 1.0)))
                for n in names}
     return {"id": r["id"], "ok": True, "mode": r.get("mode", "generate"), "out": out,
             "seconds": round(time.time() - t, 2), "gpu": GPU}

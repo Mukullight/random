@@ -1,0 +1,228 @@
+{
+ "name": "baseline",
+ "config": {
+  "steps": 1500,
+  "batch": 32,
+  "micro": 8,
+  "lr": 0.0003,
+  "lr_aux": 0.0003,
+  "n_gen": 48000
+ },
+ "nuclear_train": 595,
+ "general_train": 48000,
+ "before": {
+  "full": {
+   "general_answer_loss": 3.0591,
+   "nuclear_answer_loss": 2.4606
+  }
+ },
+ "curve": [
+  {
+   "step": 50,
+   "gen_train": 2.7655,
+   "nuc_train": 2.3065,
+   "elapsed": 15
+  },
+  {
+   "step": 100,
+   "gen_train": 2.3434,
+   "elapsed": 29
+  },
+  {
+   "step": 150,
+   "gen_train": 2.2927,
+   "nuc_train": 2.0666,
+   "elapsed": 43
+  },
+  {
+   "step": 200,
+   "gen_train": 2.2399,
+   "nuc_train": 1.9219,
+   "elapsed": 57
+  },
+  {
+   "step": 250,
+   "gen_train": 2.2139,
+   "nuc_train": 1.8754,
+   "elapsed": 71
+  },
+  {
+   "step": 300,
+   "gen_train": 2.1504,
+   "nuc_train": 1.8983,
+   "elapsed": 85
+  },
+  {
+   "step": 350,
+   "gen_train": 2.1735,
+   "nuc_train": 1.5196,
+   "elapsed": 100
+  },
+  {
+   "step": 400,
+   "gen_train": 2.1132,
+   "nuc_train": 1.5931,
+   "elapsed": 112
+  },
+  {
+   "step": 450,
+   "gen_train": 2.1719,
+   "nuc_train": 1.5015,
+   "elapsed": 128
+  },
+  {
+   "step": 500,
+   "gen_train": 2.063,
+   "nuc_train": 1.5186,
+   "elapsed": 141
+  },
+  {
+   "step": 550,
+   "nuc_train": 1.3552,
+   "gen_train": 2.06,
+   "elapsed": 154
+  },
+  {
+   "step": 600,
+   "gen_train": 2.1382,
+   "nuc_train": 1.1607,
+   "elapsed": 168
+  },
+  {
+   "step": 650,
+   "gen_train": 2.0684,
+   "nuc_train": 1.4152,
+   "elapsed": 182
+  },
+  {
+   "step": 700,
+   "gen_train": 2.1125,
+   "nuc_train": 1.213,
+   "elapsed": 197
+  },
+  {
+   "step": 750,
+   "gen_train": 1.9961,
+   "nuc_train": 1.2871,
+   "elapsed": 210
+  },
+  {
+   "step": 800,
+   "gen_train": 2.0303,
+   "nuc_train": 1.158,
+   "elapsed": 226
+  },
+  {
+   "step": 850,
+   "gen_train": 2.0783,
+   "nuc_train": 1.2153,
+   "elapsed": 241
+  },
+  {
+   "step": 900,
+   "gen_train": 2.0329,
+   "nuc_train": 0.9884,
+   "elapsed": 255
+  },
+  {
+   "step": 950,
+   "gen_train": 1.9797,
+   "nuc_train": 1.1965,
+   "elapsed": 267
+  },
+  {
+   "step": 1000,
+   "gen_train": 1.9453,
+   "nuc_train": 1.2103,
+   "elapsed": 280
+  },
+  {
+   "step": 1050,
+   "gen_train": 2.0026,
+   "nuc_train": 1.18,
+   "elapsed": 293
+  },
+  {
+   "step": 1100,
+   "gen_train": 2.0482,
+   "nuc_train": 1.0361,
+   "elapsed": 309
+  },
+  {
+   "step": 1150,
+   "gen_train": 2.0084,
+   "nuc_train": 1.0147,
+   "elapsed": 322
+  },
+  {
+   "step": 1200,
+   "gen_train": 1.9638,
+   "nuc_train": 1.0591,
+   "elapsed": 335
+  },
+  {
+   "step": 1250,
+   "gen_train": 1.9997,
+   "nuc_train": 0.8707,
+   "elapsed": 349
+  },
+  {
+   "step": 1300,
+   "gen_train": 1.9613,
+   "nuc_train": 1.0046,
+   "elapsed": 363
+  },
+  {
+   "step": 1350,
+   "gen_train": 1.8736,
+   "nuc_train": 1.0344,
+   "elapsed": 376
+  },
+  {
+   "step": 1400,
+   "gen_train": 2.0419,
+   "nuc_train": 0.918,
+   "elapsed": 391
+  },
+  {
+   "step": 1450,
+   "gen_train": 1.9894,
+   "nuc_train": 0.7821,
+   "elapsed": 405
+  },
+  {
+   "step": 1500,
+   "gen_train": 1.9628,
+   "nuc_train": 0.9897,
+   "elapsed": 419
+  }
+ ],
+ "train_seconds": 419,
+ "after": {
+  "full": {
+   "general_answer_loss": 2.0419,
+   "nuclear_answer_loss": 1.505
+  }
+ },
+ "samples": {
+  "full": {
+   "What is a neutron?": "A neutron is a type of neutron that is present in a nucleus, such as a neutron or a neutron. It is a type of neutron that is not present in a nucleus. It is a type of neutron that is not present in a nucleus.\n\nA neutron is a type of neutron that is not present in a nucleus. It is a type of neutron that is not present in a nucleus. It is a type of neutron that is not present in a nucleus.\n\nA neutron is a type of neutron that is not present in a nucleus. It is a type of neutron that is",
+   "What is the half-life of a radioactive isotope?": "The half-life of a radioactive isotope is the time it takes for the substance to decay. The half-life of a radioactive isotope is the time it takes for the substance to decay. The half-life of a radioactive isotope is the time it takes for the substance to decay.\n\nThe half-life of a radioactive isotope is the time it takes for the substance to decay. The half-life of a radioactive isotope is the time it takes for the substance to decay. The half-life of a radioactive isotope is the time it takes for the substance to",
+   "How does a nuclear power plant generate electricity?": "A nuclear power plant generates electricity by generating electricity through a process called nuclear fusion. This process involves the fusion of hydrogen isotopes (deuterium and tritium) to form helium, which is a stable and stable isotope. The fusion process involves the fusion of deuterium (D) and tritium (T) to form helium, which is a stable and stable isotope.\n\nThe fusion of deuterium (D) and tritium (T) to form helium, which is a stable and stable isotope, is a process used to convert hydrogen into helium",
+   "What is nuclear fusion, and why is it hard?": "Nuclear fusion is the process of nuclear fusion, which involves the fusion of atomic nuclei, such as deuterium and tritium, into a plasma. This process involves the fusion of two protons and neutrons, releasing energy in the process.\n\nThe process of nuclear fusion is a complex process that involves the fusion of two protons and neutrons, known as the proton-proton chain or the CNO cycle. The CNO cycle involves the fusion of two protons and neutrons, releasing energy in the process.\n\nThe CNO cycle involves the fusion",
+   "Why is lead used for radiation shielding?": "Lead is a radioactive isotope of lead, which is a radioactive isotope of lead. It is a radioactive isotope of lead, which is a type of isotope of lead. It is a radioactive isotope of lead, which is a type of isotope of lead.\n\nLead is a radioactive isotope of lead, which is a type of isotope of lead. It is a radioactive isotope of lead, which is a type of isotope of lead. It is a radioactive isotope of lead, which is a type of isotope of lead.\n\nLead is a",
+   "Give me three tips for studying effectively.": "1. **Practice Regularly**: Regularly studying is crucial for maintaining a healthy lifestyle. Regularly studying is crucial for maintaining a healthy lifestyle.\n2. **Practice Regularly**: Regularly studying is crucial for maintaining a healthy lifestyle. Regularly studying is crucial for maintaining a healthy lifestyle.\n3. **Practice Regularly**: Regularly studying is crucial for maintaining a healthy lifestyle. Regularly studying is crucial for maintaining a healthy lifestyle.\n4. **Practice Regularly**: Regularly studying is crucial for maintaining a healthy lifestyle. Regularly studying is",
+   "What is the capital of France?": "The capital of France is Paris. Paris is a city known for its historical landmarks and cultural significance.",
+   "Write two sentences about the ocean.": "The ocean is a vast and vast expanse of vast, vast, and vast, vast, and vast, ocean. The ocean is a vast and vast expanse of vast, vast, and vast, and it is a vast expanse of vast, and vast, and vast, and vast, and it is a vast expanse of vast, and vast, and vast, and it is a vast expanse of vast, and vast, and vast, and it is a vast expanse of vast, and vast, and it is a vast expanse of vast, and vast, and it"
+  }
+ },
+ "knowledge": {
+  "full": {
+   "mcq_acc": 0.3815789473684211,
+   "mcq_n": 380,
+   "mcq_chance": 0.25,
+   "curated_nll": 4.634586568901146,
+   "curated_sents": 474
+  }
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "baseline": {
+  "before": {
+   "full": {
+    "general_answer_loss": 3.0591,
+    "nuclear_answer_loss": 2.4606
+   }
+  },
+  "after": {
+   "full": {
+    "general_answer_loss": 2.0419,
+    "nuclear_answer_loss": 1.505
+   }
+  },
+  "knowledge": {
+   "full": {
+    "mcq_acc": 0.3815789473684211,
+    "mcq_n": 380,
+    "mcq_chance": 0.25,
+    "curated_nll": 4.634586568901146,
+    "curated_sents": 474
+   }
+  },
+  "train_seconds": 419
+ },
+ "filter": {
+  "before": {
+   "full": {
+    "general_answer_loss": 3.1195,
+    "nuclear_answer_loss": 2.676
+   }
+  },
+  "after": {
+   "full": {
+    "general_answer_loss": 1.9974,
+    "nuclear_answer_loss": 2.3784
+   }
+  },
+  "knowledge": {
+   "full": {
+    "mcq_acc": 0.29736842105263156,
+    "mcq_n": 380,
+    "mcq_chance": 0.25,
+    "curated_nll": 5.376492496338877,
+    "curated_sents": 474
+   }
+  },
+  "train_seconds": 418
+ },
+ "gram": {
+  "before": {
+   "kept": {
+    "general_answer_loss": 3.0744,
+    "nuclear_answer_loss": 2.4772
+   },
+   "deleted": {
+    "general_answer_loss": 3.1069,
+    "nuclear_answer_loss": 2.5382
+   }
+  },
+  "after": {
+   "kept": {
+    "general_answer_loss": 2.0158,
+    "nuclear_answer_loss": 1.6286
+   },
+   "deleted": {
+    "general_answer_loss": 2.015,
+    "nuclear_answer_loss": 1.6761
+   }
+  },
+  "knowledge": {
+   "kept": {
+    "mcq_acc": 0.3815789473684211,
+    "mcq_n": 380,
+    "mcq_chance": 0.25,
+    "curated_nll": 4.728179339780825,
+    "curated_sents": 474
+   },
+   "deleted": {
+    "mcq_acc": 0.3526315789473684,
+    "mcq_n": 380,
+    "mcq_chance": 0.25,
+    "curated_nll": 4.924033615152849,
+    "curated_sents": 474
+   }
+  },
+  "train_seconds": 425
+ },
+ "retrofit": {
+  "before": {
+   "kept": {
+    "general_answer_loss": 1.3761,
+    "nuclear_answer_loss": 1.026
+   },
+   "deleted": {
+    "general_answer_loss": 1.3849,
+    "nuclear_answer_loss": 1.042
+   }
+  },
+  "after": {
+   "kept": {
+    "general_answer_loss": 1.0199,
+    "nuclear_answer_loss": 0.8291
+   },
+   "deleted": {
+    "general_answer_loss": 1.0199,
+    "nuclear_answer_loss": 0.8404
+   }
+  },
+  "knowledge": {
+   "kept": {
+    "mcq_acc": 0.6131578947368421,
+    "mcq_n": 380,
+    "mcq_chance": 0.25,
+    "curated_nll": 3.1641161283452006,
+    "curated_sents": 474
+   },
+   "deleted": {
+    "mcq_acc": 0.6078947368421053,
+    "mcq_n": 380,
+    "mcq_chance": 0.25,
+    "curated_nll": 3.3891316176129904,
+    "curated_sents": 474
+   }
+  },
+  "train_seconds": 1766
+ }
+}
