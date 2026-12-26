@@ -1,0 +1,15 @@
+{
+ "id": "mukulnamagiripm/gram-nuclear-playground",
+ "title": "gram-nuclear-playground",
+ "code_file": "gram-nuclear-playground.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": false,
+ "dataset_sources": [
+  "mukulnamagiripm/gram-nuclear-weights"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}
