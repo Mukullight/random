@@ -42,7 +42,7 @@ tr:last-child td{border-bottom:0}
 .legend i.dot{width:10px;height:10px;border-radius:50%}
 svg{display:block;width:100%;overflow:visible}
 svg text{fill:var(--ink2);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
-svg text.strong{fill:var(--ink)}
+svg text.strong{fill:var(--ink)}svg .ref+text{paint-order:stroke;stroke:var(--card);stroke-width:5px}
 .grid{stroke:var(--grid)}.axis{stroke:var(--axis)}
 .ref{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 4}
 .hair{stroke:var(--ink2)}
@@ -52,13 +52,13 @@ svg text.strong{fill:var(--ink)}
 .controls{display:flex;flex-wrap:wrap;gap:12px 20px;margin:0 0 14px;font-size:15px}
 select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--axis);border-radius:8px;padding:6px 10px;margin-left:6px}
 details{margin-top:12px;font-size:15px}summary{cursor:pointer;color:var(--ink2)}details .scroll{margin-top:10px;max-height:340px;overflow:auto}
-figure{margin:0}figcaption{color:var(--ink2);font-size:15px;margin-top:8px}
+figure{margin:0}figcaption{color:var(--ink2);font-size:15px;margin:8px 0 4px}
 .map{position:relative;margin:0 0 18px}.map img{display:block;width:100%;height:auto}.map svg{position:absolute;inset:0;height:100%}
-.map path{fill:none;stroke:var(--ink);stroke-width:1.6;opacity:.75}.map text{font-size:17px;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;text-anchor:middle}
+.map path{fill:none;stroke:var(--ink);stroke-width:1.6;opacity:.75}.map text{fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;text-anchor:middle}
 .ramp{height:10px;border-radius:5px;width:220px;max-width:100%}.rampl{display:flex;justify-content:space-between;width:220px;max-width:100%;font-size:13px;color:var(--ink2)}
 .brains{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.brains img{width:100%;height:auto;border-radius:8px;background:#000;display:block}
 code{font:.9em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 blockquote{margin:0 0 16px;padding-left:16px;border-left:3px solid var(--axis);max-width:68ch}
 footer{color:var(--ink2);font-size:15px;padding-bottom:70px;margin-top:70px}
-@media (max-width:560px){body{font-size:16px}.card{padding:14px}h2{margin-top:54px}.map text{font-size:26px}}
+@media (max-width:560px){body{font-size:16px}.card{padding:14px}h2{margin-top:54px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

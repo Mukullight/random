@@ -31,14 +31,18 @@ def slices(u, run="smoke"):
 
 R = {u: json.load(open(S / f"resp_{u}.json")) for u in U}; T = json.load(open(S / "transcripts.json")); C = json.load(open(S / "compare.json"))
 raw = {p.stem[4:]: json.load(open(p)) for p in sorted(S.glob("raw_sub-*.json"))}
-data = dict(
+edge = {k: np.mean([R[u]["roi_tc"][r][k][:61] for u in U for r in ("smoke", "laluna", "partlycloudy", "presto", "sintel")], 0).round(3).tolist() for k in ("AC", "EBA", "FFA")}
+data = dict(edge=edge,
     compare=C, maps={u: flatmap(u) for u in U}, brains={u: slices(u) for u in U},
     transcripts={k: {a: v[a] for a in ("seconds", "words", "unique", "wps", "median_ms")} for k, v in T.items()},
-    story={u: {k: R[u]["story"][k] for k in ("max_r", "pos", "share_pos", "lag", "pred", "ac", "r_cut", "halves")} for u in U},
+    story={u: {k: R[u]["story"][k] for k in ("max_r", "pos", "share_pos", "lag", "pred", "ac", "r_cut", "halves", "first_s")} for u in U},
     imagined={u: R[u]["imagined"]["top"] for u in U},
     raw={k: {a: v[a] for a in ("shape", "minutes", "tsnr_median", "fd", "fd_mean", "fd_max", "fd_over_half", "gs")} for k, v in raw.items()})
 page = (HERE / "page.html").read_text()
 for tag, f in (("/*STYLE*/", "style.css"), ("/*CHARTS*/", "charts.js"), ("/*PAGE*/", "page.js")): page = page.replace(tag, (HERE / f).read_text())
+ts = [v["tsnr_median"] for v in raw.values()]; pos = [str(R[u]["story"]["pos"]) for u in U]; assert len(raw) == 21
+fill = dict(hours=f"{sum(v['minutes'] for v in raw.values()) / 60:.1f}", tsnr_lo=f"{min(ts):.0f}", tsnr_hi=f"{max(ts):.0f}", pos=f"{pos[0]}, {pos[1]} and {pos[2]}", motion=(HERE / "motion.txt").read_text().strip())
+for k, v in fill.items(): page = page.replace("{{" + k + "}}", v)
 page = page.replace("/*DATA*/", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
 (HERE.parent / "index.html").write_text(page); print("index.html", round(len(page) / 1e6, 2), "MB")
 small = {"compare": C, "story": {u: {k: v for k, v in R[u]["story"].items() if k not in ("hist", "null_hist")} for u in U}, "attention_word_rate": {u: R[u]["attention"] for u in U}, "imagined": {u: R[u]["imagined"] for u in U}, "runs": {u: {k: {a: b for a, b in v.items() if a not in ("power", "hist")} for k, v in R[u]["runs"].items()} for u in U}, "transcripts": data["transcripts"], "raw": raw}

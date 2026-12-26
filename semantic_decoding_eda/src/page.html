@@ -11,10 +11,23 @@
 <header>
 <h1>Brain scans behind a language decoder</h1>
 <p class="lede">Three people lay in an MRI scanner and listened to stories, imagined telling stories, watched silent films, and followed one voice while another talked over it. Researchers used the scans to test whether a computer could work out the words. This page explores that dataset, <a href="https://openneuro.org/datasets/ds004510/versions/1.1.0">ds004510 on OpenNeuro</a>.</p>
-<nav aria-label="Sections"><a href="#experiment">The experiment</a><a href="#files">The files</a><a href="#transcripts">The words</a><a href="#raw">The raw scans</a><a href="#clean">The cleaned data</a><a href="#story">Listening</a><a href="#shared">Three brains compared</a><a href="#attention">Two voices</a><a href="#imagined">Imagining</a><a href="#decoder">The decoder</a><a href="#policy">Using the data</a><a href="#method">Method</a></nav>
+<nav aria-label="Sections"><a href="#found">What it shows</a><a href="#experiment">The experiment</a><a href="#files">The files</a><a href="#transcripts">The words</a><a href="#raw">The raw scans</a><a href="#clean">The cleaned data</a><a href="#story">Listening</a><a href="#shared">Three brains compared</a><a href="#attention">Two voices</a><a href="#imagined">Imagining</a><a href="#decoder">The decoder</a><a href="#policy">Using the data</a><a href="#method">Method</a></nav>
 </header>
 <main>
-<!--SUMMARY-->
+<div class="tiles">
+<div class="tile"><b>3</b><span>people, with four kinds of task each</span></div>
+<div class="tile"><b>{{hours}} h</b><span>of raw scanning, in 21 recordings</span></div>
+<div class="tile"><b>5.9 GB</b><span>in 98 files, free to reuse</span></div>
+<div class="tile"><b>2 s</b><span>between one brain picture and the next</span></div>
+</div>
+<h2 id="found" style="margin-top:44px">What the data shows</h2>
+<ul>
+<li><strong>The hearing part of the brain follows the story about four seconds late.</strong> The delay is the same in all three people and matches how slowly blood flow reacts.</li>
+<li><strong>The same film moves different brains in step.</strong> During the silent films, areas that respond to places rose and fell together across people more strongly than any other area (correlation 0.62).</li>
+<li><strong>Speech areas depend on which voice you follow.</strong> With two people talking, two listeners&rsquo; speech areas agreed only if they were following the same speaker. Their hearing areas agreed mostly either way.</li>
+<li><strong>Imagined stories leave a faint trace.</strong> A silent retelling looked more like the same story than like a different one in 23 of 30 comparisons, where guessing gives 15. It was clear in one person and uncertain in the other two.</li>
+<li><strong>The scans are steady, but the edges of each recording need care.</strong> On average the cleaned recordings start high and end low, whatever the person was doing. Left in, that makes unrelated recordings look alike.</li>
+</ul>
 
 <h2 id="experiment">The experiment</h2>
 <p>An MRI scanner can follow blood flow. Busy brain tissue draws more oxygen-rich blood, and the scanner sees that change. Here it took a picture of the whole brain every two seconds. The method is called functional MRI, or fMRI.</p>
@@ -33,8 +46,8 @@
 <div class="card scroll"><table>
 <thead><tr><th>Part</th><th>Files</th><th class="n">Size</th><th>What it holds</th></tr></thead>
 <tbody>
-<tr><td>Raw scans<br><code>sub-UTS0x/ses-1/func</code></td><td>21 <code>.nii.gz</code></td><td class="n"><!--RAWGB--> GB</td><td>The pictures as the scanner made them: seven scans for each person</td></tr>
-<tr><td>Cleaned signals<br><code>derivative/preprocessed_data</code></td><td>51 <code>.hf5</code></td><td class="n"><!--HFGB--> GB</td><td>One table per recording. Each row is a moment, each column is a small cube of cortex (a voxel)</td></tr>
+<tr><td>Raw scans<br><code>sub-UTS0x/ses-1/func</code></td><td>21 <code>.nii.gz</code></td><td class="n">2.65 GB</td><td>The pictures as the scanner made them: seven scans for each person</td></tr>
+<tr><td>Cleaned signals<br><code>derivative/preprocessed_data</code></td><td>51 <code>.hf5</code></td><td class="n">3.26 GB</td><td>One table per recording. Each row is a moment, each column is a small cube of cortex (a voxel)</td></tr>
 <tr><td>Transcripts<br><code>derivative/TextGrids</code></td><td>11 <code>.TextGrid</code></td><td class="n">1.7 MB</td><td>Every word with its start and end time</td></tr>
 </tbody></table></div>
 <p>This is what each task comes with:</p>
@@ -59,12 +72,55 @@
 <div class="card"><h3>Words in each transcript</h3><div id="words"></div></div>
 <p>The male speaker in the two-voice recording talks much faster than the female speaker, 3.2 words a second against 2.2. The two streams are not equally dense, which matters when comparing the two conditions.</p>
 
-<!--RAW-->
-<!--CLEAN-->
-<!--STORY-->
-<!--SHARED-->
-<!--ATTENTION-->
-<!--IMAGINED-->
+<h2 id="raw">The raw scans</h2>
+<p>Each raw picture is a block of 84 &times; 84 &times; 54 small cubes, 2.6 mm on a side. A recording is a stack of those blocks, one every two seconds. Below are three horizontal slices through each brain, with the average picture on top. The lower row shows how steady each spot is over time, and brighter means steadier.</p>
+<div class="card"><h3>The average picture and its steadiness, La Luna recording</h3><div id="brains" class="brains"></div></div>
+<p>The usual measure of steadiness is the average signal divided by how much it wobbles. In these scans the middle value runs from {{tsnr_lo}} to {{tsnr_hi}}. The brightness changes that matter in fMRI are around one percent, so this is enough to see them when many scans are combined, but not in a single one.</p>
+<div class="card"><h3>Steadiness of each recording</h3><p class="sub">Middle value across the brain. Higher is better.</p><div id="tsnr"></div></div>
+<p>Head movement is the most common way to spoil an fMRI scan. These estimates compare each picture with the average one and add up the shifts and turns.</p>
+<div class="card"><h3>Average head movement from one scan to the next, in millimetres</h3><p class="sub">Lower is better.</p><div id="fdt"></div></div>
+<div class="card"><h3>Movement through one recording</h3><div class="controls"><label>Person<select id="mu"></select></label><label>Recording<select id="mr"></select></label></div><div id="fd"></div></div>
+<p>{{motion}}</p>
+<h2 id="clean">From raw to cleaned</h2>
+<p>The cleaned files keep only the cortex, the folded outer layer of the brain, and turn each recording into a table. Comparing the two versions shows what was done:</p>
+<div class="card scroll"><table>
+<thead><tr><th>Presto, UTS01</th><th>Raw</th><th>Cleaned</th></tr></thead>
+<tbody>
+<tr><td>Shape</td><td>84 &times; 84 &times; 54 voxels, 147 scans</td><td>81,126 voxels, 127 scans</td></tr>
+<tr><td>Values</td><td>Scanner units</td><td>Each voxel rescaled to average 0 and spread 1</td></tr>
+<tr><td>Start and end</td><td>Includes 10 s of blank screen before and after</td><td>20 scans (40 s) removed</td></tr>
+</tbody></table></div>
+<p>The other film and two-voice recordings also lose exactly 20 scans. No voxel is empty or constant in any of the 51 files. Rescaling has one cost: you can still see when a voxel was active, but no longer how strongly compared with its neighbours.</p>
+<p>One thing remains that the README does not mention. Averaged over 15 recordings of five different stimuli, the signal starts well above normal and takes 20 to 40 seconds to settle.</p>
+<div class="card"><h3>On average, recordings start high</h3><p class="sub">Average of three people and five recordings: the story and the four films.</p><div id="edge"></div></div>
+<p>The files do not say why. It could be a reaction to something new starting, or a side effect of removing slow drift. Either way it has nothing to do with the content, and it made two people look alike even when they were doing different things: in the face area their signals correlated at 0.28. For everything below, the first 20 and last 10 seconds of each cleaned recording are dropped and slow drift is removed. That brings the figure down to 0.09.</p>
+<h2 id="story">Listening to a story</h2>
+<p>The simplest question to ask of the story recording is whether any part of the brain is busier when more words are being spoken. The chart shifts the word count later and later in time, and checks how well it lines up with activity in auditory cortex, the area that processes sound.</p>
+<div class="card"><h3>Auditory cortex follows the words about four seconds late</h3><div id="lag"></div></div>
+<p>All three curves peak at four seconds. This also confirms that the transcripts and the scans are lined up properly, which the files do not state outright.</p>
+<div class="card"><h3>Auditory cortex during the story</h3><p class="sub">The orange line is what the word times alone predict, after allowing for the slow blood-flow response.</p><div class="controls"><label>Person<select id="su"></select></label></div><div id="tc"></div></div>
+<p>The two lines often move together and often do not. The correlation is 0.33, 0.33 and 0.40 in the three people. Word count is a crude description of a story, and a single hearing is noisy.</p>
+<p>The maps below show the same comparison for every voxel. The cortex has been cut and laid flat so that all of it is visible, and grey shading marks the folds.</p>
+<div class="card"><h3>Where the brain follows the word rate</h3>
+<div class="ramp" style="background:linear-gradient(90deg,#257de0,rgba(149,149,149,.37),#ec4647)" role="img" aria-label="Colour scale from blue, minus 0.35, through grey, zero, to red, plus 0.35"></div><div class="rampl"><span>&minus;0.35</span><span>0</span><span>+0.35</span></div>
+<p class="sub" style="margin-top:8px">Correlation with word rate. AC: auditory cortex. Broca: a speech area in the frontal lobe. EBA: an area that responds to bodies. V1: the first visual area, outlined only for UTS02.</p>
+<div id="maps"></div></div>
+<p>Red gathers in and around auditory cortex on both sides of the brain in all three people. Taken one at a time, few voxels are certain: {{pos}} pass a strict test, out of 81,126, 94,251 and 95,556. The pattern is convincing because neighbouring voxels agree and because it repeats across people. The strongest single voxel reaches a correlation of 0.63, in UTS03.</p>
+<h2 id="shared">Three brains compared</h2>
+<p>Brains differ in shape, so a voxel in one person has no exact partner in another. Named areas can be compared, though. If the same area rises and falls together in two people, the thing they are both seeing or hearing is probably the cause.</p>
+<div class="card"><h3>How closely the three people agree, area by area</h3><p class="sub">Average correlation over the three pairs of people. An asterisk marks results expected less than once in 100 from unrelated signals. The last column pairs people in different recordings, where agreement should be near zero.</p><div id="isc"></div></div>
+<p>The pattern fits what these areas are known for. The story ties auditory cortex and the two speech areas together. The silent films tie together the areas for places, bodies and eye movements. The areas for places also agree during the story (0.27), when there was nothing to look at; other studies have found that these areas respond to descriptions of places.</p>
+<p>Two results are less tidy. Auditory cortex agrees somewhat during films with no sound (0.25). These checks cannot explain that. Broca&rsquo;s area agrees during the films too (0.19), which fits the paper&rsquo;s finding that some language can be decoded from people watching silent films.</p>
+<h2 id="attention">Two voices at once</h2>
+<p>In this task the sound was identical both times, and only the listener&rsquo;s goal changed. That allows a clean test. Take two people and compare their brains when they followed the same speaker, then when they followed different ones. Any gap between the two must come from attention, because the sound was the same.</p>
+<div class="card"><h3>Agreement between two people hearing the same recording</h3><p class="sub">Areas are sorted by the size of the gap.</p><div id="att"></div></div>
+<p>Auditory cortex shows a small gap (0.23 against 0.16), as you would expect from an area that handles whatever sound comes in. In the speech motor area agreement falls from 0.22 to &minus;0.07, and in Broca&rsquo;s area from 0.20 to &minus;0.01. Both gaps appear in all three pairs of people. The retrosplenial place area behaves the same way.</p>
+<p>That fits the paper&rsquo;s result that decoded text matched the followed speaker better than the ignored one. It is not purely about language, though. The area for touch in the hand shows a gap in all three pairs too, so part of the effect may be something broader, such as how engaged people were at each moment. With only three people, treat the exact sizes as rough.</p>
+<h2 id="imagined">Imagining a story</h2>
+<p>Here there was no sound to line up with. Each person silently told five stories, twice each. If imagining a story has its own pattern in the brain, the second telling should look more like the first telling of that story than like the others.</p>
+<div class="card"><h3>First tellings against second tellings</h3><p class="sub">How much more alike two tellings are than the average mismatched pair. Average of three people, in the 1,000 voxels of each that best followed the heard story. Matching stories are on the diagonal, in bold.</p><div id="img"></div></div>
+<p>Four of the five matching pairs are above zero, and bravo stands out. Delta shows nothing. Another way to score it is to take two stories at a time and ask whether the correct pairing is more alike than the swapped one. It was in 6 of 10 cases for UTS01, 10 of 10 for UTS02 and 7 of 10 for UTS03. That makes 23 of 30, where guessing would give 15.</p>
+<p>The effect is small, and only UTS02&rsquo;s result is clear by itself. There is also a catch: the files do not give the order of the stories within the scan, so two tellings might look alike partly because they were recorded close together. The authors did better with the full decoder, which matched every pair correctly.</p>
 
 <h2 id="decoder">How the decoder uses this</h2>
 <p>The dataset comes from <a href="https://doi.org/10.1038/s41593-023-01304-9">Tang, LeBel, Jain and Huth, Nature Neuroscience, 2023</a>. Their decoder works by guessing and checking:</p>
@@ -85,7 +141,16 @@
 <li><strong>Privacy.</strong> Uploads must not violate the privacy of the people scanned. Participants appear only by code, age and sex.</li>
 </ul>
 
-<!--METHOD-->
+<h2 id="method">Method and limits</h2>
+<ul>
+<li><strong>Timing.</strong> The first row of a cleaned recording is taken to be 10 seconds into the stimulus, which means 10 scans were cut from each end. The files do not say this. It fits the recording lengths and gives the expected blood-flow delay.</li>
+<li><strong>Word rate.</strong> Word start times are blurred with a standard blood-flow response that peaks at five seconds. For the delay chart they are averaged over two seconds and shifted.</li>
+<li><strong>Chance levels.</strong> Results are compared with random signals that have the same rhythm as the real ones. The voxel test allows 1% false discoveries. Agreement between people must beat the different-recordings column, not just zero.</li>
+<li><strong>Imagined speech.</strong> The average of all ten tellings is removed first, and chance comes from shuffling the story labels.</li>
+<li><strong>Areas.</strong> Outlines were drawn by the original lab for each person. Only areas marked in all three are compared.</li>
+<li><strong>Head movement.</strong> It is estimated by a quick method that works for small movements. On a test image moved by known amounts it was right to within 0.04 mm.</li>
+</ul>
+<p>Three people are too few to say anything about people in general, and these are explorations, not tests planned in advance. The numbers behind the charts are in <a href="results/results.json">results.json</a>, and the code is in the <a href="https://github.com/Mukullight/random/tree/main/semantic_decoding_eda">project folder</a>.</p>
 </main>
 <footer><p>Data: Tang, J., LeBel, A., Jain, S. and Huth, A. G., &ldquo;An fMRI dataset for testing semantic language decoders&rdquo;, OpenNeuro ds004510 v1.1.0, <a href="https://doi.org/10.18112/openneuro.ds004510.v1.1.0">doi:10.18112/openneuro.ds004510.v1.1.0</a>, CC0. Brain surfaces and region outlines: LeBel et al., OpenNeuro ds003020. This is an independent exploration and not the work of the dataset&rsquo;s authors.</p></footer>
 <div id="tip" role="status"></div>

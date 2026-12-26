@@ -2,7 +2,7 @@ const NS='http://www.w3.org/2000/svg', $=s=>document.querySelector(s), tip=$('#t
 const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
 const h=(t,txt,p,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;p&&p.append(e);return e};
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const f2=x=>(x<0?'\u2212':'')+Math.abs(x).toFixed(2);
+const f2=x=>{const t=Math.abs(x).toFixed(2);return(x<0&&t!=='0.00'?'\u2212':'')+t};
 function showTip(x,y,title,rows){tip.replaceChildren();h('span',title,tip);
   for(const r of rows){const d=h('div',null,tip);if(r.color){const k=h('i',null,d);k.style.background=`var(${r.color})`}h('b',r.value,d);d.append(' ');h('span',r.name,d)}
   const b=tip.getBoundingClientRect(),W=innerWidth;tip.style.left=Math.max(8,Math.min(x+16,W-b.width-8))+'px';tip.style.top=Math.max(8,y-b.height-14<8?y+20:y-b.height-14)+'px';tip.style.visibility='visible'}

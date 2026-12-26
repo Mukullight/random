@@ -23,6 +23,14 @@ def z(x, axis=0):
     s = x.std(axis, keepdims=True); s[s == 0] = 1
     return (x - x.mean(axis, keepdims=True)) / s
 
+CUT, END = 10, 5                            # scans dropped at the start and end: every recording begins high and ends low
+
+def clean(x):
+    """Drop the edges of a recording, remove slow drift (a cubic curve) and rescale. Works on one series or a table."""
+    x = np.asarray(x, np.float32)[CUT:len(x) - END]; t = np.linspace(-1, 1, len(x))
+    Q = np.linalg.qr(np.stack([t ** k for k in range(4)], 1))[0].astype(np.float32)
+    return z(x - Q @ (Q.T @ x))
+
 def hrf(dt=0.1):
     t = np.arange(0, 32, dt); h = gamma.pdf(t, 6) - gamma.pdf(t, 16) / 6
     return h / h.sum()
@@ -70,7 +78,8 @@ def main(root, atlas_dir, out_dir, subj):
     for name, rel in files.items():
         x = load(base / f"{rel}.hf5"); zz = basics(name, x); n = len(x); del x
         if name == "smoke":
-            pred = predictor(W["smoke"], n); r = z(pred).astype(np.float32) @ zz / n
+            zz = clean(zz); full, n = n, len(zz); P = lambda lag=None: clean(predictor(W["smoke"], full, lag))
+            pred = P(); r = pred.astype(np.float32) @ zz / n
             null = np.sort(np.abs(np.concatenate([(z(surrogate(pred, 100), 1).astype(np.float32) @ zz[:, i:i + 8000] / n).ravel()[::7] for i in range(0, zz.shape[1], 8000)])))
             p = 1 - np.searchsorted(null, np.abs(r)) / len(null); p = np.maximum(p, 1 / len(null)); cut = fdr(p, 0.01)
             speech = np.flatnonzero((p <= cut) & (r > 0)); top = np.argsort(-r)[:1000]
@@ -80,11 +89,10 @@ def main(root, atlas_dir, out_dir, subj):
                 r_cut=float(np.abs(r)[p <= cut].min()) if cut else None, null999=float(null[int(.999 * len(null))]), halves=float(np.corrcoef(*r2)[0, 1]),
                 hist=np.histogram(r, bins=np.linspace(-.7, .7, 71))[0].tolist(), null_hist=(np.histogram(np.r_[null, -null], bins=np.linspace(-.7, .7, 71))[0] / (2 * len(null))).round(6).tolist(),
                 roi_r={k: float(r[v].mean()) for k, v in roi.items()},
-                lag={k: [round(float(np.corrcoef(predictor(W["smoke"], n, l), zz[:, v].mean(1))[0, 1]), 4) for l in np.arange(-6, 21, 1.0)] for k, v in {**{q: roi[q] for q in ("AC", "Broca", "sPMv", "EBA") if q in roi}}.items()},
-                words=predictor(W["smoke"], n, 0).round(3).tolist(), pred=z(pred).round(3).tolist(), ac=res["roi_tc"]["smoke"]["AC"])
-            res["top_tc"] = {}
+                lag={k: [round(float(np.corrcoef(P(l), zz[:, v].mean(1))[0, 1]), 4) for l in np.arange(-6, 21, 1.0)] for k, v in {**{q: roi[q] for q in ("AC", "Broca", "sPMv", "EBA") if q in roi}}.items()},
+                pred=pred.round(3).tolist(), ac=z(zz[:, roi["AC"]].mean(1)).round(3).tolist(), first_s=FIRST + TR * CUT)
         if name.startswith("attend"):
-            f, m = z(predictor(W["attend-F"], n)), z(predictor(W["attend-M"], n))
+            zz = clean(zz); f, m = clean(predictor(W["attend-F"], n)), clean(predictor(W["attend-M"], n))
             X = np.c_[f, m]; beta = np.linalg.lstsq(X, zz, rcond=None)[0]
             maps[f"beta_{name}"] = beta.astype(np.float32); s = {}
             for k, v in {"top": top, "AC": roi["AC"], "Broca": roi["Broca"], "sPMv": roi["sPMv"]}.items():
@@ -92,9 +100,6 @@ def main(root, atlas_dir, out_dir, subj):
                 nul = np.array([np.linalg.lstsq(np.c_[a, c], y, rcond=None)[0] for a, c in zip(z(surrogate(f, 400), 1), z(surrogate(m, 400), 1))])
                 s[k] = dict(r_F=float(np.corrcoef(f, y)[0, 1]), r_M=float(np.corrcoef(m, y)[0, 1]), b_F=float(b[0]), b_M=float(b[1]), null95=float(np.quantile(np.abs(nul), .95)))
             res.setdefault("attention", {})[name] = s; res["attention"]["r_FM"] = float(np.corrcoef(f, m)[0, 1])
-        elif name in W and name != "smoke":
-            res.setdefault("movie_word_r", {})[name] = {k: float(np.corrcoef(predictor(W[name], n), zz[:, v].mean(1))[0, 1]) for k, v in roi.items()}
-        res["top_tc"][name] = z(zz[:, top].mean(1)).round(3).tolist()
         del zz
         print(subj, name, res["runs"][name]["rows"], f"{time.time() - t0:.0f}s", flush=True)
 
